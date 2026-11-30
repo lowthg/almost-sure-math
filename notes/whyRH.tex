@@ -1,0 +1,159 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\newtheorem{theorem}{Theorem}
+
+
+\begin{document}
+
+\section*{Why the Riemann Hypothesis?}
+
+We all know by now that the Riemann Hypothesis is true! One of the most notorious problems in mathematics, unsolved since Riemman first mentioned it in his 1859 paper, finally proved by AI.
+
+But. Why? Why should the mysterious zeta function just happen to have all of its infinitely many {\it non-trivial} zeros on the critical line in the complex plane with real part one half?
+Why should it be non-zero on the entire half-plane with real part greater than one half?
+That is the question. The opposing half plane with real part less than one half is handled by reflection through the critical line, and Riemann's functional equation.
+All that needs to be explained is why $\zeta(s)$ is non-zero whenever the real part of the argument,  $\Re[s]$, strictly exceeds $1/2$. 
+
+As I will explain here, it is due to the {\it Euler product}. This converges to non-zero values on the half-plane with real part greater than one. While it does not converge inside the critical strip with real part less than one, its influence does carry into this region. Enough of it survives to ensure that zeta does not vanish.
+This is intended to give an intuitive feel for the hypothesis. Extending to a full proof would require properties of primes which were only finally shown in the recent Claude AI assisted proof by Levent Alp\"oge.
+
+Mathematicians will explain that the hypothesis is closely related to the prime numbers and, specifically, to the size of the error term in the prime number theorem. And that, the Riemann hypothesis corresponds to the case where the error is as small as can be expected -- when the primes occur seemingly at random with no strong long-term pattern or bias. Which always seemed to be the most likely situation.
+
+If we are looking for a more rigorous mathematical explanation rather than just vague high-level claims, the next step is likely to be the explicit formula equating certain sums over the zeta zeros to other sums, or counts, over the primes. But this is taking us a little far from the basic intuition corresponding to how the zeta function is defined in the first place. A simple explanation of why the zeta function, defined as it is, has to be non-zero to the right of the critical line would be helpful.
+Without having to go through any detailed complex analysis.
+
+To explain, we need to start at the definition. The zeta function on the half-plane with real part of $s$ greater than one is given by either of the following two equalities.
+$$
+\begin{aligned}
+&\zeta(s) = \sum_nn^{-s},\\
+&\zeta(s) = \prod_p(1-p^{-s})^{-1}.
+\end{aligned}
+$$
+The first of these is a sum over all positive integer $n$, and the second is a product over primes $p$. They are referred to as, respectively, the {\it Dirichlet sum} and {\it Euler product} representations. Both converge absolutely on the half-plane with $\Re[s] > 1$. To prove that they are the same, you can expand out each term in the product as a geometric series, then expand the product to get a sum over products of prime powers. The fundamental theorem of arithmetic --- uniqueness of prime decompositions --- completes the proof that the two representations are equal.
+
+Which of the two definitions given above are best suited to locating zeta zeros?
+
+This has a simple answer. The product! The product of a finite series of functions has zeros precisely where the original functions are zero. A sum of functions is much more complicated, and its zeros can be difficult to find.
+As such, the Euler product seems intimately connected to locations of the zeta zeros. The only difficulty is in passing from a finite to infinite product, and the related issue of extending to values of s with real part between $1/2$ and $1$.
+
+\subsection*{Convergence on $\Re[s]>1$}
+
+To start, let's see how the Euler product shows that there are no zeta zeros with real part greater than $1$. This is straightforward. Nothing new, and has been known since Riemann first discussed the zeta function in his 1859 paper. It is, however, a good starting point before extending into the {\it critical strip} with real part between $0$ and $1$.
+
+If you have a little experience with infinite products, you might already recognise that absolute convergence of the sum $\sum_pp^{-s}$ is sufficient to conclude that the Euler product converges to a nonzero value.
+If not, note that the individual terms in the product are close to $1$, so have small logarithm,
+$$
+\log\left((1-p^{-s})^{-1}\right)=O\left(p^{-s}\right).
+$$
+This is bounded by a constant multiple of $\lvert p^{-s}\rvert$. Summing over all primes bounds this by $\sum_p\lvert p^{-s}\rvert$ which, as primes are contained in the positive integers, is bounded by $\sum_n\lvert n^{-s}\rvert$. This final bound is finite when the real part of $s$ is greater than $1$, because the Dirichlet sum representation converges absolutely. In fact, it equals $\zeta(\sigma)$ where $\sigma$ is the real part of $s$.
+
+Using the fact that the exponential of a sum is the product of exponentials, we convert the product into a sum,
+$$
+\prod_p(1-p^{-s})^{-1} = \exp\left(\sum_p\log\left((1-p^{-s})^{-1}\right)\right).
+$$
+This is a simple identity for products over finitely many primes and, by taking the limit, also holds for infinitely many primes so long as the sum inside the exponential converges.
+However, as already explained, the sum is absolutely convergent on the half plane with real part of $s$ greater than $1$. So, the Euler product converges absolutely to a non-zero value.
+
+So far, so good. Absolute convergence of the Euler product guarantees no zeta zeros to the right of the line with real part equal to one. But what about to the right of the critical line, including the region $\frac12 < \Re[s]\le1$ which has not yet been covered? Does the Dirichlet product even converge here?
+The short answer is no, it doesn't. But that should not discourage us. The response taken here is, how can we make it converge?
+
+To handle the product inside the critical strip, including at least the first order terms in the Taylor expansion of the logarithm will be helpful,
+$$
+\log\left((1-p^{-s})^{-1}\right)=p^{-s}+O\left(p^{-2s}\right).
+$$
+The remainder terms are bounded by a multiple of $p^{-2s}$ and, as $2s$ has real part greater than $1$ everywhere to the right of the critical line, their sum over all primes converges absolutely to some function $g(s)$. Hence, summing over all primes and taking exponentials gives
+$$
+\prod_p(1-p^{-s})^{-1}=\exp\left(\sum_pp^{-s}+g(s)\right).
+$$
+So, the question becomes whether or not we can extend $\sum_pp^{-s}$ to the entire half-plane to the right of the critical line.
+
+\subsection*{Convergence to a random function}
+
+Here is one sense in which the Dirichlet product does converge inside the critical strip and, although it does not imply the Riemann hypothesis, it is still interesting enough to deserve consideration here. That is, it converges in the sense of distributions as we look further and further in the imaginary direction.
+For one, it proves a (very big) weakening of the hypothesis without even requiring any advanced properties of the prime numbers. For each positive real number $\epsilon$, no matter how small, it shows that the proportion of zeta zeros lying in the half plane $\Re[s] > \frac12+\epsilon$ is zero.
+To state it more clearly, of the non-trivial zeros with imaginary part bounded by a large value $L$, only a very small proportion lie to the right of the line at real part $\frac12+\epsilon$. And, this proportion tends to zero as $L$ goes to infinity. Obviously, the Riemann hypothesis says that this proportion is always exactly zero, which is much stronger. But it is still a simple partial result which gets us on the path to understanding why the hypothesis might be true.
+
+Other results following from this includes {\it zeta function universality}. As you shift along the imaginary direction in the complex plane, the Riemann zeta function eventually approximates every single nowhere-zero analytic function arbitrarily closely on any compact region inside the strip $\frac12 < \Re[s] < 1$. This is along similar logic to the idea that a monkey sat at a typewriter keyboard for an infinite amount of time will eventually type the complete works of Shakespeare. That a random process, if continued long enough, will eventually do anything that is possible.
+
+The idea is that, if we shift the argument $s$ by a distance $t$ in the imaginary direction, $s\to s+it$, the power of prime terms inside the Euler product  split into products $p^{-s}\to p^{-s}p^{-it}$.
+As $t$ increases, the term $p^{-it}=e^{-it\log p}$ rotates around the unit circle at constant speed.
+For randomly chosen large shifts $t$, it looks like a random value $U_p$ uniform on the unit circle in the complex plane.
+
+Uniqueness of prime decompositions shows that prime numbers do not satisfy any non-trivial relationship of the form $p_1^{r_1}p_2^{r_2}\cdots p_n^{r_n}=1$ for integer exponents $r_1,\ldots,r_n$. Hence, the terms $p^{-it}\sim U_p$ also do not satisfy any such relationship, meaning that they approach independent random values in probability. This is {\it equidistribution}.
+
+So, shifting the zeta function by a large uniform random amount along the imaginary axis approaches a random product in probability,
+$$
+\zeta(s+it)\sim\prod_p(1-p^{-s}U_p)^{-1}.
+$$
+This is convergence in probability, so the distribution of $\zeta(s+it)$ approaches that of the right hand side above as $t$ is chosen uniformly from a large enough range. The zeta function looks random!
+Furthermore, the sum $\sum_pp^{-s}U_p$ converges on the entire half-plane $\Re[s]>\frac12$ with probability $1$. This is because the $U_p$ terms have zero mean and unit variance. Hence the sum has zero mean and absolutely convergent variance equal to $\sum_pp^{-2s}$. This is sufficient to guarantee almost sure convergence by standard probability (Kolmogorov's two series theorem).
+
+So the right hand side of the above limit in distribution defines a non-zero random function on $\Re[s] > \frac12$. By itself, this does not guarantee that the zeta function converges in distribution to the function everywhere on the range, as we only used its definition on $\Re[s] > 1$. However, it can be shown to hold, and converges uniformly in distribution on any compact domain in the range. As the zeta function approximates this non-zero random function, it must also be non-zero with probability arbitrarily close to $1$. 
+This is enough to prove the very weak version of the Riemann hypothesis mentioned above: the density of non-trivial zeros in $\Re[s] > \frac12+\epsilon$ approaches zero.
+
+
+\subsection*{Convergence on $\Re[s]>\frac12$ and the Riemann Hypothesis}
+
+Showing that the Euler product can be extended into the critical strip to the right of the critical line, and is nonzero there, will require more precise properties of the prime numbers. This is to be expected, as it is a divergent product over primes in this region, so we will need to rely on some cancellation there.
+We will require the primes to follow the prime number theorem prediction up to a small error. Actually, the explanation above for no zeros with real part greater than $1$ implicitly also required a looser constraint on prime counting. Specifically, that the count of primes less than $x$ grows no faster than $x$. This was easily inferred from the trivial fact that primes are positive integers, so did not warrant much of a mention. However, extending into the critical strip will require much more precise bounds.
+
+The idea is that if the prime numbers followed a very precise pattern, then Euler's product $\prod_p(1-p^{-s})^{-1}$ can be computed exactly in some simple form. Simple enough that direct inspection will confirm that it is non-zero. If, instead, they only \emph{very nearly} follow a precise pattern, then the product can be decomposed into a simple exactly computed and explicitly nonzero term multiplied by a correction, with the correction term hopefully converging uniformly to a non-zero value.
+
+And the primes do in fact, very nearly, follow a precise rule. The {\it prime number theorem} says that they appear with limiting density $1/\log x$. If we suppose that they have exactly this density, then the product can be computed.
+I will use the form of the Euler product given above, as the exponential of $\sum_pp^{-s}+g(s)$.
+
+So, if we temporarily assume that the prime numbers have density exactly $1/\log x$ on $x > a$, for any fixed $a > 1$, then the sum over primes becomes
+$$
+\sum_pp^{-s}\approx\int_a^\infty\frac{x^{-s}}{\log x}\,dx.
+$$
+Using $f(s)$ to denote the integral on the right hand side, its derivative is easily computed
+$$
+f'(s) = \int_a^\infty\frac{-x^{-s}\log x}{\log x}\,dx=\frac{a^{1-s}}{1-s}.
+$$
+Consequently,
+$$
+\frac{d}{ds}\left(f(s)+\log(s-1)\right)=\frac{1-a^{1-s}}{s-1}.
+$$
+The term on the right is defined on the entire complex plane, including at $s=1$, where it takes value $-\log a$. Hence, by integrating, it is the derivative of an an entire function $F(s)$, and $\exp(f(s))$ equals $\exp(F(s))/(s-1)$. So we obtain
+$$
+\prod_p(1-p^{-s})^{-1}=\frac1{s-1}e^{F(s)+g(s)+h(s)}.
+$$
+The only term here that remains to be extended to the entire half-plane $\Re[s] > \frac12$ is $h(s)$. This is the correction to the use of the prime number theorem and, if we can extend it, shows that the whole zeta function extends to a nowhere-zero function to the right of the critical line. With the exception of the pole at $s=1$ given by the $1/(s-1)$ factor in this expression.
+
+Writing it out,
+$$
+h(s) = \sum_pp^{-s}-\int_a^\infty x^{-s}\frac{dx}{\log x}.
+$$
+Choosing $a$ between $1$ and $2$, using ${\rm Li}(x)=\int_a^x dy/\log y$ for the logarithmic integral, and $\pi(x)=\#\{p\le x\colon p{\rm\ is\ prime}\}$ for the prime counting function, we compute $h$ with integration by parts.
+$$
+\begin{aligned}
+h(s)
+&=\int_a^\infty x^{-s}\left(d\pi(x)-\frac{dx}{\log x}\right)\\
+&=\left[\left(\pi(x)-{\rm Li}(x)\right)x^{-s}\right]_{x=a}^\infty+s\int_a^\infty\left(\pi(x)-{\rm Li}(x)\right)x^{-s-1}\,dx
+\end{aligned}
+$$
+As we are computing this with real part of $s$ greater than $1$, both the prime counting function and logarithmic integral grow more slowly than $x^s$, and the first term on the right is zero. We have obtained,
+$$
+h(s) = s\int_a^\infty\left(\pi(x)-{\rm Li}(x)\right)x^{-s-1}\,dx.
+$$
+The first term inside the integrand is nothing more than the error term in the prime number theorem! If it is bounded by $O(x^{\frac12+\epsilon})$ for some $\epsilon > 0$, then the integral and hence $h$ is defined for the real part of $s$ greater than $\frac12+\epsilon$.
+If this holds for all such $\epsilon$ then this extends $h$ to the entire half-plane to the right of the critical line.
+
+So, contingent on the error in the prime number theorem being $O(x^{\frac12+\epsilon})$, we have extended the Euler product to the entire half-plane to the right of the critical line. As an exponential divided by $s-1$, it is explicitly non-zero, forcing all non-trivial zeros to be on the critical line. The only difficult part lies in defining $h$, representing the correction between an idealised sum as if primes exactly followed the prime number theorem estimate, and the real, messy, distribution of primes.
+\end{document}
