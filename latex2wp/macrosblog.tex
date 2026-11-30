@@ -1,0 +1,69 @@
+%%%%%%%%% For wordpress conversion
+
+\def\more{}
+
+\newif\ifblog
+\newif\iftex
+\blogfalse
+\textrue
+
+
+\usepackage{ulem}
+\def\em{\it}
+\def\emph#1{\textit{#1}}
+
+\def\image#1#2#3{\begin{center}\includegraphics[#1pt]{#3}\end{center}}
+
+\let\hrefnosnap=\href
+
+\newenvironment{red}{\color{red}}{}
+\newenvironment{green}{\color{green}}{}
+\newenvironment{blue}{\color{blue}}{}
+
+\def\ppbox#1{\pbox{20cm}{#1}}
+\def\labelpre#1{}
+\def\inlinemath#1{}
+\def\broot{https://almostsuremath.com}
+\def\html{}
+\def\img{}
+\def\style#1{}
+\def\pos#1{}
+
+%%%%%%%%% Typesetting shortcuts
+
+\def\B{\{0,1\}}
+\def\xor{\oplus}
+
+\def\P{{\mathbb P}}
+\def\E{{\mathbb E}}
+\def\var{{\bf Var}}
+
+\def\N{{\mathbb N}}
+\def\Z{{\mathbb Z}}
+\def\R{{\mathbb R}}
+\def\C{{\mathbb C}}
+\def\Q{{\mathbb Q}}
+\def\eps{{\epsilon}}
+\def\salg{{$\sigma$-algebra}}
+\def\qed{{$\Box$}}
+\def\lbar{\l}
+\def\bz{{\bf z}}
+\def\dart{{\ding{226}}}
+
+\def\true{{\tt true}}
+\def\false{{\tt false}}
+\def\<{\textlangle}
+\def\>{\textrangle}
+
+%%%%%%%%% Theorems and proofs
+
+\newtheorem{exercise}{Exercise}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}[1][\unskip]{\noindent\textit{Proof #1:} \ignorespaces}{$\Box$ \medskip} 

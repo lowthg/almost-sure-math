@@ -1,0 +1,98 @@
+ \documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Stochastic Processes, Indistinguishability and Modifications}
+
+I start these notes on stochastic calculus with the definition of a continuous time stochastic process. Very simply, a stochastic process is a collection of random variables $\{X_t\}_{t\ge 0}$ defined on a probability space $(\Omega,\mathcal{F},\P)$. That is, for each time $t\ge 0$, $\omega\mapsto X_t(\omega)$ is a measurable function from $\Omega$ to the real numbers.
+
+Stochastic processes may also take values in any measurable space $(E,\mathcal{E})$ but, in these notes, I concentrate on real valued processes. I am also restricting to the case where the time index $t$ runs through the non-negative real numbers $\R_+$, although everything can easily be generalized to other subsets of the reals.
+
+A stochastic process $\html X\equiv\{X_t\}_{t\ge 0}$ can be viewed in either of the following three ways.
+\begin{itemize}
+\item As a collection of random variables, one for each time $t\ge 0$.
+\item As a path
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \R_+\to\R,\smallskip\\
+&\displaystyle t\mapsto X_t(\omega),
+\end{array}
+$$
+one for each $\omega\in\Omega$. These are referred to as the \emph{sample paths} of the process.
+\item As a function from the product space
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \R_+\times\Omega\to\R,\smallskip\\
+&\displaystyle (t,\omega)\mapsto X_t(\omega).
+\end{array}
+$$
+\end{itemize}\more
+As is often the case in probability theory, we are not interested in events which occur with zero probability.
+Stochastic process theory is no different, and two processes $X,Y$ are said to be \emph{indistinguishable} if there is an event $A\subseteq\Omega$ of probability one such that $X_t(\omega)=Y_t(\omega)$ for all $\omega\in A$ and all $t\ge 0$.
+This is the same as saying that they almost surely (i.e., with probability one) have the same sample paths.
+Alternative language which is often used is that $X$ and $Y$ are \emph{equivalent up to evanescence}. In general, when discussing any properties of a stochastic process, it is common to only care about what holds up to evanescence. For example, if a processes has continuous sample paths with probability one, then it is referred to as a continuous process and we don't care if it actually has discontinuous paths on some event of zero probability.
+
+It is important to realize that even if we have two processes $X,Y$ satisfying $X_t=Y_t$ almost surely, at each time $t$, then it does not follow that they are indistinguishable.
+As an example, consider a random variable $T$ uniformly distributed over the interval $[0,1]$, and define the process $X_t=1_{\{t=T\}}$. For each time $t$, $\P(X_t\not=0)=\P(T=t)=0$. However, $X$ is not indistinguishable from the zero process, as the sample path $t\mapsto X_t(\omega)$ always has one point at which $X$ takes the value $1$.
+The problem here is the uncountability of nonnegative real numbers used for the time index. By countable additivity of measures, if $X_t=Y_t$ almost surely, for each $t$, then we can infer that the sample paths of $X$ and $Y$ are almost surely identical on any given countable set of times $S\subset\R_+$, but cannot extend this to uncountable sets.
+
+This necessitates a further definition. A process $Y$ is a \emph{version} or \emph{modification} of $X$ if, for each time $t\ge 0$, $\P(X_t=Y_t)=1$. Alternative language sometimes used is that $X$ and $Y$ are \emph{stochastically equivalent}.
+
+Whenever a stochastic process is defined in terms of its values at each individual time $t$, or in terms of its joint distributions at finite times, then replacing it by any other version will still satisfy the definition. It is therefore important to choose a good version. Right-continuous (or left-continuous) versions are often used when possible, as this then defines the process up to evanescence.
+
+\begin{lemma}\label{scn_procs_lem1}
+Let $X$ and $Y$ be right-continuous processes (resp. left-continuous processes) such that $X_t=Y_t$ almost surely, at each time $t\ge 0$. Then, they are indistinguishable.
+\end{lemma}
+\begin{proof}
+By countable additivity, the set $A=\{\omega\colon X_t(\omega)=Y_t(\omega){\rm\ for\ all\ }t\in\Q_+\}$ has probability one. By right-continuity (resp. left-continuity) of the sample paths, it follows that $X$ and $Y$ have the same paths for all $\omega\in A$.
+\end{proof}
+
+As an example, the definition of a standard Brownian motion $W$ consists of two parts. First, $W_0=0$ and, for $t>s$, $W_t-W_s$ is normal with mean 0 and variance $t-s$, independently of $\{W_u\}_{0\le u\le s}$, which defines its finite distributions. The additional condition that it has continuous sample paths is required in order to select the correct version up to evanescence.
+
+
+Viewing a stochastic process in the third sense mentioned above, as a function on the product space $\R_+\times\Omega$, it is often necessary to impose a measurability condition. The process $X$ is said to be \emph{jointly measurable} if it is measurable with respect to the product sigma-algebra $\mathcal{B}(\R_+)\otimes\mathcal{F}$. Here, $\mathcal{B}$ denotes the Borel sigma-algebra.
+Another benefit of choosing left or right-continuous versions is that it ensures joint measurability.
+
+\begin{lemma}\label{scn_procs_lem2}
+All right-continuous and left-continuous processes are jointly measurable.
+\end{lemma}
+\begin{proof}
+If $X$ is right-continuous, then it is the limit of the following sequence of processes
+$$
+X^n_t(\omega) = \sum_{k=1}^\infty 1_{\{(k-1)/n\le t< k/n\}}X_{k/n}(\omega).
+$$
+Clearly $(t,\omega)\mapsto 1_{\{(k-1)/n\le t <k/n\}}X_{k/n}(\omega)$ are jointly measurable functions and, therefore, $X=\lim_{n\to\infty}X^n$ is also jointly measurable.
+
+The proof for left-continuous processes follows along the same lines, but using $X_{(k-1)/n}$ in place of $X_{k/n}$.
+\end{proof}
+
+Finally, it is often useful to sample a stochastic process at a random time. The value of a process $X$ at the measurable time $\tau\colon\Omega\to\R_+$ is $X_{\tau(\omega)}(\omega)$. This need not even be a measurable quantity unless a good version of the process is used. Fortunately, joint measurability of $X$ is enough.
+
+\begin{lemma}\label{scn_procs_lem3}
+If $X$ is jointly measurable and $\tau\colon\Omega\to\R_+$ is a random time then $X_\tau$ is measurable.
+\end{lemma}
+\begin{proof}
+Using the functional \hrefnosnap{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm4}{monotone class theorem}, it is only necessary to prove the result for processes $X_t(\omega)=1_{\{(t,\omega)\in B\times F\}}$ with $B\in\mathcal{B}(\R_+)$ and $F\in\mathcal{F}$. However, $X_{\tau(\omega)}(\omega)=1_{\{\omega\in\tau^{-1}(B)\cap F\}}$ is clearly measurable.
+\end{proof}
+
+
+\end{document}
