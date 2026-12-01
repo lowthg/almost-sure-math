@@ -1,0 +1,437 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{mibar_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Model-Independent Barrier Adjustments}\fi
+
+I continue the investigation of discrete barrier approximations started in an \href{\broot/2023/07/01/discrete-barrier-approximations/}{earlier post}.
+The idea is to find good approximations to a continuous barrier condition, while only sampling the process at a discrete set of times. The difference now is that I will look at \emph{model independent} methods which do not explicitly depend on properties of the underlying process, such as the volatility. This will enable much more generic adjustments which can be applied more easily and more widely. I point out now, the techniques that I will describe here are original research and cannot currently be found in the literature outside of this blog, to the best of my knowledge.
+
+Recall that the problem is to compute the expected value of a function of a stochastic process $X$,
+\begin{equation}\label{eq1}
+V=\E\left[f(X_T);\;\sup{}_{t\le T}X_t \ge K\right]
+\end{equation}
+which depends on whether or not the process crosses a continuous barrier level $K$.
+In many applications, such as with Monte Carlo simulation, we typically only sample $X$ at a discrete set of times $0 < t_1 < t_2 < \cdots < t_n=T$. In that case, the continuous barrier is necessarily approximated by a discrete one
+\begin{equation}\label{eq2}
+V=\E\left[f(X_T);\;\sup{}_{i=1,\ldots,n}X_{t_i}\ge K\right].
+\end{equation}
+As we saw, this converges slowly as the number $n$ of sampling times increases, with the error between this and the limiting continuous barrier (\ref{eq1}) only going to zero at rate $1/\sqrt{n}$.
+
+A barrier adjustment \href{\broot/2023/07/01/discrete-barrier-approximations/}{as described in the earlier post} is able to improve this convergence rate.
+If $X$ is a Brownian motion with constant drift $\mu$ and positive volatility $\sigma$, then the discrete barrier level $K$ is shifted down by an amount $\beta\sigma\sqrt{\delta t}$ where $\beta\approx0.5826$ is a constant and $\delta t=T/n$ is the sampling width. We are assuming, for now, that the sampling times are equally spaced. As was seen, using the shifted barrier level in (\ref{eq2}) improves the rate of convergence. Although we did not theoretically derive the new convergence rate, numerical experiment suggests that it is close to $1/n$.
+
+Another way to express this is to shift the values of $X$ up,
+\begin{equation}\label{eq3}
+M_i=X_{t_i}+\beta\sigma\sqrt{\delta t}.
+\end{equation}
+Then, (\ref{eq2}) is replaced to use these shifted values, which are a proxy for the maximum value of $X$ across each of the intervals $(t_{i-1},t_i)$,
+\begin{equation}\label{eq4}
+V=\E\left[f(X_T);\;\sup{}_{i=1,\ldots,n}M_i\ge K\right].
+\end{equation}
+As it is equivalent to shifting the level $K$ down, we still obtain the improved rate of convergence.
+
+This idea is especially useful because of its generality. For non-equally spaced sampling times, the adjustment (\ref{eq3}) can still be applied.
+Now, we just set $\delta t=t_i-t_{i-1}$ to be the spacing for the specific time, so depends on index $i$.
+It can also be used for much more general expressions than (\ref{eq1}). Any function of $X$ which depends on whether or not it crosses a continuous barrier can potentially make use of the adjustment described.
+Even if $X$ is an Ito process with time dependent drift and volatility
+\begin{equation}\label{eq5}
+dX_t=\sigma_t\,dB_t+\mu_t\,dt,
+\end{equation}
+the method can be applied. Now, the volatility in (\ref{eq3}) is replaced by an average value across the interval $(t_{i-1},t_i)$.
+
+The methods above are very useful, but there is a further improvement that can be made. Ideally, we would not have to specify an explicit value of the volatility $\sigma$. That is, it should be \emph{model independent}.
+There are many reasons why this is desirable. Suppose that we are running a Monte Carlo simulation and generate samples of $X$ at the times $t_i$. If the simulation only outputs values of $X$, then this is not sufficient to compute (\ref{eq3}). So, it will be necessary to update the program running the simulation to also output the volatility.
+In some situations this might not be easy. For example, $X$ could be a complicated function of various other processes and, although we could use \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} to compute the volatility of $X$ from the other processes, it could be messy.
+In some situations we might not even have access to the volatility or any method of computing it.
+For example, the values of $X$ could be computed from historical data. We could be looking at the probability of stock prices crossing a level by looking at historical close fixings, without access to the complete intra-day data. In any case, a model independent discrete barrier adjustment would make applying it much easier.
+
+\subsection*{Removing Volatility Dependence}
+\label{sec2}
+
+How can the volatility term be removed from adjustment (\ref{eq3})?
+One idea is to replace it by an estimator computed from the samples of $X$, such as
+$$
+\hat\sigma^2=\frac1T\sum_{i=1}^n(X_{t_i}-X_{t_{i-1}})^2.
+$$
+While this would work, at least for a constant volatility process, it does not meet the requirements. For a general Ito process (\ref{eq5}) with stochastic volatility, using an estimator computed over the whole time interval $[0,T]$ may not be a good approximation for the volatility at the time that the barrier is hit.
+A possible way around this is for the adjustment (\ref{eq3}) applied at time $t_i$ to only depend on a volatility estimator computed from samples near the time. This would be possible, although it is not clear what is the best way to select these times. Besides, an important point to note is that we do not need a good estimate of the volatility, since that is not the goal here.
+
+
+As \href{\broot/2023/07/01/discrete-barrier-approximations/}{explained in the previous post}, adjustment (\ref{eq3}) works because it corrects for the expected \emph{overshoot} when the barrier is hit. Specifically, at the first time for which $M_i\ge K$, the overshoot is $R=X_{t_i}-K$. If there was no adjustment then the overshoot is positive and the leading order term in the discrete barrier approximation error is proportional to $\E[R]$. The positive shift added to $X_{t_i}$ is chosen to compensate for this, giving zero expected overshoot to leading order, and reducing the barrier approximation error. The same applies to any similar adjustment. As long as there is sufficient freedom in choosing $M_i$, then it should be possible to do it in a way that has zero expected overshoot. Taking this to the extreme, it should be possible to compute the adjustment at time $t_i$ using only the sampled values $X_{t_{i-1}}$ and $X_{t_i}$.
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 1: Barrier overshoot"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/06/discreteapprox3.png" alt="Barrier overshoot" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../images/2306_discreteapprox3.png}
+\caption{Barrier overshoot}\label{fig1}
+\end{figure}
+\fi
+
+Consider adjustments of the form
+$$
+M_i=\theta(X_{t_{i-1}},X_{t_i})
+$$
+for $\theta\colon\R^2\to\R$. 
+By model independence, if this adjustment applies to a process $X$, then it should equally apply to the shifted and scaled processes $X+a$ and $bX$ for constants $a$ and $b > 0$.  Equivalently, $\theta$ satisfies the scaling and translation invariance,
+\begin{equation}\label{eq6}
+\begin{aligned}
+&\theta(x+a,y+a)=\theta(x,y)+a,\\
+&\theta(bx,by)=b\theta(x,y).
+\end{aligned}
+\end{equation}
+This restricts the possible forms that $\theta$ can take.
+
+\begin{lemma}\label{lem1}
+A function $\theta\colon\R^2\to\R$ satisfies (\ref{eq6}) if and only if
+$$
+\theta(x,y)=py+(1-p)x+c\lvert y-x\rvert
+$$
+for constants $p,c$.
+\end{lemma}
+\begin{proof}
+Write $\theta(0,u)$ as the sum of its antisymmetric and symmetric parts
+$$
+\theta(0,u)=(\theta(0,u)-\theta(0,-u))/2+(\theta(0,u)+\theta(0,-u))/2.
+$$
+By scaling invariance, the first term on the right is proportional to $u$ and the second is proportional to $\lvert u\rvert$. Hence,
+$$
+\theta(0,u)=pu+c\lvert u\rvert
+$$
+for constants $p$ and $c$.  Using translation invariance,
+$$
+\begin{aligned}
+\theta(x,y)
+&= x + \theta(0,y-x)\\
+&=x + p(y-x)+c\lvert y-x\rvert
+\end{aligned}
+$$
+as required.
+\end{proof}
+
+I will therefore only consider adjustments where the maximum of the process across the interval $(t_{i-1},t_i)$ is replaced by
+\begin{equation}\label{eq7}
+M_i=pX_{t_i}+(1-p)X_{t_{i-1}}+c\lvert X_{t_i}-X_{t_{i-1}}\rvert.
+\end{equation}
+According to (\ref{eq3}), the barrier condition $\sup_{t\le T}X_t\ge K$ is replaced by the discrete approximation $\max_iM_i\ge K$.
+
+There are various ways in which (\ref{eq7}) can be parameterized, but this form is quite intuitive.  The term $pX_{t_i}+(1-p)X_{t_{i-1}}$ is an interpolation of the path of $X$, and $c\lvert X_{t_i}-X_{t_{i-1}}\rvert$ represents a shift proportional to the sample deviation across the interval replacing the $\sigma\sqrt{\delta t}$ term of the simple shift (\ref{eq3}).
+The purpose of this post is to find values for $p$ and $c$ giving a good adjustment, improving convergence of the discrete approximation.
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 2: Adjusted barrier overshoot"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/07/discreteapprox10.png" alt="Adjusted barrier overshoot" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../images/2306_discreteapprox10.png}
+\caption{Adjusted barrier overshoot}\label{fig2}
+\end{figure}
+\fi
+
+The discrete barrier condition $M_i\ge K$ given by (\ref{eq7}) can be satisfied while the process is below the barrier level, giving a negative barrier 'overshoot' $R=X_{t_i}-K$ as in figure 2. As we will see, this is vital to obtaining an accurate approximation for the hitting probability.\more
+
+\subsection*{Zero Expected Overshoot}
+\label{sec3}
+
+When a continuous process $X$ starting below $K$ first satisfies the barrier condition $X_t\ge K$ then, by continuity, it will exactly equal $K$.
+However, when a discrete approximation to the barrier condition is first satisfied, this will not be true. The difference $R=X_t-K$ at this time is known as the \emph{excess} or \emph{overshoot}. See figure 1 above.
+The leading order effect of this is to shift the barrier by an amount $R$ and, to get a good approximation, we would want to make this expected overshoot equal to 0.
+There is a well-defined overshoot independent of the path of $X$ in the limit as the sampling width goes to zero. Compare with theorem \href{\broot/2023/07/01/discrete-barrier-approximations/#discctsbar_thm3}{3} of the previous post.
+
+
+\begin{theorem}\label{thm2}
+Let $X$ be Brownian motion with constant volatility $\sigma > 0$ and drift $\mu$, and $K > X_0$ be a fixed level.
+For constants $p,c$ and sampling times $t_i=i\delta t$, consider the adjustment $M_i$ defined by (\ref{eq7}) and let 
+$$
+\tau=\inf\left\{i\delta t\colon M_i\ge K, i=1,2,\ldots\right\}
+$$
+be the discrete hitting time. Then the overshoot is $R=X_\tau -K$.
+
+As $\delta t$ tends to zero, the normalized excess $R/(\sigma\sqrt{\delta t})$ converges to a limiting distribution independent of $X$. This distribution does not depend on $\sigma,\mu,K$ and has a finite mean $\beta(p,c)$.
+\end{theorem}
+
+I will not prove this here, but will give a brief explanation of how it can be done. A \href{\broot/2010/05/03/girsanov-transformations/}{Girsanov transformation} reduces it to the case of zero drift and, then, scaling invariance reduces it to the case of unit volatility, $\sigma=1$. It can also be shown that, in the limit, the discrete hitting time approaches the continuous one when $X$ first hits level $K$. Hence, in the limit, the overshoot only depends on the path of $X$ in an arbitrarily small neighborhood of this hitting time and, by independent increments of Brownian motion, will be independent of the path of $X$ outside of this arbitrarily small interval.
+
+By scaling invariance, again, the Brownian motion $X$ can be replaced by $B_t=(X_{t\delta t}-K)/\sqrt{\delta t}$.
+The existence of the limit in theorem \ref{thm2} is equivalent to saying that the overshoot of $B$ when it reaches $0$ converges to a limit in distribution as $B_0\to-\infty$. However, this can be proved by coupling. Starting two independent Brownian motions far away from 0 and setting them to be equal after the time that they first coincide, they will be equal with high probability when the barrier is hit and, hence, they have the same overshoot with high probability. So, the overshoot converges to a limit as the initial state is moved far from the barrier level.
+
+The expected overshoot $\beta(p,c)$ effectively shifts the continuous barrier. Compare the following with conjecture \href{\broot/2023/07/01/discrete-barrier-approximations/#discctsbar_conj4}{4} of the previous post.
+
+\begin{conjecture}\label{conj3}
+Let $X$ be Brownian motion with constant volatility $\sigma > 0$ and drift $\mu$.
+For fixed positive time $T$ and integer $n$, consider the sampling width $\delta t=T/n$ and times $t_i=i\delta t$ and let $M_i$ be the discrete adjustment (\ref{eq7}) for constants $p,c$.
+Then, for positive barrier $K > X_0$ define the shifted level
+$$
+\tilde K=K+\beta(p,c)\sigma\sqrt{\delta t}.
+$$
+We have
+$$
+\begin{aligned}
+&\E\left[f(X_T);\;\sup{}_{i=1,\ldots,n}M_i\ge K\right]\\
+&\ =
+\E\left[f(X_T);\;\sup{}_{t\le T}X_t \ge \tilde K\right]
++o(1/\sqrt{n})
+\end{aligned}
+$$
+as $n\to\infty$ for any sufficiently regular function $f\colon\R\to\R$.
+\end{conjecture}
+
+As in the previous post, I do not prove this and it is not clear what 'sufficiently regular' should mean, although piecewise differentiable with reasonable growth bounds seems to be sufficient.
+The idea is that, by using $M_i$ for the barrier condition rather than $X_{t_i}$, the overshoot can be both positive or, as in figure 2 above, it can be negative. Choosing the parameters $p$ and $c$ carefully then, it is possible to ensure that the \emph{expected} overshoot is zero. This results in an accurate approximation for the barrier hitting probability.
+
+\begin{corollary}\label{cor4}
+With the notation of conjecture \ref{conj3}, we suppose that constants $p,c$ are chosen such that $\beta(p,c)=0$.
+Then,
+$$
+\begin{aligned}
+&\E\left[f(X_T);\;\sup{}_{i=1,\ldots,n}M_i\ge K\right]\\
+&\ =
+\E\left[f(X_T);\;\sup{}_{t\le T}X_t \ge K\right]
++o(1/\sqrt{n})
+\end{aligned}
+$$
+as $n\to\infty$.
+\end{corollary}
+
+To have a good discrete barrier approximation, we need the expected overshoot $\beta(p,c)$ to be zero. Before solving for this, the following properties will be useful.
+
+\begin{lemma}\label{lem5}
+The limiting expected overshoot satisfies
+\begin{enumerate}
+\item $\beta(p,c)$ is monotonically decreasing from $\infty$ to $-\infty$ as $c$ increases from $-\infty$ to $\infty$.
+\item $\beta(1-p,c)=\beta(p,c)$.
+\item $\beta(p,c)$ is a function of $p+c$ over the range $p\ge c$ and $p+c\ge1$.
+\end{enumerate}
+\end{lemma}
+
+Again, I will not go through the proof details here, but they are not too complicated. That $\beta(p,c)$ is decreasing in $c$ follows from the fact that $M_i$ defined by (\ref{eq7}) is explicitly increasing in $c$, so increasing its value causes the discrete barrier condition to be satisfied earlier, decreasing the overshoot.
+
+Symmetry under exchanging $p$ and $1-p$ follows from the fact that this is the same as exchanging $X_{t_{i-1}}$ and $X_{t_i}$ in (\ref{eq7}) or, equivalently, applying the discrete barrier condition to the process in reverse time, which does not impact the probability of hitting the barrier to leading order by time-reversal symmetry of Brownian motion.
+
+The third condition follows from the fact that, when $p\ge c$ and $p+c\ge1$, the discrete barrier condition is equivalent to
+$$
+X_{t_i}-X_{t_{i-1}}\ge\frac{(K-X_{t_{i-1}})_+}{p+c}.
+$$
+
+We are free to choose whatever value of $p$ we like and, then, for a good barrier approximation the value of $c$ is uniquely determined by the requirement $\beta(p,c)=0$.
+
+\begin{lemma}\label{lem6}
+For each real value $p$ there is a unique $c$ satisfying $\beta(p,c)=0$.
+Setting $\gamma(p)=c$ defines a continuous function $\gamma\colon\R\to\R$ satisfying
+\begin{enumerate}
+\item $\gamma(1-p)=\gamma(p)$.
+\item $\gamma(1/2) > 1/2$.
+\item $\gamma(p)=2p_0-p$ for all $p\ge p_0$, for some constant $p_0 > \frac12$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The existence of a unique value of $c$ follows immediately from the first statement of lemma \ref{lem5}, and the identity $\gamma(1-p)=\gamma(p)$ follows from the second. Continuity follows from the fact that if $p$ is changed by a small amount, then this does not affect the first time at which the barrier condition is satisfied, except with small probability.
+
+Taking $p=c=1/2$ gives the barrier condition $M_i=\max(X_{t_{i-1}},X_{t_i})$ and, so, the first time that $M_i\ge K$ is also the first time at which $X_{t_i}\ge K$. The expected overshoot is the same as for the unadjusted discrete barrier, which is nonnegative. Specifically, $\beta(1/2,1/2)\approx0.5826$ and $\gamma(1/2) > 1/2$ as claimed.
+
+Next, let $p_0\ge1/2$ be the smallest value for which $\gamma(p) \le p$. This must exist since, for extremely large $p$ values, even with $c=0$ the value of $M_i=X_{t_{i-1}}+p(X_{t_i}-X_{t_{i-1}})$ will be large for relatively small increments of the process. So the adjusted barrier condition will be satisfied while $X$ is still far from the barrier, giving a large negative overshoot. In that case, $\gamma(p) < 0 < p$, so $p_0$ exists. By the second statement of the lemma, $p_0 > 1/2$ and, by the intermediate value theorem, $\gamma(p_0)=p_0$.
+
+If, for any $p \ge p_0$, we set $c=2p_0-p$ then $p+c =2p_0 > 1$ independently of the choice of $p$, and $p\ge c$. Lemma \ref{lem5} tells us that $\beta(p,c)$ is equal to $\beta(p_0,p_0)=0$, proving that $\gamma(p)=2p_0-p$ as required.
+\end{proof}
+
+I numerically computed the function $\gamma$ on a grid, and the results are shown in figure 3 below.  Symmetry about $p=1/2$ is clear. The critical value was computed as $p_0\approx0.7311$. Beyond this $\gamma(p)$ is linear and equal to $2p_0-p$ as noted by lemma \ref{lem6}. Furthermore, $p+c\ge1$ and $p\ge c$, so the discrete barrier adjustment is identical for all values in this range. Hence, the region $p > p_0$ is not interesting and is shown with a dashed line in the plot.
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 3: Zero overshoot discrete barrier adjustment, <i>c</i> = <i>&gamma;</i>(<i>p</i>)"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/07/discreteapprox6.png" alt="Zero overshoot" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../images/2306_discreteapprox6.png}
+\caption{Zero overshoot discrete barrier adjustment, $c=\gamma(p)$}\label{fig3}
+\end{figure}
+\fi
+
+Tabulated values are displayed to 4 decimal places in figure 4 below, with each cell giving the value of $c$ corresponding to the sum of the row and column $p$ values. These extend to $p < 0.5$ by symmetry and to $p > 0.79$ by linear extrapolation. Values were computed using a grid as explained \href{#mibar_sec4}{later}.
+
+\ifblog % wordpress messes up table with caption, copy and paste following into editor
+[caption id="" align="aligncenter" width="800" caption="Figure 4: Values of <i>c</i> = <i>&gamma;</i>(<i>p</i>)"]
+<table style="width:auto;margin-left:auto;margin-right:auto; border-collapse:collapse;border:none">
+<tr>
+<td style="background-color:#F0F0F0;text-align:center;padding:0;border:1px solid;border-bottom:4px double;border-right:4px double;white-space:nowrap"><i>p</i></td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.00</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.01</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.02</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.03</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.04</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.05</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.06</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.07</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.08</td>
+<td style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-bottom:4px double;white-space:nowrap">.09</td>
+</tr>
+
+<tr>
+<td nowrap="nowrap" style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-right:4px double;white-space:nowrap">0.5</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8729</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8726</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8717</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8703</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8682</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8656</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8624</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8586</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8543</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8493</td>
+</tr>
+
+<tr>
+<td nowrap="nowrap" style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-right:4px double;white-space:nowrap">0.6</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8438</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8378</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8312</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8241</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8165</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.8084</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7998</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7908</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7815</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7720</td>
+</tr>
+
+<tr>
+<td nowrap="nowrap" style="background-color:#F0F0F0;text-align:center;padding:1;padding-top:0;padding-bottom:0;border:1px solid;border-right:4px double;white-space:nowrap">0.7</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7622</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7522</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7423</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7323</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7223</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7123</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.7023</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.6923</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.6823</td>
+<td nowrap="nowrap" style="text-align:right;padding:1;padding-top:0;padding-bottom:0;border:1px solid;white-space:nowrap">.6723</td>
+</tr>
+
+</table>
+[/caption]
+\fi\iftex
+\begin{figure}[H]
+\begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+\hline {\it p} & .00 & .01 & .02 & .03 & .04 & .05 & .06 & .07 & .08 & .09\\
+\hline\hline 0.5 & .8729 & .8726 & .8717 & .8703 & .8682 & .8656 & .8624 & .8586 & .8543 & .8493 \\
+\hline 0.6 & .8438 & .8378 & .8312 & .8241 & .8165 & .8084 & .7998 & .7908 & .7815 & .7720 \\
+\hline 0.7 & .7622 & .7522 & .7423 & .7323 & .7223 & .7123 & .7023 & .6923 & .6823 & .6723\\ \hline
+\end{tabular}
+\caption{Values of $c=\gamma(p)$}\label{fig4}
+\end{figure}
+\fi
+
+As a test of the convergence, I compute the difference between the probability of hitting a continuous barrier and that of hitting a discrete barrier. This uses 1 million Monte Carlo simulations so that the noise is within the line width of the plot. A volatility of 1 is used, so that it is standard Brownian motion,  a terminal time $T=1$, and barrier level $K=66\%$, so that the probability of hitting the continuous barrier is close to 50\%.
+The difference between the continuous barrier probability and the discrete one is shown in figure 5 as a function of the number of sampling times. Five different discrete sampling approaches were used --- unadjusted, the simple shift, and the adjustment described in this post for values of $p$ equal to $0$, $0.5$ and $1$. Explicitly, these use the following respective values for the maximum across each time step:
+$$
+\begin{aligned}
+M_i&=X_{t_i},\\
+M_i&=X_{t_i}+0.5826\,\sigma\sqrt{\delta t},\\
+M_i &= X_{t_{i-1}}+0.4623\,\lvert X_{t_i}-X_{t_{i-1}}\rvert,\\
+M_i &= (X_{t_{i-1}}+X_{t_i})/2+0.8729\,\lvert X_{t_i}-X_{t_{i-1}}\rvert,\\
+M_i &= X_{t_i}+0.4623\,\lvert X_{t_i}-X_{t_{i-1}}\rvert.
+\end{aligned}
+$$
+The results are shown in figure 5, showing the error versus the number of sampling times used. We see that all of the adjusted discrete approximations perform much better than the naive unadjusted discrete barrier, with a smaller error and converging faster. Also, for the model-independent method, the larger values of $p$ perform best.
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 5: Discrete barrier approximation errors"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/07/discreteapprox7.png" alt="Barrier overshoot" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../images/2306_discreteapprox7.png}
+\caption{Discrete barrier approximation errors}\label{fig5}
+\end{figure}
+\fi
+In order to scale the graph to better see the plots for the various discrete barrier adjustments, figure 6 shows the error for these on a larger scale. To further reduce noise, 10 million Monte Carlo paths were used. 
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 6: Adjusted discrete barrier approximation errors"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/07/discreteapprox8.png" alt="Barrier overshoot" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../images/2306_discreteapprox8.png}
+\caption{Adjusted discrete barrier approximation errors}\label{fig6}
+\end{figure}
+\fi
+The results show that the adjustments for $p=0.5$ and $p=1$ perform about as well as the simple barrier shift and, for $p=1$, it even looks a bit better. Which value works best in practice will likely depend on the use case, although the evidence suggests that any $p\ge1/2$ is a good choice.
+
+Finally for this section I note that, although the theory above was based on $X$ being Brownian motion with constant volatility and drift, it applies much more generally. Any Ito process (\ref{eq5}) with piecewise continuous volatility and drift should also work, since such processes can be locally approximated with constant volatility and drift. Furthermore, as the adjustment (\ref{eq7}) makes no reference to $\sigma$ or $\mu$, it carries across unchanged to the more general situation. This means that if we are able to simulate $X$ at the sampling times, then the adjustment can be applied without requiring further information about the process.
+
+\subsection*{Computing the Overshoot}
+\label{sec4}
+
+Figures 2 and 3 showed the values of $p$ and $c$ such that the expected overshoot $\beta(p,c)$ is zero. I now briefly explain how $\beta(p,c)$ is computed.
+If $X$ is a standard Brownian motion with volatility $\sigma$ and zero drift, and $K$ is the barrier level with sample spacing $\delta t$, consider
+$$
+Y_i=(K-X_{i\delta t})/(\sigma\sqrt{\delta t}).
+$$
+This is a random walk with standard normal increments and initial condition $(K-X_0)/(\sigma\sqrt{\delta t})$.  We need to compute the expected overshoot as $Y_0$ goes to infinity.
+The barrier condition $M_i\ge K$ can be rearranged in terms of $Y_i$ as
+$$
+Y_i\le aY_{i-1}{\rm\ or\ }Y_i\ge bY_{i-1}
+$$
+for constants $a=1-1/(p+c)$ and, if $c > p$, then $b=1+1/(c-p)$ otherwise $b=\infty$. In case the barrier condition is satisfied, the normalized overshoot is $-Y_i$. 
+So, letting $f(y)$ be the expected overshoot for initial condition $Y_0=y$ then the recurrence relation
+$$
+f(y)=\E[f(N);\; ay < N < by)]+\E[-N;\; N \le ay{\rm\ or\ }N \ge by]
+$$
+holds, where $N$ is normal with variance 1 and mean $y$. This is of the form
+$$
+f(y)=Lf(y)+g(y)
+$$
+for linear operator $L$ and function $g$ which can be computed explicitly. This is solved by
+$$
+f(y)=(1-L)^{-1}g(y).
+$$
+I numerically represent $f$ on a finite grid of $y$-values, in a range from $0$ up to a maximum number of standard deviations. Then, $L$ is represented by a matrix and the linear equation can be solved by standard methods.
+In practice, a maximum value of $y=8$ and 1,000 grid points seems to work well. The values of $f$ should flatten out to a constant for large values of $y$, which is the required value of $\beta(p,c)$.
+
+To demonstrate, I plot the results for various values of $p$ in figure 7 below, with $c$ chosen by bisection to make $\beta(p,c)$ equal to zero within numerical accuracy. Also included is the result for a simple barrier shift of 0.5826 for comparison.
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 7: Expected overshoot vs barrier distance"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/07/discreteapprox9.png" alt="Barrier overshoot" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../images/2306_discreteapprox9.png}
+\caption{Expected overshoot vs barrier distance}\label{fig7}
+\end{figure}
+\fi
+
+We see that the expected overshoot is not zero for initial condition close to the barrier but, once we are 3 standard deviations away, it has already converged close to zero.
+
+\end{document}

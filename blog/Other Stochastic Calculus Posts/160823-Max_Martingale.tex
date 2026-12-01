@@ -1,0 +1,383 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+
+
+\begin{document}
+
+\iftex\subsection*{The Maximum Maximum of Martingales with Known Terminal Distribution}\fi
+
+In this post I will be concerned with the following problem -- given a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} {\it X} for which we know the distribution at a fixed time, and we are given nothing else, what is the best bound we can obtain for the maximum of {\it X} up until that time? This is a question with a long history, starting with \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequalities} which bound the maximum in the $L^p$ norms and in probability. Later, Blackwell and Dubins (\ref{ref_BD}), Dubins and Gilat (\ref{ref_DG}) and Azema and Yor (\ref{ref_AY1},\ref{ref_AY2}) showed that the maximum is bounded above, in \href{https://en.wikipedia.org/w/index.php?title=Stochastic_ordering&oldid=684644548#Usual_stochastic_order}{stochastic order}, by the Hardy-Littlewood transform of the terminal distribution. Furthermore, this bound is the best possible in the sense that there do exists martingales for which it can be attained, for any permissible terminal distribution.
+Hobson (\ref{ref_H1},\ref{ref_H2}) considered the case where the starting law is also known, and this was further generalized to the case with a specified distribution at an intermediate time by Brown, Hobson and Rogers (\ref{ref_BHR}). Finally, Henry-Labord\`ere, Ob\lbar\'oj, Spoida and Touzi (\ref{ref_HOST}) considered the case where the distribution of the martingale is specified at an arbitrary set of times.
+In this post, I will look at the case where only the terminal distribution is specified. This leads to interesting constructions of martingales and, in particular, of \emph{continuous} martingales with specified terminal distributions, with close connections to the \href{https://en.wikipedia.org/wiki/Skorokhod's_embedding_theorem}{Skorokhod embedding problem}.
+
+I will be concerned with the maximum  process of a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} martingale {\it X},
+$$
+X^*_t=\sup_{s\le t}X_s,
+$$
+which is increasing and adapted. We can state and prove the bound on $X^*$ relatively easily, although showing that it is optimal is more difficult. As the result holds more generally for \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_def2}{submartingales}, I state it in this case, although I am more concerned with martingales here.
+
+\begin{theorem}\label{sc_mmm_thm1}
+If {\it X} is a cadlag submartingale then, for each $t\ge0$ and $x\in\R$,
+\begin{equation}\label{sc_mmm_eq1}
+\P\left(X^*_t\ge x\right)\le\inf_{y < x}\frac{\E\left[(X_t-y)_+\right]}{x-y}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We just need to show that the inequality holds for each $y < x$, and then it immediately follows for the infimum. Choosing $y < x^\prime < x$, consider the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time}
+$$
+\tau=\inf\{s\ge0\colon X_s\ge x^\prime\}.
+$$
+Then, $\tau \le t$ and $X_\tau\ge x^\prime$ whenever $X^*_t \ge x$. As $f(z)\equiv(z-y)_+$ is nonnegative and increasing in {\it z}, this means that $1_{\{X^*_t\ge x\}}$ is bounded above by $f(X_{\tau\wedge t})/f(x^\prime)$. Taking expectations,
+$$
+\P\left(X^*_t\ge x\right)\le\E\left[f(X_{\tau\wedge t})\right]/f(x^\prime).
+$$
+Since {\it f} is convex and increasing, $f(X)$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem4}{is a submartingale} so, using  \href{\broot/2009/12/20/optional-sampling/}{optional sampling},
+$$
+\P\left(X^*_t\ge x\right)\le\E\left[f(X_t)\right]/f(x^\prime).
+$$
+Letting $x^\prime$ increase to $x$ gives the result.
+\end{proof}
+
+The bound stated in Theorem \ref{sc_mmm_thm1} is also optimal, and can be achieved by a \emph{continuous} martingale. In this post, all measures on $\R$ are defined with respect to the Borel sigma-algebra.
+
+\begin{theorem}\label{sc_mmm_thm2}
+If $\mu$ is a probability measure on $\R$ with $\int\lvert x\rvert\,d\mu(x) < \infty$ and $t > 0$ then there exists a \emph{continuous} martingale {\it X} (defined on some \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space}) such that $X_t$ has distribution $\mu$ and (\ref{sc_mmm_eq1}) is an equality for all $x\in\R$.
+\end{theorem}\more
+
+I will not prove this yet, as the construction of martingales verifying this result will be given further below. The proof of Theorem \ref{sc_mmm_thm1} given above should, however, give a good clue as to how the optimal bound can be attained. In order for the (submartingale) inequality used to actually be an equality, it is required that the process $(X_t-y)_+$ be a martingale starting from the time $\tau$, and to be equal to 0 at time {\it t} if the level {\it x} is not reached. This is the case if, for some $y < x$, we have $X_t\ge y$ whenever $X^*_t\ge x$ and $X_t\le y$ whenever $X^*_t < x$. Martingales constructed with this property will be given below.
+
+Theorem \ref{sc_mmm_thm2} is particularly strong, as not only does it imply that the bound (\ref{sc_mmm_eq1}) is optimal, but also that there exists a single continuous martingale making (\ref{sc_mmm_eq1}) an equality simultaneously for \emph{all} values of {\it x}. A consequence of this is that we also achieve an optimal upper bound for $\E[f(X^*_t)]$ for all bounded increasing functions $f$. This is maybe best understood in terms of the \emph{stochastic order} on measures, denoted by $\preceq$. We write $\mu\preceq\nu$ for probability measures $\mu,\nu$ on $\R$ if either of the following equivalent conditions are satisfied.
+\begin{itemize}
+\item $\mu([x,\infty))\le\nu([x,\infty))$ for all real {\it x}.
+\item $\mu(f)\le\nu(f)$ for all bounded increasing $f$.
+\item $\mu(f)\le\nu(f)$ for all nonnegative increasing $f$.
+\item there exists some probability space with real random variables $X,Y$ with laws $\mu,\nu$ respectively such that $X\le Y$ (a.s.).
+\end{itemize}
+The equivalence of these conditions is straightforward, with only the existence of the random variables {\it X},{\it Y} in the final statement needing further explanation. If $F(x)=\mu([x,\infty))$, $G(x)=\nu([x,\infty))$ then, for any uniform random variable {\it U} on the unit interval, $X=F^{-1}(U)$ and $Y=G^{-1}(U)$ will have laws $\mu,\nu$ respectively, and satisfy $X\le Y$.
+
+Next, the Hardy-Littlewood transform of a measure $\mu$ with $\int\lvert x\rvert\,d\mu(x) < \infty$ is defined by
+\begin{equation}\label{sc_mmm_eq2}
+\mu^*\left([x,\infty)\right)=\inf_{y < x}(x-y)^{-1}\int_x^\infty(z-y)\,d\mu(z).
+\end{equation}
+It can be seen that this is left-continuous and decreasing from 1 to 0 as {\it x} increases from $-\infty$ to $+\infty$, so gives a well-defined Borel measure $\mu^*$. As will be seen below in Lemma \ref{sc_mmm_lem6}, the Hardy-Littlewood transform can alternatively be defined as follows. If $h(U)$ has law $\mu$, for a decreasing integrable function {\it h} and uniform random variable {\it U} on $[0,1]$, then $\bar h(U)$ has law $\mu^*$ where $\bar h$ is the running average of {\it h}. Next, I denote the law of a real random variable {\it V} by $\mu_V$.
+
+One construction of  a martingale with terminal distribution $\mu$ is given simply by setting $X_s=m\equiv\int x\,d\mu(x)$ for all $s < t$, in which case $X^*_t\ge m$. This means that the probability in (\ref{sc_mmm_eq1}) must be 1 for all $x\le m$. Correspondingly, in that case, $\mu^*([x,\infty))$ should be equal to 1. This can also be seen directly from the definition (\ref{sc_mmm_eq2}) since, by \href{https://en.wikipedia.org/wiki/Jensen's_inequality}{Jensen's inequality}
+$$
+\mu^*([x,\infty))\ge\inf_{y<x}\frac{m-y}{x-y}\ge1.
+$$
+
+
+With this notation, Theorem \ref{sc_mmm_thm1} can be restated as follows.
+
+\begin{theorem}\label{sc_mmm_thm3}
+If {\it X} is a cadlag martingale then $\mu_{X^*_t}\preceq\mu^*_{X_t}$ for all $t\ge0$.
+\end{theorem}
+
+Similarly, Theorem \ref{sc_mmm_thm2} can be restated.
+
+\begin{theorem}\label{sc_mmm_thm4}
+If $\mu$ is a probability measure on $\R$ with $\int\lvert x\rvert\,d\mu(x) < \infty$ and $t > 0$ then there exists a \emph{continuous} martingale {\it X} (defined on some filtered probability space) such that $\mu_{X_t}=\mu$ and $\mu_{X^*_t}=\mu^*$.
+\end{theorem}
+
+As previously noted, a particular strength of this result is that there exists a martingale simultaneously maximizing $\mu_{X^*_t}([x,\infty))$ for all {\it x}. A-priori, it does not seem obvious, or even very likely at all, that this should be possible.
+
+\ifblog
+[caption id="" align="aligncenter" width="407"]<img class="" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2016/09/convex.png" alt="c(x)" width="407" height="302" border="0" /> Figure 1: {\it c}({\it x})[/caption]\fi\iftex
+\begin{figure}
+\image{width=300}{http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif}{../images/1609_convex.pdf}
+\caption{$c(x)=\int(y-x)_+\,d\mu(y)$}
+\end{figure}
+\fi
+
+The optimal bound (\ref{sc_mmm_eq1}) and measure $\mu^*$ are easily understood a bit of graphical help.
+For now, and for the remainder of the post, I fix $\mu$ to be a measure on $\R$ with $\int\lvert x\rvert\,d\mu(x) < \infty$, let its mean be $m=\int x\,d\mu(x)$, and $\mu^*$ be its Hardy-Littlewood transform (\ref{sc_mmm_eq2}). The measure $\mu$ can be represented by a function
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle c\colon\R\to\R,\smallskip\\
+&\displaystyle c(x)=\int(y-x)_+\,d\mu(y).
+\end{array}
+$$
+This is a non-negative, convex and decreasing function of {\it x}. Also, \href{https://en.wikipedia.org/wiki/Jensen's_inequality}{Jensen's inequality} shows that $c(x)\ge(m-x)_+$, and an application of dominated convergence gives the limit
+$$
+c(x)-(m-x)_+\to0
+$$
+as $\lvert x\rvert\to\infty$. If $X_t$ has distribution $\mu$ then (\ref{sc_mmm_eq1}) becomes
+$$
+\P(X^*_t > x)\le\inf_{y < x}c(y)/(x-y).
+$$
+See Figure 1. The right hand side is equal to the absolute gradient of the line passing through $(x,0)$ and $(y,c(y))$. The minimum is attained precisely when the curve is a tangent to {\it c}, which always occurs for some $y < x$, so long as $x > m$ and $c(x) > 0$. If the minimum occurs at $y=\varphi(x)$, then the link between the martingale and its maximum in the optimal case is given by $X_t=\varphi(X^*_t)$.
+
+Alternatively, as {\it c} is convex then it has a left (and right) hand derivative everywhere, denoted by $c^\prime(x-)$. A tangent at {\it x} is given by the line $y\mapsto c(x)+(y-x)c^\prime(x-)$. This crosses the {\it x}-axis at the point
+\begin{equation}\label{sc_mmm_eq3}
+\Psi(x)\equiv\begin{cases}
+x-\frac{c(x)}{c^\prime(x-)},&{\rm if\ }c(x) > 0,\\
+x,&{\rm if\ }c(x)=0.
+\end{cases}
+\end{equation}
+We note here that the convexity of {\it c} together with the limit $c(x)\to0$ as $x\to\infty$ ensures that $c^\prime(x-) < 0$ whenever $c(x) > 0$. So, $\Psi$ is well defined, and is called the \emph{barycenter} function of $\mu$. It can also be written as
+$$
+\Psi(x)=\mu([x,\infty))^{-1}\int_{[x,\infty)}y\,d\mu(y)
+$$
+whenever $\mu([x,\infty)) > 0$. This is a left-continuous inverse to $\varphi$, so the relation between the optimal martingale and its maximum is given by $X^*_t=\Psi(X_t)$ -- at least, when $\Psi$ is continuous. More generally, we will have $\Psi(X_t)\le X^*_t\le\Psi(X_t+)$.
+
+
+\subsection*{Constructing a Cadlag Solution}
+\label{sc_mmm_sec2}
+
+I will now show how to construct an example of a martingale with specified terminal distribution for which the maximum attains the optimal bound described by Theorem \ref{sc_mmm_thm1}. We may as well fix the terminal time to be at $t=1$, so we do this now. To start with, I give a non-continuous example and leave the construction of a continuous martingale for later. The example given here is interesting in its own right, and is a relatively straightforward construction which is useful in practice for constructing martingales with specified terminal law.
+
+To start, we can state conditions on the martingale for the optimal maximum to be attained. These conditions can be obtained simply by going through the proof of Theorem \ref{sc_mmm_thm1} above and checking when each of the inequalities can be replaced by equality. In the following, $\varphi$ is allowed to be $-\infty$ because, when the law of $X_1$ is unbounded below, then it can be seen that $\varphi(x)\to-\infty$ as $x\to m$, so we must take $\varphi(m)=-\infty$ in order for it to be increasing. This is not a problem because we will always have $X^*_1 > m$ (a.s.) whenever $X_1$ is not deterministic.
+
+\begin{lemma}\label{sc_mmm_lem5}
+Let $\{X_t\}_{t\in[0,1]}$ be a cadlag martingale satisfying
+\begin{itemize}
+\item $X_0=m$ almost surely.
+\item $X^*_t$ is continuous.
+\item $X_1=\varphi(X^*_1)$ (a.s.) for an increasing function $\varphi\colon[m,\infty)\to\R\cup\{-\infty\}$ with $\varphi(x) > -\infty$ for all $x > m$.
+\end{itemize}
+Then, $\mu_{X_1^*}=\mu^*_{X_1}$.
+\end{lemma}
+\begin{proof}
+Choosing any $x\in\R$, we need to show that $\P(X^*_1\ge x)$ achieves the upper bound (\ref{sc_mmm_eq1}). First, if $x\le m$ then we have $X^*_1\ge X_0\ge x$, so the probability is equal to 1 in (\ref{sc_mmm_eq1}), as required. We just need to consider $x > m$.
+As $X_1\le X^*_1$, replacing $\varphi(x)$ by $\varphi(x)\wedge x$ if necessary, we can suppose that $\varphi(x)\le x$.
+
+Let $\tau$ be the stopping time
+$$
+\tau = \inf\left\{t\in[0,1]\colon X_t\ge x\right\}\cup\{1\}.
+$$
+By continuity of $X^*$, we have $X_\tau\le x$. If $X^*_1 < x$ then $\tau=1$ and $X_\tau\le\varphi(x)$. So,
+$$
+\P(X^*_1 \ge x)\ge\E[(X_\tau-\varphi(x))_+]/(x-\varphi(x)).
+$$
+Now, if $\tau < 1$ then $X_1=\varphi(X^*_1)\ge\varphi(x)$. So, applying the martingale property to  $X-\varphi(x)$,
+$$
+(X_\tau-\varphi(x))_+=\E[(X_1-\varphi(x))_+\;\vert\mathcal{F}_\tau].
+$$
+Taking expectations,
+$$
+\P(X^*_1\ge x)\ge\frac{\E[(X_1-\varphi(x))_+]}{x-\varphi(x)}
+$$
+as required.
+\end{proof}
+
+Now, we move on to a construction. Start with any probability space $(\Omega,\mathcal{F},\P)$ on which there exists a random variable {\it U} with the uniform law on $(0,1)$. Define the filtration
+$$
+\mathcal{F}_t=\sigma\left(U1_{\{1-U\le t\}}\right).
+$$
+Next, choose any decreasing integrable function $h\colon(0,1)\to\R$ and define the running average, $\bar h\colon(0,1]\to\R$, as
+\begin{equation}\label{sc_mmm_eq4}
+\bar h(t)=\frac1t\int_0^th(s)\,ds.
+\end{equation}
+Now, we define the cadlag process
+\begin{equation}\label{sc_mmm_eq5}
+X_t = \begin{cases}
+\bar h(1-t),&\textrm{if }t <1-U,\\
+h(U),&\textrm{if }t\ge1-U.
+\end{cases}
+\end{equation}
+It can be seen that $X_t=\E[h(U)\vert\mathcal{F}_t]$, so that {\it X} is a martingale. Its terminal distribution and law are
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X_1&\displaystyle=h(U),\smallskip\\
+\displaystyle X_1^*&\displaystyle=\bar h(U).
+\end{array}
+$$
+The function {\it h} can be chosen such that the terminal law is equal to any distribution $\mu$ that we like, by setting
+$$
+h(t) = \inf\left\{x\in\R\colon\mu((x,\infty))\le t\right\}.
+$$
+Finally, the martingale just constructed does have the optimal maximum law.
+\begin{lemma}\label{sc_mmm_lem6}
+The martingale {\it X} constructed above, by (\ref{sc_mmm_eq5}), satisfies $\mu_{X_1^*}=\mu^*_{X_1}$.
+\end{lemma}
+\begin{proof}
+We just need to show that the conditions of Lemma \ref{sc_mmm_lem5} are satisfied. From the definition,
+$$
+X_0=\bar h(1)=\E[h(U)]=m.
+$$
+Also, since {\it h} is decreasing, $\bar h\ge h$ is decreasing and,
+$$
+X^*_t = \bar h((1-t)\vee U)
+$$
+is continuous. To complete the proof, we just need to construct the increasing function $\varphi$ such that
+$$
+h(t)=\varphi(\bar h(t))
+$$
+for all $t\in(0,1)$. As $h,\bar h$ are both decreasing, it needs to be shown that {\it h} is constant on any interval for which $\bar h$ is constant. Replacing $h(t)$ by its left-limit $h(t-)$ if necessary, we can suppose that {\it h} is left-continuous.
+Then, $\bar h(t)=\E[h(tU)]$ so, if $\bar h(s)=\bar h(t)$ for any $s < t$, then $\E[h(sU)-h(tU)]=0$. As {\it h} is left-continuous and decreasing, this means that $h(su)=h(tu)$ for almost every $u\in(0,1)$ and, therefore, {\it h} is constant on the interval $(0,t]$. So, $h(s)=h(t)$ is constant over $s\le t$.
+\end{proof}
+
+In the construction given here, the martingale {\it X} follows the deterministic, continuous and increasing curve $X_t=X^*_t=f(t)\equiv\bar h(1-t)$, up until a stopping time $\tau$, after which $X_t=\varphi(f(\tau))$. See Figure 2. We could have constructed the solution directly from this description, although the construction above from the intermediate function {\it h} is useful for describing solutions in practice.
+
+\ifblog
+[caption id="" align="aligncenter" width="411"]<img class="" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2016/09/cadlag.png" alt="An optimal cadlag martingale" width="411" height="348" border="0" /> Figure 2: An optimal cadlag martingale[/caption]
+\fi\iftex
+\begin{figure}
+\image{width=300}{http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif}{../images/1609_cadlag.pdf}
+\caption{An optimal cadlag martingale}
+\end{figure}
+\fi
+
+\subsection*{Constructing a Continuous Solution}
+\label{sc_mmm_sec3}
+
+I will now construct a continuous solution, which will be given by a deterministic time change of stopped Brownian motion. This method has very close connections with the \href{https://en.wikipedia.org/wiki/Skorokhod's_embedding_theorem}{Skorokhod embedding problem}. Given a Brownian motion {\it B}, this asks for a stopping time $\tau$ such that $B^\tau$ is a uniformly integrable martingale and $B_\tau$ has a prescribed distribution. In fact, the construction I give here is essentially given by the Azema-Yor solution to the stopping problem.
+
+\ifblog
+[caption id="" align="aligncenter" width="411"]<img class="" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2016/09/continuous.png" alt="An optimal continuous martingale" width="411" height="348" border="0" /> Figure 3: An optimal continuous martingale[/caption]
+\fi\iftex
+\begin{figure}
+\image{width=300}{http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif}{../images/1609_continuous.pdf}
+\caption{An optimal continuous martingale}
+\end{figure}
+\fi
+
+The idea is to take a Brownian motion {\it B} starting from {\it m} and define a stopping time $\tau$ to be the first time at which $B_t\le\varphi(B^*_t)$. Equivalently, it can be constructed from the barycenter function (\ref{sc_mmm_eq3}) by stopping at the first time for which $\Psi(B_t)\le B^*_t$. This ensures that $B_\tau=\varphi(B^*_\tau)$. After a deterministic time-change, say $X_t=B_{\tau\wedge(t/(1-t))}$, this gives a continuous local martingale {\it X} satisfying $X_1=\varphi(X^*_1)$ as for the cadlag solution above. See Figure 3, where $\tau^*=\tau/(1+\tau)$ is the stopping time for the time-changed process.
+It is possible to derive the law for $X^*_1$ and $X_1$ from the relation $X_1=\varphi(X^*_1)$ so, in particular, they must be the same as for the cadlag solution above. Although this can be done directly, the proof is made significantly easier through the use of \emph{Azema-Yor processes}. The process {\it M} in the following lemma is known as an Azema-Yor process and the result holds for all measurable and locally bounded {\it u}, although such generality is unnecessary here.
+
+\begin{lemma}[Azema-Yor]\label{sc_mmm_lem7}
+Let {\it X} be a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} such that $X^*$ is continuous and $u\colon\R\rightarrow\R$ be continuously differentiable. Then, setting $U(x)=\int u(x)\,dx$, the process
+$$
+M_t\equiv U(X^*_t)-u(X^*_t)(X^*_t-X_t)
+$$
+is a semimartingale satisfying
+\begin{equation}\label{sc_mmm_eq6}
+M_t=U(X_0)+\int_0^t u(X^*_s)\,dX_s.
+\end{equation}
+In particular, if {\it X} is a local martingale then so is {\it M}.
+\end{lemma}
+\begin{proof}
+As $X^*$ is a continuous increasing process and {\it u} is continuously differentiable, $u(X^*)$ is a continuous FV process and, so, \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{has zero quadratic variation}. Using $dU(X^*)=u(X^*)\,dX^*$, we apply \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm3}{integration by parts},
+\begin{equation}\label{sc_mmm_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle  dM&\displaystyle=u(X^*)\,dX^*-u(X^*)\,d(X^*-X)-(X^*-X)\,du(X^*)\smallskip\\
+&\displaystyle =u(X^*)\,dX - (X^*-X)\,du(X^*).
+\end{array}
+\end{equation}
+Next, using the fact that $u(X^*)$ is constant over any interval on which $X\not=X^*$, and that $\{t\colon X^*_t-X_t\not=0\}$ is a countable union of such intervals gives
+$$
+\int(X^*-X)\,du(X^*)=0.
+$$
+Putting this back in to (\ref{sc_mmm_eq7}) gives (\ref{sc_mmm_eq6}) as required. Finally, if {\it X} is a cadlag local martingale then, as $u(X^*)$ is \href{\broot/2009/12/23/localization/#scn_local_def3}{locally bounded}, equation (\ref{sc_mmm_eq6}) shows that {\it M} \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{is also a local martingale}.
+\end{proof}
+
+Now, we show that the law of the maximum of a martingale can be derived from the relation $X_1=\varphi(X^*_1)$. In the following, in order to handle the case where we do not yet know that {\it X} is is a proper martingale, rather than just a local martingale, we also impose the condition that $X_t\ge\varphi(X^*_t)$. It can be seen that this follows from the first condition, so is redundant, whenever {\it X} is a proper martingale.
+
+\begin{lemma}\label{sc_mmm_lem8}
+Let $\{X\}_{t\in[0,1]}$ be a cadlag local martingale such that $X_0=m$ (a.s.) and $X^*$ is continuous. Suppose that $\varphi\colon[m,\infty)\to\R\cup\{-\infty\}$ is increasing with $x\ge\varphi(x) > -\infty$ for $x > m$ and,
+\begin{itemize}
+\item $X_1=\varphi(X^*_1)$ (a.s.),
+\item $X_t\ge\varphi(X^*_t)$ (a.s.) for all {\it t}.
+\end{itemize}
+Then, $F^*(x)\equiv\P(X^*_1 > x)$ is the unique right-continuous function satisfying the ODE
+\begin{equation}\label{sc_mmm_eq8}
+(x-\varphi(x))\,dF^*(x)=-F^*(x)\,dx
+\end{equation}
+for $x\ge m$, and $F^*(x)=1$ for $x < m$.
+\end{lemma}
+\begin{proof}
+The condition that $X_0=m$ immediately gives $F^*(x)=1$ for $x < m$.
+For any twice continuously differentiable $u\colon\R\rightarrow\R$ with compact support in $(m,\infty)$, set $U(x)=\int_m^xu(y)\,dy$ and let {\it M} be the local martingale defined in Lemma \ref{sc_mmm_lem7}. As $\lvert u\rvert$ is bounded by some $K > 0$ and has support in $[a,b]$ for some $b > a > m$,
+$$
+\lvert u(X^*)(X^*-X)\rvert\le K(b-\varphi(a))
+$$
+is bounded. Hence, {\it M} is uniformly bounded, and \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{is a proper martingale}. Therefore $\E[M_1]=0$ and,
+$$
+\E[u(X^*_1)(X^*_1-X_1)]=\E[U(X^*_1)].
+$$
+On the left hand side, we substitute in $X_1=\varphi(X^*_1)$ and use the fact that the law of $X^*_1$ is given by $-\int\cdot\,dF^*(x)$. On the right, we replace $U(X^*)$ by $\int u(x)1_{\{X^* > x\}}\,dx$ to obtain,
+$$
+-\int u(x)(x-\varphi(x))\,dF^*(x) = \int u(x)F^*(x)\,dx.
+$$
+This proves (\ref{sc_mmm_eq8}) over $x > m$. Stopping {\it X} as soon as it exceeds {\it m} gives a bounded martingale and, taking expected values gives
+$$
+m\P(X^*_1 > m)+\varphi(m)\P(X_1^*=m)=m.
+$$
+Rearranging,
+$$
+(m-\varphi(m))(1-F^*(m))=0
+$$
+and, so, (\ref{sc_mmm_eq8}) holds for $x=m$.
+
+Finally, suppose that {\it G} is another solution to (\ref{sc_mmm_eq8}) over $x\ge m$ with $G(x)=1$ for $x < m$. Setting $H=F^*-G$ then $H(x)=0$ over $x < m$ and,
+$$
+(x-\varphi(x))dH(x)=-H(x)\,dx
+$$
+over $x\ge m$. As $x-\varphi(x)$ is nonnegative, this implies that $\lvert H\rvert$ is decreasing, so it is identically zero, and the solution $G=F^*$ is unique.
+\end{proof}
+
+I can now describe a continuous martingale and prove that it has the required terminal and maximum distribution. To start, we define an increasing function $\varphi\colon[m,\infty)\to\R\cup\{-\infty\}$. The idea, as explained above, is that $y=\varphi(x) < x$ is chosen to maximise $c(y)/(x-y)$ whenever $c(x) > 0$. In order to obtain a quick proof making use of the cadlag martingale construction above, it will be more convenient to choose $\varphi$ as in the proof of Lemma \ref{sc_mmm_lem6} above. We first let $h\colon(0,1)\to\R$ be a decreasing function such that $h(U)$ has distribution $\mu$ for uniformly distributed random variables {\it U} on $(0,1)$, and let $\bar h$ be its running average (\ref{sc_mmm_eq4}). Without loss of generality, we take {\it h} to be left-continuous. As explained in the proof of Lemma \ref{sc_mmm_lem6}, we can write {\it h} as a function of $\bar h$,
+$$
+\varphi(\bar h(t))=h(t).
+$$
+This uniquely defines $\varphi$ as a right-continuous and increasing function on the image of {\it h}. It can be seen that $y=\varphi(x)$ does indeed maximise $c(y)/(x-y)$, although I will not use this fact in the proof. We can extend $\varphi$ to all of $[m,\infty)$ by setting $\varphi(m)=\inf h$ and, for $x\ge\sup\bar h$, set $\varphi(x)=\sup h$. Then, $\varphi(x)\le x$ is right-continuous and increasing.
+
+Now, let {\it B} be a standard Brownian motion defined on some filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\R_+},\P)$, and starting from $B_0=m$. Define the stopping time
+$$
+\tau=\inf\left\{t\ge0\colon B_t\le\varphi(B^*_t)\right\}.
+$$
+The recurrence of Brownian motion implies that $\tau$ is almost surely finite. Indeed, for any $t > 0$, we have $B^*_t > m$ and, so, $\varphi(B^*_t)$ is finite. Hence, $B_s \le \varphi(B^*_t)$ for some $s\ge t$, with probability 1, and $\tau\le s$.
+Next, continuity of {\it B} ensures that $B_\tau=\varphi(B^*_\tau)$ and $B_{t\wedge\tau}\ge\varphi(B^*_{t\wedge\tau})$ for all {\it t}.
+
+Apply the deterministic time-change
+$$
+X_t=B_{\tau\wedge (t/(1-t))}
+$$
+over $t\in[0,1]$ (in particular, $X_1=B_\tau$). Then, by the \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm2}{martingale property for the stopped process} $B^\tau$, $X_t$ will be a martingale with respect to the time-changed filtration
+$$
+\mathcal{G}_t=\mathcal{F}_{t/(1-t)}
+$$
+over $t < 1$. As $X_t\to X_1$ as $t\to1$, {\it X} is a continuous local martingale.
+
+Finally, I show that {\it X} is a martingale with the required terminal and maximum distributions.
+
+\begin{lemma}\label{sc_mmm_lem9}
+The process {\it X} is a proper martingale with $\mu_{X_1}=\mu$ and $\mu_{X_1^*}=\mu^*$.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{sc_mmm_lem8}, the distribution of $X^*_1$, and hence of $X_1=\varphi(X^*_1)$, is uniquely determined by the property that {\it X} is a local martingale with $X_0=m$, $X_1=\varphi(X^*_1)$, and $X_t\ge\varphi(X^*_t)$. So, they are the same as for the solution given by (\ref{sc_mmm_eq5}), for which $\mu_{X_1}=\mu$ and, by Lemma \ref{sc_mmm_lem6}, $\mu_{X_1^*}=\mu^*$.
+
+It only remains to prove that {\it X} is a proper martingale. Choosing $t\in(0,1)$, We have $X_s\ge\varphi(X^*_t)$ over $s\ge t$. As $X_s-\varphi(X^*_t)$ is a nonnegative local martingale over $s\ge t$, \href{\broot/2009/12/24/local-martingales/#scn_locmart_lem2}{it is a supermartingale},
+$$
+X_t\ge\E[X_1\;\vert\mathcal{G}_t].
+$$
+However, we know that $X_1$ has distribution $\mu$, so has mean {\it m}. Also, as $X_t$ is a proper martingale over $t < 1$ with $X_0=m$, $X_t$ also has mean {\it m}. This implies that
+$$
+X_t-\E[X_1\;\vert\mathcal{G}_t].
+$$
+is nonnegative with zero mean. Hence, {\it X} is a proper martingale.
+\end{proof}
+
+\subsection*{References}
+
+\begin{enumerate}
+\item\label{ref_AY1}Az\'ema, J., and Yor, M. (1979) {\it Une solution simple au probl\`eme de Skorokhod}. S\'eminaire de Probabilit\'es XIII, Lecture Notes in Math. Vol. 721, 90--115. \href{http://dx.doi.org/10.1007/BFb0070852}{doi:10.1007/BFb0070852}
+\item\label{ref_AY2}Az\'ema, J., and Yor, M. (1979) {\it Le probl\`eme de Skorokhod: Compl\'ements \`a "Une solution simple au probl\`eme de Skorokhod"}. S\'eminaire de Probabilit\'es XIII, Lecture Notes in Math. Vol. 721, 625--633. \href{http://dx.doi.org/10.1007/BFb0070901}{doi:10.1007/BFb0070901}
+\item\label{ref_BD} Blackwell, D., and Dubins, L.E. (1963) {\it A converse to the dominated convergence theorem}. Illinois J. Math. Vol. 7, no. 3, 508--514. \href{http://projecteuclid.org/euclid.ijm/1255644957}{link}.
+\item\label{ref_BHR}Brown, H., Hobson, D.G., and Rogers, L.C.G. (2001) {\it The maximum maximum of a martingale constrained by an intermediate law}. Probab. Theory Related Fields, Vol. 119, 558--578. \href{http://dx.doi.org/10.1007/PL00008771}{doi:10.1007/PL00008771}
+\item\label{ref_DG}Dubins, L.E., and Gilat, D. (1978). {\it On the distribution of maxima of martingales}. Proc. Amer. Math. Soc., Vol. 68, 337--338. \href{http://dx.doi.org/10.2307/2043117}{doi:10.2307/2043117}. Also \href{http://www.ams.org/journals/proc/1978-068-03/S0002-9939-1978-0494473-4/}{full-text PDF}.
+\item\label{ref_HOST}Henry-Labord\`ere, P., Ob\lbar\'oj, J., Spoida, P., and Touzi, N. (2016) {\it The maximum maximum of a martingale with given n marginals}. Annals of Applied Probability, Vol. 26, No. 1, 1-44. \href{http://dx.doi.org/10.1214/14-AAP1084}{doi:10.1214/14-AAP1084}. Also available at \href{https://arxiv.org/abs/1203.6877}{arXiv:1203.6877}.
+\item\label{ref_H1}Hobson, D.G. (1998) {\it The maximum maximum of a martingale}. S\'eminaire de Probabilit\'es XXXII, Vol. 1686, 250--263. \href{http://dx.doi.org/10.1007/BFb0101762}{doi:10.1007/BFb0101762}. Free \href{http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic-research/hobson/publications/maxmart.ps}{ps file} available from his \href{http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic-research/hobson/publications/}{website}.
+\item\label{ref_H2}Hobson, D.G. (1998) {\it Robust hedging of the lookback option}. Finance Stoch., Vol. 2, 329--347. \href{http://dx.doi.org/10.1007/s007800050044}{doi:10.1007/s007800050044} Free \href{http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic-research/hobson/publications/lookback.ps}{ps file} available from his \href{http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic-research/hobson/publications/}{website}.
+\end{enumerate}
+
+\end{document}
