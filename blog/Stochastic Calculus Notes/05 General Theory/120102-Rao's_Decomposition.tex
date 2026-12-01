@@ -1,0 +1,599 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Rao's Quasimartingale Decomposition}\fi
+
+In this post I'll give a proof of Rao's decomposition for \href{\broot/2012/04/12/quasimartingales/#scn_qm_def1}{quasimartingales}. That is, every quasimartingale decomposes as the sum of a submartingale and a supermartingale. Equivalently, every quasimartingale is a difference of two submartingales, or alternatively, of two supermartingales. This was originally proven by Rao (\href{http://www.mscand.dk/article.php?id=1911}{Quasi-martingales}, 1969), and is an important result in the general theory of continuous-time stochastic processes.
+
+As always, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$. It is not required that the filtration satisfies either of the  \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions} -- the filtration need not be complete or right-continuous. The methods used in this post are elementary, requiring only basic measure theory along with the definitions and first properties of \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingales}, submartingales and supermartingales. Other than referring to the definitions of quasimartingales and mean variation given in the previous post, there is no dependency on any of the general theory of semimartingales, nor on stochastic integration other than for \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary integrands}.
+
+Recall that, for an adapted integrable process {\it X}, the \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem6}{mean variation} on an interval $[0,t]$ is
+$$
+{\rm Var}_t(X)=\sup\E\left[\int_0^t\xi\,dX\right],
+$$
+where the supremum is taken over all elementary processes $\xi$ with $\vert\xi\vert\le1$. Then, {\it X} is a quasimartingale if and only if ${\rm Var}_t(X)$ is finite for all positive reals {\it t}. It was shown that all \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem3}{supermartingales are quasimartingales} with mean variation given by
+\begin{equation}\label{scn_rao_eq1}
+{\rm Var}_t(X)=\E\left[X_0-X_t\right].
+\end{equation}
+
+
+Rao's decomposition can be stated in several different ways, depending on what conditions are required to be satisfied by the quasimartingale {\it X}. As the definition of quasimartingales does differ between texts, there are different versions of Rao's theorem around although, up to martingale terms, they are equivalent. In this post, I'll give three different statements with increasingly stronger conditions for {\it X}. First, the following statement applies to all quasimartingales as defined in these notes. Theorem \ref{scn_rao_thm1} can be compared to the \href{http://www.encyclopediaofmath.org/index.php?title=Jordan_decomposition&oldid=21983}{Jordan decomposition}, which says that any function $f\colon\R_+\to\R$ with finite variation on bounded intervals can be decomposed as the difference of increasing functions or, equivalently, of decreasing functions. Replacing finite variation functions by quasimartingales and decreasing functions by supermartingales gives the following.
+
+\begin{theorem}[Rao]\label{scn_rao_thm1}
+A process {\it X} is a quasimartingale if and only if it decomposes as
+\begin{equation}\label{scn_rao_eq2}
+X=Y-Z
+\end{equation}
+for supermartingales {\it Y} and {\it Z}. Furthermore,
+\begin{itemize}
+\item this decomposition can be done in a minimal sense, so that if $X=Y^\prime-Z^\prime$ is any other such decomposition then $Y^\prime-Y=Z^\prime-Z$ is a supermartingale.
+\item the inequality
+\begin{equation}\label{scn_rao_eq3}
+{\rm Var}_t(X)\le\E[Y_0-Y_t]+\E[Z_0-Z_t],
+\end{equation}
+holds, with equality for all $t\ge0$ if and only if the decomposition is minimal.
+\item the minimal decomposition is unique up to a martingale. That is, if $X=Y-Z=Y^\prime-Z^\prime$ are two such minimal decompositions, then $Y^\prime-Y=Z^\prime-Z$ is a martingale.
+\end{itemize}
+\end{theorem}\more
+
+By replacing {\it Y} and {\it Z} by -{\it Z} and -{\it Y}, this theorem can alternatively be written in terms of decompositions into the difference of \emph{submartingales}, which is how it is sometimes stated. I stick to using supermartingales in this post, in order to be consistent with the alternative statements of Rao's theorem given below. Also, in the statement above, the processes {\it Y} and {\it Z} occurring in the decomposition are not required to be \href{\broot/2009/12/18/cadlag-modifications/}{cadlag}. This is because we are not requiring {\it X} to satisfy any pathwise properties or putting any restrictions on the underlying filtration. However, as we will show in Lemma \ref{scn_rao_lem5} below, if {\it X} is cadlag and the filtration satisfies the usual conditions then {\it Y} and {\it Z} do have cadlag modifications.
+
+In the statement of Theorem \ref{scn_rao_thm1}, the fact that inequality (\ref{scn_rao_eq3}) holds for all such decompositions follows immediately from identity (\ref{scn_rao_eq1}) for the mean variation of a supermartingale together with the fact that ${\rm Var}_t(\cdot)$ is \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem4}{subadditive} on the space of integrable processes. However, the fact that equality holds for the minimal decomposition is more advanced, and this will be left until the proof of the theorem given further below. Also, the statement that the minimal decomposition is unique up to a martingale follows easily from the definitions. If $X=Y-Z=Y^\prime-Z^\prime$ were two minimal decompositions then, by definition, both $Y-Y^\prime$ and $-(Y-Y^\prime)$ are supermartingales, so $Y-Y^\prime$ is a martingale.
+
+One possible problem with the decomposition in Theorem \ref{scn_rao_thm1} is that it is not unique. We only obtain uniqueness up to a martingale term. However, by placing slightly stronger conditions on {\it X}, it is possible to obtain a unique minimal decomposition.
+The mean variation of an integrable process {\it X} on $[0,\infty)$ \href{\broot/2012/04/12/quasimartingales/#scn_qm_eq7}{was defined as}
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}(X)&\displaystyle=\lim_{t\to\infty}{\rm Var}_t(X)\smallskip\\
+&\displaystyle=\sup\E\left[\int_0^\infty\xi\,dX\right].
+\end{array}
+$$
+Here, the supremum is taken over all elementary processes $\xi$ with $\vert\xi\vert\le1$. In particular, for a nonnegative supermartingale {\it X}, applying (\ref{scn_rao_eq1}) to $-X$ gives
+\begin{equation}\label{scn_rao_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}(X)&\displaystyle=\lim_{t\to\infty}\E[X_0-X_t]\smallskip\\
+&\displaystyle\le\E[X_0]
+\end{array}
+\end{equation}
+with equality if and only if $X_t\to0$ in $L^1$ as {\it t} goes to infinity.
+
+The following version of Rao's decomposition can be compared to the statement that any function $f\colon\R_+\to\R$ with bounded total variation decomposes as $f=c+g-h$, where {\it c} is constant and $g,h$ are nonnegative functions decreasing to zero. Similarly as above, the statement of Theorem \ref{scn_rao_thm2} is obtained by replacing functions of bounded total variation by processes with ${\rm Var}(X) < \infty$, replacing the constant term by a martingale, and replacing decreasing functions by supermartingales.
+One technical point should be made before stating this theorem. As I am not assuming that any of the processes have nice pathwise properties, such as being cadlag, it does not make sense to consider two processes {\it X} and {\it Y} to be equal only if they are equal \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence} (i.e., that $X_t=Y_t$ simultaneously for all {\it t}, with probability 1). This is not determined by the joint distributions of {\it X} and {\it Y} at finite sets of times, and need not even be a measurable property. Instead, I consider {\it X} and {\it Y} to be equal if the weaker condition $\P(X_t=Y_t)=1$ for each time {\it t} is satisified. Similarly, a process {\it X} will be called nonnegative if $\P(X_t\ge0)=1$ for each time {\it t}.
+
+ \begin{theorem}[Rao]\label{scn_rao_thm2}
+An integrable adapted process {\it X} satisfies ${\rm Var}(X) < \infty$ if and only if it decomposes as
+\begin{equation}\label{scn_rao_eq5}
+X=M+Y-Z
+\end{equation}
+
+for a martingale {\it M} and nonnegative supermartingales {\it Y}, {\it Z}. Furthermore,
+\begin{itemize}
+\item this decomposition can be done in a minimal sense, so that if $X=M^\prime+Y^\prime-Z^\prime$ is any other such decomposition then $Y^\prime-Y$ and $Z^\prime-Z$ are nonnegative supermartingales.
+\item the inequality
+\begin{equation}\label{scn_rao_eq6}
+{\rm Var}(X)\le\E[Y_0+Z_0].
+\end{equation}
+holds, with equality if and only if the decomposition is minimal.
+\item the minimal decomposition is unique in the sense that, if $X=M^\prime+Y^\prime-Z^\prime$ is any other such minimal decomposition then, $M_t=M_t$, $Y_t=Y^\prime_t$ and $Z_t=Z^\prime_t$ (almost surely) for each $t\in\R_+$.
+\item in the minimal decomposition, the limits $\lim_{t\to\infty}Y_t=\lim_{t\to\infty}Z_t=0$ hold almost surely and in $L^1$, and the martingale {\it M} is almost surely zero at each time if and only if $\lim_{t\to\infty}X_t=0$ in $L^1$.
+\end{itemize}
+\end{theorem}
+
+As we will see in Lemma \ref{scn_rao_lem4} below, the supermartingales {\it Y},{\it Z} in minimal decomposition (\ref{scn_rao_eq5}) do agree with those in (\ref{scn_rao_eq2}) up to martingale terms. The proof of Theorem \ref{scn_rao_thm2} will be left until later on in this post. Note, however that inequality (\ref{scn_rao_eq6}) is an immediate consequence of (\ref{scn_rao_eq4}) for the mean variation of a supermartingale together with the fact that ${\rm Var}(\cdot)$ is a \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem4}{subadditive} function on the integrable processes and that the martingale {\it M} has zero mean variation. Uniqueness of the minimal decomposition is also immediate. If $X=M^\prime+Y^\prime-Z^\prime$ was any other minimal decomposition then, by definition, both $Y-Y^\prime$ and $Y^\prime-Y$ are nonnegative, so $Y=Y^\prime$. Similarly, $Z=Z^\prime$ and, hence, $M=M^\prime$.
+
+Let us now move on to the third version of Rao's decomposition, which gives a unique minimal decomposition, but does not involve the additional martingale term as in (\ref{scn_rao_eq5}).
+For any integrable adapted process {\it X}, we defined the following increasing function of {\it t},
+$$
+{\rm Var}^*_t(X)={\rm Var}_t(X)+\E[\vert X_t\vert].
+$$
+Then, the \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem9}{mean variation of \iftex{\it X}\fi\ifblog<i>X</i>\fi\ on $[0,\infty]$} is,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^*(X)&\displaystyle=\lim_{t\to\infty}{\rm Var}^*_t(X)\smallskip\\
+&\displaystyle=\E\left[\int_0^\infty\xi\,dX\right],
+\end{array}
+$$
+where the supremum is taken over all elementary process $\xi$ with index set $[0,\infty]$ and satisfying $\vert\xi\vert\le1$.
+In the case where {\it X} is not integrable, then ${\rm Var}^*(X)$ is defined to be infinite. For nonnegative supermartingales,
+$$
+{\rm Var}^*_t(X)=\E[X_0-X_t]+\E[\vert X_t\vert]=\E[X_0]
+$$
+independently of {\it t}. So, every nonnegative supermartingale satisfies
+\begin{equation}\label{scn_rao_eq7}
+{\rm Var}^*(X)=\E[X_0].
+\end{equation}
+We now state the third version of Rao's decomposition, which applies to all integrable adapted processes with ${\rm Var}^*(X)$ finite.
+
+\begin{theorem}[Rao]\label{scn_rao_thm3}
+An adapted process {\it X} satisfies ${\rm Var}^*(X) < \infty$ if and only if it decomposes as
+\begin{equation}\label{scn_rao_eq8}
+X=Y-Z
+\end{equation}
+for nonnegative supermartingales {\it Y} and {\it Z}. Furthermore,
+\begin{itemize}
+\item this decomposition can be done in a minimal sense, so that if $X=Y^\prime-Z^\prime$ is any other such decomposition then $Y^\prime-Y=Z^\prime-Z$ is a nonnegative supermartingale.
+\item the inequality
+\begin{equation}\label{scn_rao_eq9}
+{\rm Var}^*(X)\le\E[Y_0+Z_0].
+\end{equation}
+holds, with equality if and only if the decomposition is minimal.
+\item the minimal decomposition is unique in the sense that, if $X=Y-Z=Y^\prime-Z^\prime$ are two such minimal decompositions, then $Y_t=Y^\prime_t$ and $Z_t=Z^\prime_t$ (almost surely) for each $t\ge0$.
+\end{itemize}
+\end{theorem}
+
+Note that inequality (\ref{scn_rao_eq9}) is a straightforward consequence of identity (\ref{scn_rao_eq7}) for the mean variation of a nonnegative supermartingale together with the fact that ${\rm Var}^*(\cdot)$ is \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem4}{subadditive}. Also, as in the statement of Theorem \ref{scn_rao_thm2}, uniqueness of the minimal decomposition follows immediately from the definition of minimality.
+
+
+We can show that the supermartingales {\it Y} and {\it Z} in each of the three alternative statements of Rao's decomposition do agree up to a martingale term.
+
+\begin{lemma}\label{scn_rao_lem4}
+Let {\it X} be a quasimartingale and $X=Y^\prime-Z^\prime$ be a decomposition as the difference of supermartingales which is minimal in the sense of Theorem \ref{scn_rao_thm1}.
+
+If the minimal decomposition (\ref{scn_rao_eq5}) exists then $Y-Y^\prime$ and $Z-Z^\prime$ are martingales.
+Similarly, if the minimal decomposition (\ref{scn_rao_eq8}) exists then $Y-Y^\prime$ and $Z-Z^\prime$ are martingales.
+\end{lemma}
+\begin{proof}
+If $X=Y-Z$ is the minimal decomposition (\ref{scn_rao_eq8}) then, it needs to be shown that this is also minimal in the sense of Theorem \ref{scn_rao_thm1}, so that uniqueness of minimal decompositions will imply that $Y-Y^\prime=Z-Z^\prime$ is a martingale.
+
+By definition of minimality in (\ref{scn_rao_eq8}), if $X=\tilde Y-\tilde Z$ for nonnegative supermartingales $\tilde Y,\tilde Z$, then $\tilde Y-Y=\tilde Z-Z$ is a supermartingale. It just needs to be shown that this still holds when the processes are not assumed to be nonnegative. However, in that case, we can stop $\tilde Y,\tilde Z$ at any fixed time {\it T} to define new supermartingales
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle Y^{\prime\prime}_t=\tilde Y_{T\wedge t}+(Y_t-Y_{T\wedge t})+\E[Y_T-\tilde Y_T\;\vert\mathcal{F}_t],\smallskip\\
+&\displaystyle Z^{\prime\prime}_t=\tilde Z_{T\wedge t}+(Z_t-Z_{T\wedge t})+\E[Z_T-\tilde Z_T\;\vert\mathcal{F}_t].
+\end{array}
+$$
+Then, $Y^{\prime\prime}_t=Y_t$ for all $t\ge T$, from which we have
+$$
+Y^{\prime\prime}_t\ge\E[Y_T\;\vert\mathcal{F}_t]\ge0
+$$
+for all $t\le T$. So $Y^{\prime\prime}$ and, similarly, $Z^{\prime\prime}$ are nonnegative supermartingales. Furthermore, the equality $X=Y-Z=\tilde Y-\tilde Z$ implies that $X=Y^{\prime\prime}-Z^{\prime\prime}$. By minimality in decomposition (\ref{scn_rao_eq8}),
+$$
+Y^{\prime\prime}_t-Y_t=\tilde Y_t-Y_t+\E[Y_T-\tilde Y_T\;\vert\mathcal{F}_t]
+$$
+is a (nonnegative) supermartingale over $t\le T$. As the final term on the right hand side is a martingale and {\it T} was arbitrary, it follows that $\tilde Y-Y$ is a supermartingale and, similarly, so is $\tilde Z-Z$, as was required.
+
+Next, suppose that the minimal decomposition (\ref{scn_rao_eq5}) exists. Then, setting $X^\prime=X-M$, minimality implies that if $X^\prime=\tilde Y-\tilde Z$ is any other decomposition as the difference of nonnegative supermartingales then, $\tilde Y-Y=\tilde Z-Z$ are nonnegative supermartingales. So, the decomposition $X^\prime=Y-Z$ is also minimal in the sense of Theorem \ref{scn_rao_thm3} and, by what we have already shown above, is also minimal in the sense of Theorem \ref{scn_rao_thm1}. So, $X=Y-(Z+M)$ is a minimal decomposition of {\it X} as the difference of supermartingales in the sense of Theorem \ref{scn_rao_thm1} and, hence, $Y-Y^\prime$ is a martingale. Similarly, $Z-Z^\prime$ is a martingale.
+\end{proof}
+
+Finally, before moving on to the proof of Rao's decomposition, we show that the supermartingales {\it Y} and {\it Z} do indeed have a cadlag modification under suitable conditions.
+
+
+\begin{lemma}\label{scn_rao_lem5}
+Suppose that {\it X} is a cadlag process and that the filtration satisfies the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions}.
+
+Whenever either of the minimal decompositions (\ref{scn_rao_eq2}), (\ref{scn_rao_eq5}) and (\ref{scn_rao_eq8}) exist then, the supermartingales {\it Y} and {\it Z} have a cadlag modification.
+\end{lemma}
+\begin{proof}
+First, as the underlying filtration is assumed to satisfy the usual conditions, \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{every martingale has a cadlag modification}. As Lemma \ref{scn_rao_lem4} says that the minimal decompositions (\ref{scn_rao_eq5}) and (\ref{scn_rao_eq8}) reduce to (\ref{scn_rao_eq2}) up to a martingale term, it is enough to just consider decomposition (\ref{scn_rao_eq2}).
+
+So, suppose that $X=Y-Z$ is a minimal decomposition of {\it X} as the difference of supermartingales, and let {\it T} be any fixed time. Choose a sequence of times $T_n$ strictly decreasing to {\it T}. Then, as in the proof of existence of \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag modifications of submartingales and supermartingales}, the limits
+$$
+Y_{T+}=\lim_{n\to\infty}Y_{T_n},\ Z_{T+}=\lim_{n\to\infty}Z_{T_n}
+$$
+exist in $L^1$. Furthermore, as the filtration satisfies the usual conditions, $Y_{T+}$ and $Z_{T+}$ are $\mathcal{F}_T$-measurable. The supermartingale property implies that
+$$
+Y_T\ge\E[Y_{T+}\;\vert\mathcal{F}_T]=Y_{T+}
+$$
+and, similarly, $Z_T\ge Z_{T+}$.
+We now define new supermartingales by subtracting out the jump at time {\it T},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle Y^\prime_t = Y_t+1_{\{t > T\}}(Y_T-Y_{T+}),\smallskip\\
+&\displaystyle Z^\prime_t = Z_t+1_{\{t > T\}}(Z_T-Z_{T+}).
+\end{array}
+$$
+These are indeed supermartingales. If $s\le T < t$ then, for any $T_n < t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[Y^\prime_t\;\vert\mathcal{F}_s]&\displaystyle=\E[Y_t+Y_T-Y_{T+}\;\vert\mathcal{F}_s]\smallskip\\
+&\displaystyle\le\E[Y_{T_n}-Y_{T+}+Y_T\;\vert\mathcal{F}_s].
+\end{array}
+$$
+Taking the limit as {\it n} goes to infinity gives,
+$$
+\E[Y^\prime_t\;\vert\mathcal{F}_s]\le\E[Y_T\;\vert\mathcal{F}_s]\le Y_s=Y^\prime_s.
+$$
+This inequality also follows immediately from the supermartingale property for {\it Y} in the case that {\it T} is not contained in the interval $[s,t)$. So $Y^\prime$ and, similarly, $Z^\prime$ are supermartingales. As {\it X} is right-continuous,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y^\prime_t-Z^\prime_t&\displaystyle=Y_t-Z_t+1_{\{t > T\}}(Y_T-Z_T-Y_{T+}+Z_{T+})\smallskip\\
+&\displaystyle=X_t+1_{\{t > T\}}(X_T-X_{T+})=X_t.
+\end{array}
+$$
+By minimality of the decomposition, this implies that $X^\prime-X$ is a supermartingale and, hence,
+$$
+\E[Y_T-Y_{T+}]=\E[Y^\prime_T-Y_T]\le\E[Y^\prime_0-Y_0]=0.
+$$
+As $Y_T-Y_{T+}$ is nonnegative, this shows that $Y_{T+}=Y_T$ and, hence, {\it Y} is right-continuous in probability. Therefore, it \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm3}{has a cadlag modification}. Similarly, {\it Z} has a cadlag modification.
+\end{proof}
+
+\subsection*{Proof of Rao's Decomposition}
+\label{scn_rao_sec2}
+
+In discrete time, Rao's decomposition is particularly easy to prove. So, I'll start by describing the decomposition in this setting and, then, generalize to continuous time by taking limits along a sequence of partitions.
+
+Consider any integrable adapted process $X_t$ with time index {\it t} running through a finite set $\{t_0 < t_1 < \cdots < t_n\}$, and define the nonnegative adapted processes
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle Y_{t_j}=\E\left[\sum_{k=j+1}^n\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]_-\;\bigg\vert\mathcal{F}_{t_j}\right],\smallskip\\
+&\displaystyle Z_{t_j}=\E\left[\sum_{k=j+1}^n\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]_+\;\bigg\vert\mathcal{F}_{t_j}\right].
+\end{array}
+$$
+Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y_{t_j}-Z_{t_j}&\displaystyle=\E\left[-\sum_{k=j+1}^n\E\left[X_{t_k}-X_{t_{k-1}}\;\big\vert\mathcal{F}_{t_{k-1}}\right]\;\bigg\vert\mathcal{F}_{t_j}\right]\smallskip\\
+&\displaystyle=\sum_{k=j+1}^n\E\left[X_{t_{k-1}}-X_{t_k}\;\vert\mathcal{F}_{t_j}\right]\smallskip\\
+&\displaystyle=X_{t_j}-\E\left[X_{t_n}\;\vert\mathcal{F}_{t_j}\right].
+\end{array}
+$$
+So, let us suppose now that $X_{t_n}=0$, in which case we obtain the decomposition $X=Y-Z$. Next, the inequalities
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle Y_{t_{k-1}}-\E\left[Y_{t_k}\;\vert\mathcal{F}_{t_{k-1}}\right]=\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]_-\ge0,\smallskip\\
+&\displaystyle Z_{t_{k-1}}-\E\left[Z_{t_k}\;\vert\mathcal{F}_{t_{k-1}}\right]=\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]_+\ge0,
+\end{array}
+$$
+show that {\it Y} and {\it Z} are supermartingales. This decomposition is also minimal in the sense that if $X=Y^\prime-Z^\prime$ is any other such decomposition for supermartingales $Y^\prime$ and $Z^\prime$ then, $Y^\prime-Y$ and $Z^\prime-Z$ are supermartingales.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[Y_{t_{k-1}}-Y_{t_k}\;\vert\mathcal{F}_{t_{k-1}}\right]
+&\displaystyle=\E\left[Y^\prime_{t_k}-Y^\prime_{t_{k-1}}-(Z^\prime_{t_k}-Z^\prime_{t_{k-1}})\;\big\vert\mathcal{F}_{t_{k-1}}\right]_-\smallskip\\
+&\displaystyle\le\E\left[Y^\prime_{t_k}-Y^\prime_{t_{k-1}}\;\big\vert\mathcal{F}_{t_{k-1}}\right]_-+\E\left[Z^\prime_{t_k}-Z^\prime_{t_{k-1}}\;\big\vert\mathcal{F}_{t_{k-1}}\right]_+\smallskip\\
+&\displaystyle=\E\left[Y^\prime_{t_{k-1}}-Y^\prime_{t_k}\;\big\vert\mathcal{F}_{t_{k-1}}\right].
+\end{array}
+$$
+The final equality follows from the fact that $Y^\prime$ and $Z^\prime$ are supermartingales and, hence, the conditional expectations on the right hand side of the inequality are nonpositive. Rearranging this slightly as
+$$
+Y^\prime_{t_{k-1}}-Y_{t_{k-1}}\ge\E\left[Y^\prime_{t_k}-Y_{t_k}\;\big\vert\mathcal{F}_{t_{k-1}}\right],
+$$
+shows that $Y^\prime-Y$ is a supermartingale and, similarly for $Z^\prime-Z$. If is furthermore assumed that $Y^\prime,Z^\prime$ are nonnegative then,
+$$
+Y^\prime_{t_k}-Y_{t_k}\ge\E\left[Y^\prime_{t_n}-Y_{t_n}\;\big\vert\mathcal{F}_{t_k}\right]=0.
+$$
+So, $Y^\prime-Y$ and, similarly, $Z^\prime-Z$ are nonnegative. The mean variation of {\it X} can be written as
+$$
+Y_{t_0}+Z_{t_0}=\E\left[\sum_k\left\lvert\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]\right\rvert\right].
+$$
+
+Now, let us turn our attention to continuous-time processes by approximation with the discrete-time case described above. Suppose that {\it X} is an integrable adapted process with time index $[0,\infty)$. We extend this to a process on $[0,\infty]$ by setting $X_\infty=0$.
+A partition $P$ of the interval $[0,\infty]$ is defined to be an increasing sequence of times $0=t_0 < t_1 < \cdots < t_n=\infty$.
+
+Now, using the partition $P$, define the processes $Y^P,Z^P$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y^P_t&\displaystyle=\E\left[\sum_{k=1}^n1_{\{t_k > t\}}\E\left[X_{t_k}-X_{t_{k-1}\vee t}\;\vert\mathcal{F}_{t_{k-1}\vee t}\right]_-\;\bigg\vert\mathcal{F}_t\right],\smallskip\\
+\displaystyle Z^P_t&\displaystyle=\E\left[\sum_{k=1}^n1_{\{t_k > t\}}\E\left[X_{t_k}-X_{t_{k-1}\vee t}\;\vert\mathcal{F}_{t_{k-1}\vee t}\right]_+\;\bigg\vert\mathcal{F}_t\right].
+\end{array}
+$$
+By comparing with the discrete-time case above, we see that, restricted to the times in $P$,  $Y^P$ and $Z^P$ are supermartingales satisfying $X^P=Y^P-Z^P$. Also, for any time {\it t} not in {\it P}, the definition of $Y^P_t$ and $Z^P_t$ given above is unchanged if we refine {\it P} by adding {\it t}. So, the identity $X=Y^P-Z^P$ holds (almost surely) at each time {\it t}.
+
+Define the mean variation on {\it P} as
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^P(X)&\displaystyle= \E\left[\sum_{k=1}^n\left\lvert\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]\right\rvert\right]\smallskip\\
+&\displaystyle=\E\left[Y^P_0+Z^P_0\right]
+\end{array}
+$$
+and \href{\broot/2012/04/12/quasimartingales/#scn_qm_cor11}{recall that} ${\rm Var}^*(X)$ is the supremum of ${\rm Var}^P(X)$ taken over all partitions {\it P} of $[0,\infty]$. Taking the limit of this decomposition along a suitable sequence of decompositions gives the continuous-time version of Rao's decomposition stated in Theorem \ref{scn_rao_thm3}.
+
+\begin{lemma}\label{scn_rao_lem6}
+Suppose that ${\rm Var}^*(X) < \infty$, and let $P_m$ be a sequence of partitions of $[0,\infty]$ such that
+$$
+{\rm Var}^{P_m}(X)\to{\rm Var}^*(X).
+$$
+as {\it m} goes to infinity. Then, the limits
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y_t&\displaystyle=\lim_{m\to\infty}Y^{P_m}_t,\smallskip\\
+\displaystyle Z_t&\displaystyle=\lim_{m\to\infty}Z^{P_m}_t
+\end{array}
+$$
+exist in $L^1$ independently of the choice of partitions, and, $Y$ and $Z$ are nonnegative supermartingales satisfying
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle X_t=Y_t-Z_t,\smallskip\\
+&\displaystyle{\rm Var}^*(X)=\E[Y_0+Z_0].
+\end{array}
+$$
+Furthermore, if $X=Y^\prime-Z^\prime$ is any other decomposition of {\it X} as the difference of nonnegative supermartingales, then $Y^\prime-Y$ and $Z^\prime-Z$ are also nonnegative supermartingales.
+\end{lemma}
+\begin{proof}
+First consider two partitions {\it P} and {\it Q} of $[0,\infty]$ such that {\it Q} is a refinement of {\it Q}. As described above, restricted to the times in {\it Q}, $Y^Q$ and $Z^Q$ are supermartingales satisfying the identity $X=Y^Q-Z^Q$. In particular, $Y^Q$ and $Z^Q$ are supermartingales when restricted to the times in {\it P}. So, by the minimality of the decomposition $X=Y^P-Z^P$, the processes $Y^Q-Y^P$ and $Z^Q-Z^P$ are nonnegative supermartingales at the times in {\it P}. For each time {\it t} in {\it P} this gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left\lvert Y^Q_t-Y^P_t\right\rvert+\left\lvert Z^Q_t-Z^P_t\right\rvert\right]
+&\displaystyle=\E\left[Y^Q_t-Y^P_t+Z^Q_t-Z^P_t\right]\smallskip\\
+&\displaystyle\le\E\left[Y^Q_0-Y^P_0+Z^Q_0-Z^P_0\right]\smallskip\\
+&\displaystyle={\rm Var}^Q(X)-{\rm Var}^P(X)\smallskip\\
+&\displaystyle\le{\rm Var}^*(X)-{\rm Var}^P(X).
+\end{array}
+$$
+Note, also, that adding any fixed time {\it t} to the partition {\it P} does not affect the definitions of $Y^P_t,Z^P_t$ given above. So, this inequality holds for all $t\in[0,\infty]$.
+
+Now consider any two partitions {\it P} and {\it Q} of $[0,\infty]$. Then, letting {\it R} be a refinement of both {\it P} and {\it Q}.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\E\left[\left\lvert Y^Q_t-Y^P_t\right\rvert+\left\lvert Z^Q_t-Z^P_t\right\rvert\right]
+&\displaystyle\le &\displaystyle\E\left[\left\lvert Y^R_t-Y^P_t\right\rvert+\left\lvert Z^R_t-Z^P_t\right\rvert\right]\smallskip\\
+&&\displaystyle+\E\left[\left\lvert Y^Q_t-Y^R_t\right\rvert+\left\lvert Z^Q_t-Z^R_t\right\rvert\right]\smallskip\\
+&\displaystyle\le&\displaystyle2{\rm Var}^*(X)-{\rm Var}^P(X)-{\rm Var}^Q(X)
+\end{array}
+$$
+In particular if $P_m$ is a sequence of partitions with ${\rm Var}^{P_m}(X)\to{\rm Var}^*(X)$ then this shows that $Y^{P_m}_t$ and $Z^{P_m}_t$ is Cauchy in $L^1$. It also shows that if $Q_m$ is any other such sequence then $Y^{Q_m}_t-Y^{P_m}_t$ and $Z^{Q_m}_t-Z^{P_m}_t$ tends to zero in $L^1$. So, the limits defining $Y_t$ and $Z_t$ do indeed exist independently of the specific choice of partitions $P_m$ used. Also, taking limits in $L^1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle Y_t-Z_t=\lim_{m\to\infty}(Y^{P_m}_t-Y^{P_m}_t)=X_t,\smallskip\\
+&
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[Y_0+Z_0\right]&\displaystyle=\lim_{m\to\infty}\E\left[Y^{P_m}_0+Z^{P_m}_0\right]\smallskip\\
+&\displaystyle=\lim_{m\to\infty}{\rm Var}^{P_m}(X)={\rm Var}^*(X)
+\end{array}
+\end{array}
+$$
+as required.
+
+It remains to show that {\it Y} and {\it Z} are supermartingales. Fixing times $s < t$, we can refine the partitions $P_m$ to obtain new partitions $Q_m$ containing these times. As shown above, $Y^{Q_m}-Y^{P_m}$ and $Z^{Q_m}-Z^{P_m}$ will be nonnegative supermartingales at the times in $P_m$, so that
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^*(X)&\displaystyle\ge{\rm Var}^{Q_m}(X)=\E\left[Y^{Q_m}_0+Z^{Q_m}_0\right]\smallskip\\
+&\displaystyle\ge
+\E\left[Y^{P_m}_0+Z^{P_m}_0\right]={\rm Var}^{P_m}(X)\smallskip\\
+&\displaystyle\to{\rm Var}^*(X).
+\end{array}
+$$
+By the first part of the lemma, proven above, this shows that $Y^{Q_m}_u,Z^{Q_m}_u$ converges to $Y_u,Z_u$ in $L^1$ for all times {\it u}. As $Y^{Q_m}$ is a supermartingale at the times in $Q_m$, taking limits in $L^1$ gives the inequality
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y_s=\lim_{m\to\infty}Y^{Q_m}_s&\displaystyle\ge\lim_{m\to\infty}\E\left[Y^{Q_m}_t\;\big\vert\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=\E\left[Y_t\;\vert\mathcal{F}_s\right].
+\end{array}
+$$
+So {\it Y} and, similarly, {\it Z} are supermartingales.
+
+Finally, suppose that $X=Y^\prime-Z^\prime$ for nonnegative supermartingales $Y^\prime$, $Z^\prime$. By the minimality of the discrete-time decomposition, $Y^\prime-Y^{Q_m}$ and $Z^\prime-Z^{Q_m}$ are nonnegative supermartingales at the times in $Q_m$. Again, taking limits in $L^1$, this shows that $Y^\prime-Y$ and $Z^\prime-Z$ are nonnegative supermartingales.
+\end{proof}
+
+It is now a simple matter of applying Lemma \ref{scn_rao_lem6} to prove Rao's decomposition in the form of Theorem \ref{scn_rao_thm3}.
+
+\iftex{\it Proof of Theorem \ref{scn_rao_thm3}:}\fi\ifblog<i>Proof of Theorem \ref{scn_rao_thm3}:</i>\fi\
+First, existence of the decomposition (\ref{scn_rao_eq8}) gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^*(X)&\displaystyle\le{\rm Var}^*(Y)+{\rm Var}^*(Z)\smallskip\\
+&\displaystyle=\E[Y_0]+\E[Z_0] < \infty.
+\end{array}
+$$
+So, finiteness of ${\rm Var}^*(X)$ is a necessary condition, and inequality (\ref{scn_rao_eq9}) holds. Conversely, suppose that ${\rm Var}^*(X)$ is finite. Lemma \ref{scn_rao_lem6} states the existence of a decomposition $X=Y-Z$ for nonnegative supermartingales $Y,Z$, which is minimal in the required sense and satisfies
+$$
+{\rm Var}^*(X)=\E[Y_0+Z_0].
+$$
+So, equality does indeed hold in (\ref{scn_rao_eq9}) for the minimal decomposition.
+
+Finally, suppose that $X=Y-Z$ is any decomposition of {\it X} as the difference of supermartingales such that equality holds in (\ref{scn_rao_eq9}) and that $X=Y^\prime-Z^\prime$ is the minimal decomposition. Then, $Y-Y^\prime$, $Z-Z^\prime$ are nonnegative supermartingales and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[(Y_t-Y^\prime_t)+(Z_t-Z^\prime_t)]&\displaystyle\le\E[(Y_0-Y^\prime_0)+(Z_0-Z^\prime_0)]\smallskip\\
+&\displaystyle=\E[Y_0+Z_0]-\E[Y^\prime_0+Z^\prime_0]\smallskip\\
+&\displaystyle={\rm Var}^*(X)-{\rm Var}^*(X)=0.
+\end{array}
+$$
+So, $Y=Y^\prime$, $Z=Z^\prime$ and the decomposition is minimal as claimed.\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+We now move on to proving the alternative statement of Rao's decomposition given in Theorem \ref{scn_rao_thm2}. This can be done in a similar way to above, by first explicitly writing out the decomposition in discrete time and them taking the limit along a sequence of partitions. However, as we have already given a proof of Theorem \ref{scn_rao_thm3}, we will instead take the approach of reducing decomposition (\ref{scn_rao_eq5}) to (\ref{scn_rao_eq8}) by subtracting out a martingale term. The statement that {\it X} can be decomposed as the sum of a martingale and a term tending to zero in $L^1$ is sometimes referred to as the {\it Riesz decomposition} of {\it X}.
+
+\begin{lemma}\label{scn_rao_lem7}
+Let {\it X} be an integrable process such that ${\rm Var}(X) < \infty$. Then, for each $t\in\R_+$, the limit
+$$
+M_t=\lim_{T\to\infty}\E[X_T\;\vert\mathcal{F}_t]
+$$
+exists in $L^1$. Furthermore, {\it M} is a martingale and $X_t-M_t\to0$ in $L^1$ as $t\to\infty$.
+\end{lemma}
+\begin{proof}
+Consider any times $S\le T$  and sequence $0=t_0\le t_1\le\cdots\le t_n=S$. Then, by the definition of ${\rm Var}_T(X)$ in terms of partitions,
+$$
+\E\left[\sum_{k=1}^n\left\lvert\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]\right\rvert+\left\lvert\E\left[X_T-X_S\;\vert\mathcal{F}_S\right]\right\rvert\right]\le{\rm Var}_T(X).
+$$
+Taking the supremum over all such finite sequences for the $t_k$ gives
+$$
+\E\left[\left\lvert\E\left[X_T-X_S\;\vert\mathcal{F}_S\right]\right\rvert\right]\le{\rm Var}_T(X)-{\rm Var}_S(X).
+$$
+Using $M^{(T)}_t$ to denote $\E[X_T\vert\mathcal{F}_t]$, then $M^{(T)}_t-M^{(S)}_t$ is a martingale and, hence, $\lvert M^{(T)}-M^{(S)}\rvert$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{is a submartingale}. So, for $t\le S$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left\lvert M^{(T)}_t-M^{(S)}_t\right\rvert\right]
+&\displaystyle\le\E\left[\left\lvert M^{(T)}_S-M^{(S)}_S\right\rvert\right]\smallskip\\
+&\displaystyle=\E\left[\left\lvert\E\left[X_T-X_S\;\vert\mathcal{F}_S\right]\right\rvert\right]\smallskip\\
+&\displaystyle\le{\rm Var}_T(X)-{\rm Var}_S(X),
+\end{array}
+$$
+which tends to zero as {\it S},{\it T} go to infinity. So, $M^{(T)}_t$ is Cauchy in $L^1$ as $T\to\infty$ and, hence, $M_t=\lim_{T\to\infty}M^{(T)}_t$ exists in $L^1$. Also, as it is an $L^1$ limit of martingales, {\it M} is itself a martingale.
+
+Finally, for $S\le T$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left\lvert X_S-M^{(T)}_S\right\rvert\right]&\displaystyle=\E\left[\left\lvert\E\left[X_S-X_T\;\vert\mathcal{F}_S\right]\right\rvert\right]\smallskip\\
+&\displaystyle\le{\rm Var}_T(X)-{\rm Var}_S(X).
+\end{array}
+$$
+Letting {\it T} increase to infinity,
+$$
+\E\left[\left\lvert X_S-M_S\right\rvert\right]\le{\rm Var}(X)-{\rm Var}_S(X).
+$$
+This tends to zero as {\it S} goes to infinity, so $X_S-M_S$ tends to zero in $L^1$.
+\end{proof}
+
+We can now prove Theorem \ref{scn_rao_thm2} by subtracting out a martingale term as in Lemma \ref{scn_rao_lem7} and applying the decomposition already proven above.
+
+\iftex{\it Proof of Theorem \ref{scn_rao_thm2}:}\fi\ifblog<i>Proof of Theorem \ref{scn_rao_thm2}:</i>\fi\
+If decomposition (\ref{scn_rao_eq5}) exists then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}(X)&\displaystyle\le{\rm Var}(M)+{\rm Var}(Y)+{\rm Var}(Z)\smallskip\\
+&\displaystyle\le0+\E[Y_0]+\E[Z_0] < \infty.
+\end{array}
+$$
+So, inequality (\ref{scn_rao_eq6}) holds and ${\rm Var}(X) < \infty$ is a necessary condition.
+Conversely, suppose that ${\rm Var}(X)$ is finite. Then, Lemma \ref{scn_rao_lem7} says that there exists a martingale {\it M} such that $X_t-M_t\to0$ in $L^1$ as {\it t} goes to infinity. Setting $X^\prime=X-M$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^*(X^\prime)&\displaystyle={\rm Var}(X^\prime)+\lim_{t\to\infty}\E[\lvert X^\prime_t\rvert]\smallskip\\
+&\displaystyle={\rm Var}(X-M)\smallskip\\
+&\displaystyle={\rm Var}(X) < \infty.
+\end{array}
+$$
+So, Theorem \ref{scn_rao_thm3} applies, and there exists a minimal decomposition $X^\prime=Y-Z$ for supermartingales {\it Y} and {\it Z}. This gives $X=M+Y-Z$ as in decomposition (\ref{scn_rao_eq5}) and, by (\ref{scn_rao_eq9}),
+$$
+{\rm Var}(X)={\rm Var}^*(X^\prime)=\E[Y_0+Z_0].
+$$
+In particular, this gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[Y_0+Z_0]&\displaystyle={\rm Var}(X^\prime)\smallskip\\
+&\displaystyle\le{\rm Var}(Y)+{\rm Var}(Z)\smallskip\\
+&\displaystyle=\E[X_0+Y_0]-\lim_{t\to\infty}\E[Y_t+Z_t].
+\end{array}
+$$
+As they are nonnegative, this implies that $Y_t$ and $Z_t$ tend to zero in $L^1$ as $t\to\infty$.
+Now, suppose that $X=M^\prime+Y^\prime-Z^\prime$ is any other decomposition for martingale $M^\prime$ and nonnegative supermartingales $Y^\prime,Z^\prime$. Then,
+$$
+X^\prime=(M^\prime+Y^\prime)-(M+Z^\prime).
+$$
+expresses $X^\prime$ as the difference of supermartingales. By Lemma \ref{scn_rao_lem4}, minimality of the decomposition $X^\prime=Y-Z$ implies that $(M^\prime+Y^\prime)-Y$ and $(M+Z^\prime)-Z$ are supermartingales. In particular, $Y^\prime-Y$ is a supermartingale so, for any $T\ge t$,
+$$
+Y^\prime_t-Y_t\ge\E[Y^\prime_T-Y_T\;\vert\mathcal{F}_t]\ge-\E[Y_T\;\vert\mathcal{F}_t].
+$$
+As $Y_T\to0$ in $L^1$, this shows that $Y^\prime-Y$ and, similarly, $Z^\prime-Z$ are nonnegative. So, the decomposition is minimal as claimed. We also see that $Y_t\to0$ and, similarly, $Z_t\to0$ in $L^1$ as $t\to\infty$. Also, $M_t-X_t\to0$ in $L^1$, so if {\it M} is identically zero then $X_t\to0$ and, conversely, if $X_t\to0$ in $L^1$ then,
+$$
+M_t=\lim_{T\to\infty}\E[X_T\;\vert\mathcal{F}_t]=0.
+$$
+Finally, suppose that $X=M+Y-Z$ is any decomposition for martingale {\it M} and nonnegative supermartingales {\it Y},{\it Z} such that equality holds in (\ref{scn_rao_eq6}), and that $X=M^\prime+Y^\prime-Z^\prime$ is the minimal decomposition. Then, $Y-Y^\prime$,$Z-Z^\prime$ are nonnegative supermartingales and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle E\left[(Y_t-Y^\prime_t)+(Z_t-Z^\prime_t)\right]&\displaystyle\le\E\left[(Y_0-Y^\prime_0)+(Z_0-Z^\prime_0)\right]\smallskip\\
+&\displaystyle=\E[Y_0+Z_0]-\E[Y^\prime_0+Z^\prime_0]\smallskip\\
+&\displaystyle={\rm Var}(X)-{\rm Var}(X)=0.
+\end{array}
+$$
+So, $Y=Y^\prime$, $Z=Z^\prime$, and the decomposition is minimal.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+Finally, we move on to proving Rao's decomposition in the form of Theorem \ref{scn_rao_thm1}. This can be done by applying the decomposition (\ref{scn_rao_eq8}) over an increasing sequence of bounded intervals, and patching these together to obtain (\ref{scn_rao_eq2}) for arbitrary quasimartingales.
+
+\iftex{\it Proof of Theorem \ref{scn_rao_thm2}:}\fi\ifblog<i>Proof of Theorem \ref{scn_rao_thm1}:</i>\fi\
+First, as \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem3}{supermartingales are quasimartingales} and \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem4}{linear combinations of quasimartingales are quasimartingales}, if {\it X} is the difference of supermartingales then it is a quasimartingale.
+
+Conversely, let {\it X} be a quasimartingale.
+Let us start by assuming that the minimal decomposition (\ref{scn_rao_eq2}) does indeed exist, and that $T\ge0$ is any fixed time. %As ${\rm Var}_T(\cdot)$ is a \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem4}{seminorm on the space of integrable processes}, we obtain inequality (\ref{scn_rao_eq3}),
+%$$
+%\setlength\arraycolsep{2pt}
+%\begin{array}{rl}
+%\displaystyle{\rm Var}_T(X)&\displaystyle\le{\rm Var}_T(Y)+{\rm Var}_T(Z)\smallskip\\
+%&\displaystyle=\E[Y_0-Y_T]+\E[Z_0-Z_T].
+%\end{array}
+%$$
+The stopped process $X^T=Y^T-Z^T$ is a difference of supermartingales. If $X^T=Y^\prime-Z^\prime$ is any other such decomposition then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle Y^{\prime\prime}_t=Y^\prime_t+(Y_t-Y_{T\wedge t}),\smallskip\\
+&\displaystyle Z^{\prime\prime}_t=Z^\prime_t+(Z_t-Z_{T\wedge t}),
+\end{array}
+$$
+are again supermartingales satisfying $X=Y^{\prime\prime}-Z^{\prime\prime}$. Therefore, $Y^{\prime\prime}-Y$ and $Z^{\prime\prime}-Z$ are supermartingales and, stopping at time {\it T}, $Y^\prime-Y^T$ and $Z^\prime-Z^T$ are also supermartingales. This shows that the decomposition $X^T=Y^T-Z^T$ is also minimal, so stopping the processes at deterministic times preserves minimal decompositions.
+
+Now, suppose that {\it X} is any quasimartingale and, again, that $T\ge0$ is any fixed time. Then, the stopped process $X^T$ satisfies
+$$
+{\rm Var}^*(X^T)={\rm Var}_T(X)+\E[\lvert X_T\rvert] < \infty.
+$$
+So, Theorem \ref{scn_rao_thm3} applies to $X^T$, and we can let $X^T=Y-Z$ be a decomposition which is minimal in the sense of (\ref{scn_rao_eq8}). By Lemma \ref{scn_rao_lem4}, it is also minimal in the sense of Theorem \ref{scn_rao_thm1}. So, the minimal decomposition does always exist if we stop the process at a finite time. Furthermore, as equality holds in (\ref{scn_rao_eq9}),
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}_T(X)&\displaystyle={\rm Var}^*(X^T)-\E[\lvert X_T\rvert]\smallskip\\
+&\displaystyle=\E[Y_0+Z_0]-\E[\lvert Y_T-Z_T\rvert]\smallskip\\
+&\displaystyle\ge\E[Y_0+Z_0-Y_T-Z_T].
+\end{array}
+$$
+So, equality holds in (\ref{scn_rao_eq3}) and, as the minimal decomposition is unique up to a martingale term, it holds for any minimal decomposition.
+
+Next, let $T_n$ be a sequence of deterministic times increasing to infinity and, for each {\it n}, let
+$$
+X^{T_n}=Y^n-Z^n
+$$
+be a minimal decomposition as the difference of supermartingales. As minimal decompositions are preserved by stopping at deterministic times, $X^{T_n}=(Y^{n+1}))^{T_n}-(Z^{n+1})^{T_n}$ is also a minimal decomposition. Then, as minimal decompositions are unique up to a martingale, this implies that $Y^n-(Y^{n+1})^{T_n}=Z^n-(Z^{n+1})^{T_n}$ is a martingale. We can define new minimal decompositions by setting $\tilde Y^1=Y^1$, $\tilde Z^1=Z^1$ and, for each $n\ge1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\tilde Y^{n+1}_t=Y^{n+1}_t+\E\left[\tilde Y^n_{T_n}-Y^{n+1}_{T_n}\;\big\vert\mathcal{F}_t\right],\smallskip\\
+&\displaystyle\tilde Z^{n+1}_t=Z^{n+1}_t+\E\left[\tilde Z^n_{T_n}-Z^{n+1}_{T_n}\;\big\vert\mathcal{F}_t\right].
+\end{array}
+$$
+As $Y^n_t-Y^{n+1}_t$ is a martingale on $t\le T_n$, we also have $\tilde Y^{n+1}_t=\tilde Y^n_t$ on this range.
+Also, $X^{T_n}=\tilde Y^n-\tilde Z^n$ and, as $\tilde Y^n-Y^n$, $\tilde Z^n-Z^n$ are martingales, these are also minimal decompositions. As $\tilde Y^{n+1}_t=\tilde Y^n_t$ and $\tilde Z^{n+1}_t=\tilde Z^n_t$ for all $t\le T_n$, we can set
+$$
+Y_t=\lim_{n\to\infty}\tilde Y^n_t,\ Z_t=\lim_{n\to\infty}\tilde Z^n_t.
+$$
+For each {\it t}, this is just the limit of a constant sequence once $T_n\ge t$. Then, $Y,Z$ are supermartingales with $X=Y-Z$. Suppose that $X=Y^\prime-Z^\prime$ is any other such decomposition. By stopping at time $T_n$ and using the fact that $X^{T_n}=Y^{T_n}-Z^{T_n}$ is a minimal decomposition then, it follows that $(Y^\prime)^{T_n}-Y^{T_n}=(Z^\prime)^{T_n}-Z^{T_n}$ are supermartingales. As this holds for each {\it n}, $Y^\prime-Y=Z^\prime-Z$ is a supermartingale and the decomposition is minimal.
+
+Finally, suppose that $X=Y-Z$ is any decomposition as a difference of supermartingales such that equality holds in (\ref{scn_rao_eq3}) and that $X=Y^\prime-Z^\prime$ is a minimal decomposition. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\E[(Y_t-Y^\prime_t)+(Z_t-Z^\prime_t)]&\displaystyle=&\displaystyle\E[Y^\prime_0+Z^\prime_0-Y^\prime_t-Z^\prime_t]\smallskip\\
+&&\displaystyle{}-\E[Y_0+Z_0-Y_t-Z_t]\smallskip\\
+&&\displaystyle{}+\E[Y_0+Z_0-Y^\prime_0+Z^\prime_0]\smallskip\\
+&\displaystyle=&\displaystyle{\rm Var}_t(X)-{\rm Var}_t(X)\smallskip\\
+&&\displaystyle{}+\E[Y_0+Z_0-Y^\prime_0+Z^\prime_0]
+\end{array}
+$$
+is independent of {\it t}. As $Y-Y^\prime=Z-Z^\prime$ are supermartingales their expectations are nonincreasing functions of {\it t} and, hence, are constant in {\it t}. As a supermartingale with constant expectation is a martingale, this shows that $Y-Y^\prime=Z-Z^\prime$ is a martingale, so the decomposition is indeed minimal.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+\end{document}

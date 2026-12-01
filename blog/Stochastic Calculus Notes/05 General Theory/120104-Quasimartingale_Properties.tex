@@ -1,0 +1,533 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Properties of Quasimartingales}\fi
+
+The previous two posts introduced the concept of \href{\broot/2012/04/12/quasimartingales/}{quasimartingales}, and noted that they can be considered as a generalization of submartingales and supermartingales. In this post we prove various basic properties of quasimartingales and of the mean variation, extending results of martingale theory to this situation.
+
+We start with a version of \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm2}{optional stopping} which applies for quasimartingales. For now, we just consider simple stopping times, which are stopping times taking values in a finite subset of the nonnegative extended reals $\bar\R_+=[0,\infty]$. Stopping a process can only decrease its mean variation (recall the alternative definitions \href{\broot/2012/04/12/quasimartingales/#scn_qm_def1}{${\rm Var}$} and \href{\broot/2012/04/12/quasimartingales/#scn_qm_def8}{${\rm Var}^*$} for the mean variation). For example, a process {\it X} is a martingale if and only if ${\rm Var}(X)=0$, so in this case the following result says that stopped martingales are martingales.
+
+\begin{lemma}\label{scn_qmp_lem1}
+Let {\it X} be an adapted process and $\tau$ be a simple stopping time. Then
+\begin{equation}\label{scn_qmp_eq1}
+{\rm Var}^*(X^\tau)\le{\rm Var}^*(X).
+\end{equation}
+Assuming, furthermore, that {\it X} is integrable,
+\begin{equation}\label{scn_qmp_eq2}
+{\rm Var}(X^\tau)\le{\rm Var}(X).
+\end{equation}
+and, more precisely,
+\begin{equation}\label{scn_qmp_eq3}
+{\rm Var}(X)={\rm Var}(X^\tau)+{\rm Var}(X-X^\tau)
+\end{equation}
+\end{lemma}\more
+\begin{proof}
+We start by proving (\ref{scn_qmp_eq3}), and (\ref{scn_qmp_eq2}) is a simple corollary of this.
+From \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem6}{lemma 6} of the previous post on quasimartingales, the mean variation can be expressed as
+$$
+{\rm Var}(X)=\sup\E\left[\int_0^\infty\xi\,dX\right],
+$$
+where the supremum is taken over \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary processes} $\lvert\xi\rvert\le1$. Choosing any elementary processes $\lvert\alpha\rvert\le1$ and $\lvert\beta\rvert\le1$, set $\xi=1_{(0,\tau]}\alpha+1_{(\tau,\infty)}\beta$. As $\tau$ is a simple stopping time, this is elementary and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\int_0^\infty\alpha\,dX^\tau+\int_0^\infty\beta\,d(X-X^\tau)\right]\smallskip\\
+&\displaystyle\qquad=
+\E\left[\int_0^\infty\xi\,dX\right]\le{\rm Var}(X)
+\end{array}
+$$
+Taking the supremum over all such $\alpha,\beta$,
+$$
+{\rm Var}(X^\tau)+{\rm Var}(X-X^\tau)\le{\rm Var}(X).
+$$
+The reverse inequality is just the \href{\broot/2012/04/12/quasimartingales/#scn_qm_eq4}{triangle inequality}, so we obtain (\ref{scn_qmp_eq3}).
+
+Next, to prove (\ref{scn_qmp_eq1}), we assume that ${\rm Var}^*(X)$ is finite, otherwise the result is trivial. Then, {\it X} is integrable. Extend {\it X} to all times in $\bar\R_+$, by setting $X_\infty=0$. Then, by  \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem10}{lemma 10} of the quasimartingale post
+$$
+{\rm Var}^*(X)=\sup\E\left[\int_0^\infty\xi\,dX\right].
+$$
+The supremum is over all elementary processes $\lvert\xi\rvert\le1$ with time index running over $\bar\R_+$. Let us also extend the stopped process $X^\tau$ to this index set, by setting $X^\tau_\infty=0$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^\infty\xi\,dX^\tau\right]
+&\displaystyle=\E\left[\int_0^\infty1_{(0,\tau]}\xi\,dX + \xi_\tau(0-X_\tau)\right]
+\smallskip\\
+&\displaystyle=\E\left[\int_0^\infty(1_{(0,\tau]}\xi+\xi_\tau1_{(\tau,\infty]})\,dX\right]
+\smallskip\\
+&\displaystyle\le{\rm Var}^*(X)
+\end{array}
+$$
+as required.
+\end{proof}
+
+This result can be used to extend \href{\broot/2009/12/21/martingale-inequalities/}{Doob's submartingale inequality} to quasimartingales.
+
+\begin{theorem}\label{scn_qmp_thm2}
+Let {\it X} be a cadlag adapted process and {\it K} be a nonnegative real. Then,
+$$
+\P\left(\sup_{t\ge0}\vert X_t\vert\ge K\right)\le\frac1K{\rm Var}^*(X).
+$$
+\end{theorem}
+\begin{proof}
+For any finite $T\subseteq \R_+$, define the simple stopping time
+$$
+\tau=\inf\left\{t\in T\colon\lvert X_t\rvert\ge K\right\}
+$$
+Then, $\tau < \infty$ and $\lvert X_\tau\rvert\ge K$ whenever $\sup_{t\in T}\lvert X_t\rvert\ge K$. 
+So, letting $t^*=\max T$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\sup_{t\in T}\lvert X_t\rvert\ge K\right)&\displaystyle=\P\left(\lvert X^\tau_{t^*}\rvert\ge K\right)
+\smallskip\\
+&\displaystyle\le\frac1K\E\left[\lvert X^\tau_{t^*}\rvert\right]
+\le\frac1K{\rm Var}^*(X^\tau)
+\smallskip\\
+&\displaystyle\le\frac1K{\rm Var}^*(X)
+\end{array}
+$$
+The final inequality here is an application of lemma \ref{scn_qmp_lem1}.
+Now, let $T$ be a countable dense subset of $\R_+$ and $T_n$ be a sequence of finite subsets of $\R_+$ increasing to $T$. By right-continuity, if $\sup_t\lvert X_t\rvert\ge K$ then, for any $K^\prime < K$, we have $\sup_{t\in T_n}\lvert X_t\rvert\ge K^\prime$ for large $n$. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\sup_{t\ge0}\lvert X_t\rvert\ge K\right)&\displaystyle\le\liminf_{n\to\infty}\P\left(\sup_{t\in T_n}\lvert X_t\rvert\ge K^\prime\right)
+\smallskip\\
+&\displaystyle\le\frac1{K^\prime}{\rm Var}^*(X)
+\end{array}
+$$
+Letting $K^\prime$ increase to $K$ gives the result.
+\end{proof}
+
+Next, we look at stochastic integrals with respect to elementary integrands. From the mean variation of a process, it is not possible to give $L^1$-bounds for stochastic integrals with respect to that process, even for uniformly bounded integrands. However, the integrals are bounded \emph{in probability}.
+The following generalises \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_lem4}{Lemma 4} of the post on martingales as integrators.
+In particular, from the post on \href{\broot/2010/03/03/existence-of-the-stochastic-integral/#scn_intexists_thm1}{existence of stochastic integrals}, this implies that quasimartingales are semimartingales, although this fact also follows from \href{\broot/2012/06/18/raos-quasimartingale-decomposition}{Rao's theorem decomposition} and the fact that \href{\broot/2011/12/30/the-doob-meyer-decomposition/#scn_dm_lem2}{submartingales are semimartingales}.
+
+\begin{lemma}\label{scn_qmp_lem3}
+There exists a constant $c > 0$ such that, for any elementary predictable process $\lvert\xi\rvert\le1$, adapted process {\it X}, and $K > 0$,
+$$
+\P\left(\left\lvert\int_0^\infty\xi\,dX\right\rvert\ge K\right)\le\frac{c}K{\rm Var}^*(X).
+$$
+\end{lemma}
+\begin{proof}
+I will prove this by extending \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_lem4}{Lemma 4} from the post on martingales as integrators, which says that there is a $c > 0$ such that
+$$
+\P\left(\left\lvert\int_0^t\xi\,dM\right\rvert\ge K\right)\le\frac{c}K\E[\lvert M_t\rvert]
+$$
+for any martingale $M$.
+
+We suppose that ${\rm Var}^*(X)$ is finite so that {\it X} is integrable, otherwise the result is trivial.
+Now, there exists a sequence of times $t_0 < t_1 < \cdots < t_n$ such that
+$$
+\xi=\sum_{k=1}^n Z_k1_{(t_{k-1},t_k]}
+$$
+where $\lvert Z_k\rvert\le 1$ is $\mathcal{F}_{t_{k-1}}$-measurable.
+Now consider a \href{\broot/2011/10/03/special-semimartingales/}{Doob decomposition}
+$$
+X_{t_k}=M_k+A_k
+$$
+where $A_k=\sum_{j=1}^k\E[X_{t_j}-X_{t_{j-1}}\;\vert\mathcal{F}_{t_{j-1}}]$, and $M$ is a martingale restricted to the index set $0,1,\ldots,n$. We write $Z\cdot A_k$ for the discrete integral $\sum_{j=0}^kZ_j(A_j-A_{j-1})$.
+The definition of ${\rm Var}$ gives
+$$
+\P\left(\left\lvert Z\cdot A_n\right\rvert\ge K\right)\le\frac1K\E\left[\left\lvert Z\cdot A_n\right\rvert\right]\le\frac1K{\rm Var}(X).
+$$
+Similarly, we can bound the martingale {\it M} in $L^1$,
+$$
+\E[\lvert M_n\rvert]\le\E[\lvert X_{t_n}\rvert +\lvert A_n\rvert]\le{\rm Var}^*(X).
+$$
+Hence, as stated above,
+$$
+\P\left(\lvert Z\cdot M_n\rvert\ge K\right)\le\frac{c}K{\rm Var}^*(X)
+$$
+Combining these inequalities,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\left\lvert\int_0^\infty\xi\,dX\right\rvert\ge K\right)
+&\displaystyle=
+\P\left(\lvert Z\cdot M_n + Z\cdot A_n\rvert\ge K\right)
+\smallskip\\
+&\displaystyle\le
+\P\left(\lvert Z\cdot M_n\rvert\ge K/2\right) + \P\left( \lvert Z\cdot A_n\rvert\ge K/2\right)
+\smallskip\\
+&\displaystyle\le
+\frac{2c}K{\rm Var}^*(X)+\frac2K{\rm Var}(X)
+\end{array}
+$$
+So the result follows by replacing $2c+2$ by $c$ in the above.
+\end{proof}
+
+Next, the mean variation behaves as we would expect under $L^1$ limits.
+
+\begin{lemma}\label{scn_qmp_lem4}
+Let $X^n,X$ be integrable adapted processes such that $X^n_t\to X_t$ in $L^1$ as {\it n} goes to infinity. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {\rm Var}(X)&\le\liminf_{n\to\infty}{\rm Var}(X^n)\smallskip\\
+\displaystyle {\rm Var}^*(X)&\le\liminf_{n\to\infty}{\rm Var}^*(X^n)
+\end{array}
+$$
+\end{lemma}
+\begin{proof}
+Letting $\lvert\xi\rvert\le1$ be an elementary process on time index set $[0,\infty)$, $L^1$ convergence gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^\infty\xi\,dX\right]&\displaystyle=\lim_{n\to\infty}\E\left[\int_0^\infty\xi\,dX^n\right]\smallskip\\
+&\displaystyle\le\liminf_{n\to\infty}{\rm Var}(X^n).
+\end{array}
+$$
+Taking the supremum over all such $\xi$ gives the inequality for ${\rm Var}(X)$. The inequality for ${\rm Var}^*(X)$ follows in the same way, except that we set $X^n_\infty=X_\infty=0$ and let $\lvert\xi\rvert\le1$ range over the elementary processes with time index set $[0,\infty]$.
+\end{proof}
+
+
+The optional stopping result, Lemma \ref{scn_qmp_lem1}, can be extended to arbitrary stopping times. The proof will require approximating by simple stopping times and taking limits in $L^1$ but, before doing this, we will need to know that such approximations converge in $L^1$. To that end, we extend \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_lem6}{lemma 6} of the post on cadlag modifications to the quasimartingale case. This requires a filtered probability space 
+$(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\mathbb{T}},\P)$ for an arbitrary linearly ordered time index set $\mathbb{T}$. For an integrable process defined on such a space, we define the mean variation as
+$$
+{\rm Var}_{\mathbb{T}}(X)=\sup\E\left[\sum_{k=1}^n\E[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}]\right].
+$$
+The supremum is taken over all finite sequences $t_0\le t_1\le\cdots\le t_n$ in $\mathbb{T}$. Then, the following lemma holds.
+
+\begin{lemma}\label{scn_qmp_lem5}
+Let {\it X} be an integrable adapted process with respect to a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\mathbb{T}},\P)$ such that ${\rm Var}_{\mathbb{T}}(X) < \infty$.
+
+Then, $\{X_{t_n}\}_{n=1,2,\ldots}$ is uniformly integrable for any decreasing sequence $t_n\in\mathbb{T}$.
+\end{lemma}
+\begin{proof}
+Define the random variable
+$$
+A^*=\sum_{k=1}^\infty\left\lvert\E[X_{t_k}-X_{t_{k+1}}\;\vert\mathcal{F}_{t_{k+1}}]\right\rvert
+$$
+Monotone convergence shows that this is integrable and, in particular, is almost surely finite
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[A^*]&\displaystyle=\lim_{n\to\infty}\E\left[\sum_{k=1}^n\left\lvert\E[X_{t_k}-X_{t_{k+1}}\;\vert\mathcal{F}_{t_{k+1}}]\right\rvert\right]
+\smallskip\\
+&\displaystyle\le{\rm Var}_{\mathbb{T}}(X)
+\end{array}
+$$
+So, the following sum is almost surely convergent, and converges in $L^1$
+$$
+A_n=\sum_{k=n}^\infty \E[X_{t_k}-X_{t_{k+1}}\vert\mathcal{F}_{t_{k+1}}].
+$$
+Furthermore, $\lvert A_n\rvert\le A^*$, so the sequence $A_n$ is uniformly integrable. Then, from the definition of $A_n$, the martingale property
+$$
+X_{t_n}-A_n=\E[X_{t_1}-A_1\;\vert\mathcal{F}_{t_n}]
+$$
+is satisfied and the sequence $X_{t_n}-A_n$ is uniformly integrable. So, $X_{t_n}=(X_{t_n}-A_n)+A_n$ is a uniformly integrable sequence.
+\end{proof}
+
+We now extend \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm2}{optional stopping} to arbitrary stopping times.
+
+\begin{lemma}\label{scn_qmp_lem6}
+Let {\it X} be a right-continuous adapted process and $\tau$ be a stopping time. Then
+\begin{equation}\label{scn_qmp_eq4}
+{\rm Var}^*(X^\tau)\le{\rm Var}^*(X).
+\end{equation}
+Assuming, furthermore, that {\it X} is a quasimartingale, then $X^\tau$ is integrable and
+\begin{equation}\label{scn_qmp_eq5}
+{\rm Var}(X^\tau)\le{\rm Var}(X).
+\end{equation}
+and, more precisely,
+\begin{equation}\label{scn_qmp_eq6}
+{\rm Var}(X)={\rm Var}(X^\tau)+{\rm Var}(X-X^\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first inequality we can assume without loss of generality that ${\rm Var}^*(X)$ is finite, so that {\it X} is integrable. So, in either case, we can suppose that {\it X} is integrable and ${\rm Var}(X)$ is finite.
+
+Now, choose a sequence of simple stopping times $\tau_n$ decreasing to $\tau$ as {\it n} goes to infinity. We show that $X^{\tau_n}_t\to X^{\tau}_t$ in $L^1$,
+To do this, let $\mathbb{T}$ be the negative integers and set $Y_n=X_{\tau_{-n}\wedge t}$ and $\mathcal{G}_n=\mathcal{F}_{\tau_{-n}\wedge t}$ for each $n\in\mathbb{T}$. We can show that ${\rm Var}_{\mathbb{T}}(Y)$ is finite. For any decreasing sequence of positive integers $n_0\ge n_1\ge\cdots \ge n_k$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\sum_{j=1}^k\left\lvert\E[Y_{-n_j}-Y_{-n_{j-1}}\;\vert\mathcal{G}_{-n_{j-1}}]\right\rvert
+&\displaystyle=
+\sum_{j=1}^k\left\lvert\E[X_{\tau_{n_j}\wedge t}-X_{\tau_{n_{j-1}}\wedge t}\;\vert\mathcal{F}_{\tau_{n_{j-1}}\wedge t}]\right\rvert
+\smallskip\\
+&\displaystyle=
+\int_0^\infty\xi\,dX
+\end{array}
+$$
+where $\xi$ is the elementary process
+$$
+\xi = \sum_{j=1}^k1_{(\tau_{n_{j-1}}\wedge t,\tau_{n_j}\wedge t]}{\rm sgn}\left(\E[X_{\tau_{n_j}\wedge t}-X_{\tau_{n_{j-1}}\wedge t}\;\vert\mathcal{F}_{\tau_{n_{j-1}}\wedge t}]\right).
+$$
+Hence the previous equation has expectation bounded by ${\rm Var}(X)$ and, so, ${\rm Var}_{\mathbb{T}}(Y)\le{\rm Var}(X) < \infty$. Lemma \ref{scn_qmp_lem5} then says that the sequence $Y_n=X^{\tau_n}_t$ is uniformly integrable so, by right-continuity of {\it X}, converges to $X^\tau_t$ in $L^1$, as required.
+
+Now, applying Lemmas \ref{scn_qmp_lem1} and \ref{scn_qmp_lem4},
+$$
+{\rm Var}^*(X^\tau)\le\liminf_{n\to\infty}{\rm Var}^*(X^{\tau_n})\le{\rm Var}^*(X),
+$$
+giving (\ref{scn_qmp_eq4}).
+Similarly,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {\rm Var}(X^{\tau})+{\rm Var}(X-X^\tau)
+&\displaystyle\le\liminf_{n\to\infty}\left({\rm Var}(X^{\tau_n})+{\rm Var}(X-X^{\tau_n})\right)
+\smallskip\\
+&\displaystyle={\rm Var}(X).
+\end{array}
+$$
+The reverse inequality is the \href{\broot/2012/04/12/quasimartingales/#scn_qm_eq4}{triangle inequality}, giving (\ref{scn_qmp_eq6}), and (\ref{scn_qmp_eq5}) follows immediately from this.
+\end{proof}
+
+An immediate consequence of this is that the class of quasimartingales is \href{\broot/2009/12/23/localization}{stable} with respect to localization.
+
+\begin{lemma}\label{scn_qmp_lem7}
+If {\it X} is a cadlag quasimartingale, then so is $X^\tau$ for any stopping time $\tau$
+\end{lemma}
+\begin{proof}
+Applying lemma \ref{scn_qmp_lem6},
+$$
+{\rm Var}_t(X^\tau)\le{\rm Var}_t(X) < \infty.
+$$
+So $X^\tau$ is a quasimartingale.
+\end{proof}
+
+Next, the space of local quasimartingales coincides with the space of \href{\broot/2009/12/23/localization/#scn_local_def4}{locally integrable} \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}, or \href{\broot/2011/10/03/special-semimartingales/}{special semimartingales}.
+
+\begin{lemma}\label{scn_qmp_lem8}
+A cadlag process {\it X} is locally a quasimartingale if and only if it is a locally integrable semimartingale.
+\end{lemma}
+\begin{proof}
+First, if {\it X} is a cadlag quasimartingale then we can define stopping times
+$$
+\tau_n=\inf\left\{t\ge 0\colon\lvert X_t\rvert\ge n\right\}
+$$
+The stopped process $Y^n\equiv 1_{\{\tau_n > 0\}}X^{\tau_n}$ is a quasimartingale and, hence, integrable. Then, $\sup_{s\le t}\lvert Y^n_s\rvert\le n\vee \lvert Y^n_t\rvert$ is integrable. Hence, {\it X} is locally integrable.
+Therefore, if {\it X} is locally a quasimartingale then it is locally integrable. Furthermore, we have noted above (see Lemma \ref{scn_qmp_lem3}) that every quasimartingale is a semimartingale, so {\it X} \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem6}{is also a semimartingale}.
+
+Conversely, suppose that {\it X} is a locally integrable semimartingale. As \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{shown previously}, this means that we can decompose
+$$
+X = M +A
+$$
+for a local martingale {\it M} and predictable FV process {\it A}. Letting $V_t$ be the variation of {\it A} on the interval $[0,t]$, then $\Delta V =\lvert\Delta A\rvert$ is predictable and, hence, {\it V} is \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{locally bounded}. Then, we can find stopping times $\tau_n$ increasing to infinity such that $M^{\tau_n}$ is a martingale, and $A^{\tau_n}$ has uniformly bounded variation.
+For any elementary $\lvert\xi\rvert \le1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^\infty\xi\,dX^{\tau_n}\right]&\displaystyle=\E\left[\int_0^\infty\xi\,dA^{\tau_n}\right]
+\smallskip\\
+&\displaystyle\le\E\left[\int_0^\infty\,\lvert dA^{\tau_n}\rvert\right] < \infty
+\end{array}
+$$
+So, ${\rm Var}(X^{\tau_n})$ is finite, and $X^{\tau_n}$ is a quasimartingale.
+\end{proof}
+
+The \href{\broot/2009/12/20/martingale-convergence/#scn_conv_thm1}{martingale convergence theorem} also extends to quasimartingales, as we show now.
+
+\begin{theorem}\label{scn_qmp_thm9}
+Let {\it X} be a cadlag and integrable adapted process with ${\rm Var}^*(X) < \infty$. Then, almost surely, the limit $X_\infty=\lim_{t\to\infty}X_t$ exists and is finite.
+\end{theorem}
+\begin{proof}
+It is possible to prove this in the same way as for martingale convergence by using quasimartingales from the start. Here, however, I will leverage the martingale convergence result, as we have already proved this.
+\href{\broot/2012/06/18/raos-quasimartingale-decomposition/#scn_rao_thm3}{Rao's decomposition} shows that $X=Y-Z$ for nonnegative cadlag supermartingales {\it Y}, {\it Z}.
+As \href{\broot/2009/12/20/martingale-convergence/#scn_conv_cor2}{previously shown}, $Y_t,Z_t$ converges almost surely as {\it t} goes to infinity, so $X_t$ also converges.
+\end{proof}
+
+\href{\broot/2012/04/12/quasimartingales/#scn_qm_lem5}{As was noted in the initial post on quasimartingales}, the mean variation ${\rm Var}(X)$ is bounded by the expected value of the pathwise variation. However, in general we just get an upper bound and not equality. As we now show, equality is attained in the case of \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV processes}.
+
+\begin{lemma}\label{scn_qmp_lem10}
+If {\it X} is an integrable and predictable FV process then,
+\begin{equation}\label{scn_qmp_eq7}
+{\rm Var}_t(X) = \E\left[\int_0^t\,\lvert dX\rvert\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem5}{Lemma 5} of the quasimartingale post, we know that (\ref{scn_qmp_eq7}) holds with the inequality $\le$ in place of the equality. So, it just remains to prove the reverse inequality
+\begin{equation}\label{scn_qmp_eq8}
+\E\left[\int_0^t\,\lvert dX\rvert\right]\le{\rm Var}_t(X).
+\end{equation}
+To start with, we will suppose that {\it X} has integrable variation on $[0,t]$.
+\href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_lem5}{There exists a predictable process} $\lvert\xi\rvert=1$ with 
+$$
+\int_0^t\xi\,dX = \int_0^t\,\lvert dX\rvert.
+$$
+Now, by an application of the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{monotone class theorem}, the elementary predictable processes are dense in the predictable processes, in the sense that we can find elementary $\xi^n$ such that
+$$
+\E\left[\int_0^t\lvert\xi^n-\xi\rvert\,\lvert dX\rvert\right]\to0
+$$
+as $n\to\infty$. Replacing $\xi^n$ by $(\xi^n\vee -1)\wedge1$ will just decrease the left hand side of the above limit, so we can assume that $\lvert\xi^n\rvert\le1$. Using dominated convergence and \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_lem6}{the integral definition} for ${\rm Var}_t(X)$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}_t(X)&\displaystyle\ge \E\left[\int_0^t\xi^n\,dX\right]\to\E\left[\int_0^t\xi\,dX\right]\smallskip\\
+&\displaystyle=\E\left[\int_0^t\,\lvert dX\rvert\right].
+\end{array}
+$$
+This gives (\ref{scn_qmp_eq8}) in the case that {\it X} has integrable variation. More generally, the variation of {\it X} will be \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{locally bounded}, so we can find stopping times $\tau_n$ increasing to infinity such that the stopped process $X^{\tau_n}$ has integrable variation. Applying Lemma \ref{scn_qmp_lem6},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {\rm Var}_t(X)&\displaystyle\ge{\rm Var}_t(X^{\tau_n})
+\ge\E\left[\int_0^{t\wedge\tau_n}\,\lvert dX\rvert\right]\smallskip\\
+&\displaystyle\to\E\left[\int_0^t\,\lvert dX\rvert\right].
+\end{array}
+$$
+The limit here is taking $n\to\infty$ and using monotone convergence. This proves (\ref{scn_qmp_eq8}).
+\end{proof}
+
+Finally for this post, we show that mean variation is well behaved under taking limits in probability, rather than the much stronger convergence in $L^1$ of Lemma \ref{scn_qmp_lem4}.
+Although the following result seems simple, and is reminiscent of \href{http://en.wikipedia.org/wiki/Fatou's_lemma}{Fatou's lemma}, it is rather stronger than it might seem at first sight. For example, it does not hold if ${\rm Var}^*$ is replaced by ${\rm Var}$. It is not difficult to construct an $L^1$-bounded sequence of martingales $X^n$ (hence ${\rm Var}(X^n)=0$) which converges in probability to a non-martingale $X$, so ${\rm Var}(X)\not=0$. Such examples are given by stopping \href{\broot/2009/12/24/local-martingales}{local martingales} which are not martingales. The following result does however show that the limit of such a sequence is a quasimartingale -- see corollary \ref{scn_qmp_cor12} below.
+
+\begin{theorem}\label{scn_qmp_thm11}
+Let $\{X^n\}_{n=1,2,\ldots}$ be a sequence of adapted processes such that, for each $t\in\R_+$, $X^n_t\to X_t$ in probability as {\it n} goes to infinity. Then,
+\begin{equation}\label{scn_qmp_eq9}
+{\rm Var}^*(X)\le\liminf_{n\to\infty}{\rm Var}^*(X^n).
+\end{equation}
+\end{theorem}
+
+Before proceeding with the proof of this theorem, I will first note an alternative method of proof which gives the result quickly in an intuitive way, although making it rigorous involves more work. We may assume that the right hand side of (\ref{scn_qmp_eq9}) is finite, otherwise the result is trivial. Then, the statement is unchanged if we restrict to a subsequence for which ${\rm Var}^*(X^n)$ is finite.
+
+\href{\broot/2012/06/18/raos-quasimartingale-decomposition/#scn_rao_thm3}{Rao's theorem} says that we can decompose each $X^n$ as the difference, $Y^n-Z^n$, of nonnegative supermartingales for which ${\rm Var}^*(X^n) = \E[Y^n_0+Z^n_0]$. If the sequences $Y^n,Z^n$ converge in probability to limits {\it Y},{\it Z}, then $X=Y-Z$. Fatou's lemma can be used to show that {\it Y},{\it Z} are nonnegative supermartingales and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^*(X)&\displaystyle\le\E\left[Y_0+Z_0\right]\le\liminf_{n\to\infty}\E\left[Y^n_0+Z^n_0\right]
+\smallskip\\
+&\displaystyle=\liminf_{n\to\infty}{\rm Var}^*(X^n).
+\end{array}
+$$
+A difficulty with this approach is that $Y^n,Z^n$ need not converge to a limit, although it is possible to enforce this property by passing to convex combinations of the sequence and using \href{https://en.wikipedia.org/w/index.php?title=J\%C3\%A1nos_Koml\%C3\%B3s_(mathematician)&oldid=967455668#Notable_results}{Koml\'os's subsequence theorem} (J. Koml\'os: \href{http://dx.doi.org/10.1007/BF02020976}{A Generalization of a Problem of Steinhaus}, Acta Math. Hung. 18 (1967), 217-229.)
+
+The proof of theorem \ref{scn_qmp_thm11} which I give now is a bit longer, but does not require any results such as Koml\'os's theorem or Rao's decomposition. Instead, it just uses several applications of Fatou's lemma.
+
+\begin{proof}
+Setting $X_\infty=0$ then, as shown previously in the post on \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem10}{quasimartingales}, the mean variation can be expressed as
+$$
+{\rm Var}^*(X)=\sup\E\left[\int_0^\infty\xi\,dX\right]
+$$
+where the supremum is taken over all \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary processes} $\xi$ on the index set $\bar\R_+$ with $\vert\xi\vert\le1$.
+It is tempting to proceed by applying \href{http://en.wikipedia.org/wiki/Fatou's_lemma}{Fatou's lemma}
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^\infty\xi\,dX\right]
+&\displaystyle\le
+\liminf_{n\to\infty}\E\left[\int_0^\infty\xi\,dX^n\right]
+\smallskip\\
+&\displaystyle\le\liminf_{n\to\infty}{\rm Var}^*(X^n).
+\end{array}
+$$
+However, Fatou's lemma requires non-negative integrands, which is not the case here, and the first inequality above does hold in general.
+
+Instead, we will proceed by breaking down the left hand side into non-negative terms to which Fatou's lemma does apply.
+First, we can restrict to the case where the right hand side of (\ref{scn_qmp_eq9}) is finite, otherwise the result is trivial. Then, we restrict to the subsequence where ${\rm Var}^*(X^n) < \infty$, as this does not affect the statement of the result.
+
+For any {\it t}, Fatou's lemma gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\lvert X_t\rvert\right]
+&\displaystyle\le\liminf_{n\to\infty}\E\left[\lvert X^n_t\rvert\right]
+\smallskip\\
+&\displaystyle\le\liminf_{n\to\infty}{\rm Var}^*(X^n)
+\end{array}
+$$
+So, {\it X} is integrable.
+
+Now, for any $s < t$ and $\mathcal{F}_s$-measurable random variable $\lvert U\rvert\le1$, the terms $U X^n_t+\lvert X^n_t\rvert$ are non-negative, so Fatou's lemma can be applied to this
+$$
+\E\left[U X_t+\lvert X_t\rvert\;\vert\mathcal{F}_s\right]
+\le\liminf_{n\to\infty}\E\left[U X^n_t+\lvert X^n_t\rvert\;\vert\mathcal{F}_t\right]
+$$
+Subtracting $UX_s+\lvert X_s\rvert$ from both sides,
+\begin{equation}\label{scn_qmp_eq10}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[U(X_t-X_s)+\lvert X_t\rvert-\lvert X_s\rvert\;\vert\mathcal{F}_s\right]
+\smallskip\\
+&\qquad\displaystyle\le\liminf_{n\to\infty}\E\left[U(X^n_t-X^n_s)+\lvert X^n_t\rvert-\lvert X^n_s\rvert\;\vert\mathcal{F}_s\right]
+\smallskip\\
+&\qquad\displaystyle=\liminf_{n\to\infty}\left(U\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]+\E\left[\lvert X^n_t\rvert\;\vert\mathcal{F}_s\right]-\lvert X^n_s\rvert\right)
+\smallskip\\
+&\qquad\displaystyle\le\liminf_{n\to\infty}\left(\left\lvert\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]\right\rvert+\E\left[\lvert X^n_t\rvert\;\vert\mathcal{F}_s\right]-\lvert X^n_s\rvert\right)
+\end{array}
+\end{equation}
+\href{https://en.wikipedia.org/wiki/Jensen's_inequality}{Jensen's inequality} shows that the final term on the right hand side is nonnegative
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\left\lvert\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]\right\rvert+\E\left[\lvert X^n_t\rvert\;\vert\mathcal{F}_s\right]-\lvert X^n_s\rvert
+\smallskip\\
+&\qquad\displaystyle\ge\left\lvert\E\left[X^n_t\;\vert\mathcal{F}_s\right]-X^n_s\right\rvert+\left\lvert\E\left[X^n_t\;\vert\mathcal{F}_s\right]\right\rvert-\lvert X^n_s\rvert\ge0
+\end{array}
+$$
+The final inequality here is just the triangle inequality. So, we can take expectations of (\ref{scn_qmp_eq10}) and again apply Fatou's lemma
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[U(X_t-X_s)+\lvert X_t\rvert-\lvert X_s\rvert\right]
+\smallskip\\
+&\qquad\displaystyle\le\liminf_{n\to\infty}\E\left[\left\lvert\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]\right\rvert+\lvert X^n_t\rvert-\lvert X^n_s\rvert\right]
+\end{array}
+$$
+
+Now, the elementary process $\xi$ can be expressed as
+$$
+\xi_t = \sum_{k=1}^nU_k1_{\{t_{k-1} < s \le t_k\}}
+$$
+for all $t > 0$, where $0=t_0 < t_1 < \cdots < t_n=\infty$ are fixed times and $\lvert U_k\rvert\le1$ are $\mathcal{F}_{t_{k-1}}$-measurable random variables. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\int_0^\infty\xi\,dX\right]
+\smallskip\\
+&\qquad\displaystyle=\sum_{k=1}^n\E\left[U_k(X_{t_k}-X_{t_{k-1}}) +\lvert X_{t_k}\rvert-\lvert X_{t_{k-1}}\rvert\right] + \E\left[\lvert X_0\rvert\right]
+\smallskip\\
+&\qquad\displaystyle\le\sum_{k=1}^n\liminf_{n\to\infty}\E\left[\left\lvert\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]\right\rvert+\lvert X^n_{t_k}\rvert-\lvert X^n_{t_{k-1}}\rvert\right] + \liminf_{n\to\infty}\E\left[\lvert X^n_0\rvert\right]
+\smallskip\\
+&\qquad\displaystyle\le\liminf_{n\to\infty}
+\left(\sum_{k=1}^n\E\left[\left\lvert\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]\right\rvert +\lvert X^n_{t_k}\rvert-\lvert X^n_{t_{k-1}}\rvert\right] + \E\left[\lvert X^n_0\rvert\right]\right)
+\smallskip\\
+&\qquad\displaystyle=\liminf_{n\to\infty}
+\E\left[\sum_{k=1}^n\left\lvert\E\left[X^n_t-X^n_s\;\vert\mathcal{F}_s\right]\right\rvert\right]
+\smallskip\\
+&\qquad\displaystyle\le\liminf_{n\to\infty}{\rm Var}^*(X^n)
+\end{array}
+$$
+as required.
+\end{proof}
+
+As was mentioned above, this result shows that limits of $L^1$-bounded sequences of martingales are quasimartingales.
+Noting that martingales satisfy ${\rm Var}_t(X)=0$ and, hence, ${\rm Var}^*_t(X)=\E[\lvert X_t\rvert]$,
+
+\begin{corollary}\label{scn_qmp_cor12}
+Let $X^n$ ($n=1,2,\ldots$) be a sequence of martingales, such that $X^n_t\to X_t$ in probability as $n$ goes to infinity. Then
+$$
+{\rm Var}_t^*(X)\le\liminf_{n\to\infty}\E\left[\lvert X^n_t\rvert\right]
+$$
+In particular, if $X$ is cadlag and $\liminf_n\E[\lvert X^n_t\rvert]$ is bounded for each $t$, then $X$ is a quasimartingale.
+\end{corollary}
+\begin{proof}
+By theorem \ref{scn_qmp_thm11} applied to the processes $X^n$ stopped at time {\it t}, together with the martingale property,
+$$
+{\rm Var}_t^*(X)\le\liminf_{n\to\infty}{\rm Var}^*_t(X^n)=\liminf_{n\to\infty}\E\left[\lvert X^n_t\rvert\right]
+$$
+as required.
+\end{proof}
+
+\end{document}

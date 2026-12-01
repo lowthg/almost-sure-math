@@ -1,0 +1,281 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Compensators of Stopping Times}\fi
+
+The previous post introduced the concept of the \href{\broot/2011/11/22/compensators/}{compensator} of a process, which is known to exist for all \href{\broot/2009/12/23/localization/#scn_local_def4}{locally integrable} \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}. In this post, I'll just look at the very special case of compensators of processes consisting of a single jump of unit size.
+
+\begin{definition}\label{scn_stcomp_def1}
+Let $\tau$ be a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time}. The compensator of $\tau$ is defined to be the compensator of $1_{[\tau,\infty)}$.
+\end{definition}
+
+So, the compensator {\it A} of $\tau$ is the unique \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV process} such that $A_0=0$ and $1_{[\tau,\infty)}-A$ is a local martingale. Compensators of stopping times are sufficiently special that we can give an accurate description of how they behave. For example, if $\tau$ is \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def1}{predictable}, then its compensator is just $1_{\{\tau > 0\}}1_{[\tau,\infty)}$. If, on the other hand, $\tau$ is \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def9}{totally inaccessible} and almost surely finite then, as we will see below, its compensator, {\it A}, continuously increases to a value $A_\infty$ which has the exponential distribution.
+
+However, compensators of stopping times are sufficiently general to be able to describe the compensator of any cadlag adapted process {\it X} with locally integrable variation. We can break {\it X} down into a continuous part plus a sum over its jumps,
+\begin{equation}\label{scn_stcomp_eq1}
+X_t=X_0+X^c_t+\sum_{n=1}^\infty\Delta X_{\tau_n}1_{[\tau_n,\infty)}.
+\end{equation}
+Here, $\tau_n > 0$ are disjoint stopping times such that the union $\bigcup_n[\tau_n]$ of their graphs contains all the jump times of {\it X}. That they are disjoint just means that $\tau_m\not=\tau_n$ whenever $\tau_n < \infty$, for any $m\not=n$. As was shown in an earlier post, not only is such a sequence $\tau_n$ of the stopping times guaranteed to exist, but each of the times \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm15}{can be chosen to be either predictable or totally inaccessible}. As the first term, $X^c_t$, on the right hand side of (\ref{scn_stcomp_eq1}) is a continuous FV process, it is by definition equal to its own compensator. So, the compensator of {\it X} is equal to $X^c$ plus the sum of the compensators of $\Delta X_{\tau_n}1_{[\tau_n,\infty)}$. The reduces compensators of locally integrable FV processes to those of processes consisting of a single jump at either a predictable or a totally inaccessible time.\more
+
+A useful alternative to Definition \ref{scn_stcomp_def1} for the compensator of a process with a single jump is as follows.
+
+\begin{lemma}\label{scn_stcomp_lem2}
+Let $X=U1_{[\tau,\infty)}$ for a stopping time $\tau$ and nonnegative integrable $\mathcal{F}_\tau$-measurable random variable {\it U}. Then, its compensator is the unique right-continuous, predictable and increasing process {\it A} with $A_0=0$ and such that
+$$
+\E\left[\int_0^\infty\xi\,dA\right]=\E\left[1_{\{0 < \tau < \infty\}}\xi_\tau U\right]
+$$
+for all nonnegative predictable $\xi$.
+\end{lemma}
+\begin{proof}
+This is just \href{\broot/2011/11/22/compensators/#scn_comp_lem9}{Lemma 9} of the previous post applied to $X=1_{[\tau,\infty)}U$.
+\end{proof}
+
+The compensator of a process with a single jump at a predictable stopping time is easily described. It is a process with a single jump at the same predictable time.
+
+\begin{lemma}\label{scn_stcomp_lem3}
+Let $\tau > 0$ be a predictable stopping time and {\it U} be an integrable and $\mathcal{F}_{\tau}$-measurable random variable. Then, the compensator of $X\equiv U1_{[\tau,\infty)}$ is $A\equiv\E[U\vert\mathcal{F}_{\tau-}]1_{[\tau,\infty)}$.
+\end{lemma}
+\begin{proof}
+First, $V\equiv U-\E[U\vert\mathcal{F}_{\tau-}]$ is integrable and $\mathcal{F}_\tau$-measurable with $\E[V\vert\mathcal{F}_{\tau-}]=0$. This implies that $X-A=V1_{[\tau,\infty)}$ \href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_lem8}{is a martingale} (this does not require predictability of $\tau$.
+
+It just remains to be shown that {\it A} is predictable. As $\tau$ is predictable, $1_{[\tau,\infty)}$ is a predictable process. Also, there \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{exists a predictable process} $\xi$ with $\xi_\tau=\E[U\vert\mathcal{F}_{\tau-}]$. Then, $A=\xi^\tau1_{[\tau,\infty)}$ is a product of predictable processes and, hence, is predictable.
+\end{proof}
+
+More generally, the compensator of a process consisting of a single jump can be expressed in terms of the compensator corresponding to the jump time. This enables the compensator of the process {\it X} in (\ref{scn_stcomp_eq1}) to be obtained from the compensators of the stopping times $\tau_n$.
+
+\begin{lemma}\label{scn_stcomp_lem4}
+Let $\tau$ be a stopping time with compensator {\it A}, and {\it U} be an integrable $\mathcal{F}_\tau$-measurable random variable.
+
+Then, the compensator of $U1_{[\tau,\infty)}$ is $\int\xi\,dA$, where $\xi$ is any predictable process with $\xi_\tau=\E[U\vert\mathcal{F}_{\tau-}]$ whenever $0 < \tau < \infty$.
+\end{lemma}
+\begin{proof}
+Set $X=U1_{[\tau,\infty)}$ and $B=\int\xi\,dA$.
+We can suppose that $\xi$ and {\it U} are both nonnegative by, if necessary, applying the result separately to the positive and negative parts of {\it U}. So, {\it B} is increasing and, by Lemma \ref{scn_stcomp_lem2}, for any nonnegative predictable process $\alpha$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^\infty\alpha\,dB\right]&\displaystyle=\E\left[\int_0^\infty\alpha\xi\,dA\right]\smallskip\\&\displaystyle=\E\left[1_{\{0 < \tau < \infty\}}\alpha_\tau\xi_\tau\right]\smallskip\\&\displaystyle=\E\left[1_{\{0 < \tau < \infty\}}\alpha_\tau U\right].
+\end{array}
+$$
+Taking $\alpha=1$ shows that $\xi$ is {\it A}-integrable. Also, {\it B} \href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_thm6}{is predictable}, so Lemma \ref{scn_stcomp_lem2} shows that {\it B} is the compensator of {\it X}.
+\end{proof}
+
+It remains to describe the compensator of processes with a single jump at a \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def9}{totally inaccessible} stopping time. In this case, the process $X=U1_{[\tau,\infty)}$ is quasi-left-continuous. In contrast with Lemma \ref{scn_stcomp_lem3}, in this case the compensator will be continuous.
+
+\begin{lemma}\label{scn_stcomp_lem5}
+Suppose that $X=U1_{[\tau,\infty)}$ where $\tau$ is a totally inaccessible stopping time and {\it U} is an integrable $\mathcal{F}_\tau$-measurable random variable. Then, the compensator {\it A} of {\it X} is the unique continuous FV process such that $A_0=0$ and
+\begin{equation}\label{scn_stcomp_eq2}
+e^{-\lambda A_t}(1+\lambda U1_{[\tau,\infty)})
+\end{equation}
+is a local martingale, for each $\lambda\in\C$.
+\end{lemma}
+\begin{proof}
+First, as $\tau$ is totally inaccessible, {\it X} is quasi-left-continuous and, therefore, its compensator {\it A} is \href{\broot/2011/11/22/compensators/#scn_comp_cor3}{continuous}. Denoting the expression in (\ref{scn_stcomp_eq2}) by $M_t$, integration by parts gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dM_t&\displaystyle=-M_{t-}\lambda\,dA_t+e^{-A_t}\lambda\,dX_t\smallskip\\
+&\displaystyle=\lambda M_{t-}\,d(X_t-A_t).
+\end{array}
+$$
+This follows either from the standard integration by parts for Lebesgue-Stieltjes integration or by applying \href{\broot/2010/01/20/itos-lemma/}{Ito's formula} and noting that the quadratic variation terms drop out as the processes are all of finite variation. So, {\it M} is the \href{\broot/2010/01/25/the-generalized-ito-formula/#scn_genito_sec2}{\ifblog Dol&eacute;ans\fi\iftex Dol\'eans\fi\ exponential} of $\lambda(X-A)$. If {\it A} is the compensator of {\it X} then $X-A$ is a local martingale so, by \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/}{preservation of the local martingale property}, {\it M} is also a local martingale.
+
+Conversely, if {\it A} is a continuous FV process then choosing any nonzero and imaginary $\lambda$, {\it M} will be nonzero and $d(X-A)=\lambda^{-1}M_-^{-1}\,dM$. So $X-A$ is a local martingale and, hence, {\it A} is the compensator of {\it X}.
+\end{proof}
+
+A simple consequence of this result is that we can say precisely how the compensator of a totally inaccessible stopping time is distributed at infinity. Note that, as $X\equiv1_{[\tau,\infty)}$ is constant on the interval, the same holds for {\it A}. So, $A_\infty$ can be replaced by $A_\tau$ in the result below.
+
+\begin{corollary}\label{scn_stcomp_cor6}
+Let $\tau$ be a totally inaccessible stopping time with $\tau < \infty$ almost surely. If {\it A} is the compensator of $\tau$, then $A_\infty$ has the \href{http://en.wikipedia.org/wiki/Exponential_distribution}{exponential distribution} with parameter 1.
+\end{corollary}
+\begin{proof}
+Choose any $\lambda\in\C$ with nonnegative real part. Then, the process {\it M} defined by (\ref{scn_stcomp_eq2}), with {\it U} set to 1, is bounded by $1+\lambda$. So, it is a uniformly integrable martingale with $M_0=1$ and $M_\infty=\exp(-\lambda A_\infty)(1+\lambda)$. Hence,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\exp(-\lambda A_\infty)\right]&\displaystyle=(1+\lambda)^{-1}\E[M_\infty]\smallskip\\
+&\displaystyle=(1+\lambda)^{-1}.
+\end{array}
+$$
+This is just the moment generating function of the exponential distribution of rate 1.
+\end{proof}
+
+More generally, in the case where the stopping time $\tau$ can be infinite, the following lemma gives the possible joint distributions of $A_\infty$ and $1_{\{\tau=\infty\}}$.
+
+\begin{lemma}\label{scn_stcomp_lem7}
+Let $\tau$ be a totally inaccessible stopping time with compensator {\it A}. If {\it Z} is an exponentially distributed random variable with parameter 1, independently of $(\tau,A_\infty)$, then 
+$$
+A_\infty + 1_{\{\tau=\infty\}}Z
+$$
+has the exponential distribution with parameter 1.
+\end{lemma}
+\begin{proof}
+As in the proof of the previous corollary, choose any $\lambda\in\C$ with nonnegative real part. Then, the process {\it M} defined by (\ref{scn_stcomp_eq2}), with {\it U} set to 1, is bounded by $1+\lambda$. So, it is a uniformly integrable martingale with $M_0=1$ and $M_\infty=\exp(-\lambda A_\infty)(1+\lambda1_{\{\tau < \infty\}})$. Setting $Y=A_\infty+1_{\{\tau=\infty\}}Z$, the condition that $Z$ is exponentially distributed with rate 1 independently of $A_\infty$ and $1_{\{\tau=\infty\}}$ gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\exp(-\lambda Y)\right]&\displaystyle=\E\left[e^{-\lambda A_\infty}(1+\lambda1_{\{\tau=\infty\}})^{-1}\right]\smallskip\\
+&\displaystyle=\E\left[(1+\lambda)^{-1}M_\infty\right]=(1+\lambda)^{-1}.
+\end{array}
+$$
+This is the moment generating function for an exponentially distributed random variable of rate 1.
+\end{proof}
+
+Conversely, suppose that we are given a probability space $(\Omega,\mathcal{F},\P)$ and random variables $A_\infty$, {\it Z} and $S\in\mathcal{F}$ such that {\it Z} is independent of $(A_\infty,1_S)$, and such that {\it Z} and $A_\infty+1_SZ$ are exponentially distributed of rate 1. 
+Then, we can define a random time $\tau$ by $\tau(\omega)=A_\infty$ for $\omega\not\in S$ and $\tau(\omega)=\infty$ for $\omega\in S$. Also define the continuous increasing process $A_t=t\wedge A_\infty$. With respect to the natural filtration generated by $1_{[\tau,\infty)}$ and {\it A}, it can be seen that {\it A} is the compensator of $\tau$. So, Lemma \ref{scn_stcomp_lem7} does describe the most general joint distribution of $A_\infty$ and $1_{\{\tau=\infty\}}$. This can be considered in terms of time-changes -- every totally inaccessible stopping time occurs as a time change of an exponentially distributed time. This however, can be understood in the more general setting of time changes of counting processes and \href{\broot/2010/06/24/poisson-processes/}{Poisson processes}, which I will show in a later post.
+
+\subsection*{Classification of Stopping Times}
+\label{scn_stcomp_sec2}
+
+Recall that stopping times come in several flavours, such as \href{\broot/2009/11/30/predictable-stopping-times/}{predictable, accessible and totally inaccessible}. We now show that this classification can be expressed in terms of the compensator. We say that {\it A} is a \emph{pure jump process} if $A_t=A_0+\sum_{s\le t}\Delta A_s$ (almost surely), for each time {\it t}.
+
+\begin{lemma}\label{scn_stcomp_lem8}
+Let $\tau$ be a stopping time with compensator {\it A}. Then,
+\begin{enumerate}
+\item $\tau$ is predictable if and only {\it A} is (almost surely) a pure jump process with jumps only of size 1.
+\item $\tau$ is accessible if and only if {\it A} is (almost surely) a pure jump process.
+\item $\tau$ is totally inaccessible if and only if, almost surely, $\tau > 0$ and {\it A} is continuous.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $X=1_{[\tau,\infty)}$ throughout this proof.
+
+First, suppose that $\tau$ is predictable. Then, $A=1_{\{\tau > 0\}}1_{[\tau,\infty)}$ is predictable and $X-A$ is constant, hence a martingale. So, the compensator of {\it X} is {\it A}, which consists of a single jump of size 1.
+Conversely, suppose that the compensator {\it A} is a pure jump process with jumps only of size 1. Let $\sigma$ be the first time at which the predictable process $\tilde A_t=1_{\{\tau=0\}}+A_t$ hits 1.  This \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_cor2}{is a predictable stopping time}, $\tilde A_\sigma=1$ whenever $\sigma < \infty$, and $\tilde A_t=0$ for all $t < \sigma$.
+\href{\broot/2011/11/22/compensators/#scn_comp_lem2}{Lemma 2} of the previous post gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(0 < \sigma =\tau < \infty)&\displaystyle=\E[\Delta X_\sigma]=\E[\Delta A_\sigma]\smallskip\\
+&\displaystyle=\P(0 < \sigma < \infty),
+\end{array}
+$$
+where the final equality follows from the fact that $\Delta A_\sigma=1$ whenever $0 < \sigma < \infty$. Furthermore, by definition, $\sigma=0$ if and only if $\tau = 0$.
+So, almost surely, $\sigma = \tau$ whenever $\sigma$ is finite. Similarly, using the fact that $\tilde A_\sigma = 1$ when $\sigma < \infty$, and the fact that $X-\tilde A$ is a martingale,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(\sigma < \infty)&\displaystyle=\E[\tilde A_\sigma]=\E[X_\sigma]\smallskip\\
+&\displaystyle=\P(\sigma\ge\tau,\;\tau < \infty).
+\end{array}
+$$
+On the event $\{\sigma < \infty\}$, we have already shown that $\sigma=\tau$ and, hence, $\sigma\ge\tau < \infty$. So, the equality above shows that $\{\sigma=\infty,\;\tau < \infty\}$ has zero probability. Therefore, $\tau=\sigma$ is predictable.
+
+Now, suppose that $\tau$ is accessible.
+$$
+X=1_{[\tau,\infty)}=\sum_{n=1}^\infty1_{\left\{\tau_n\in\{\tau\}\setminus\{\tau_1,\ldots,\tau_{n-1}\}\right\}}1_{[\tau_n,\infty)}
+$$
+where $\tau_n$ are predictable stopping times with $[\tau]\subseteq\bigcup_n[\tau_n]$. By Lemma \ref{scn_stcomp_lem3}, each of the terms inside the summation has a compensator equal to a process consisting of a single jump, so {\it A} is a pure jump process. Conversely, if {\it A} is a pure jump process and $\sigma > 0$ is any totally inaccessible stopping time then we have
+$$
+X=1_{[\tau,\infty)}=1_{\{\tau=\sigma\}}1_{[\sigma,\infty)}+1_{\{\tau\not=\sigma\}}1_{[\tau,\infty)}.
+$$
+As $\sigma$ is totally inaccessible, the first term on the right hand side has a continuous compensator, which can only be a pure jump process if it is almost surely zero. So, $\P(\tau=\sigma < \infty)=0$ for any totally inaccessible stopping time $\sigma$, showing that $\tau$ is accessible.
+
+Finally, a stopping time $\sigma$ is totally inaccessible if and only if $\sigma > 0$ and $1_{[\sigma,\infty)}$ is quasi-left-continuous or, equivalently, \href{\broot/2011/11/22/compensators/#scn_comp_cor3}{if its compensator is continuous}.
+\end{proof}
+
+Next, it is a standard result that any stopping time $\tau$ can be \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm10}{uniquely decomposed into its accessible and totally inaccessible parts}. That is, there is an $\mathcal{F}_\tau$-measurable set $S\subseteq\{\tau < \infty\}$ such that $\tau_S$ is accessible and $\tau_{S^c}$ is totally inaccessible. Furthermore, {\it S} is uniquely defined up to zero probability sets. This decomposition can also be determined from the compensator.
+
+\begin{lemma}\label{scn_stcomp_lem9}
+Let $\tau$ be a stopping time with compensator {\it A}. Setting
+$$
+S=\left\{\omega\in\Omega\colon\tau=0{\rm\ or\ }\Delta A_\tau\not=0\right\}.
+$$
+Then, $S\in\mathcal{F}_\tau$, $\tau_S$ is accessible, and $\tau_{S^c}$ is totally inaccessible.
+\end{lemma}
+\begin{proof}
+First, \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{as \iftex$A$\fi\ifblog<i>A</i>\fi\ is predictable}, we have $S\in\mathcal{F}_{\tau-}\subseteq\mathcal{F}_\tau$. Next, for each nonnegative rational number {\it q}, let $\tau_q$ be the first time at which $A_t\ge q$. This \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_cor2}{is a predictable stopping time} and, whenever $\Delta A_\tau > 0$, the nonempty interval $(A_{\tau-},A_\tau]$ must contain a rational number {\it q}, so $\tau_q=\tau$. Therefore, $[\tau_S]$ is contained in $\bigcup_q[\tau_q]$, so $\tau_S$ is accessible.
+
+Next, for any predictable stopping time $\sigma$, set $X=1_{[\tau,\infty)}$ and \href{\broot/2011/11/22/compensators/#scn_comp_lem2}{use the identity} $\Delta A_\tau=\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}]$ to obtain
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(\sigma=\tau_{S^c} < \infty)&\displaystyle=\E[1_{S^c}1_{\{\sigma=\tau\}}\Delta X_\tau]\smallskip\\
+&\displaystyle=\E[1_{S^c}1_{\{\sigma=\tau\}}\Delta A_\tau]=0.
+\end{array}
+$$
+So, $\tau_{S^c}$ is totally inaccessible, as required.
+\end{proof}
+
+\subsection*{Example}
+\label{scn_stcomp_sec3}
+
+Finally, for this post, I'll give an example of the convergence of approximations to the compensator of a stopping time, demonstrating the convergence stated in \href{\broot/2011/11/22/compensators/#scn_comp_thm10}{theorems 10} and \href{\broot/2011/11/22/compensators/#scn_comp_thm11}{11} of the previous post. This will also demonstrate the result that $A_\tau$ is exponentially distributed when $\tau$ is totally inaccessible, and show how convergence in probability can fail when $\tau$ is not totally inaccessible.
+
+Let $(\Omega,\mathcal{F},\P)$ be any complete probability space on which we have defined a uniformly distributed random variable $\tau\colon\Omega\to[0,1]$. Define the process $X=1_{[\tau,\infty)}$, and let $\mathcal{F}_t$ be the smallest complete filtration to which {\it X} is adapted. That is, $\mathcal{F}_t$ is generated by $\{X_s\colon s\le t\}$ together with the sets of zero probability. This is also the smallest (complete) filtration with respect to which $\tau$ is a stopping time. It can be seen that $\tau$ is totally inaccessible, although this also follows from the fact that its compensator, which we will compute, is continuous.
+For any times $0\le s < t$ we have
+$$
+\P\left(\tau\in(s,t]\;\vert\mathcal{F}_s\;\right)=1_{\{\tau > s\}}\frac{t-s}{1-s}.
+$$
+Now, for any positive integer {\it n}, let $A^n$ be the compensator of $\tau$ \href{\broot/2011/11/22/compensators/#scn_comp_sec3}{computed along the partition} $0=t_0 < t_1 < \cdots < t_n=1$, where $t_k=k/n$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle A^n_t&\displaystyle=\sum_{k=1}^n1_{\{(k-1)/n < t\}}\P\left(\tau\in\left(\frac{k-1}{n},\frac{k}{n}\right]\;\middle\vert\mathcal{F}_{\frac{k-1}{n}}\right)\smallskip\\
+&\displaystyle=\sum_{k=1}^n1_{\{(k-1)/n < t\wedge\tau\}}\frac{1}{n(1-(k-1)/n)}.
+\end{array}
+$$
+Note that the right hand side is just the Riemann-sum approximation to the integral of $1/(1-s)$, so we have convergence, uniformly in {\it t} (almost surely),
+$$
+A^n_t\to\int_0^{t\wedge\tau}\frac{ds}{1-s}=-\log(1-t\wedge\tau).
+$$
+\href{\broot/2011/11/22/compensators/#scn_comp_thm10}{Theorem 10} of the previous post tells us that the limit $A_t=-\log(1-t\wedge\tau)$ is the compensator of $\tau$. Furthermore, as $\tau$ has the uniform distribution on [0,1], $A_\tau=-\log(1-\tau)$ is exponentially distributed, as was guaranteed by Corollary \ref{scn_stcomp_cor6}.
+
+We will now look at the case where $\tau$ is predictable, showing how convergence in probability can fail. This demonstrates that it was necessary to, instead, use weak convergence in the statement of \href{\broot/2011/11/22/compensators/#scn_comp_thm10}{Theorem 11}. As we will show, it is possible for the distribution of the approximation to converge to the wrong limiting distribution. In fact, we will use the same underlying probability space $(\Omega,\mathcal{F},\P)$ and random time $\tau$ as above. The only difference is that the filtration will be enlarged so as to make $\tau$ predictable.
+
+Let $a_1,a_2,\ldots$ be a sequence of positive integers increasing to infinity. To keep the calculations simple, I'll suppose that $a_n$ divides $a_{n+1}$ for each {\it n}. Then let $\tau_n$ be the largest multiple of $a_n^{-1}$ which is less than or equal to $\tau$,
+$$
+\tau_n=a_n^{-1}\left\lfloor a_n\tau\right\rfloor,
+$$
+where $\lfloor\cdot\rfloor$ is the \href{http://en.wikipedia.org/wiki/Floor_and_ceiling_functions}{floor function}. Then, $\tau_n < \tau$ (almost surely) and $\tau_n > \tau-a_n^{-1}$. So, $\tau_n$ almost surely tends to $\tau$ from below. Next, let $\mathcal{F}_t$ be the smallest complete filtration such that $1_{[\tau_n,\infty)}$ are adapted. Equivalently, $\mathcal{F}_t$ is the smallest complete filtration so that $\tau_n$ are stopping times. With respect to this filtration, the times $\tau_n$ announce $\tau$, showing that $\tau$ is predictable. Its compensator is $A=1_{[\tau,\infty)}$.
+
+Now, consider a positive integer {\it N} which is a multiple of $a_n$ and divides $a_{n+1}$.
+Compute the compensator {\it A} of $\tau$ on the partition $0=t_0 < t_1 < \cdots < t_N=1$ where $t_k=k/N$.
+$$
+A^N_t=\sum_{k=1}^N1_{\{(k-1)/N < t\}}\P\left(\tau\in\left(\frac{k-1}{N},\frac{k}{N}\right]\;\middle\vert\mathcal{F}_{\frac{k-1}{N}}\right)
+$$
+Note that if $\tau_n > (k-1)/N$, then we also have $\tau\ge k/N$ (using the fact that {\it N} is a multiple of $a_n$) and the conditional probability on the right hand side is zero. So,
+$$
+A^N_t=\sum_{k=1}^N1_{\{\tau_n\le (k-1)/N < t\wedge\tau\}}\P\left(\tau\le k/N\;\middle\vert\mathcal{F}_{\frac{k-1}{N}}\right)
+$$
+Now, conditional on $\{\tau_n\le (k-1)/N < \tau\}$, the stopping time $\tau$ is uniformly distributed over $((k-1)/N,\tau_n+a_n^{-1}]$. Furthermore, in this case, $\tau_{n+1}\ge(k-1)/N$ with equality if and only if $\tau < (k-1)/N+a_{n+1}^{-1}$. As $\tau$ has probability $N/a_{n+1}$ of lying in one of the intervals $[(k-1)/N,(k-1)/N+a_{n+1}^{-1})$, we obtain
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\tau\le k/N\;\middle\vert\mathcal{F}_{\frac{k-1}{N}}\right)&\displaystyle=1_{\left\{\tau_{n+1} > \frac{k-1}{N}\right\}}\P\left(\tau\le k/N\;\middle\vert\mathcal{F}_{\frac{k-1}{N}}\right)\smallskip\\
+&\displaystyle=\frac{N^{-1}-a_{n+1}^{-1}}{\tau_n+a_n^{-1}-(k-1)/N-a_{n+1}^{-1}}
+\end{array}
+$$
+for all {\it k} such that $\tau_n\le(k-1)/N < t\wedge\tau$, outside a set of probability $N/a_{n+1}$. We can then calculate $A^N_1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle A^N_1&\displaystyle=\sum_{k=1}^N1_{\{\tau_n\le (k-1)/N < \tau\}}\frac{N^{-1}-a_{n+1}^{-1}}{\tau_n+a_n^{-1}-(k-1)/N-a_{n+1}^{-1}}\smallskip\\
+&\displaystyle=\sum_{k=1}^N1_{\{(k-1)/N < \tau-\tau_n\}}\frac{1-N/a_{n+1}}{N(a_n^{-1}-(k-1)/N-a_{n+1})}\smallskip\\
+&\displaystyle\approx\int_0^{\tau-\tau_n}\frac{ds}{a_n^{-1}-s-a_{n+1}^{-1}}
+\end{array}
+$$
+outside a set of probability $N/a_{n+1}$. Here, we have assumed that $N/a_n$ and $a_{n+1}/N$ are large, so that the approximation holds in the limit. For example, if $a_n=(n!)^2$ then, taking $N=a_n(n+1)$ we see that $N/a_n=a_{n+1}/N=n+1$ tends to infinity, as {\it n} goes to infinity. Then, in the limit,
+$$
+A^N_1\approx-\log\left(1-a_n(\tau-\tau_n)\right).
+$$
+As $a_n(\tau-\tau_n)$ has the uniform distribution on [0,1], we see that $A^N_1$ tends to an exponential distribution as {\it n} goes to infinity. It cannot converge to $A_1$ in probability, which just takes the constant value 1. This might seem surprising, but in the limit, $A^N_1$ converges to the wrong distribution! However, it can be seen that it is also independent of $\mathcal{F}$ in a limiting sense. As its expected value is 1, this is equivalent to $A^N_1$ converging to 1 in the weak topology in $L^1$.
+\end{document}

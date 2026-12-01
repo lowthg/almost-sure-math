@@ -1,0 +1,302 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Purely Discontinuous Semimartingales}\fi
+
+
+As stated by the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{Bichteler-Dellacherie theorem}, all \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales} can be decomposed as the sum of a \href{\broot/2009/12/23/localization/#scn_local_def2}{local martingale} and an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process}. However, as the terms are only determined up to the addition of an FV local martingale, this decomposition is not unique. In the case of \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_thm1}{continuous semimartingales}, we do obtain uniqueness, by requiring the terms in the decomposition to also be continuous. Furthermore, the decomposition into continuous terms is \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_thm2}{preserved by stochastic integration}. Looking at non-continuous processes, there does exist a \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{unique decomposition} into local martingale and predictable FV processes, so long as we impose the slight restriction that the semimartingale is locally integrable.
+
+In this post, I look at another decomposition which holds for all semimartingales and, moreover, is uniquely determined. This is the decomposition into continuous local martingale and \emph{purely discontinuous} terms which, as we will see, is preserved by the stochastic integral. This is distinct from each of the decompositions mentioned above, except for the case of continuous semimartingales, in which case it coincides with the sum of continuous local martingale and FV components.
+Before proving the decomposition, I will start by describing the class of purely discontinuous semimartingales which, although they need not have finite variation, do have many of the properties of FV processes. In fact, they comprise precisely of the closure of the set of FV processes under the \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_sec2}{semimartingale topology}. The terminology can be a bit confusing, and it should be noted that purely discontinuous processes need not actually have any discontinuities. For example, all continuous FV processes are purely discontinuous. For this reason, the term `quadratic pure jump semimartingale' is sometimes used instead, referring to the fact that their \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variation} is a pure jump process. Recall that quadratic variations and covariations can be written as the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{sum of continuous and pure jump parts},
+\begin{equation}\label{scn_pds_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X]_t&\displaystyle=[X]^c_t+\sum_{s\le t}(\Delta X_s)^2,\smallskip\\
+\displaystyle [X,Y]_t&\displaystyle=[X,Y]^c_t+\sum_{s\le t}\Delta X_s\Delta Y_s.
+\end{array}
+\end{equation}
+The statement that the quadratic variation is a pure jump process is equivalent to saying that its continuous part, $[X]^c$, is zero. As the only difference between the \href{\broot/2010/01/25/the-generalized-ito-formula/#scn_genito_thm1}{generalized Ito formula} for semimartingales and for FV processes is in the terms involving continuous parts of the quadratic variations and covariations, purely discontinuous semimartingales behave much like FV processes under changes of variables and integration by parts. Yet another characterisation of purely discontinuous semimartingales is as sums of \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_def1}{purely discontinuous local martingales} -- which were studied in the previous post -- and of FV processes.
+
+Rather than starting by choosing one specific property to use as the definition, I prove the equivalence of various statements, any of which can be taken to define the purely discontinuous semimartingales.
+
+\begin{theorem}\label{scn_pds_thm1}
+For a semimartingale {\it X}, the following are equivalent.
+\begin{enumerate}
+\item $[X]^c=0$.
+\item $[X,Y]^c=0$ for all semimartingales {\it Y}.
+\item $[X,Y]=0$ for all continuous semimartingales {\it Y}.
+\item $[X,M]=0$ for all continuous local martingales {\it M}.
+\item $X=M+V$ for a \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_def1}{purely discontinuous local martingale} {\it M} and \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} {\it V}.
+\item there exists a sequence $\{X^n\}_{n=1,2,\ldots}$ of FV processes such that $X^n\to X$ in the \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_sec2}{semimartingale topology}.
+\end{enumerate}
+\end{theorem}\more
+
+\iftex{\it Proof of 1 $\Rightarrow$ 2:}\fi\ifblog <i>Proof of 1&nbsp;&rArr;&nbsp;2:</i>\fi\
+If $[X]^c=0$ then the \href{https://en.wikipedia.org/wiki/Cauchy?Schwarz_inequality}{Cauchy-Schwarz inequality} gives
+$$
+\lvert [X,Y]^c\rvert\le\sqrt{[X]^c[Y]^c}=0.
+$$
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 2 $\Rightarrow$ 3:}\fi\ifblog <i>Proof of 2&nbsp;&rArr;&nbsp;3:</i>\fi\
+If {\it Y} is a continuous semimartingale then $[X,Y]$ \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{is continuous}, so
+$$
+[X,Y]=[X,Y]^c=0.
+$$
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 3 $\Rightarrow$ 4:}\fi\ifblog <i>Proof of 3&nbsp;&rArr;&nbsp;4:</i>\fi\
+As every continuous local martingale {\it M} \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_thm1}{is also a semimartingale}, we have $[X,M]=0$.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 4 $\Rightarrow$ 5:}\fi\ifblog <i>Proof of 4&nbsp;&rArr;&nbsp;5:</i>\fi\
+Since {\it X} is a semimartingale, \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{it decomposes as} $X=M+V$ for a local martingale {\it M} and FV process {\it V}. For any continuous local martingale {\it N}, \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{the fact that \iftex{\it V}\fi\ifblog<i>V</i>\fi\ is FV gives} $[V,N]=0$ and, hence,
+$$
+[M,N]=[X,N]-[V,N]=[X,N]=0
+$$
+So \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_thm3}{\iftex{\it M}\fi\ifblog<i>M</i>\fi\ is a purely discontinuous local martingale}.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 5 $\Rightarrow$ 6:}\fi\ifblog <i>Proof of 5&nbsp;&rArr;&nbsp;6:</i>\fi\
+By \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_thm3}{Theorem 3} of the post on purely discontinuous local martingales, there exists a sequence $M^n$ of FV local martingales such that $\sup_{t\ge0}\lvert M^n_t-M_t\rvert$ tends to zero in $L^2$. This implies that it converges to zero \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_lem4}{in the semimartingale topology}, and the sequence of FV processes $X^n=M^n+V$ tends to {\it X} in the semimartingale topology.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 6 $\Rightarrow$ 1:}\fi\ifblog <i>Proof of 6&nbsp;&rArr;&nbsp;1:</i>\fi\
+As \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{FV processes do not contribute to the continuous parts of quadratic variations}, $[X]^c$ is equal to $[X-X^n]^c$.
+So, \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem9}{continuity of quadratic covariations with respect to the semimartingale topology} gives,
+$$
+[X]^c=[X-X^n]^c\le[X-X^n]\to0.
+$$
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\begin{definition}\label{scn_pds_def2}
+A semimartingale {\it X} is \emph{purely discontinuous} iff any (and then, all) of the equivalent statements of Theorem \ref{scn_pds_thm1} are satisfied.
+\end{definition}
+
+Before going any further, we should check that the terminology does not contradict that used for local martingales.
+
+\begin{lemma}\label{scn_pds_lem3}
+A local martingale is a purely discontinuous local martingale (\href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_def1}{Definition 1} of the previous post) if and only if it is a purely discontinuous semimartingale (Definition \ref{scn_pds_def2} above).
+\end{lemma}
+\begin{proof}
+For a local martingale {\it X}, by Theorem \ref{scn_pds_thm1} above and \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_thm3}{Theorem 3} of the previous post, both definitions are equivalent to $[X,M]=0$ for all local martingales {\it M}.
+\end{proof}
+
+The simplest examples of semimartingales which are purely discontinuous are those with finite variation.
+
+\begin{lemma}\label{scn_pds_lem4}
+Every FV process is a purely discontinuous semimartingale.
+\end{lemma}
+\begin{proof}
+This follows immediately from statement 5 of Theorem \ref{scn_pds_thm1}.
+\end{proof}
+
+More specifically, we can identify the set of purely discontinuous semimartingales in terms of the set of FV processes using the semimartingale topology.
+
+\begin{lemma}\label{scn_pds_lem5}
+The set of purely discontinuous semimartingales is the closure of the FV processes in the semimartingale topology.
+\end{lemma}
+\begin{proof}
+This follows immediately from statement 6 of Theorem \ref{scn_pds_thm1}.
+\end{proof}
+
+Not all purely discontinuous semimartingales are FV, so the converse to Lemma \ref{scn_pds_lem4} does not hold. A simple necessary and sufficient condition can be given in terms of the jumps of the process though.
+
+\begin{lemma}\label{scn_pds_lem6}
+A purely discontinuous semimartingale {\it X} is an FV process if and only if $\sum_{s\le t}\lvert\Delta X_s\rvert$ is almost surely finite for each $t\in\R_+$.
+\end{lemma}
+\begin{proof}
+As $\sum_{s\le t}\lvert\Delta X_s\rvert$ is bounded by the variation of {\it X} over the interval $[0,t]$, it is finite whenever {\it X} is an FV process.
+
+Conversely, decompose {\it X} as $M+V$ for a purely discontinuous local martingale {\it M} and FV process {\it V}. If $\sum_{s\le t}\lvert\Delta X_s\rvert$ is almost surely finite, then so is $\sum_{s\le t}\lvert\Delta M_s\rvert$ and, by \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_lem4}{Lemma 4} of the previous post, {\it M} is an FV process.
+\end{proof}
+
+It follows immediately from this that, for continuous processes, the purely discontinuous semimartingales coincide with the FV processes.
+
+\begin{corollary}\label{scn_pds_cor7}
+A continuous semimartingale is purely discontinuous if and only if it is an FV process.
+\end{corollary}
+
+Since \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scnotes_filt1}{continuous adapted processes are predictable}, the following is a generalization of Corollary \ref{scn_pds_cor7}.
+
+\begin{lemma}\label{scn_pds_lem8}
+A predictable semimartingale is purely discontinuous if and only if it is an FV process.
+\end{lemma}
+\begin{proof}
+If {\it X} is an FV process then it is purely discontinuous by Lemma \ref{scn_pds_lem4}.
+Conversely, suppose that {\it X} is a predictable purely discontinuous semimartingale. Then, \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{it is locally bounded}, and so \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{decomposes as} $X=M+A$ for a local martingale {\it M} and predictable FV process {\it A}. As {\it M} is a predictable local martingale \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem5}{it is continuous} and, as {\it V} is FV, \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{we have $[M,V]=0$}. Therefore,
+$$
+[M]=[X,M]=0.
+$$
+So {\it M} is almost surely constant. Hence, $X=M_0+V$ is an FV process. 
+\end{proof}
+
+An important property of the class of purely discontinuous semimartingales is that it is preserved by the stochastic integral.
+
+\begin{lemma}\label{scn_pds_lem9}
+If {\it X} is a purely discontinuous semimartingale and $\xi$ is a predictable {\it X}-integrable process, then $\int\xi\,dX$ is purely discontinuous.
+\end{lemma}
+\begin{proof}
+As \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm7}{quadratic covariations commute with stochastic integration},
+$$
+\left[\int\xi\,dX,M\right]=\int\xi\,d[X,M]=0.
+$$
+for all continuous local martingales {\it M}.
+\end{proof}
+
+The terminology `purely discontinuous' was previously applied to \href{\broot/2010/11/23/levy-processes/}{L\'evy processes} and to more general \href{\broot/2010/09/15/processes-with-independent-increments/}{processes with independent increments}. As stated in the following lemma, this agrees with the terminology applied to semimartingales in this post.
+
+\begin{lemma}\label{scn_pds_lem10}
+Let {\it X} be a real-valued semimartingale with the independent increments property and which is continuous in probability, and has \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm1}{characteristics} $(\Sigma_t,b_t,\mu)$. Then, {\it X} is a purely discontinuous semimartingale iff $\Sigma_t=0$.
+\end{lemma}
+\begin{proof}
+As the \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{quadratic variation satisfies} $[X]^c_t=\Sigma_t$, the result follows from the first condition of Theorem \ref{scn_pds_thm1} above.
+\end{proof}
+
+In particular, a L\'evy process with characterics $(\Sigma,b,\nu)$ \href{\broot/2010/11/23/levy-processes/#scn_levy_thm4}{is a semimartingale}, and is purely discontinuous if and only if $\Sigma=0$. It is FV \href{\broot/2011/02/25/properties-of-levy-processes/#scn_levyprop_thm2}{if and only if}
+$$
+\int 1\wedge \lvert x\rvert\,d\nu(x) < \infty.
+$$
+This gives plenty of examples of purely discontinuous semimartingales which are not FV processes. For instance, we have the (symmetric and asymmetric) stable processes with exponents $1\le\alpha < 2$, which have L\'evy measure
+$$
+d\nu(x)=(a1_{\{x > 0\}}+b1_{\{x < 0\}})\lvert x\rvert^{-\alpha}dx
+$$
+for nonnegative constants {\it a} and {\it b}. In particular, for $\alpha=1$, this includes the \href{https://en.m.wikipedia.org/wiki/Cauchy_process}{Cauchy process}.
+
+
+\subsection*{The Semimartingale Decomposition}
+\label{scn_pds_sec2}
+
+I now give the decomposition theorem for semimartingales.
+
+\begin{theorem}\label{scn_pds_thm11}
+Every semimartingale {\it X} decomposes uniquely as
+\begin{equation}\label{scn_pds_eq2}
+X = X^{\rm c} + X^{\rm d}
+\end{equation}
+where $X^{\rm c}$ is a continuous local martingale with $X^{\rm c}_0=0$ and $X^{\rm d}$ is a purely discontinuous semimartingale.
+\end{theorem}
+\begin{proof}
+By the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{Bichteler-Dellacherie theorem}, {\it X} \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_thm2}{decomposes as} $M+V$ for a local martingale {\it M} and FV process {\it V}. Then, \href{\broot/#scn_pdm_thm2}{M decomposes} into its continuous local martingale $M^{\rm c}$ and purely discontinuous part $M^{\rm d}$. Writing
+$$
+X=M^{\rm c}+(M^{\rm d}+V)
+$$
+gives the required decomposition with $X^{\rm c}=M^{\rm c}$ and $X^{\rm d}=M^{\rm d}+V$.
+
+If $X=\tilde X^{\rm c}+\tilde X^{\rm d}$ was any other such decomposition then
+$$
+N\equiv X^{\rm c}-\tilde X^{\rm d}=\tilde X^{\rm d}-X^{\rm d}
+$$
+is both a continuous local martingale starting from zero and is purely discontinuous, \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_cor4}{so is zero}. Hence, the decomposition is unique.
+\end{proof}
+
+Throughout the remainder of this post, for any semimartingale {\it X}, the notation $X^{\rm c}$ and $X^{\rm d}$ will be used to denote its continuous local martingale and purely discontinuous parts. The continuous part of the quadratic covariation of semimartingales is equal to the quadratic variation of their continuous parts.
+
+\begin{lemma}\label{scn_pds_lem12}
+If {\it X} and {\it Y} are semimartingales then
+\begin{equation}\label{scn_pds_eq3}
+[X,Y]^c=[X^{\rm c},Y^{\rm c}].
+\end{equation}
+\end{lemma}
+\begin{proof}
+This follows from the second statement of Theorem \ref{scn_pds_thm1} and bilinearity of quadratic covariations.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X,Y]^c
+&\displaystyle=[X^{\rm c},Y^{\rm c}]^c+[X^{\rm c},Y^{\rm d}]^c+[X^{\rm d},Y]^c\smallskip\\
+&\displaystyle=[X^{\rm c},Y^{\rm c}]^c=[X^{\rm c},Y^{\rm c}].
+\end{array}
+$$
+\end{proof}
+
+Combining equation (\ref{scn_pds_eq3}) with (\ref{scn_pds_eq1}) gives an expression for the quadratic covariation in terms of their continuous parts and jumps
+\begin{equation}\label{scn_pds_eq4}
+[X,Y]_t=[X^{\rm c},Y^{\rm c}]_t+\sum_{s\le t}\Delta X_s\Delta Y_s.
+\end{equation}
+This is sometimes used as the definition of the quadratic covariation, by first defining $[M,N]$ for continuous local martingales {\it M}, {\it N} as the unique continuous FV process starting from zero such that $MN-[M,N]$ is a local martingale, and extending to all semimartingales using (\ref{scn_pds_eq4}).
+
+Decomposition (\ref{scn_pds_eq2}) is preserved by stochastic integration.
+
+\begin{theorem}\label{scn_pds_thm13}
+Let $X = X^{\rm c} + X^{\rm d}$ be decomposition \ref{scn_pds_eq2}. Then, a predictable process $\xi$ is {\it X}-integrable if and only if it is both $X^{\rm c}$ and $X^{\rm d}$-integrable and,
+\begin{equation}\label{scn_pds_eq5}
+\int\xi\,dX = \int\xi\,dX^{\rm c}+\int\xi\,dX^{\rm d}
+\end{equation}
+is the unique decomposition of the integral into its continuous martingale and purely discontinuous parts.
+\end{theorem}
+\begin{proof}
+By the \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem10}{elementary properties of the stochastic integral}, if $\xi$ is both $X^{\rm c}$ and $X^{\rm d}$-integrable then it is {\it X}-integrable.
+
+Conversely, suppose that $\xi$ is {\it X}-integrable. \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_eq7}{Then},
+$$
+\int\xi^2\,d[X^{\rm c}]=\int\xi^2\,d[X]^c\le\int\xi^2\,d[X] < \infty,
+$$
+so, \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm2}{$\xi$ is $X^{\rm c}$-integrable} and, hence, is integrable with respect to $X^{\rm d}=X-X^{\rm c}$.
+
+Next, stochastic integration \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{preserves both continuous local martingales} and, by Lemma \ref{scn_pds_lem9}, purely discontinuous semimartingales. So, the terms on the right of (\ref{scn_pds_eq5}) are, respectively, a continuous local martingale and a purely discontinuous semimartingale.
+\end{proof}
+
+For \href{\broot/2010/11/23/levy-processes/}{L\'evy processes}, we have seen decomposition (\ref{scn_pds_eq2}) before.
+
+\begin{lemma}\label{scn_pds_lem14}
+Let {\it X} be a cadlag L\'evy process and
+$$
+X = W+Y
+$$
+be \href{\broot/2010/11/23/levy-processes/#scn_levy_lem7}{its decomposition} as the sum of an initially zero continuous centered Gaussian process with independent increments and a purely discontinuous L\'evy process.
+
+Then, $W=X^{\rm c}$ and $Y=X^{\rm d}$.
+\end{lemma}
+\begin{proof}
+As {\it W} has the independent increments property and is centered, it is a martingale. Also, by Lemma \ref{scn_pds_lem10}, {\it Y} is a purely discontinuous semimartingale.
+\end{proof}
+
+Finally, I show that decomposition (\ref{scn_pds_eq2}) is continuous in the \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_sec2}{semimartingale topology}. For brevity, I am denoting semimartingale convergence by $X^n\xrightarrow{\rm sm}X$.
+
+\begin{lemma}\label{scn_pds_lem15}
+Let {\it X} and $\{X^n\}_{n=1,2,\ldots}$ be semimartingales. Then, $X^n\xrightarrow{\rm sm}X$ if and only if $(X^n)^{\rm c}\xrightarrow{\rm sm}X^{\rm c}$ and $(X^n)^{\rm d}\xrightarrow{\rm sm}X^{\rm d}$.
+
+In particular, the maps on the space of semimartingales
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{c}
+\displaystyle \mathcal{S}\to\mathcal{S}\smallskip\\
+\displaystyle X\mapsto X^{\rm c},\ X\mapsto X^{\rm d}
+\end{array}
+$$
+are continuous with respect to the semimartingale topology.
+\end{lemma}
+\begin{proof}
+As addition is clearly continuous under the semimartingale topology, if $(X^n)^{\rm c}\xrightarrow{\rm sm}X^{\rm c}$ and $(X^n)^{\rm d}\xrightarrow{\rm sm}X^{\rm d}$ then $X^n\xrightarrow{\rm sm}X$.
+
+Conversely, if $X^n\xrightarrow{\rm sm}X$ then, by \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem9}{continuity of quadratic variations} under the semimartingale topology,
+$$
+[(X^n)^{\rm c}-X^{\rm c}]=[X^n-X]^{\rm c}\le[X^n-X]\xrightarrow{\rm sm}0.
+$$
+So, $(X^n)^{\rm c}$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_lem6}{converges in the semimartingale topology} to $X^{\rm c}$. Hence,
+$$
+(X^n)^{\rm d} = X^n-(X^n)^{\rm c}\xrightarrow{\rm sm}X-X^{\rm c}=X^{\rm d}
+$$
+as required. This also shows that the maps $X\mapsto X^{\rm c}$ and $X\mapsto X^{\rm d}$ are continuous in the semimartingale topology.
+\end{proof}
+
+\end{document}

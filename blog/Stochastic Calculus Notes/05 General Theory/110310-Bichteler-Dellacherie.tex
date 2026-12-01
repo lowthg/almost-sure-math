@@ -1,0 +1,274 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Bichteler-Dellacherie Theorem}\fi
+
+
+In this post, I will give a statement and proof of the Bichteler-Dellacherie theorem describing the space of semimartingales.
+A semimartingale, \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{as defined in these notes}, is a cadlag adapted stochastic process {\it X} such that the stochastic integral $\int\xi\,dX$ is well-defined for all bounded \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} integrands $\xi$. More precisely, an integral should exist which agrees with the \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{explicit expression for elementary integrands}, and satisfies bounded convergence in the following sense. If $\{\xi^n\}_{n=1,2,\ldots}$ is a uniformly bounded sequence of predictable processes tending to a limit $\xi$, then $\int_0^t\xi^n\,dX\to\int_0^t\xi\,dX$ in probability as {\it n} goes to infinity. If such an integral exists, then it is uniquely defined up to zero probability sets.
+
+An immediate \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_lem2}{consequence of bounded convergence} is that the set of integrals $\int_0^t\xi\,dX$ for a fixed time {\it t} and bounded elementary integrands $\vert\xi\vert\le1$ is bounded in probability. That is,
+\begin{equation}\label{scn_bdt_eq1}
+\left\{\int_0^t\xi\,dX\colon\xi{\rm\ is\ elementary},\ \vert\xi\vert\le1\right\}
+\end{equation}
+is bounded in probability, for each $t\ge0$. For cadlag adapted processes, it was shown in a previous post that this is both a \href{\broot/2010/03/03/existence-of-the-stochastic-integral/}{necessary and sufficient condition to be a semimartingale}.
+%The proof made use of general conditions for extending vector-valued measures. An alternative method of proving that the condition above is sufficient is to explicitly describe the full class of processes satisfying it, and then construct the stochastic integral for these processes.
+Some authors use the property that (\ref{scn_bdt_eq1}) is bounded in probability as the \emph{definition} of semimartingales (e.g., \href{http://books.google.co.uk/books?id=mJkFuqwr5xgC&lpg=PP1&ots=K2BQa5leRu&dq=protter\%20stochastic\%20integration\%20and\%20differential\%20equations&pg=PP1#v=onepage&q&f=false}{Protter, \ifblog<i>\fi\iftex\it\fi Stochastic Calculus and Differential Equations\ifblog</i>\fi}). The existence of the stochastic integral for arbitrary predictable integrands does not follow particularly easily from this definition, at least, not without using results on extensions of vector valued measures. On the other hand, if you are content to restrict to integrands which are left-continuous with right limits, the integral can be constructed very efficiently and, furthermore, such integrands are sufficient for many uses (integration by parts, Ito's formula, a large class of stochastic differential equations, etc).
+
+It was previously shown in these notes that, if {\it X} can be decomposed as $X=M+V$ for a \href{\broot/2009/12/24/local-martingales/}{local martingale} {\it M} and \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} {\it V} then it is possible to construct the stochastic integral, so \href{\broot/2010/03/22/martingales-are-integrators/}{\ifblog<i>X</i>\fi\iftex $X$ \fi is a semimartingale}. The importance of the Bichteler-Dellacherie theorem is that it tells us that a process is a semimartingale \emph{if and only if} it is the sum of a local martingale and an FV process. In fact this was the historical definition used of semimartingales, and is still probably the most common definition.
+
+
+Throughout, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$, and all processes are real-valued.
+
+\begin{theorem}[Bichteler-Dellacherie]\label{scn_bdt_thm1}
+For a cadlag adapted process {\it X}, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is a semimartingale.
+\item For each $t\ge0$, the set given by (\ref{scn_bdt_eq1}) is bounded in probability.
+\item {\it X} is the sum of a local martingale and an FV process.
+\end{enumerate}
+Furthermore, the local martingale term in 3 can be taken to be locally bounded.
+\end{theorem}\more
+
+So, the three alternative definitions of a semimartingale as a `good integrator', a process for which (\ref{scn_bdt_eq1}) is bounded in probability, and as the sum of a local martingale and an FV process all agree with each other. The seemingly weakest of these three conditions is that (\ref{scn_bdt_eq1}) is bounded in probability, and that {\it X} is the sum of a local martingale and an FV process does seem like quite a strong condition. So, the main impact of the Bichteler-Dellacherie theorem is in the equivalence of these two conditions.
+
+It is often useful to choose the martingale term in the semimartingale decomposition to be locally square integrable so that, for example, the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito isometry} can be used. This is always possible, and the proof given below naturally generates locally square integrable martingale terms. In fact, we have the stronger property that the martingale term is \href{\broot/2009/12/23/localization/#scn_local_def3}{locally bounded}. However, showing that is rather tricky and I will leave the proof until a later post.
+
+
+As noted above, we have already shown that the first two conditions in the statement of the Bichteler-Dellacherie theorem are equivalent, and that the second and third both imply that {\it X} is a semimartingale. So, here, it is only necessary here to show that all semimartingales decompose into the sum of a local martingale and FV process. First, however, I will state and prove a useful consequence of the theorem. 
+In many textbooks, stochastic integration with respect to a semimartingale {\it X} is constructed directly from the decomposition $X=M+V$ into local martingale and FV terms. This usually requires the integrand $\xi$ to be {\it V}-integrable in the \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue-Stieltjes} sense, so that $\int_0^t\vert\xi\vert\,\vert dV\vert$ is finite. The integral with respect to {\it M} is often constructed using the Ito isometry, and requires $\int\xi^2\,d[M]$ to be locally integrable. Alternatively, the Burkholder-Davis-Gundy inequality can be used, only requiring the weaker condition that $\left(\int\xi^2\,d[M]\right)^{1/2}$ is locally integrable. Then, a process $\xi$ is {\it X}-integrable if it is both {\it M}-integrable and {\it V}-integrable in the way just described. Note that there is a problem with this approach. The definition of {\it X}-integrability depends on the decomposition used, and this is not unique. Therefore, a process $\xi$ is said to be {\it X}-integrable if the exists \emph{any} such decomposition with respect to which it is both {\it M}-integrable and {\it V}-integrable as just described. In these notes, on the other hand, the set of {\it X}-integrable processes was defined to be the largest possible class of predictable integrands with respect to which the dominated convergence theorem holds (i.e., they are \emph{good dominators}). It is not easy to see that these two definitions lead to the same concept of {\it X}-integrability but, with the help of the Bichteler-Dellacherie theorem, it can be shown that this is indeed the case.
+
+
+
+\begin{theorem}\label{scn_bdt_thm2}
+If {\it X} is a semimartingale and $\xi$ is a predictable process, then the following are equivalent.
+\begin{enumerate}
+\item $\xi$ is {\it X}-integrable.
+\item $X=M+V$ for some local martingale {\it M} and FV process {\it V} such that $\int_0^t\vert\xi\vert\,\vert dV\vert < \infty$ for each {\it t} (almost surely), and $\left(\int\xi^2\,d[M]\right)^{\frac12}$ is locally integrable.
+\end{enumerate}
+Then, $\xi$ is both {\it M} and {\it V}-integrable and
+\begin{equation}\label{scn_bdt_eq2}
+\int\xi\,dX=\int\xi\,dM+\int\xi\,dV
+\end{equation}
+gives a decomposition of $\int\xi\,dX$ into the sum of a local martingale and an FV process.
+
+Furthermore, it is possible to choose the decomposition in 2 so that {\it M}, $\int\xi\,dM$ and $\int\xi^2\,d[M]$ are locally bounded.
+\end{theorem}
+\begin{proof}
+Suppose that condition 2 holds. Then, as previously shown, $\xi$ \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{is \ifblog<i>V</i>\fi\iftex$V$\fi-integrable} and the stochastic integral agrees with the Lebesgue-Stieltjes integral. In particular, $\int\xi\,dV$ is an FV process. Also, $\xi$ \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_lem4}{is \ifblog<i>M</i>\fi\iftex $M$\fi-integrable} and $\int\xi\,dM$ is a local martingale. So, $\xi$ is {\it X}-integrable and (\ref{scn_bdt_eq2}) gives a decomposition of $\int\xi\,dX$ into the sum of a local martingale and an FV process.
+
+Conversely, suppose that 1 holds and set $\alpha=\vert\xi\vert+1$, which is {\it X}-integrable. Then $Y\equiv\int\alpha\,dX$ is a semimartingale and, by Theorem \ref{scn_bdt_thm1}, decomposes as the sum of a local bounded martingale {\it N} and FV process {\it W}. As $\alpha^{-1} \le1$ then $M\equiv\int\alpha^{-1}\,dN$ \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{is a local martingale} with locally bounded jumps $\vert\Delta M\vert\le\vert\Delta N\vert$. So, {\it M} is locally bounded. Similarly, $V\equiv X_0+\int\alpha^{-1}\,dW$ is an FV process. \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{Associativity of the integral} shows that $M+V=X_0+\int\alpha^{-1}\,dY=X$ and, using the fact that $\xi\alpha^{-1}$ is bounded by 1,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\int\vert\xi\vert\,\vert dV\vert=\int\vert\xi\vert\alpha^{-1}\,\vert dW\vert <  \infty,\smallskip\\
+&\displaystyle\int\xi\,dM=\int\xi\alpha^{-1}\,dN.
+\end{array}
+$$
+As {\it N} was taken to be locally bounded, the jumps $\xi\,\Delta M$ are locally bounded, so $\int\xi\,dM$ and $\int\xi^2\,d[M]$ are locally bounded.
+\end{proof}
+
+\subsection*{Existence of the Decomposition}
+\label{scn_bdt_sec2}
+
+As mentioned above, the first two statements of \ref{scn_bdt_thm1} have already been shown to be equivalent earlier in these notes, and the third condition implies that {\it X} is a semimartingale. It remains to show that every semimartingale decomposes as the sum of a local martingale and an FV process, which I will do now. The idea is simple enough, and only really involves the existence of quadratic variations along with the integration by parts formula and some properties of martingales.
+To simplify things a bit, I will assume that the filtration is right-continuous in this section. However, all of the stated results do also hold in the non-right-continuous case, as I will show later.
+
+The method of constructing the decomposition will be to \emph{orthogonally project} the semimartingale into the space of cadlag martingales. We can start by defining a vector space $\mathcal{V}$ as the set of semimartingales whose squared initial value and quadratic variation at infinity are integrable, $\mathbb{E}[X_0^2+[X]_\infty] < \infty$. Then, the quadratic covariation enables us to define a symmetric bilinear form
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\mathcal{V}\times\mathcal{V}\to\R,\smallskip\\
+&\displaystyle(X,Y)\mapsto\langle X,Y\rangle\equiv\E\left[X_0Y_0+[X,Y]_\infty\right].
+\end{array}
+$$
+As $[X,Y]\le([X][Y])^{1/2}$, the covariation $[X,Y]_\infty$ is integrable for all $X,Y\in\mathcal{V}$, so this is well-defined. In fact, it defines a \href{http://en.wikipedia.org/w/index.php?title=Inner_product_space&oldid=417029741#Degenerate_inner_products}{degenerate inner product}. It only fails to be a true inner product because there exist non-constant semimartingales with zero quadratic variation (e.g., continuous FV processes). This does not matter here though.
+
+Next, consider the space of cadlag and $L^2$ bounded martingales {\it M}, which I will denote by $\mathcal{H}^2$. By \href{\broot/2009/12/20/martingale-convergence/}{martingale convergence}, we can define a map $\mathcal{H}^2\to L^2(\Omega,\mathcal{F}_\infty,\P)$ taking a martingale {\it M} to its limit at infinity $M_\infty$. Furthermore, \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito's isometry} shows that $\mathcal{H}^2$ is a subspace of $\mathcal{V}$ and
+$$
+\langle M,N\rangle=\E\left[M_\infty N_\infty\right].
+$$
+So, Ito's isometry gives us an isometry from $\mathcal{H}^2$ to $L^2(\Omega,\mathcal{F}_\infty,\P)$. Conversely, given any square-integrable random variable $U\in L^2$ the martingale $M_t\equiv\E[U\vert\mathcal{F}_t]$ \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{has a cadlag version} (this requires right-continuity of the filtration). If {\it U} is $\mathcal{F}_\infty$-measurable then $M_\infty=U$. So, $\mathcal{H}^2$ is congruent to $L^2(\Omega,\mathcal{F}_\infty,\P)$. In particular, this means that $\mathcal{H}^2$ is a complete subspace of $\mathcal{V}$ and, hence, there is an orthogonal projection from $\mathcal{V}$ to $\mathcal{H}^2$. Writing $(\mathcal{H}^2)^\perp$ for its orthogonal complement in $\mathcal{V}$, we have arrived at the following.
+
+\begin{lemma}\label{scn_bdt_lem3}
+Let {\it X} be a semimartingale such that $X_0^2+[X]_\infty$ is integrable. Then, there exists a unique decomposition $X=M+A$ for $M\in\mathcal{H}^2$ and $A\in(\mathcal{H}^2)^\perp$.
+\end{lemma}
+
+We can describe the elements $A\in(\mathcal{H}^2)^\perp$ in a bit more detail. The constant process $M_t\equiv A_0$ is a martingale, so $\langle A,M\rangle=\E[A_0^2]=0$ and {\it A} almost surely starts from zero. Next, if $\xi$ is a bounded elementary predictable process and $M\in\mathcal{H}^2$ then $N\equiv\int\xi\,dM$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{is a martingale}. Commuting the integral with the covariation,
+$$
+\E\left[\int_0^\infty \xi\,d[A,M]\right]=\E\left[[A,N]_\infty\right]=0.
+$$
+So, $[A,M]$ is a martingale. Next, $(\mathcal{H}^2)^\perp$ is stable under stopping at any stopping time $\tau$,
+$$
+\E\left[[A^\tau,M]_\infty\right]=\E\left[[A,M]_\tau\right]=\E\left[[A,M^\tau]_\infty\right]=0.
+$$
+Localizing Lemma \ref{scn_bdt_lem3} gives the following. Recall that $\mathcal{M}_{\rm loc}$ and $\mathcal{M}^2_{\rm loc}$ denote the local martingales and local square integrable martingales respectively. 
+
+\begin{lemma}\label{scn_bdt_lem4}
+Let {\it X} be a locally square integrable semimartingale. Then, it decomposes as $X=M+A$ where $M\in\mathcal{M}^2_{\rm loc}$ and {\it A} is such that $[A,N]\in\mathcal{M}_{\rm loc}$ for all $N\in\mathcal{M}^2_{\rm loc}$.
+\end{lemma}
+\begin{proof}
+Without loss of generality, we can suppose that $X_0=0$. As {\it X} is locally square integrable, the \href{\broot/2009/12/23/localization/#scn_local_lem8}{same is true of its jumps} $\Delta X$. Then, $\Delta[X]=(\Delta X)^2$ is locally integrable, so $[X]$ is also locally integrable. Therefore, there exists a sequence stopping times $\tau_n$ increasing to infinity such that $[X]_{\tau_n}$ are integrable.
+
+Apply Lemma  \ref{scn_bdt_lem3} to obtain decompositions $X^{\tau_n}=M^n+A^n$ for $M^n\in\mathcal{H}^2$ and $A^n\in(\mathcal{H}^2)^\perp$. For any $m\le n$ we have $X^{\tau_m}=(X^{\tau_n})^{\tau_m}=(M^n)^{\tau_m}+(A^n)^{\tau_m}$. By uniqueness of the decomposition, this shows that $(A^n)^{\tau_m}=A^m$, so $A^m_t=A^n_t$ for all $t\le\tau_m$. This means that we can define a process {\it A} by $A^{\tau_n}=A^n$ for all {\it n} and the local square integrable martingale {\it M} by $M^{\tau_n}=M^n$. Then, $X=M+A$.
+
+Now, let $M\in\mathcal{M}^2_{\rm loc}$. So, there is a sequence of stopping times $\sigma_n$ increasing to infinity such that $M^{\sigma_n}$ are $L^2$ bounded martingales. So, $[A,M]^{\sigma_n\wedge\tau_n}=[A^n,M^{\sigma_n}]$ is a martingale and, therefore, $[A,M]$ is a local martingale. 
+\end{proof}
+
+We now move on to the main part of the proof of Theorem \ref{scn_bdt_thm1} and show that all semimartingales which are (locally) in the orthogonal complement $(\mathcal{H}^2)^\perp$ are actually FV processes. The argument is rather tricky, but the basic idea is to compute the variation of {\it A} on an interval $[0,T]$ as the limit of the variation computed along a sequence of partitions. Then, on each partition, express the variation as a stochastic integral plus a martingale term. The stochastic integral term can be bounded using the fact that the set
+$$
+\left\{\int_0^T\xi\,dX\colon\xi{\rm\ is\ predictable,\ }\vert\xi\vert\le1\right\}
+$$
+is bounded in probability. This is a simple consequence of bounded convergence (see the proof of  \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_lem2}{Lemma 3} of {\it The Stochastic Integral}). The martingale term can be bounded separately by taking expectations and, putting these together, gives a bound (in probability) on the variation of {\it A}.
+
+\begin{lemma}\label{scn_bdt_lem5}
+Let {\it A} be a locally integrable semimartingale such that $[A,M]\in\mathcal{M}_{\rm loc}$ for all cadlag bounded martingales {\it M}. Then, {\it A} is an FV process.
+\end{lemma}
+\begin{proof}
+First, by localization, we can assume that $A^*_\infty\equiv\sup_t\vert A_t\vert$ is integrable. Then, we need to show that {\it A} almost surely has finite variation on each given time interval $[0,T]$. The variation along a partition $0=t_0\le t_1\le\cdots\le t_n=T$ of the interval is defined as
+$$
+V=\sum_{i=1}^n\vert A_{t_i}-A_{t_{i-1}}\vert.
+$$
+If we were to take a sequence of partitions with mesh $\max_i(t_i-t_{i-1})$ tending to zero and perform this calculation, then {\it V} would tend to the variation of {\it A} on $[0,T]$. It just needs to be shown that, if we were to do this, then the sequence of random variables obtained for {\it V} is bounded in probability and, hence, can only converge to an almost surely finite limit. So, the problem reduces to bounding {\it V} in probability independently of the chosen partition. That is, fixing $\epsilon > 0$, we need to show that there is a positive real number {\it K}, not depending on the times $t_i$, such that $\P(V > K)\le\epsilon$.
+
+As the filtration is assumed to be right-continuous, it is possible to define cadlag martingales $M^i$ by
+$$
+M^i_t=\E\left[{\rm sgn}(A_{t_i}-A_{t_{i-1}})\;\middle\vert\mathcal{F}_t\right].
+$$
+Note that this martingale is nonnegative, bounded by 1, and is constant over $t\ge t_i$.
+Integration by parts gives the following expression for the absolute values of the increments of {\it A} across the intervals of the partition,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\vert A_{t_i}-A_{t_{i-1}}\vert &\displaystyle= (A_{t_i}-A_{t_{i-1}})M^i_{t_i}\smallskip\\&\displaystyle=\int_{t_{i-1}}^{t_i}M^i_{s-}\,dA_s+\int_{t_{i-1}}^{t_i}(A_{s-}-A_{t_{i-1}})\,dM^i_s+[M^i,A]_{t_i}-[M^i,A]_{t_{i-1}}
+\end{array}
+$$
+Summing this over {\it i} gives the variation along the partition as
+\begin{equation}\label{scn_bdt_eq3}
+V = \int_0^T\xi\,dA + N_T,
+\end{equation}
+where $\xi$ is a predictable process bounded by 1 and {\it N} is a local martingale given by,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \xi_t=\sum_{i=1}^n1_{\{t_{i-1} < t\le t_i\}}M^i_{t-},\smallskip\\
+&\displaystyle N_t = \sum_{i=1}^n\left(\int_0^t 1_{\{t_{i-1} < s\le t_i\}}(A_{s-}-A_{t_{i-1}})\,dM^i_s+[M^i,A]_t-[M^i,A]_{t\wedge t_{i-1}}\right).
+\end{array}
+$$
+The first term inside the parentheses defining {\it N} is a local martingale, as stochastic integration preserves the local martingale property, and the quadratic covariation terms are local martingales by the hypothesis of the lemma. For any time {\it t} in $(t_{t-1},t_i]$ the size of the jump of {\it N} is $\Delta N_t=(A_{t-}-A_{t_{i-1}})\Delta M^i_t+\Delta A_t\Delta M^i_t$. As {\it M} is bounded by 1 and {\it A} is bounded by $A^*_T$, this gives $\vert\Delta N\vert\le 4 A^*_T$.
+
+Looking at (\ref{scn_bdt_eq3}), the first term on the right hand side is a stochastic integral with integrand bounded by 1, so is bounded in probability independently of $\xi$ (so, independently of the partition). To show that {\it A} has finite variation, it is enough to find an upper bound (in probability) for the martingale term $N_T$. Choosing a positive real {\it L}, let $\tau\le T$ be the first time {\it t} at which $N_t\le -L$ or $t\ge T$. By the debut theorem, this is a stopping time. If $j\le n$ is the smallest positive integer with $t_j\ge\tau$ then applying integration by parts and summing over {\it i} in the same way as above gives
+$$
+\sum_{i=1}^{j-1}\vert A_{t_i}-A_{t_{i-1}}\vert + (A_\tau - A_{t_{j-1}})M^j_\tau = \int_0^\tau\xi\,dA + N_\tau.
+$$
+Noting that the first term on the left hand side is nonnegative and the second is bounded by $2A^*_T$ gives a lower bound for {\it N},
+$$
+N_\tau\ge -\int_0^T1_{(0,\tau]}\xi\,dA - 2A^*_T.
+$$
+Each of the terms on the right hand side are bounded in probability, independently of the choice of partition and the stopping time $\tau$. So, choosing {\it L} large enough, we can ensure that $\P(N_\tau \le-L) < \epsilon/2$. Again, {\it L} can be chosen independently of the partition. By construction, $N_\tau\le-L$ whenever $\tau < T$, so
+$$
+\P(\tau < T)\le\P(N_\tau\le-L) < \epsilon/2.
+$$
+Next, as $\Delta N$ is bounded by $4A^*_T$, the stopped process $N^\tau$ is bounded below by the integrable random variable $-L-4A^*_T$. Consequently, $N^\tau$ is a supermartingale so that $\E[N_\tau]\le0$ and we can bound the expectation of its positive part,
+$$
+\E\left[(N_\tau)_+\right]=\E\left[N_\tau\right]+\E\left[(N_\tau)_-\right]\le L + 4\E[A^*_T].
+$$
+Now, \href{http://en.wikipedia.org/w/index.php?title=Markov\%27s_inequality&oldid=414623148}{Markov's inequality} can be used to bound the probability that {\it N} is greater than any positive value {\it K},
+$$
+\P(N_T\ge K)\le\P(N_\tau\ge K)+\P(\tau  < T)\le K^{-1}\left(L+4\E[A^*_T]\right)+\epsilon/2.
+$$
+Taking $K=2(L+4\E[A^*_T])/\epsilon$ gives $\P(N_T\ge K)\le\epsilon$ as required, and this choice of {\it K} is independent of the partition.
+\end{proof}
+
+Applying this result to Lemma \ref{scn_bdt_lem4}, we see that every locally square integrable semimartingale decomposes as the sum of a local martingale and an FV process and, furthermore, that the terms in the decomposition can also be taken to be locally square integrable. All that remains is to extend this to \emph{all} semimartingales, which is not difficult to do. Recalling that a cadlag adapted process {\it X} is locally bounded if and only if its jumps $\Delta X$ are locally bounded, simply subtract out all the jumps of {\it X} exceeding some fixed value. As stated in Lemma \ref{scn_bdt_lem6} below, this means that any semimartingale {\it X} decomposes as the sum of a locally bounded (and, in particular, locally square integrable) semimartingale {\it Y} and an FV process. So, applying the decomposition from Lemma \ref{scn_bdt_lem4} to {\it Y} gives a decomposition into a local martingale and an FV process.
+
+\begin{lemma}\label{scn_bdt_lem6}
+Let {\it X} be a cadlag adapted process. Then, it decomposes as $X=Y+V$ where {\it V} is an FV process and {\it Y} satisfies $\vert\Delta Y\vert\le1$. In particular, if {\it X} is a semimartingale then so is {\it Y}.
+\end{lemma}
+\begin{proof}
+Take $V_t=\sum_{s\le t}1_{\{\vert\Delta X_s\Vert > 1\}}\Delta X_s$. As {\it X} is cadlag it can only have finitely many jumps of size greater than 1 in each bounded interval. So, {\it V} is an FV process and is a semimartingale. Therefore, $Y\equiv X-V$  has jumps $\Delta Y=1_{\{\vert\Delta X\vert\le1\}}\Delta X$, so is locally bounded, and is a semimartigale whenever {\it X} is.
+\end{proof}
+
+This completes the proof of the Bichteler-Dellacherie theorem given here, at least for right-continuous filtrations. There is, still, one final point to add. Theorem \ref{scn_bdt_thm1} contains the additional claim that the martingale term in the decomposition can be taken to be locally bounded. The construction above already gives us a locally square integrable martingale term, which is strong enough for most applications. However, as mentioned above, the proof of the stronger locally bounded property will be left until a later post. In fact, it will follow from properties of predictable processes that the martingale term constructed above is already locally bounded. Actually, as well as being an FV process, any {\it A} satisfying the conditions of Lemma \ref{scn_bdt_lem5} is also \emph{predictable}  which, as will be shown, implies that it is locally bounded. So, Lemma \ref{scn_bdt_lem4} decomposes a locally bounded semimartingale into the sum of a locally bounded FV process and a local martingale which, being the difference of two locally bounded processes, must itself be locally bounded. Applying this to the semimartingale {\it Y} from Lemma \ref{scn_bdt_lem6} automatically results in a locally bounded martingale term.
+
+
+\subsection*{Non-Right-Continuous Filtrations}
+\label{scn_bdt_sec3}
+
+The Bichteler-Dellacherie theorem has been proven above in the case where the filtration is right-continuous, so that $\mathcal{F}_{t+}\equiv\bigcap_{s > t}\mathcal{F}_s$ is equal to $\mathcal{F}_t$ for all times {\it t}. Being one of the {\it usual conditions}, right-continuity is often assumed to hold in stochastic process theory. However, the conclusion of the theorem does still hold without imposing this condition, and I will show why this is the case here. While it is possible to drop this condition from the start, assuming right-continuity does simplify the argument, which is why it was assumed it above.
+
+Passing between the original filtration $\mathcal{F}_t$ and the right-continuous one $\mathcal{F}_{t+}$ can be done without too much trouble. For example, consider the space of $\mathcal{F}_{t+}$-predictable processes. By definition, this is generated by the left-continuous and $\mathcal{F}_{t+}$-adapted processes but, using left-continuity, any such process $\xi$ is automatically $\mathcal{F}_t$-adapted at all positive times {\it t}. Therefore, $1_{\{t>0\}}\xi_t$ is $\mathcal{F}_t$-predictable. This means that if {\it X} is a semimartingale with respect to the original filtration, then the stochastic integral $\int\xi\,dX=\int1_{\{t > 0\}}\xi_t\,dX_t$ is well-defined for all $\mathcal{F}_{t+}$-predictable processes $\xi$. By bounded convergence, it is easily checked that this also agrees with the explicit expression for all $\mathcal{F}_{t+}$-elementary integrands. So, by the definition used in these notes, {\it X} is also an $\mathcal{F}_{t+}$-semimartingale. Conversely, if {\it X} is an $\mathcal{F}_{t+}$-semimartingale and is adapted under the original filtration then, as the stochastic integral agrees by definition with the expression for elementary integrands, it is clearly also a semimartingale under the original filtration.
+
+
+\begin{lemma}\label{scn_bdt_lem7}
+An adapted process {\it X} is an $\mathcal{F}_{\cdot}$-semimartingale if and only if it is an $\mathcal{F}_{\cdot+}$-semimartingale.
+\end{lemma}
+
+Now, suppose that {\it X} is a semimartingale under the original filtration such that $X_0^2+[X]_\infty$ is integrable. I'll write $\mathcal{H}^2_+$ for the space of $L^2$-bounded and cadlag $\mathcal{F}_{\cdot+}$-martingales. Then, applying Lemma \ref{scn_bdt_lem3} under $\mathcal{F}_{\cdot+}$ gives a decomposition $X=M+A$ where $M\in\mathcal{H}^2_+$ and {\it A} is an $\mathcal{F}_{\cdot+}$-semimartingale satisfying $A_0=0$ and $\mathbb{E}\left[[A,N]_\infty\right]=0$ for all $N\in\mathcal{H}^2_+$. In fact, it can be shown that {\it A} is $\mathcal{F}_{\cdot}$-adapted by applying Lemma \ref{scn_bdt_lem8} below under the filtration $\mathcal{F}_{\cdot+}$.
+So, $M\in\mathcal{H}^2$, $A\in(\mathcal{H}^2)^\perp$ and Lemma \ref{scn_bdt_lem3} generalises to the non-right-continuous case. Alternatively, \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequality} can be used to show that any limit of cadlag martingales in the $L^2$ sense also has a cadlag modification. Then, $\mathcal{H}^2$ is seen to be complete, and the proof of Lemma \ref{scn_bdt_lem3} follows in the same way as above, without making any reference to right-continuity of the filtration.
+
+\begin{lemma}\label{scn_bdt_lem8}
+Suppose that {\it A} is a semimartingale such that $[A]_\infty$ is integrable and $\mathbb{E}\left[[A,M]_\infty\right]=0$ for all uniformly bounded cadlag martingales {\it M}. Then, $A_t$ is $\mathcal{F}_{t-}$-measurable for all positive times {\it t}.
+\end{lemma}
+\begin{proof}
+Suppose that {\it U} is a bounded $\mathcal{F}_t$-measurable random variable. Then, $M_s\equiv1_{\{s\ge t\}}(U-\E[U\vert\mathcal{F}_{t-}])$ is a martingale. So, $\E[\Delta A_t(U-\E[U\vert\mathcal{F}_{t-}])]=\E\left[[A,M]_\infty\right]$ is zero and, rearranging this gives $\E[(\Delta A_t-\E[\Delta A_t\vert\mathcal{F}_{t-}])U]=0$. So, $\Delta A_t$ and, hence, $A_t$ are $\mathcal{F}_{t-}$-measurable.
+\end{proof}
+
+
+The only remaining place where right-continuity was required above was in the proof of Lemma \ref{scn_bdt_lem5}. In fact, if {\it A} satisfies the conditions of that Lemma, then it also satisfies the condition under the right-continuous filtration $\mathcal{F}_{\cdot+}$. Then, the conclusion that {\it A} has finite variation over all bounded time intervals will hold (and this does not refer to any filtration). To pass to the right-continuous filtration, the following simple Lemma allows us to convert $\mathcal{F}_{\cdot+}$-martingales to $\mathcal{F}_{\cdot}$-martingales.
+
+\begin{lemma}\label{scn_pst2_lem9}
+Suppose that {\it M} is a cadlag and square-integrable $\mathcal{F}_{\cdot+}$-martingale. Then, there exists a countable subset $S\subset\R_+$ such that $\P(\Delta X_t\not=0)=0$ for all $t\in\R_+\setminus S$. Furthermore, $\int1_{\R_+\setminus S}\,dM$ is an $\mathcal{F}_\cdot$-martingale.
+\end{lemma}
+\begin{proof}
+As it is cadlag, there can only be finitely many times at which $\vert\Delta M_t\vert >\epsilon$ on a bounded time interval [0,{\it T}] for each $\epsilon > 0$. So, there are only finitely many such times at which $\P(\vert\Delta M_t\vert)\ge\epsilon$. Then, letting $\epsilon$ decrease to zero and {\it T} increase to infinity, there is only a countable set of times {\it S} at which $\P(\Delta M_t\not=0)$.
+
+Now, suppose that {\it S} is as above, and set $N=\int1_{\R_+\setminus S}\,dM$. \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_lem3}{This is a square-integrable martingale} with respect to $\mathcal{F}_{t+}$. To show that it is also an $\mathcal{F}_{t}$-martingale, it is enough to show that $\Delta N_t=0$ (almost surely) for each fixed time {\it t}, so that it is adapted. However, $\Delta N_t=1_{\{t\not\in S\}}\Delta M_t$. If $t\in S$ then this is zero and, if $t\not\in S$ then $\Delta M_t=0$ so, again, $\Delta N_t=0$.
+\end{proof}
+
+Now, suppose that {\it A} satisfies the conditions of Lemma \ref{scn_bdt_lem5} and {\it M} is a cadlag bounded $\mathcal{F}_{\cdot+}$-martingale.
+By localization, it can be assumed that $\sum_t\vert\Delta A_t\Delta M_t\vert$ is integrable. Then,
+let $t_1,t_2,\ldots$ be a sequence of distinct times including the set {\it S} of all {\it t} for which $\P(\Delta M_t\not=0) > 0$. Lemma \ref{scn_pst2_lem9} above shows that $N=\int 1_{\R_+\setminus S}\,dM$ is a martingale under the original filtration.
+The quadratic covariation $[A,M]$ can be decomposed as
+$$
+[A,M]_t=[A,N]_t+\sum_{n=1}^\infty1_{\{t\ge t_n\}}\Delta A_{t_n}\Delta N_{t_n}.
+$$
+The term $[A,N]$ is a local martingale under the original filtration, by assumption on the properties of {\it A}, so it is also an $\mathcal{F}_{\cdot+}$-local martingale. As $\Delta A_{t_n}$ is $\mathcal{F}_{t_n-}$-measurable (Lemma \ref{scn_bdt_lem8}), the terms inside the summation are also $\mathcal{F}_{\cdot+}$-martingales. So, by dominated convergence of the sum, we see that $[A,M]$ is an $\mathcal{F}_{\cdot+}$-local martingale, and the conditions of Lemma \ref{scn_bdt_lem8} also hold with respect to this right-continuous filtration.
+
+\subsection*{Notes}
+\label{scn_bdt_sec4}
+
+I will give a few further comments regarding the proof the Bichteler-Dellacherie theorem given here. It is instructive, I think, to compare this method with the more common approach found in many textbooks. There, the approach is to reduce the problem to the case of \emph{quasimartingales}. These are cadlag adapted and integrable processes such that the set
+$$
+\left\{\mathbb{E}\left[\int\xi\,dX\right]\colon\xi{\rm\ is\ elementary}, \vert\xi\vert\le1\right\}
+$$
+is bounded. In that case, a generalization of the Doob-Meyer decomposition to quasimartingales says that {\it X} decomposes as $X=M+A$ for a martingale {\it M} and integrable variation process {\it A}. The method of reducing to quasimartingales is to consider the set $\mathcal{U}$ defined in (\ref{scn_bdt_eq1}) above, for any fixed time {\it t}. This is bounded in probability, and, by the Hahn-Banach theorem, it is possible to show that for any convex $\mathcal{U}\subseteq L^1(\Omega,\mathcal{F},\P)$ which is bounded in probability, there exists a uniformly bounded and strictly positive random variable {\it Z} such that $\{\E[ZU]\colon U\in\mathcal{U}\}$ is bounded. Normalising {\it Z} so that $\E[Z]=1$, this can be used to show that {\it X} is a quasimartingale under the equivalent measure $\Q=Z\cdot\P$. Equivalently, defining the martingale $Z_s=\E[Z\vert\mathcal{F}_s]$, the process $X_sZ_s$ is a quasimartingale, so decomposes as the sum of a martingale {\it M} and an FV process by Rao's decomposition. Then, Ito's formula can be used to express {\it X} as the local martingale $\int Z^{-1}\,dM-\int XZ^{-1}\,dZ$ plus an FV process.
+
+On the other hand, the approach used here is via Lemma \ref{scn_bdt_lem3} above, which decomposes {\it X} uniquely into a martingale term plus an orthogonal component. This is quite direct, and the main work involved is in showing that the orthogonal component does have finite variation (Lemma \ref{scn_bdt_lem5}). One advantage of this approach is that it avoids the use of the Hahn-Banach theorem and the associated arbitrary change of measure (or auxiliary martingale {\it Z}). It also results in a decomposition which is essentially unique. In fact, the decomposition in Lemma \ref{scn_bdt_lem4} for locally square integrable semimartingales is unique, and the general case gives a unique decomposition after all large jumps have been subtracted out. This uniqueness is expressed in the canonical decomposition of {\it special semimartingales}, which I will cover in a later post.
+
+It is also interesting to ask how much stochastic calculus is really required in the proof above. The existence of cadlag versions of martingales was required, as was the existence of quadratic variations, the integration by parts formula, and the Ito isometry. No other big results were needed. I did also make use of the equivalence between the first two statements of Theorem \ref{scn_bdt_thm1} right from the start of the post though. That is, if the set defined by (\ref{scn_bdt_eq1}) is bounded in probability, then it is possible to define the stochastic integral $\int\xi\,dX$ for bounded predictable $\xi$. This is rather tricky to prove, and was assumed for convenience, since it has already been proved in an earlier post. However, this is not strictly necessary. Just assuming that the second statement of the theorem holds then it is easy to define the integral for integrands which are adapted, left-continuous, and right-continuous in probability and satisfying a rather weak uniform convergence property. That is, if $\xi^n\to\xi$ uniformly then $\int\xi^n\,dX\to\int\xi\,dX$ in probability. This is enough to prove results such as integration by parts and the Ito isometry for such integrands, and is enough to be able to apply the proof given here to decompose {\it X} as the sum of a local martingale and an FV process. See \href{http://books.google.co.uk/books?id=mJkFuqwr5xgC&lpg=PP1&ots=K2BQa5leRu&dq=protter\%20stochastic\%20integration\%20and\%20differential\%20equations&pg=PP1#v=onepage&q&f=false}{Protter, \ifblog<i>\fi\iftex\it\fi Stochastic Calculus and Differential Equations\ifblog</i>\fi}, for a development of stochastic integration in this way. However, even in Protter, the construction of the stochastic integral for arbitrary predictable integrands does depend on the standard proof of the Bichteler-Dellacherie theorem as just outlined.
+
+Finally, consider the proof that condition 3 of the Bichteler-Dellacherie theorem as stated above implies that {\it X} is a semimartingale, so that the stochastic integral exists. Here, I referred to the proof given earlier in these notes which applies to all local martingales. However, the proof of condition 3 above gives a locally square integrable martingale term in the decomposition of {\it X}. In this case, the standard construction via the Ito isometry is quite efficient. By localising, and ignoring the finite variation term (which is clearly a semimartingale), it can be assumed that {\it X} is a square-integrable martingale. Applying the Ito isometry for elementary integrands gives
+$$
+\E\left[\left(\int_0^t\xi\,dX\right)^2\right]=\E\left[\int_0^t\xi^2\,d[X]\right]
+$$
+for elementary $\xi$. However, the right hand side is well-defined for all bounded $\xi$ (by Lebesgue-Stieltjes integration). For bounded predictable integrands, the stochastic integral can be defined as the unique linear extension such that this identity still holds.
+\end{document}

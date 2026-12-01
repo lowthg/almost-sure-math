@@ -1,0 +1,269 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Continuous Semimartingales}\fi
+
+
+A stochastic process is a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} if and only if it can be decomposed as the sum of a \href{\broot/2009/12/24/local-martingales/}{local martingale} and an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process}. This is stated by the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/}{Bichteler-Dellacherie theorem} or, alternatively, is often taken as the definition of a semimartingale. For \emph{continuous} semimartingales, which are the subject of this post, things simplify considerably. The terms in the decomposition can be taken to be continuous, in which case they are also unique. As usual, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$, all processes are real-valued, and two processes are considered to be the same if they are \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{indistinguishable}.
+
+\begin{theorem}\label{scn_cs_thm1}
+A continuous stochastic process {\it X} is a semimartingale if and only if it decomposes as
+\begin{equation}\label{scn_cs_eq1}
+X=M+A
+\end{equation}
+for a continuous local martingale {\it M} and continuous FV process {\it A}. Furthermore, assuming that $A_0=0$, decomposition (\ref{scn_cs_eq1}) is unique.
+\end{theorem}
+\begin{proof}
+As \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_cor2}{sums of local martingales and FV processes are semimartingales}, {\it X} is a semimartingale whenever it satisfies the decomposition (\ref{scn_cs_eq1}). Furthermore, if $X=M+A=M^\prime+A^\prime$ were two such decompositions with $A_0=A^\prime_0=0$ then $M-M^\prime=A^\prime-A$ is both a local martingale and a continuous FV process. Therefore, $A^\prime-A$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_cor4}{is constant}, so $A=A^\prime$ and $M=M^\prime$.
+
+It just remains to prove the existence of decomposition (\ref{scn_cs_eq1}). However, {\it X} is continuous and, hence, is locally square integrable. So, \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_lem4}{Lemmas 4} and \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_lem5}{5} of the previous post say that we can decompose $X=M+A$ where {\it M} is a local martingale, {\it A} is an FV process and the quadratic covariation $[M,A]$ is a local martingale. As {\it X} is continuous we have $\Delta M=-\Delta A$ so that, by the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{properties of covariations},
+\begin{equation}\label{scn_cs_eq2}
+-[M,A]_t=-\sum_{s\le t}\Delta M_s\Delta A_s=\sum_{s\le t}(\Delta A_s)^2.
+\end{equation}
+We have shown that $-[M,A]$ is a nonnegative local martingale so, in particular, \href{\broot/2009/12/24/local-martingales/#scn_locmart_lem2}{it is a supermartingale}. This gives $\mathbb{E}[-[M,A]_t]\le\mathbb{E}[-[M,A]_0]=0$. Then (\ref{scn_cs_eq2}) implies that $\Delta A$ is zero and, hence, {\it A} and $M=X-A$ are continuous.
+\end{proof}
+
+Using decomposition (\ref{scn_cs_eq1}), it can be shown that a predictable process $\xi$ is {\it X}-integrable \emph{if and only if} it is both {\it M}-integrable and {\it A}-integrable. Then, the integral with respect to {\it X} breaks down into the sum of the integrals with respect to {\it M} and {\it A}. This greatly simplifies the construction of the stochastic integral for continuous semimartingales. The integral with respect to the continuous FV process {\it A} is equivalent to \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue-Stieltjes integration} along sample paths, and it is possible to construct the integral with respect to the continuous local martingale {\it M} for the full set of {\it M}-integrable integrands using the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito isometry}. Many introductions to stochastic calculus focus on integration with respect to continuous semimartingales, which is made much easier because of these results.
+
+\begin{theorem}\label{scn_cs_thm2}
+Let $X=M+A$ be the decomposition of the continuous semimartingale {\it X} into a continuous local martingale {\it M} and continuous FV  process {\it A}. Then, a predictable process $\xi$ is {\it X}-integrable if and only if
+\begin{equation}\label{scn_cs_eq3}
+\int_0^t\xi^2\,d[M]+\int_0^t\vert\xi\vert\,\vert dA\vert < \infty
+\end{equation}
+almost surely, for each time $t\ge0$. In that case, $\xi$ is both {\it M}-integrable and {\it A}-integrable and,
+\begin{equation}\label{scn_cs_eq4}
+\int\xi\,dX=\int\xi\,dM+\int\xi\,dA
+\end{equation}
+gives the decomposition of $\int\xi\,dX$ into its local martingale and FV terms.
+\end{theorem}\more
+\begin{proof}
+First, suppose that (\ref{scn_cs_eq3}) holds. As $\int_0^t\xi^2\,d[M]$ is finite, $\xi$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm2}{is \iftex{\it M}\fi\ifblog<i>M</i>\fi-integrable}. Also, as $\int_0^t\vert\xi\vert\,\vert dA\vert$ is finite, $\xi$ \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{is \iftex{\it A}\fi\ifblog<i>A</i>\fi-integrable} and $\int\xi\,dA$ agrees with the Lebesgue-Stieltjes integral. As $\xi$ is integrable with respect to both {\it M} and {\it A}, it is integrable with respect to {\it X}. By \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{preservation of the local martingale property}, the term $\int\xi\,dM$ in decomposition (\ref{scn_cs_eq4}) is a continuous local martingale. Also, as it agrees with the Lebesgue-Stieltjes integral along sample paths, $\int\xi\,dA$ is an FV process.
+
+It still needs to be shown that inequality (\ref{scn_cs_eq3}) holds whenever $\xi$ is {\it X}-integrable.
+As {\it A} is a continuous FV process, it \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{does not contribute to quadratic variations}, so $[X]=[M]$. \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm7}{Commuting stochastic integration and quadratic variations},
+$$
+\int_0^t\xi^2\,d[M]=\int_0^t\xi^2\,d[X]=\left[\int\xi\,dX\right]_t < \infty.
+$$
+So, the first term on the left of (\ref{scn_cs_eq3}) is finite.
+
+As $\int\xi\,dX$ is a continuous semimartingale, it decomposes as $N+B$ for a continuous local martingale {\it N} and FV process {\it B}, which can be assumed to start from zero. Setting $\alpha=(1+\vert\xi\vert)^{-1}$, the fact that $\alpha$ and $\alpha\xi$ are bounded predictable processes gives
+$$
+\int\alpha\xi\,dM+\int\alpha\xi\,dA=\int\alpha\xi\,dX=\int\alpha\,dN+\int\alpha\,dB.
+$$
+Uniqueness of the decomposition into continuous local martingale and FV terms implies that $\int\alpha\xi\,dA$ and $\int\alpha\,dB$ are equivalent. Let us denote this process by {\it C}. Then, applying \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{associativity of integration} to the Lebesgue-Stieltjes integrals,
+$$
+\int_0^t\,\vert dB\vert = \int_0^t\alpha^{-1}\,\vert dC\vert=\int_0^t\vert\xi\vert\,\vert dA\vert.
+$$
+So, the second term on the left of (\ref{scn_cs_eq3}) is also finite.
+\end{proof}
+
+A particular consequence of Theorem \ref{scn_cs_thm2} is that, for a continuous FV process {\it A} and predictable $\xi$, then $\xi$ is {\it A}-integrable if and only if it is {\it A}-integrable in the Lebesgue-Stieltjes sense. That is, if $\int_0^t\vert\xi\vert\,\vert dA\vert$ is finite. Then, the stochastic integral $\int\xi\,dA$ agrees with the Lebesgue-Stieltjes integral along the sample paths. So, for continuous FV processes, stochastic integration does not improve upon standard, non-deterministic, Lebesgue-Stieltjes integration. This might not sound very surprising, but it is not true for general FV processes. There exist non-continuous FV processes {\it A} and predictable $\xi$ which are {\it A}-integrable in the stochastic sense, but $\int\xi\,dA$ is not well-defined as a Lebesgue-Stieltjes integral (see \href{\broot/2010/06/02/failure-of-pathwise-integration-for-fv-processes/}{\iftex{\it\fi\ifblog<i>\fi Failure of Pathwise Integration for FV Processes\iftex}\fi\ifblog</i>\fi}). It is also possible to give a more direct proof that stochastic integration coincides with Lebesgue-Stieltjes integration for continuous FV processes without relying on (\ref{scn_cs_eq1}). This can be done by applying the Jordan decomposition, as I will show below.
+
+
+Theorem \ref{scn_cs_thm1} also has the interesting consequence that continuous FV processes are the only semimartingales with zero quadratic variation.
+
+\begin{lemma}\label{scn_cs_lem3}
+Let {\it X} be a stochastic process. Then, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is a continuous FV process.
+\item {\it X} is a semimartingale with zero quadratic variation.
+\item {\it X} is a continuous semimartingale such that $[X,M]=0$ for all (continuous) local martingales {\it M}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+It was previously shown that all continuous FV processes \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{are semimartingales} with \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{zero quadratic variation}. Next, if {\it X} is a semimartingale with zero quadratic variation then $(\Delta X)^2=\Delta[X]=0$, so {\it X} is continuous. Also, the \href{http://en.wikipedia.org/wiki/Cauchy\%E2\%80\%93Schwarz_inequality}{Cauchy-Schwarz inequality} gives
+$$
+\left\vert[X,M]_t\right\vert\le\sqrt{[X]_t[M]_t}=0
+$$
+for all local martingales {\it M}. So, it only needs to be shown that, if {\it X} is a continuous semimartingale with zero quadratic covariation against all continuous local martingales then it is an FV process. Let $X=M+A$ be decomposition (\ref{scn_cs_eq1}). As {\it A} is an FV process, the quadratic covariation $[A,M]$ \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{is zero}. Also, by hypothesis, $[X,M]$ is zero. So, {\it M} is a continuous local martingale with quadratic variation $[M]=[X-A,M]=0$ and, hence \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{is constant}. Therefore, $X=M_0+A$ is an FV process.
+\end{proof}
+
+
+It is also possible to describe integration with respect to continuous FV processes in terms of their  \href{http://eom.springer.de/J/j054310.htm}{Jordan decomposition} applied to the sample paths. If {\it A} is an FV process, this allows us to write $A-A_0=A^{+}-A^{-}$ for increasing processes $A^+$ and $A^-$ starting from zero. This can be done in such a way that $A^+$ and $A^-$ are minimal, in which case I refer to them as the increasing and decreasing parts of {\it A} respectively. Alternatively, $A^+$ and $A^-$ are the minimum nonnegative processes such that $A^+-A$ and $A^-+A$ are increasing. The variation $V_t$ of {\it A} up until a time {\it t} is given by $V_t=A^+_t+A^-_t$. As {\it A} is right-continuous, $A^+,A^-,V$ are also right-continuous. It can also be seen that they are measurable and adapted by computing them along a partition. Choosing times $0=t_0\le t_1\le\cdots\le t_n=t$ then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle V_t &\displaystyle=\lim\sum_{k=1}^n\vert A_{t_k}-A_{t_{k-1}}\vert,\smallskip\\
+\displaystyle A^+_t &\displaystyle=\lim\sum_{k=1}^n\left(A_{t_k}-A_{t_{k-1}}\right)_+,\smallskip\\
+\displaystyle A^-_t &\displaystyle=\lim\sum_{k=1}^n\left(A_{t_k}-A_{t_{k-1}}\right)_-.
+\end{array}
+$$
+The limits here are all taken as $n\to\infty$ and as the mesh of the partition, $\max_k(t_k-t_{k-1})$, goes to zero. So, $A^+,A^-,V$ are adapted increasing and right-continuous processes.
+The \href{http://en.wikipedia.org/wiki/Hahn_decomposition_theorem}{Hahn decomposition theorem} implies that there exists a measurable process $\xi$ with $\vert\xi\vert=1$ such that $\int1_{\{\xi > 0\}}\,dA=A^+$, $-\!\int1_{\{\xi < 0\}}\,dA=A^-$ and, consequently, $\int\xi\,dA=V$. In general, $\xi$ will not be predictable. However, in the case where {\it A} is a \emph{continuous} FV process then $A^+,A^-,V$ will be continuous and the following lemma shows that $\xi$ can be taken to be predictable.
+
+\begin{lemma}\label{scn_cs_lem4}
+Let {\it A} be a continuous FV process. Then, there exists a predictable process $\xi$ with $\vert\xi\vert=1$ such that $\int\xi\,dA$ is increasing.
+
+Furthermore, if {\it A} is any FV process and $\xi$ is measurable such that $\vert\xi\vert=1$ and $\int\xi\,dA$ is increasing, then it follows that $\int\xi\,dA$, $\int1_{\{\xi > 0\}}\,dA$ and $-\!\!\int1_{\{\xi < 0\}}\,dA$ are respectively the variation, increasing part and decreasing parts of {\it A}.
+\end{lemma}
+
+\begin{proof}
+We start by showing that {\it dA} is absolutely continuous with respect to {\it dV}. That is, if $\alpha$ is a nonnegative bounded predictable process such that $\int\alpha\,dV=0$ then we need to show that $\int\alpha\,dA$ is zero. As $V+A=2A^+$ and $V-A=2A^-$ are increasing, this gives
+$$
+0\le 2\int\alpha\,dA^+=\int\alpha\,dA=-2\int\alpha\,dA^-\le0
+$$
+so that $\int\alpha\,dA=0$ as required. \href{\broot/2010/05/03/girsanov-transformations/#scn_girsanov_lem7}{As previously shown}, this means that $A-A_0=\int\zeta\,dV$ for some predictable process $\zeta$ which is {\it V}-integrable in the Lebesgue-Stieltjes sense. So, setting $\xi=1_{\{\zeta\ge0\}}-1_{\{\zeta < 0\}}$, we have
+$$
+\int\xi\,dA=\int\xi\zeta\,dV=\int\vert\zeta\vert\,dV,
+$$
+which is increasing.
+
+Now suppose that {\it A} is an FV process, $\vert\xi\vert=1$ and that $\int\xi\,dA$ is increasing.
+Integrating $1_{\{\xi > 0\}}$ and $1_{\{\xi < 0\}}$  with respect to $\int\xi\,dA$ shows that the processes $W\equiv\int1_{\{\xi > 0\}}\,dA$ and $W-A=-A_0-\int1_{\{\xi < 0\}}\,dA$ are increasing. If $W^\prime$ was any other increasing process starting from zero such that $W^\prime-A$ is increasing then we would have
+$$
+W^\prime=\int1_{\{\xi > 0\}}\,d(W^\prime-A)+\int1_{\{\xi < 0\}}\,dW^\prime + W\ge W,
+$$
+implying that $W=A^+$ as claimed. Applying the same result to $-A$ shows that $-\int1_{\{\xi < 0\}}\,dA=A^-$ and, therefore, $\int\xi\,dA=A^+-A^-=V$.
+\end{proof}
+
+We now give a quick proof that stochastic integration and pathwise Lebesgue-Stieltjes integration coincides for a large class of FV processes, without relying on decomposition (\ref{scn_cs_eq1}). The statement of Lemma \ref{scn_cs_lem5} trivially applies to all increasing FV processes and, applying the lemma above, it also applies to all continuous FV processes.
+
+\begin{lemma}\label{scn_cs_lem5}
+Let {\it A} be an FV process such that $\int\alpha\,dA$ is increasing for some bounded predictable and nowhere-zero process $\alpha$.
+
+Then, a predictable process $\xi$ is {\it A}-integrable if and only if $\int_0^t\vert\xi\vert\,\vert dA\vert < \infty$ (almost surely) for each time $t\ge0$. Furthermore, the stochastic and Lebesgue-Stieltjes integrals coincide with probability one.
+\end{lemma}
+\begin{proof}
+Replacing $\alpha$ by $\alpha/\vert\alpha\vert$ if necessary, we may suppose that $\vert\alpha\vert=1$. Then, Lemma \ref{scn_cs_lem4} says that $\int\alpha\,dA$ is equal to the variation of {\it A}. For any {\it A}-integrable process $\xi$ (in the sense of stochastic integration), choose a sequence of nonnegative bounded predictable processes $\xi^n$ increasing to $\vert\xi\vert$. We have
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\int_0^t\vert\xi\vert\,\vert dA\vert =\lim_{n\to\infty}\int_0^t\xi^n\,\vert dA\vert\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\int_0^t\xi^n\alpha\,dA=\int_0^t\vert\xi\vert\alpha\,dA
+\end{array}
+$$
+The first equality here is just monotone convergence for Lebesgue-Stieltjes integration, and the second equality is substituting $\int\alpha\,dA$ for the variation of {\it A}. However, as $\xi^n$ is bounded, the integral $\int\xi^n\alpha\,dA$ is well-defined and identical in the Lebesgue-Stieltjes and stochastic senses. The last equality is dominated convergence for the stochastic integral and, since we know that $\vert\xi\vert\alpha$ is {\it A}-integrable it follows that $\int_0^t\vert\xi\vert\,\vert dA\vert$ is finite. So, $\xi$ is {\it A}-integrable in the Lebesgue-Stieltjes sense, and the \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{stochastic and Lebesgue-Stieltjes integrals coincide}.
+\end{proof}
+
+The decomposition of a continuous semimartingale into its local martingale and FV components is quite robust and, in particular, is continuous in the \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_sec2}{semimartingale topology}.
+
+\begin{lemma}\label{scn_cs_lem6}
+Let $\{X^n\}_{n\in\N}$, {\it X} be continuous local martingales and $X^n=M^n+A^n$, $X=M+A$ be their decompositions (\ref{scn_cs_eq1}) into continuous local martingale and continuous FV terms with $A^n_0=A_0=0$. Then, the following are equivalent as {\it n} goes to infinity.
+\begin{enumerate}
+\item $X^n\to X$ in the semimartingale topology.
+\item $M^n\to M$ and $A^n\to A$ in the semimartingale topology.
+\item The following limit holds in probability for each $t\ge0$
+$$
+(M^n_0-M_0)^2+[M^n-M]_t+\int_0^t\,\vert d(A^n-A)\vert\to 0.
+$$
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Without loss of generality we can assume that $X=M=A=0$ by replacing $X^n,M^n,A^n$ with $X^n-X,M^n-M,A^n-A$ respectively, if necessary.
+
+Starting with the third condition, by lemma \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_lem6}{6} of the post on continuous local martingales, this implies that $M^n\to0$ in the semimartingale topology.
+Furthermore, for any sequence $\xi^n$ of elementary predictable processes bounded by 1, $\int\xi^ndA^n$ is bounded by the variation of {\it A} up to time {\it t}, which tends to zero in probability.
+So, by definition, $A^n\to0$ in the semimartingale topology, giving the second condition.
+
+That the second condition implies the first is clear from the definition of semimartingale convergence, which is actually a vector topology.
+
+Finally, suppose that the first condition holds.
+As convergence in the semimartingale topology in particular implies convergence in probability at each time, we see that $M^n_0=X^n_0$ tends to zero in probability
+By the \href{\broot/properties-of-quadratic-variations/#scn_qvprop_lem9}{continuity of quadratic variations in the semimartingale topology}, $[M^n]_t=[X^n]_t$ tends to zero in probability.
+So, again applying lemma \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_lem6}{6} of the post on continuous local martingales, this shows that, under the semimartingale topology, $M^n\to0$ and, hence, $A^n\to0$.
+By lemma \ref{scn_cs_lem4}, there exists a sequence $\xi^n$ of predictable processes bounded by 1 such that $\int\xi^ndA^n$ is equal to the variation of {\it A}.
+Then, by semimartingale convergence, it follows that $\int_0^t\lvert dA^n\rvert=\int_0^t\xi^ndA^n$ tends to zero in probability, giving the third statement.
+\end{proof}
+
+We previously saw that stochastic integration satisfies \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence}, where the integrals of a dominated sequence of integrals converges in the semimartingale topology.
+For continuous semimartingales, a weaker condition than dominated convergence can be used, and we obtain an 'if and only if' condition for the integral to converge.
+
+\begin{theorem}\label{scn_cs_thm7}
+Let {\it X} be a continuous local martingale and $X=M+A$ be decomposition (\ref{scn_cs_eq1}). Then, if $\{\xi^n\}_{n\in\N}$ and $\xi$ are {\it X}-integrable processes.
+
+Then, $\int\xi^n\,dX\to\int\xi\,dX$ in the semimartingale topology if and only if
+\begin{equation}\label{eq5a}
+\int_0^t(\xi^n-\xi)^2\,d[M]+\int_0^t\vert\xi^n-\xi\vert\,\vert dA\vert\to 0
+\end{equation}
+in probability for each {\it t}.
+\end{theorem}
+\begin{proof}
+Let use set $Y=\int\xi dX$ and $Y^n=\int\xi^n dX$.
+As integration preserves the semimartingale decomposition, (\ref{scn_cs_eq4}), applying theorem \ref{scn_cs_lem6} with the identity
+$$
+\left[\int\xi^n dM-\int\xi dM\right]_t=\int_0^t(\xi^n-\xi)^2d[M]
+$$
+shows that $Y^n\to Y$ in the semimartingale topology if and only if (\ref{eq5a}) tends to zero in probability.
+\end{proof}
+
+\subsection*{Ito Processes}
+\label{scn_cs_sec3}
+
+Stochastic integration, as originally developed by \href{http://en.wikipedia.org/wiki/Kiyoshi_It\%C5\%8D}{Kiyoshi Ito}, gave a rigorous construction of the integral $\int\xi\,dB$ for a predictable process $\xi$ and Brownian motion {\it B}. Combining this with the standard Lebesgue integral with respect to time leads us to consider processes of the form
+\begin{equation}\label{scn_cs_eq5}
+X=X_0+\int\alpha\,dB+\int\beta_s\,ds.
+\end{equation}
+Here, {\it B} is a Brownian motion defined on the underlying filtered probability space and $\alpha$, $\beta$ are predictable processes. For this expression to be well defined, we require $\int_0^t\alpha_s^2\,ds$ and $\int_0^t\vert\beta_s\vert\,ds$ to be almost surely finite for all times {\it t}. Processes of the form (\ref{scn_cs_eq5}) are known as {\it Ito processes}.
+
+According to this definition, being constructed as integrals with respect to Brownian motion, Ito processes can appear to be a very specialized type of process. However, it turns out that they are surprisingly general and all semimartingales which are absolutely continuous (in the appropriate sense) are Ito processes. This can be proven as a consequence of \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/}{L\'evy's characterisation} of Brownian motion.
+
+\begin{theorem}\label{scn_cs_thm8}
+Let {\it X} be a continuous stochastic process, and suppose that there exists at least one Brownian motion defined on the underlying filtered probability space. Then the following are equivalent.
+\begin{enumerate}
+\item {\it X} is a semimartingale such that $\int\xi\,dX=0$ for all bounded predictable processes $\xi$ satisfying $\int\xi_s\,ds=0$.
+\item {\it X} satisfies decomposition (\ref{scn_cs_eq5}) for some Brownian motion {\it B} and predictable processes $\alpha,\beta$ satisfying
+$$
+\int_0^t\left(\alpha^2_s+\vert\beta_s\vert\right)\,ds < \infty
+$$
+(almost surely) for each $t\ge0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+First, suppose that {\it X} satisfies decomposition (\ref{scn_cs_eq5}) and that $\xi$ is a bounded predictable process with $\int\xi_s\,ds=0$. Then, integrating $\beta$ with respect to $\int\xi_s\,ds$ shows that $\int\xi_s\beta_s\,ds$ is zero. So, $\int\xi\,dX=\int\xi\alpha\,dB$ is a local martingale with quadratic variation $\int\xi^2\alpha^2\,d[B]=\int\xi^2_s\alpha^2_s\,ds$, which is zero. Therefore, $\int\xi\,dX$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{is constant} and, hence, is zero.
+
+Conversely, suppose that the first condition is satisfied. By Theorem \ref{scn_cs_thm1}, we can write $X=M+A$ for a continuous local martingale {\it M} and continuous FV process {\it A}. If $\xi$ is a bounded predictable process with $\int\xi_s\,ds=0$ then, as continuous FV processes have \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{zero quadratic variation},
+$$
+\int\xi^2\,d[M]=\left[\int\xi\,dM\right]=\left[\int\xi\,dX\right]=0.
+$$
+As previously shown in the post on \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm5}{L\'evy's characterization}, this implies that there exists a Brownian motion {\it B} and a predictable process $\alpha$ with $\int_0^t\alpha_s^2\,ds <\infty$ (for all {\it t}) such that $M=M_0+\int\alpha\,dB$. It is here that we needed to assume the existence of at least one Brownian motion on the underlying filtered probability space.
+
+Again, supposing that $\xi$ is a bounded predictable process such that $\int\xi_s\,ds=0$ then,
+$$
+\int\xi\,dA = \int\xi\,dX-\int\xi\,dM = 0.
+$$
+As \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_lem4}{previously shown}, this implies that there exists a predictable process $\beta$ with $\int_0^t\vert\beta_s\vert\,ds < \infty$ (for each {\it t}) and such that $A=A_0+\int\beta_s\,ds$. Therefore, decomposition (\ref{scn_cs_eq5}) is satisfied.
+\end{proof}
+
+Integration with respect to Ito processes reduces to integration with respect to Brownian motion and Lebesgue-Stieltjes integration, by \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{associativity of integration}.
+
+\begin{theorem}\label{scn_cs_thm9}
+Suppose that {\it X} satisfies decomposition (\ref{scn_cs_eq5}). Then, a predictable process $\xi$ is {\it X}-integrable if and only if
+\begin{equation}\label{scn_cs_eq6}
+\int_0^t\left(\xi^2_s\alpha^2_s+\vert\xi_s\beta_s\vert\right)\,ds < \infty
+\end{equation}
+(almost surely) for all times $t\ge0$. In that case, the integral of $\xi$ with respect to {\it X} is given by
+$$
+\int\xi\,dX=\int\xi\alpha\,dB+\int\xi_s\beta_s\,ds.
+$$
+\end{theorem}
+\begin{proof}
+Writing $M=\int\alpha\,dB$ and $A=\int\beta_s\,ds$, Theorem \ref{scn_cs_thm2} says that $\xi$ is {\it X}-integrable if and only if
+$$
+\int_0^t\xi^2\,d[M]+\int_0^t\vert\xi\vert\,\vert dA\vert = \int_0^t\xi^2\alpha^2\,d[B]+\int_0^t\vert\xi_s\beta_s\vert\,ds
+$$
+is finite for each time {\it t}. This is equivalent to (\ref{scn_cs_eq6}) as Brownian motion has \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_sec2}{quadratic variation} $[B]_s=s$. So, $\xi$ is both {\it M} and {\it A}-integrable and associativity of stochastic integration gives
+$$
+\int\xi\,dX=\int\xi\,dM+\int\xi\,dA=\int\xi\alpha\,dB+\int\xi_s\beta_s\,ds
+$$
+as required.
+\end{proof}
+
+\end{document}

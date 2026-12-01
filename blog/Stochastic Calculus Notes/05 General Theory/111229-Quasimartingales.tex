@@ -1,0 +1,273 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Quasimartingales}\fi
+
+\emph{Quasimartingales} are a natural generalization of \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingales, submartingales and supermartingales}. They were first introduced by Fisk in order to extend the \href{\broot/2011/12/30/the-doob-meyer-decomposition/}{Doob-Meyer decomposition} to a larger class of processes, showing that continuous quasimartingales can be decomposed into martingale and finite variation terms (\href{http://dx.doi.org/10.1090/S0002-9947-1965-0192542-5}{Quasi-martingales}, 1965). This was later extended to right-continuous processes by Orey (\href{http://projecteuclid.org/euclid.bsmsp/1200513277}{F-Processes}, 1967). The way in which quasimartingales relate to sub- and super-martingales is very similar to how functions of \href{http://en.wikipedia.org/wiki/Bounded_variation}{finite variation} relate to increasing and decreasing functions. In particular, by the Jordan decomposition, any finite variation function on an interval decomposes as the sum of an increasing and a decreasing function. Similarly, a stochastic process is a quasimartingale if and only if it can be written as the sum of a submartingale and a supermartingale. This important result was first shown by Rao (\href{http://www.mscand.dk/article.php?id=1911}{Quasi-martingales}, 1969), and means that much of the theory of submartingales can be extended without much work to also cover quasimartingales.
+
+
+Often, given a process, it is important to show that it is a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} so that the techniques of stochastic calculus can be applied.
+If there is no obvious decomposition into \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_cor2}{local martingale and finite variation} terms, then, one way of doing this is to show that it is a quasimartingale. All right-continuous quasimartingales are semimartingales. This result is also important in the general theory of semimartingales with, for example, many proofs of the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/}{Bichteler-Dellacherie theorem} involving quasimartingales.
+
+% (Fisk. \href{http://dx.doi.org/10.1090/S0002-9947-1965-0192542-5}{Quasi-martingales}. Trans. Amer. Math. Soc. 120 (1965), 369--389)
+% (Orey. \href{http://projecteuclid.org/euclid.bsmsp/1200513277}{F-Processes}. Proc. Fifth Berkeley Symp. on Math. Statist. and Prob., Vol. 2, Pt. 1 (1967), 301-313)
+% (Rao, K.M. \href{http://www.mscand.dk/article.php?id=1911}{Quasi-martingales}. Math. Scand. 24 (1969), 79--92)
+
+In this post, I will mainly be concerned with the definition and very basic properties of quasimartingales, and look at the more advanced theory in the following post. We work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$. It is not necessary to assume that either of the usual conditions, of right-continuity or completeness, hold. First, the \emph{mean variation} of a process is defined as follows.
+
+\begin{definition}\label{scn_qm_def1}
+The mean variation of an integrable stochastic process {\it X} on an interval $[0,t]$ is
+\begin{equation}\label{scn_qm_eq1}
+{\rm Var}_t(X)=\sup\E\left[\sum_{k=1}^n\left\vert\E\left[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}\right]\right\vert\right].
+\end{equation}
+Here, the supremum is taken over all finite sequences of times,
+$$
+0=t_0\le t_1\le\cdots\le t_n=t.
+$$
+\end{definition}
+
+A quasimartingale, then, is a process with finite mean variation on each bounded interval.
+
+\begin{definition}\label{scn_qm_def2}
+A quasimartingale, {\it X}, is an integrable adapted process such that ${\rm Var}_t(X)$ is finite for each time $t\in\R_+$.
+\end{definition}\more
+
+Before going further, I'll briefly mention that the definition of quasimartingales given by different authors do differ slightly, and is often more restrictive than the one above. This should be noted before comparing the precise statement of the results given here with those stated in some other texts. It is sometimes required that the mean variation is uniformly bounded on all of $\R_+$ and, also, that the process is $L^1$ bounded. Furthermore, some authors require right-continuity. The definition given here is equivalent to that used by M\'etivier (\href{http://en.wikipedia.org/wiki/Special:BookSources/3110086743}{Semimartingales: a course on stochastic processes}). An immediate consequence of Definition \ref{scn_qm_def2} is that all martingales, submartingales and supermartingales are also quasimartingales.
+% In the original paper by Fisk introducing the term, processes were only considered with the time index ranging over the finite interval $[0,1]$, so it makes no difference.
+
+\begin{lemma}\label{scn_qm_lem3}
+Any martingale, submartingale, or supermartingale {\it X} is a quasimartingale. Furthermore,
+\begin{equation}\label{scn_qm_eq2}
+{\rm Var}_t(X)=\left\vert\E[X_t-X_0]\right\vert.
+\end{equation}
+\end{lemma}\more
+\begin{proof}
+Replacing {\it X} by -{\it X} if necessary, we can suppose that {\it X} is a submartingale. Then, $\E[X_{t_k}-X_{t_{k-1}}\vert\mathcal{F}_{t_{k-1}}]\ge0$ almost surely. So, the absolute value signs can be removed from (\ref{scn_qm_eq1}) and, by linearity of expectations, the right hand side of (\ref{scn_qm_eq1}) reduces to (\ref{scn_qm_eq2}) regardless of the choice of partition. In particular, the mean variation is finite on each bounded interval, so {\it X} is a quasimartingale.
+\end{proof}
+
+However, unlike sub- and super-martingales, the space of quasimartingales is closed under taking linear combinations, so forms a vector space.
+
+\begin{lemma}\label{scn_qm_lem4}
+The space of quasimartingales is closed under taking linear combinations.
+Furthermore,
+\begin{itemize}
+\item if {\it X} is an integrable process and $\lambda\in\R$, then
+\begin{equation}\label{scn_qm_eq3}
+{\rm Var}_t(\lambda X)=\vert\lambda\vert{\rm Var}_t(X).
+\end{equation}
+\item if {\it X} and {\it Y} are integrable processes then
+\begin{equation}\label{scn_qm_eq4}
+{\rm Var}_t(X+Y)\le{\rm Var}_t(X)+{\rm Var}_t(Y).
+\end{equation}
+\end{itemize}
+\end{lemma}
+In other words, $\{{\rm Var}_t\}_{t\ge0}$ forms a family of \href{http://en.wikipedia.org/w/index.php?title=Norm_\%28mathematics\%29&oldid=465301613}{seminorms} on the space of quasimartingales.
+Before moving on to the proof of Lemma \ref{scn_qm_lem4}, I'll define the following simple bit of notation, just to keep the formulas in the remainder of the post reasonably short. Given a process {\it X} and a sequence of times $t_k$ ($k=0,1,\ldots$), the notation
+$$
+\delta X_k\equiv X_{t_k}-X_{t_{k-1}}.
+$$
+will be used to denote the increments of {\it X} across the given time steps. Now, moving on to the proof of Lemma \ref{scn_qm_lem4}.
+
+\begin{proof}
+Equation (\ref{scn_qm_eq3}) is simply the result of substituting $\lambda X$ in place of {\it X} in (\ref{scn_qm_eq1}). If {\it X} is a quasimartingale then $\lambda X$ has finite mean variation on bounded intervals and, hence, is also a quasimartingale.
+
+Equation (\ref{scn_qm_eq4}) is the result of substituting $X+Y$ in place of {\it X} on the right hand side of (\ref{scn_qm_eq1}) and applying the inequality
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\left\vert\E\left[\delta(X+Y)_k\vert\mathcal{F}_{t_{k-1}}\right]\right\vert\le\left\vert\E\left[\delta X_k\vert\mathcal{F}_{t_{k-1}}\right]\right\vert+
+\left\vert\E\left[\delta Y_k\vert\mathcal{F}_{t_{k-1}}\right]\right\vert.
+\end{array}
+$$
+So, in particular, if {\it X} and {\it Y} are quasimartingales then so is $X+Y$.
+\end{proof}
+
+Another simple class of quasimartingales is the processes of finite expected variation, since we can bound the mean variation by the expected variation.
+In general, the expected variation just gives an upper bound for the mean variation, and we do not have equality in (\ref{scn_qm_eq5}). For example, martingales always have zero mean variation regardless of the pathwise variation. However, as we will see in a later post, (\ref{scn_qm_eq5}) does become an equality in the case that {\it X} is a \href{\broot/2011/07/18/predictable-fv-processes}{predictable FV process}.
+
+\begin{lemma}\label{scn_qm_lem5}
+If {\it X} is an integrable \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} then,
+\begin{equation}\label{scn_qm_eq5}
+{\rm Var}_t(X) \le\E\left[\int_0^t\,\lvert dX\rvert\right].
+\end{equation}
+In particular, if {\it X} has integrable variation over each finite interval $[0,t]$ then it is a quasimartingale.
+\end{lemma}
+\begin{proof}
+We can compute the mean variation over $[0,t]$ by taking the supremum of (\ref{scn_qm_eq1}) over all sequences $0=t_0\le\cdots\le t_n=t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+{\rm Var}_t(X) &\displaystyle= \sup\E\left[\sum_{k=1}^n\left\lvert\E[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}]\right\rvert\right]\smallskip\\
+&\displaystyle\le\sup\E\left[\sum_{k=1}^n\E[\lvert X_{t_k}-X_{t_{k-1}}\rvert\;\vert\mathcal{F}_{t_{k-1}}]\right]\smallskip\\
+&\displaystyle=\sup\E\left[\sum_{k=1}^n\lvert X_{t_k}-X_{t_{k-1}}\rvert\right]\smallskip\\
+&\displaystyle\le\E\left[\int_0^t\,\lvert dX\rvert\right]
+\end{array}
+$$
+as required.
+\end{proof}
+
+The mean variation can alternatively be defined via stochastic integrals of \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary} predictable integrands. In practise, I usually find this definition slightly easier to work with than the one given above.
+
+\begin{lemma}\label{scn_qm_lem6}
+The mean variation of an integrable process {\it X} is given by
+\begin{equation}\label{scn_qm_eq6}
+{\rm Var}_t(X)=\sup\left\{\E\left[\int_0^t\xi\,dX\right]\colon\vert\xi\vert\le1,\;\xi{\rm\ is\ elementary}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any partition $0=t_0\le t_1\le\cdots\le t_n=t$, define the elementary process
+$$
+\xi=\sum_{k=1}^n{\rm sgn}(\E[\delta X_k\vert\mathcal{F}_{t_{k-1}}])1_{(t_{k-1},t_k]}.
+$$
+Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^t\xi\,dX\right]&\displaystyle=\sum_{k=1}^n\E\left[\xi_{t_k}\delta X_k\right]\smallskip\\
+&\displaystyle=\sum_{k=1}^n\E\left[\xi_{t_k}\E[\delta X_k\vert\mathcal{F}_{t_{k-1}}]\right]\smallskip\\
+&\displaystyle=\sum_{k=1}^n\E\left[\left\vert\E[\delta X_k\vert\mathcal{F}_{t_{k-1}}]\right\vert\right].
+\end{array}
+$$
+Taking the supremum over all such partitions shows that (\ref{scn_qm_eq6}) holds with equality replaced by \iftex$\le$\fi\ifblog&le;\fi. To prove the reverse inequality, consider any elementary $\xi$. Then, there exists $0=t_0\le t_1\le\cdots\le t_n=t$ such that, on each interval $(t_{k-1},t_k]$, $\xi$ takes a constant $\mathcal{F}_{t_{k-1}}$-measurable value. Then, if $\vert\xi\vert\le1$, we have
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^t\xi\,dX\right]&\displaystyle=\E\left[\sum_{k=1}^n\xi_{t_k}\delta X_k\right]\smallskip\\
+&\displaystyle=\E\left[\sum_{k=1}^n\xi_{t_k}\E[\delta X_k\vert\mathcal{F}_{t_{k-1}}]\right]\smallskip\\
+&\displaystyle\le\E\left[\sum_{k=1}^n\left\vert\E[\delta X_k\vert\mathcal{F}_{t_{k-1}}]\right\vert\right]\smallskip\\
+&\displaystyle\le{\rm Var}_t(X).
+\end{array}
+$$
+So, (\ref{scn_qm_eq6}) holds with equality replaced by \iftex$\ge$\fi\ifblog&ge;\fi.
+\end{proof}
+
+As mentioned above, some texts require quasimartingales to be right-continuous or \href{\broot/2009/12/18/cadlag-modifications/}{cadlag}. This requirement is actually rather weak, as just right-continuity in probability is sufficient to guarantee the existence of cadlag \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{modifications}.
+
+\begin{theorem}\label{scn_qm_thm7}
+Every quasimartingale which is right-continuous in probability has a cadlag modification.
+\end{theorem}
+\begin{proof}
+This is stated by \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm1}{Theorem 1} of the post on cadlag modifications. Note that, by Lemma \ref{scn_qm_lem6} above, the first condition in the statement of that theorem is equivalent to {\it X} being a quasimartingale.
+\end{proof}
+
+Another immediate consequence of Lemma \ref{scn_qm_lem6} is that, \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem6}{as with martingales}, the space of quasimartingales is closed under the integration of bounded elementary processes.
+
+\begin{lemma}\label{scn_qm_lem8}
+If {\it X} is a quasimartingale and $Y=\int\xi\,dX$ for a bounded elementary process $\xi$, then {\it Y} is a quasimartingale. Furthermore, if $\vert\xi\vert\le K$ for a constant {\it K}, then
+\begin{equation}\label{scn_qm_eq7}
+{\rm Var}_t(Y)\le K{\rm Var}_t(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $\int\alpha\,dY=\int\alpha\xi\,dX$ for any elementary process $\alpha$. If $K=0$ then (\ref{scn_qm_eq7}) is trivially true. Otherwise, if $\vert\alpha\vert\le1$ then $K^{-1}\alpha\xi$ is also bounded by 1. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^t\alpha\,dY\right]&\displaystyle=K\E\left[\int_0^tK^{-1}\alpha\xi\,dX\right]\smallskip\\
+&\displaystyle\le K{\rm Var}_t(X).
+\end{array}
+$$
+Here, Lemma \ref{scn_qm_lem6} gives the inequality. Then taking the supremum over all elementary $\vert\alpha\vert\le1$ and applying Lemma \ref{scn_qm_lem6} to the left hand side gives (\ref{scn_qm_eq7}). In particular, {\it Y} is a quasimartingale.
+\end{proof}
+
+It should be immediate, either from Definition \ref{scn_qm_def1} or Lemma \ref{scn_qm_lem6}, that ${\rm Var}_t(X)$ is an increasing function of {\it t}. This means that the mean variation on $[0,\infty)$ can be defined by taking the limit as {\it t} goes to infinity which, by Lemma \ref{scn_qm_lem6}, is given by
+\begin{equation}\label{scn_qm_eq8}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}(X)&\displaystyle\equiv\lim_{t\to\infty}{\rm Var}_t(X)\smallskip\\
+&\displaystyle=\sup\E\left[\int_0^\infty\xi\,dX\right].
+\end{array}
+\end{equation}
+Here, the supremum is taken as $\xi$ runs through the space of elementary processes with $\vert\xi\vert\le1$. Then, an adapted integrable process {\it X} satisfies ${\rm Var}(X) < \infty$ if and only if it is a quasimartingale whose mean variation is bounded on all of $\R_+$. This is always satisfied by martingales, where ${\rm Var}_t(X)=0$. For submartingales and supermartingales, however, Lemma \ref{scn_qm_lem3} shows that ${\rm Var}(X)$ being finite is equivalent to $\E[X_t]$ being a bounded function of {\it t}. The requirement for ${\rm Var}(X)$ to be finite is used as part of the definition of quasimartingales in some texts, such as Rao's original paper (\href{http://www.mscand.dk/article.php?id=1911}{Quasi-martingales}, 1969) and in Dellacherie \& Meyer (\href{http://books.google.co.uk/books?id=H0AL-ze6gHUC\&lpg=PP1\&pg=PA96#v=onepage\&q\&f=false}{Probabilities and Potential B}), where it is referred to as a \emph{quasimartingale on $[0,\infty)$}.
+
+An alternative definition which is sometimes used for the mean variation of an adapted integrable process, and which I will denote by ${\rm Var}^*_t(X)$, is given by
+\begin{definition}\label{scn_qm_def9}
+If {\it X} is an integrable process on the interval $[0,t]$ then define,
+$$
+{\rm Var}^*_t(X)={\rm Var}_t(X)+\E[\vert X_t\vert].
+$$
+Otherwise, if $X_s$ is not integrable for any $s\le t$, then we set ${\rm Var}^*_t(X)=\infty$.
+\end{definition}
+As I show below, ${\rm Var}^*_t(X)$ it is an increasing function of {\it t} so that, for any $s < t$, the inequality $\E[\lvert X_s\rvert]\le{\rm Var}^*_t(X)$ holds. So, extending to non-integrable processes on $[0,t]$ by setting ${\rm Var}^*_t(X)=\infty$ makes sense, and preserves this inequality, Also, by monotonicity in {\it t}, the limit
+$$
+{\rm Var}^*(X)\equiv\lim_{t\to\infty}{\rm Var}^*_t(X)
+$$
+is well-defined. This is sometimes called the mean variation of {\it X} on the interval $[0,\infty]$ (see equation (\ref{scn_qm_eq9}) below). Also, it follows from Lemma \ref{scn_qm_lem4} that ${\rm Var}^*$ is a seminorm on the space of all adapted processes satisfying ${\rm Var}^*(X) < \infty$. That is, for adapted processes {\it X} and {\it Y}, and $\lambda\in\R$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle{\rm Var}^*(\lambda X)=\vert\lambda\vert{\rm Var}^*(X),\smallskip\\
+&\displaystyle{\rm Var}^*(X+Y)\le{\rm Var}^*(X)+{\rm Var}^*(Y).
+\end{array}
+$$
+By Lemma \ref{scn_qm_lem3} it can be seen that, for sub- and super-martingales, the condition ${\rm Var}^*(X) < \infty$ is equivalent to {\it X} being $L^1$ bounded. Many texts on the subject impose the, rather strong, condition on quasimartingales that ${\rm Var}^*(X)$ is finite. This is the case, for example, in Protter (\href{http://books.google.co.uk/books?id=mJkFuqwr5xgC\&lpg=PP1\&pg=PA117#v=onepage\&q\&f=false}{Stochastic Integration and Differential Equations}), Rogers \& Williams (\href{http://books.google.co.uk/books?id=bDQy-zoHWfcC\&lpg=PP1\&pg=PA396#v=onepage\&q\&f=false}{Diffusions, Markov Processes, and Martingales}), Kallenberg (\href{http://books.google.co.uk/books?id=L6fhXh13OyMC&lpg=PP1&pg=PA532#v=onepage&q&f=false}{Foundations of Modern Probability}), He Wang \& Yan (\href{http://en.wikipedia.org/wiki/Special:BookSources/0849377153}{Semimartingale Theory and Stochastic Calculus}), and also in Dellacherie \& Meyer (\href{http://books.google.co.uk/books?id=H0AL-ze6gHUC\&lpg=PP1\&pg=PA96#v=onepage\&q\&f=false}{Probabilities and Potential B}) where it is referred to as a \emph{quasimartingale on $[0,\infty]$}.
+
+Finally, for this post, I show that ${\rm Var}^*_t(X)$ is indeed increasing in {\it t}. Compare the similarity between equation (\ref{scn_qm_eq9}) below and (\ref{scn_qm_eq8}) above. The only difference now is that the elementary integrand $\xi$ takes values on the whole of the nonnegative extended real numbers, $[0,\infty]$.
+
+\begin{lemma}\label{scn_qm_lem10}
+If {\it X} is an integrable adapted process then ${\rm Var}^*_t(X)$ is increasing in {\it t}. Furthermore, if we extend {\it X} to be a stochastic process with index set $[0,\infty]$ by setting $X_\infty=0$ then,
+\begin{equation}\label{scn_qm_eq9}
+{\rm Var}^*(X)=\sup\E\left[\int_0^\infty\xi\,dX\right].
+\end{equation}
+Here, the supremum is over all elementary processes $\xi$ with index set $[0,\infty]$ and satisfying $\vert\xi\vert\le1$.
+\end{lemma}
+\begin{proof}
+For any $t\in\R_+$, we have
+$$
+\E[\vert X_t\vert]=\sup\E\left[U(X_\infty-X_t)\right].
+$$
+The supremum is taken over all $\mathcal{F}_t$-measurable random variables {\it U} with $\vert U\vert\le1$, and the maximum is attained at $U=-{\rm sgn}(X_t)$. So, by Lemma \ref{scn_qm_lem6},
+\begin{equation}\label{scn_qm_eq10}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{\rm Var}^*_t(X)&\displaystyle=\sup\E\left[\int_0^t\xi\,dX+U(X_\infty-X_t)\right]\smallskip\\
+&\displaystyle=\sup\E\left[\int_0^\infty(\xi1_{[0,t]}+U1_{(t,\infty]})\,dX\right],
+\end{array}
+\end{equation}
+with the supremum taken over all elementary processes $\xi$ and $\mathcal{F}_t$-measurable {\it U} with $\vert\xi\vert$ and $\vert U\vert$ both bounded by 1. Let $S_t$ denote the set of elementary processes $\alpha$ with index set $[0,\infty]$ satisfying $\vert\alpha\vert\le1$, and which are constant on the interval $(t,\infty]$. Then, every $\alpha\in S_t$ can be written in the form $\xi1_{[0,t]}+U1_{(t,\infty]}$ for $\xi,U$ as above. So, (\ref{scn_qm_eq10}) can be written as
+$$
+{\rm Var}^*_t(X)=\sup\left\{\E\left[\int_0^\infty\xi\,dX\right]\colon\xi\in S_t\right\}.
+$$
+In particular, $S_s\subseteq S_t$ for any $s\le t$, so ${\rm Var}^*_s(X)\le{\rm Var}^*_t(X)$. Finally, taking the supremum over $t\in\R_+$,
+$$
+{\rm Var}^*(X)=\sup\left\{\E\left[\int_0^\infty\xi\,dX\right]\colon\xi\in \bigcup_{t\in\R_+}S_t\right\}.
+$$
+As $\bigcup_{t\in\R_+}S_t$ is just the set of elementary processes $\xi$ with index set $[0,\infty]$ and satisfying $\vert\xi\vert\le1$, this is equivalent to (\ref{scn_qm_eq9}).
+\end{proof}
+
+Alternatively, ${\rm Var}^*(X)$ can be expressed in terms of partitions of the interval $[0,\infty]$, similar to the way we defined the mean variation above.
+
+\begin{corollary}\label{scn_qm_cor11}
+If {\it X} is an integrable adapted process, then
+\begin{equation}\label{scn_qm_eq11}
+{\rm Var}^*(X)=\sup\E\left[\sum_{k=1}^n\left\lvert\E[X_{t_k}-X_{t_{k-1}}\;\vert\mathcal{F}_{t_{k-1}}]\right\rvert\right].
+\end{equation}
+Here, the supremum is taken over all finite sequences of times
+$$
+0=t_0\le t_1\le\cdots\le t_n=\infty
+$$
+and we extend {\it X} to a process on $[0,\infty]$ by taking $X_\infty=0$.
+\end{corollary}
+\begin{proof}
+This follows in exactly the same way as Lemma \ref{scn_qm_lem6} above, showing that the right hand side of equations (\ref{scn_qm_eq11}) and (\ref{scn_qm_eq9}) agree. The only difference here is that we apply the argument on the closed interval $[0,\infty]$ instead of the closed bounded interval $[0,t]$ but, otherwise, it is unchanged. Then, Lemma \ref{scn_qm_lem10} shows that that this is equal to ${\rm Var}^*(X)$.
+\end{proof}
+\end{document}

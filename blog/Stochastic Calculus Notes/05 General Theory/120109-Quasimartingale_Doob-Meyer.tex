@@ -1,0 +1,191 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Doob-Meyer Decomposition for Quasimartingales}\fi
+
+As \href{\broot/2011/10/03/special-semimartingales/}{previously discussed}, for discrete-time processes the \href{http://en.wikipedia.org/w/index.php?title=Doob_decomposition_theorem&oldid=312806591}{Doob decomposition} is a simple, but very useful, technique which allows us to decompose any integrable process into the sum of a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} and a predictable process.
+If $\{X_n\}_{n=0,1,2,\ldots}$ is an integrable discrete-time process \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted to a filtration} $\{\mathcal{F}_n\}_{n=0,1,2,\ldots}$, then the Doob decomposition expresses {\it X} as
+\begin{equation}\label{scn_qdm_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X_n&\displaystyle=M_n+A_n,\smallskip\\
+\displaystyle A_n&\displaystyle=\sum_{k=1}^n\E\left[X_k-X_{k-1}\;\vert\mathcal{F}_{k-1}\right].
+\end{array}
+\end{equation}
+Then, {\it M} is then a martingale and {\it A} is an integrable process which is also predictable, in the sense that $A_n$ is $\mathcal{F}_{n-1}$-measurable for each $n > 0$. The expected value of the variation of {\it A} can be computed in terms of {\it X},
+$$
+\E\left[\sum_{k=1}^n\lvert A_k-A_{k-1}\rvert\right]
+=\E\left[\sum_{k=1}^n\left\lvert \E[X_k-X_{k-1}\vert\;\mathcal{F}_{k-1}]\right\rvert\right].
+$$
+This is the \href{\broot/2012/04/12/quasimartingales/#scn_qm_def1}{mean variation} of {\it X}.
+
+In continuous time, the situation is rather more complex, and will require constraints on the process {\it X}  other than just integrability. We have already discussed the case for submartingales -- the \href{\broot/2011/12/30/the-doob-meyer-decomposition/}{Doob-Meyer decomposition}. This decomposes a submartingale into a local martingale and a predictable increasing process.
+
+A natural setting for further generalising the Doob-Meyer decomposition is that of \href{\broot/2012/04/12/quasimartingales/}{quasimartingales}. In continuous time, the appropriate class of processes to use for the component {\it A} of the decomposition is the \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV processes}. Decomposition (\ref{scn_qdm_eq2}) below is the same as that in the previous post on \href{\broot/2011/10/03/special-semimartingales/}{special semimartingales}. This is not surprising, as we have already seen that the class of special semimartingales \href{\broot/2016/07/02/properties-of-quasimartingales/#scn_qmp_lem8}{is identical to} the class of local quasimartingales. The difference with the current setting is that we can express the expected variation of {\it A} in terms of the mean variation of {\it X}, and obtain a necessary and sufficient condition for the local martingale component to be a proper martingale.
+
+As \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_sec4}{was noted} in an earlier post, historically, decomposition (\ref{scn_qdm_eq2}) for quasimartingales played an important part in the development of stochastic calculus and, in particular, in the proof of the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/}{Bichteler-Dellacherie theorem}. That is not the case in these notes, however, as we have already proven the main results without requiring quasimartingales.
+As always, any two processes are identified whenever they are \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{equivalent up to evanescence}.
+
+
+\begin{theorem}\label{scn_qdm_thm1}
+Every cadlag quasimartingale {\it X} uniquely decomposes as
+\begin{equation}\label{scn_qdm_eq2}
+X=M+A
+\end{equation}
+where {\it M} is a \href{\broot/2009/12/24/local-martingales/}{local martingale} and {\it A} is a \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV process} with $A_0=0$. Then, {\it A} has integrable variation over each finite time interval $[0,t]$ satisfying
+\begin{equation}\label{scn_qdm_eq3}
+{\rm Var}_t(X)={\rm Var}_t(M)+\E\left[\int_0^t\,\vert dA\vert\right].
+\end{equation}
+so that, in particular,
+\begin{equation}\label{scn_qdm_eq4}
+\E\left[\int_0^t\,\vert dA\vert\right]\le{\rm Var}_t(X).
+\end{equation}
+
+Furthermore, the following are equivalent,
+\begin{enumerate}
+\item\label{scn_qdm_thm1_item1} {\it X} is of \href{\broot/2009/12/22/class-d-processes/#scn_ui_def2}{class (DL)}.
+\item\label{scn_qdm_thm1_item2} {\it M} is a proper martingale.
+\item\label{scn_qdm_thm1_item3} inequality (\ref{scn_qdm_eq4}) is an equality for all times {\it t}.
+\end{enumerate}
+\end{theorem}\more
+\begin{proof}
+We will proceed by extending the Doob-Meyer decomposition for submartingales to the quasimartingale case. So, apply \href{\broot/2012/06/18/raos-quasimartingale-decomposition/#scn_rao_thm1}{Rao's decomposition},
+$$
+X = Y-Z
+$$
+where {\it Y},{\it Z} are submartingales. For now, let us assume that the filtration is \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{right-continuous}, so that \href{\broot/2012/06/18/raos-quasimartingale-decomposition/#scn_rao_lem5}{cadlag versions} of {\it Y},{\it Z} can be chosen.
+
+Now apply the \href{\broot/2011/12/30/the-doob-meyer-decomposition/#scn_dm_thm1}{Doob-Meyer decomposition} to each of {\it Y}, {\it Z}
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y&\displaystyle=U+B,\smallskip\\
+\displaystyle Z&\displaystyle=V+C.
+\end{array}
+$$
+Here, {\it U},{\it V} are local martingales and {\it B},{\it C} are integrable increasing predictable processes starting from 0.
+Decomposition (\ref{scn_qdm_eq2}) is then given by setting $M=U-V$ and $A=B-C$. The variation of {\it A} is bounded by the sum of {\it B} and {\it C}, so is integrable over each finite time interval.
+
+Now, we can prove (\ref{scn_qdm_eq3}). Choose a sequence of stopping times $\tau_n$ increasing to infinity such that $M^{\tau_n}$ are proper martingales. \href{\broot/2016/07/02/properties-of-quasimartingales/#scn_qmp_eq6}{We have}
+\begin{equation}\label{scn_qdm_eq5}
+{\rm Var}_t(X)={\rm Var}_t(X^{\tau_n})+{\rm Var}_t(X-X^{\tau_n}).
+\end{equation}
+By the martingale property for $M^{\tau_n}$, $\E[X^{\tau_n}_t-X^{\tau_n}_s\;\vert\mathcal{F}_s]$ is equal to $\E[A^{\tau_n}_t-A^{\tau_n}_s\;\vert\mathcal{F}_s]$ for any times $s < t$. So, evaluating ${\rm Var}_t(X)$ along partitions of $[0,t]$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {\rm Var}_t(X^{\tau_n})&\displaystyle={\rm Var}_t(A^{\tau_n})=\E\left[\int_0^t\,\lvert dA^{\tau_n}\rvert\right]\smallskip\\
+&\displaystyle\to\E\left[\int_0^t\,\lvert dA\rvert\right].
+\end{array}
+$$
+The second equality is from \href{\broot/2016/07/02/properties-of-quasimartingales/#scn_qmp_lem10}{Lemma 10} of the previous post, and the limit is using monotone convergence. Next, look at ${\rm Var}_t(X-X^{\tau_n})$. As $X=M+A$ we can use the \href{\broot/2012/04/12/quasimartingales/#scn_qm_eq4}{triangle inequality},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\left\lvert{\rm Var}_t(X-X^{\tau_n})
+-
+{\rm Var}_t(M-M^{\tau_n})\right\rvert\smallskip\\
+&\displaystyle\qquad\le {\rm Var}_t(A-A^{\tau_n})=\E\left[\int_0^t\,\lvert d(A-A^{\tau_n})\rvert\right]\smallskip\\
+&\displaystyle\qquad=\E\left[\int_0^t1_{(\tau_n,t]}\,\lvert dA\rvert\right]\to0
+\end{array}
+$$
+The final limit is using dominated convergence. Also, using the martingale property of $M^{\tau_n}$ we have that ${\rm Var}_t(M-M^{\tau_n})$ equals ${\rm Var}_t(M)$. Hence,
+$$
+{\rm Var}_t(X-X^{\tau_n})\to{\rm Var}_t(M).
+$$
+So, taking the limit $n\to\infty$ in (\ref{scn_qdm_eq5}) gives (\ref{scn_qdm_eq3}). Inequality (\ref{scn_qdm_eq4}) is an immediate consequence of this.
+
+It just remains to prove the equivalence of the three statements in the theorem. First, on each finite interval $[0,t]$, the process {\it A} is bounded by its variation, which is integrable. So, {\it A} is always of class (DL). Then, {\it X} is of class (DL) if and only if {\it M} is. As a local martingale is a proper martingale \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{if and only if it is of class (DL)}, we see that statements \iftex\ref{scn_qdm_thm1_item1}\fi\ifblog\href{#scn_qdm_thm1_item1}{1}\fi\ and \iftex\ref{scn_qdm_thm1_item2}\fi\ifblog\href{#scn_qdm_thm1_item2}{2}\fi\ are equivalent.
+
+Next, using (\ref{scn_qdm_eq3}), inequality (\ref{scn_qdm_eq4}) is an equality if and only if ${\rm Var}_t(M)=0$, which is equivalent to {\it M} being a proper martingale. So, statements \iftex\ref{scn_qdm_thm1_item2}\fi\ifblog\href{#scn_qdm_thm1_item2}{2}\fi\ and \iftex\ref{scn_qdm_thm1_item3}\fi\ifblog\href{#scn_qdm_thm1_item3}{3}\fi\ are equivalent.
+
+The proof above of existence of the decomposition (\ref{scn_qdm_eq2}) assumed that the underlying filtration is right-continuous. We now show that this condition can be removed. Let $\lvert\xi\rvert\le 1$ be an elementary process with respect to the right-continuous filtration $\{\mathcal{F}_{t+}\}_{t\ge0}$. Then, the process $\xi^n_t=1_{\{t>1/n\}}\xi_{t-1/n}$ is elementary with respect to the original filtration. By \href{\broot/2016/07/02/properties-of-quasimartingales/#scn_qmp_lem5}{Lemma 5} of the previous post, $X_{t+1/n}\to X_t$ in $L^1$ as $n\to\infty$ so,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle{\rm Var}_t(X)\ge\E\left[\int_0^t\xi^n\,dX\right]\smallskip\\
+&\displaystyle\qquad=\E\left[\int_0^t\xi_s\,dX_{(s+1/n)\wedge t}\right]\to\E\left[\int_0^t\xi\,dX\right].
+\end{array}
+$$
+Taking the supremum over all such $\xi$ shows that the mean variation of {\it X} over $[0,t]$ taken with respect to the right-continuous filtration $\mathcal{F}_{\cdot+}$ is bounded by ${\rm Var}_t(X)$, so is finite. We can therefore apply the above proof to obtain decomposition (\ref{scn_qdm_eq2}) with respect to this filtration. That is, {\it M} is a local martingale and {\it A} is predictable with respect to $\mathcal{F}_{\cdot+}$.
+
+Next, as $\mathcal{F}_{\cdot+}$ and $\mathcal{F}_\cdot$ generate the same predictable sigma-algebra, {\it A} is a predictable FV process w.r.t. $\mathcal{F}_\cdot$. Now, choose stopping times
+$$
+\tau_n=\inf\left\{t\ge0\colon\lvert X_t\rvert\ge n\right\}.
+$$
+Then, the stopped process $X^{\tau_n}$ is bounded by the integrable random variable $n+\lvert X^{\tau_n}_t\rvert$ over the interval $[0,t]$. Hence, it is class (DL), so $M^{\tau_n}$ is a proper martingale w.r.t $\mathcal{F}_{\cdot+}$ and, hence, is also a martingale w.r.t. the original filtration. So {\it M} is a local martingale w.r.t. the original filtration, as required.
+\end{proof}
+
+\subsection*{Approximating the Compensator}
+\label{scn_qdm_sec2}
+
+Finally, we can show that the Doob-Meyer decomposition (\ref{scn_qdm_eq2}) is indeed the continuous-time limit of the discrete-time Doob decomposition (\ref{scn_qdm_eq1}). The remainder of this post closely follows the argument given in the previous posts on \href{\broot/2011/11/22/compensators/#scn_comp_sec3}{compensators} and the \href{\broot/2011/12/30/the-doob-meyer-decomposition/#scn_dm_sec2}{Doob-Meyer submartingale decomposition}.
+
+We discretize time using a stochastic partition {\it P} of $\R_+$, which is a sequence of stopping times
+$$
+0=\tau_0\le\tau_1\le\tau_2\le\cdots\uparrow\infty.
+$$
+The mesh of the partition is $\vert P\vert=\sup_n(\tau_n-\tau_{n-1})$.
+The compensator, $A^P$, of {\it X} computed along the partition {\it P} is
+\begin{equation}\label{scn_qdm_eq6}
+A^P_t=\sum_{n=1}^\infty1_{\{\tau_{n-1} < t\}}\E\left[X_{\tau_n}-X_{\tau_{n-1}}\;\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+We will consider \href{\broot/2009/12/22/class-d-processes/#scn_ui_def2}{class (D)} processes {\it X} for which ${\rm Var}(X)=\lim_{t\to\infty}{\rm Var}_t(X)$ is finite. The class (D) property ensures that {\it X} is $L^1$-bounded, so
+$$
+{\rm Var}^*(X)={\rm Var}(X)+\lim_{t\to\infty}\E[\lvert X_t\rvert]
+$$
+is finite. By \href{\broot/2016/07/02/properties-of-quasimartingales/#scn_qmp_thm9}{quasimartingale convergence}, the limit $X_\infty=\lim_{t\to\infty}X_t$ exists, and $X_\tau$ is integrable for all stopping times $\tau$. So, the expectations in (\ref{scn_qdm_eq6}) are well defined. Theorem \ref{scn_qdm_thm1} says that $X=M+A$ for a martingale {\it M} and predictable FV process {\it A} with integrable variation,
+$$
+\E\left[\int_0^\infty\,\lvert dA\rvert\right]={\rm Var}(X) < \infty.
+$$
+This ensures that $A_\infty=\lim_{t\to\infty}A_t$ exists and is integrable, and {\it A} is of class (D). Therefore, {\it M} is a class (D) martingale. Optional sampling implies that $\E[M_{\tau_n}-M_{\tau_{n-1}}\vert\mathcal{F}_{\tau_{n-1}}]=0$, so (\ref{scn_qdm_eq6}) can be rewritten to express $A^P$ in terms of {\it A},
+\begin{equation}\label{scn_qdm_eq7}
+A^P_t=\sum_{n=1}^\infty1_{\{\tau_{n-1} < t\}}\E\left[A_{\tau_n}-A_{\tau_{n-1}}\;\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+In the case where {\it X} is \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def6}{quasi-left-continuous}, so that {\it A} is continuous, the approximation to the compensator calculated along partitions {\it P} converges uniformly in $L^1$ to {\it A} as the mesh goes to zero. 
+The notation $\vert P\vert\xrightarrow{\rm P}0$ denotes the limit as the mesh $\vert P\vert$ goes to zero in probability.
+
+\begin{theorem}\label{scn_qdm_thm2}
+Let {\it X} be a cadlag and quasi-left-continuous process of class (D), with finite mean variation ${\rm Var}(X) < \infty$.
+Then, with {\it A} as in decomposition (\ref{scn_qdm_eq2}), $A^P\to A$ uniformly in $L^1$ as $\vert P\vert\to0$ in probability. That is,
+$$
+\lim_{\vert P\vert\xrightarrow{\rm P}0}\E\left[\sup_{t\ge0}\vert A^P_t-A_t\vert\right]=0.
+$$
+\end{theorem}
+\begin{proof}
+As {\it X} is quasi-left-continuous, \href{\broot/2011/11/22/compensators/#scn_comp_cor3}{its compensator \iftex$A$\fi\ifblog<i>A</i>\fi\ is continuous}. So, equation (\ref{scn_qdm_eq7}) above and \href{\broot/2011/11/22/compensators/#scn_comp_thm10}{Theorem 10} of the post on compensators, applied to {\it A}, gives the result.
+\end{proof}
+
+If the quasimartingale {\it X} is not quasi-left-continuous, then the discrete-time compensator is not guaranteed to converge in $L^1$. \href{\broot/2011/12/20/compensators-of-stopping-times/#scn_stcomp_sec3}{An explicit example} where this is the case was given in the post on compensators of stopping times. Instead, we have to work with respect to weak convergence in $L^1$.
+
+\begin{theorem}\label{scn_qdm_thm3}
+Let {\it X} be a cadlag class (D) process with finite mean variation, ${\rm Var}(X) < \infty$. Then, with {\it A} as in decomposition (\ref{scn_qdm_eq2}), $A^P_\tau\to A_\tau$ weakly in $L^1$ as $\vert P\vert\to0$ in probability, for any random time $\tau\colon\Omega\to\R_+\cup\{\infty\}$. That is,
+$$
+\lim_{\vert P\vert\xrightarrow{\rm P}0}\E\left[YA^P_\tau\right]=\E\left[YA_\tau\right]
+$$
+for all uniformly bounded random variables {\it Y}.
+\end{theorem}
+\begin{proof}
+This follows immediately from equation (\ref{scn_qdm_eq7}) above and \href{\broot/2011/11/22/compensators/#scn_comp_thm11}{Theorem 11} of the post on compensators, applied to the process {\it A}.
+\end{proof}
+
+\end{document}

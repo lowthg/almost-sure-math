@@ -1,0 +1,383 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Predictable FV Processes}\fi
+
+By definition, an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} is a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} adapted stochastic process which almost surely has finite variation over finite time intervals. These are always \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}, because the stochastic integral for bounded integrands can be constructed by taking the \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue-Stieltjes} integral along sample paths. Also, from the previous post on \href{\broot/2011/05/03/continuous-semimartingales/}{continuous semimartingales}, we know that the class of continuous FV processes is particularly well behaved under stochastic integration. For one thing, given a continuous FV process {\it X} and \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} $\xi$, then $\xi$ is {\it X}-integrable in the stochastic sense {\it if and only if} it is almost surely Lebesgue-Stieltjes integrable along the sample paths of {\it X}. In that case the stochastic and Lebesgue-Stieltjes integrals coincide. Furthermore, the stochastic integral preserves the class of continuous FV processes, so that $\int\xi\,dX$ is again a continuous FV process. It was also shown that all continuous semimartingales decompose in a unique way as the sum of a \href{\broot/2009/12/24/local-martingales/}{local martingale} and a continuous FV process, and that the stochastic integral preserves this decomposition.
+
+Moving on to studying non-continuous semimartingales, it would be useful to extend the results just mentioned beyond the class of continuous FV processes. The first thought might be to simply drop the continuity requirement and look at all FV processes. After all, we know that every FV process is a semimartingale and, by the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/}{Bichteler-Dellacherie theorem}, that every semimartingale decomposes as the sum of a local martingale and an FV process. However, this does not work out very well. The existence of local martingales with finite variation means that the decomposition given by the Bichteler-Dellacherie theorem is not unique, and need not commute with stochastic integration for integrands which are not locally bounded. Also, it is possible for the stochastic integral of a predictable $\xi$ with respect to an FV process {\it X} to be well-defined even if $\xi$ is not Lebesgue-Stieltjes integrable with respect to {\it X} along its sample paths. In this case, the integral $\int\xi\,dX$ is not itself an FV process. See \href{\broot/2010/06/02/failure-of-pathwise-integration-for-fv-processes/}{this post} for examples where this happens.
+
+Instead, when we do not want to restrict ourselves to continuous processes, it turns out that the class of {\it predictable} FV processes is the correct generalisation to use. By definition, a process is predictable if it is measurable with respect to the set of adapted and left-continuous processes so, in particular, continuous FV processes are predictable. We can show that all predictable FV local martingales are constant (Lemma \ref{scn_pfv_lem2} below), which will imply that decompositions into the sum of local martingales and predictable FV processes are unique (up to constant processes). I do not look at general semimartingales in this post, so will not prove the existence of such decompositions, although they do follow quickly from the results stated here. We can also show that predictable FV processes are very well behaved with respect to stochastic integration. A predictable process $\xi$ is integrable with respect to a predictable FV process {\it X} in the stochastic sense if and only if it is Lebesgue-Stieltjes integrable along the sample paths, in which case stochastic and Lebesgue-Stieltjes integrals agree. Also, $\int\xi\,dX$ will again be a predictable FV process. See Theorem \ref{scn_pfv_thm6} below.
+
+In the previous post on continuous semimartingales, it was also shown that the continuous FV processes can be characterised in terms of their \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variations} and covariations. They are precisely the semimartingales with zero quadratic variation. Alternatively, they are continuous semimartingales which have zero quadratic covariation with all local martingales. We start by extending this characterisation to the class of predictable FV processes. As always, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$ and two stochastic processes are considered to be equal if they are \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{equivalent up to evanescence}. Recall that, in these notes, the notation $[X]^c_t=[X]_t-\sum_{s\le t}(\Delta X_s)^2$ is used to denote the continuous part of the quadratic variation of a semimartingale {\it X}.
+
+\begin{theorem}\label{scn_pfv_thm1}
+For a process {\it X}, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is a predictable FV process.
+\item {\it X} is a predictable semimartingale with $[X]^c=0$.
+\item {\it X} is a semimartingale such that $[X,M]$ is a local martingale for all local martingales {\it M}.
+\item {\it X} is a semimartingale such that $[X,M]$ is a local martingale for all uniformly bounded cadlag martingales {\it M}.
+\end{enumerate}
+\end{theorem}
+
+\more
+
+The equivalence of the statements in Theorem \ref{scn_pfv_thm1} is a stronger result than it might appear at first sight.
+Suppose, for example, that $\tau$ is a stopping time whose graph $[\tau]$ is predictable. Then, $X=1_{[\tau,\infty)}$ is a predictable FV process and Theorem \ref{scn_pfv_thm1} implies that $1_{[\tau,\infty)}\Delta M_\tau=[X,M]$ is a local martingale for all local martingales {\it M}. So, the statement that \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_thm1}{`predictable times are fair'} is encapsulated by the implication 1 \iftex$\implies$\fi\ifblog&rArr;\fi 3. Going in the other direction, the processes {\it X} satisfying property 4 of the theorem is just the set of semimartingales orthogonal to the square integrable local martingales, as used in the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_sec2}{proof of the Bichteler-Dellacherie theorem}. The fact that these are all predictable FV processes leads to relatively simple proofs of results such as the Doob-Meyer decomposition. Furthermore, due to the fact that cadlag predictable processes \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{are locally bounded}, this completes the comments following the proof of the Bichtelerie-Dellacherie theorem where it is argued that the local martingale term in the decomposition can be taken to be locally bounded. The proof of Theorem \ref{scn_pfv_thm1} is left until the end of this post.
+
+
+% Results such as the Doob-Meyer decomposition and the decomposition of special semimartingales involve decomposing a process into the sum of a local martingale and predictable FV process.
+Moving on, we can prove the following.
+
+\begin{lemma}\label{scn_pfv_lem2}
+A local martingale is a predictable FV process if and only if it is constant.
+\end{lemma}
+\begin{proof}
+As an adapted constant process is trivially predictable, only the converse needs to be shown. So, suppose that {\it X} is a local martingale and a predictable FV process. Being a predictable local martingale, \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem5}{\ifblog<it>X</it>\fi\iftex $X$\fi\ is continuous}. However, \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_cor4}{continuous FV local martingales are constant}.
+\end{proof}
+
+Suppose that $X=M+V$ is the decomposition of a process {\it X} into a local martingale {\it M} and predictable FV process {\it V}. If $X=M^\prime+V^\prime$ was any other such decomposition then $M-M^\prime=V^\prime-V$ would be a predictable FV local martingale, so is constant. This will be used in later posts to establish uniqueness of semimartingale decompositions.
+
+In the proof of Lemma \ref{scn_pfv_lem2} we used the fact that predictable local martingales are continuous, which was proven in an earlier post involving some rather advanced results on predictable stopping times. This enabled us to give a quick proof here, but it is interesting to note that very little stochastic calculus is required to establish this result. In fact, for any continuously differentiable $f\colon\R\to\R$, using the `change of variables formula' for Lebesgue-Stieltjes integration along the sample paths of {\it X} gives
+$$
+f(X_t)=f(X_0)+\int_0^t\left(1_{\{\Delta X=0\}}f^\prime(X)+1_{\{\Delta X\not=0\}}\Delta f(X)/\Delta X\right)\,dX.
+$$
+If $f$ has bounded derivative then the integrand is bounded and, by \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preservation of the local martingale property}, this shows that $f(X)$ is a local martingale. In fact, it is not even necessary to have a theory of stochastic integration to state this. For an FV local martingale {\it X} and bounded predictable $\xi$ it can be shown that $\int\xi\,dX$ defined by Lebesgue-Stieltjes integration is itself a local martingale. This follows from an application of the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{monotone class theorem} to extend from the simple case where $\xi$ is \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary predictable} to arbitrary bounded predictable integrands. Now, choosing $f$ to be bounded with bounded derivative then $f(X-X_0)$ is a martingale, so $\E[f(X_t-X_0)]=f(0)$. If $f(x) > f(0)$ for all $x\not=0$ (e.g., $f(x)=x^2/(1+x^2)$) then this shows that $X_t=X_0$ almost surely.
+
+Lemma \ref{scn_pfv_lem2} also follows as an immediate consequence of Theorem \ref{scn_pfv_thm1}. If {\it X} was both a predictable FV process and a local martingale, then Theorem \ref{scn_pfv_thm1} says that $[X]=[X,X]$ is a local martingale. Then the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito Isometry} $\E[(X_t-X_0)^2]=\E[[X]_t]=0$ shows that {\it X} is constant. As we have not yet established Theorem \ref{scn_pfv_thm1}, this method was not employed for the proof of Lemma \ref{scn_pfv_lem2} above.
+
+For a cadlag process {\it X} and semimartingale {\it Y}, the stochastic integrals $\int X\,dY$ and $\int\Delta X\,dY$ are not well-defined unless {\it X} is predictable. However, if {\it X} is a predictable FV process, we can use these integrals to express the quadratic covariation $[X,Y]$ and, in equation (\ref{scn_pfv_eq2}) below, give a simple form of \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm3}{integration by parts} avoiding covariation terms. Compare also with the integration by parts formula \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor4}{previously stated} for FV processes.
+
+
+\begin{lemma}\label{scn_pfv_lem3}
+Let {\it X} be a cadlag predictable process and {\it Y} be a semimartingale. Then,
+\begin{equation}\label{scn_pfv_eq1}
+\int_0^t\Delta X\,dY = \sum_{s\le t}\Delta X_s\Delta Y_s
+\end{equation}
+for all times {\it t}. If, furthermore, {\it X} is an FV process then (\ref{scn_pfv_eq1}) is equal to the quadratic covariation $[X,Y]_t$, and the following integration by parts formula holds.
+\begin{equation}\label{scn_pfv_eq2}
+XY=X_0Y_0+\int X\,dY+\int Y_-\,dX.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let's start by considering the integral of a predictable process of the form $U1_{[\tau]}$ for some \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time} $\tau > 0$ and bounded $\mathcal{F}_{\tau-}$-measurable random variable {\it U}.
+Then, there exists a sequence of stopping times $\tau_n < \tau$ tending to $\tau$ as {\it n} goes to infinity and a bounded \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{predictable process $\xi$} with $\xi_\tau=U$. Setting $Z\equiv\int\xi\,dY$ then, by \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_cor8}{standard properties of integration}, $\Delta Z_\tau=U\Delta Y_\tau$. Bounded convergence (in probability) for stochastic integration gives
+\begin{equation}\label{scn_pfv_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^tU1_{[\tau]}\,dY&\displaystyle=\int_0^t\xi1_{[\tau]}\,dY=\lim_{n\to\infty}\int_0^t\xi1_{(\tau_n,\tau]}\,dY\smallskip\\
+&\displaystyle=\lim_{n\to\infty}(Z_{\tau\wedge t}-Z_{\tau_n\wedge t})\smallskip\\
+&\displaystyle=1_{\{\tau\le t\}}U\Delta Y_\tau
+\end{array}
+\end{equation}
+
+Now consider any cadlag predictable {\it X}. As this \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{is locally bounded}, $\Delta X$ is automatically {\it Y}-integrable and, \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem4}{by stopping}, it can be assumed that {\it X} is uniformly bounded.
+Then, \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{there exists a sequence of predictable stopping times} $\tau_n$ such that $\P(\tau_m\not=\tau_n<\infty)=0$ for all $m\not=n$, $\{\Delta X\not=0\}=\bigcup_n[\tau_n]$, and $\Delta X_{\tau_n}$ is $\mathcal{F}_{\tau_n}$-measurable. This implies that $\Delta X$ can be written as the sum $\sum_n\Delta X_{\tau_n}1_{[\tau_n]}$. So, using bounded convergence for the stochastic integral and applying (\ref{scn_pfv_eq3}) gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t\Delta X\,dY&\displaystyle=\sum_{n=1}^\infty\int_0^t\Delta X_{\tau_n}1_{[\tau_n]}\,dY\smallskip\\
+&\displaystyle=\sum_{n=1}^\infty1_{\{\tau_n\le t\}}\Delta X_{\tau_n}\Delta Y_{\tau_n}\smallskip\\
+&\displaystyle=\sum_{s\le t}\Delta X_s\Delta Y_s.
+\end{array}
+$$
+
+Finally, suppose that {\it X} is a predictable FV process. Then, the covariation $[X,Y]_t$ \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{is equal to} $\sum_{s\le t}\Delta X_s\Delta Y_s$. By equation (\ref{scn_pfv_eq1}) this is equal to $\int_0^t\Delta X\,dY$ so, applying the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm3}{standard integration by parts formula} gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle XY&\displaystyle=X_0Y_0+\int X_-\,dY+\int Y_-\,dX + \int\Delta X\,dY\smallskip\\
+&\displaystyle= X_0Y_0+\int(X_-+\Delta X)\,dY + \int Y_-\,dX.
+\end{array}
+$$
+As $X=X_-+\Delta X$, this proves (\ref{scn_pfv_eq2}).
+\end{proof}
+
+Next, we give a version of the Radon-Nikodym theorem applicable to predictable FV processes. Suppose that {\it X} and {\it Y} are two increasing processes such that {\it dX} is `absolutely continuous' with respect to {\it dY}, in the sense that the process $\int1_A\,dX$ is identically zero for all jointly measurable sets {\it A} with $\int1_A\,dY$ equal to zero. Then, the Radon-Nikodym derivative $\xi=dX/dY$ exists, and is a jointly measurable {\it Y}-integrable process satisfying $dX=\xi\,dY$. In the case considered below, where {\it X} and {\it Y} are predictable, the derivative $dX/dY$ can also be taken to be predictable.
+
+
+\begin{lemma}\label{scn_pfv_lem4}
+Let {\it X} and {\it Y} be cadlag increasing predictable processes such that $\int1_A\,dX=0$ (almost surely) for all predictable sets {\it A} satisfying $\int1_A\,dY=0$. Then, there exists a nonnegative {\it Y}-integrable and predictable process $\xi$ such that $X=X_0+\int\xi\,dY$.
+\end{lemma}
+\begin{proof}
+Denoting the predictable sigma-algebra by $\mathcal{P}$, define the following measures on $(\R_+\times\Omega,\mathcal{P})$,
+$$
+\mu(\alpha)=\E\left[\int_0^\infty\alpha\,dX\right],\ \nu(\alpha)=\E\left[\int_0^\infty\alpha\,dY\right],
+$$
+for nonnegative predictable processes $\alpha$. As {\it X} and {\it Y} are predictable, \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{they are locally bounded}. That is, there exists a sequence of stopping times $\tau_n\uparrow\infty$ such that $1_{\{\tau_n > 0\}}X^{\tau_n}$ and $1_{\{\tau_n > 0\}}Y^{\tau_n}$ are uniformly bounded and, hence, $\mu([0,\tau_n])$ and $\nu([0,\tau_n])$ are finite. So, $\mu$ and $\nu$ are sigma-finite. If $\nu(A)=0$ for some predictable set {\it A} then $\int1_A\,dY=0$ (almost surely). So, $\int1_A\,dX=0$ and we see that $\mu(A)=0$. This shows that $\mu$ is absolutely continuous with respect to $\nu$. The \href{http://en.wikipedia.org/wiki/Radon\%E2\%80\%93Nikodym_theorem}{Radon-Nikodym derivative}, $\xi\equiv d\mu/d\nu$, is a nonnegative predictable process such that $\mu(\alpha)=\nu(\alpha\xi)$ for all nonnegative predictable $\alpha$. In particular, if $\alpha$ is bounded then
+$$
+\E\left[\int\alpha\xi\,dY^{\tau_n}\right]=\E\left[\int\alpha\,dX^{\tau_n}\right]\le\E\left[X_{\tau_n}-X_0\right] < \infty.
+$$
+Defining $M\equiv\int\xi\,dY-X+X_0$, the stopped process $M^{\tau_n}$ is integrable and satisfies $\E[\int\alpha\,dM^{\tau_n}]=0$ for all bounded predictable $\alpha$. This shows that $M^{\tau_n}$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{is a martingale}. Furthermore, $\Delta M=\xi\Delta Y-\Delta X$ is predictable, so {\it M} is a predictable FV local martingale. Lemma \ref{scn_pfv_lem2} says that it is constant, so $M=0$ and $X=X_0+\int\xi\,dY$.
+\end{proof}
+
+A consequence of this result is that the variation and increasing and decreasing parts of a predictable FV process can be expressed as an integral. As discussed in the post on \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_lem4}{continuous semimartingales}, the variation {\it V} of a process {\it X} is the minimum nonnegative increasing process such that $X+V$ and $X-V$ are increasing. It follows from this that $\Delta V=\vert\Delta X\vert$ so, in particular, if {\it X} is predictable then, as $V_-$ is left-continuous and adapted, $V=V_-+\vert\Delta X\vert$ is predictable. The increasing and decreasing parts of {\it X}, $X^+=(V+X-X_0)/2$ and $X^-=(V-X+X_0)/2$ respectively, will also be predictable.
+
+\begin{lemma}\label{scn_pfv_lem5}
+Let {\it X} be a predictable FV process. Then there exists a predictable $\xi$ with $\vert\xi\vert=1$ such that $\int\xi\,dX$ is increasing.
+Furthermore, in that case, $\int\xi\,dX$, $\int1_{\{\xi > 0\}}\,dX$ and $-\int1_{\{\xi < 0\}}\,dX$ are respectively the variation, increasing part and decreasing parts of {\it X}.
+\end{lemma}
+\begin{proof}
+Let {\it V} be the variation process of {\it X} and suppose that $\int1_A\,dV=0$ for some jointly measurable set {\it A}. Then, $\int1_A\,d(V+X)=-\int1_A\,d(V-X)$ is both increasing and decreasing, so is zero. Lemma \ref{scn_pfv_lem4} implies that there exists a predictable and {\it V}-integrable process $\alpha$ such that $V+X=X_0+\int\alpha\,dV$. Letting $\xi={\rm sgn}(\alpha-1)$ (which we take to be 1 when $\alpha-1=0$) then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int\xi\,dX&\displaystyle=\int\xi\alpha\,dV-\int\xi\,dV=\int\xi(\alpha-1)\,dV\smallskip\\
+&\displaystyle=\int\vert\alpha-1\vert\,dV
+\end{array}
+$$
+is increasing.
+The `furthermore' part of the statement is given by \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_lem4}{Lemma 4} from the previous post on continuous semimartingales.
+\end{proof}
+
+Next, as promised above, we show that stochastic integration preserves the class of predictable FV processes, on which it coincides with Lebesgue-Stieltjes integration along the sample paths.
+
+\begin{theorem}\label{scn_pfv_thm6}
+Let {\it X} be a predictable FV process and $\xi$ be predictable. Then, the following are equivalent.
+\begin{itemize}
+\item $\xi$ is {\it X}-integrable (in the stochastic sense).
+\item $\int_0^t\vert\xi\vert\,\vert dX\vert$ is almost surely finite, for each time {\it t}.
+\end{itemize}
+In that case, the stochastic integral $\int\xi\,dX$ is also a predictable FV process and almost surely coincides with the Lebesgue-Stieltjes integral along sample paths.
+\end{theorem}
+\begin{proof}
+By Lemma \ref{scn_pfv_lem5}, there exists a predictable process $\alpha$ such that $\vert\alpha\vert=1$ and $\int\alpha\,dX$ is increasing. Then, the equivalence of the conditions in the statement of the theorem and the fact that the stochastic integral coincides with Lebesgue-Stieltjes integration is given by \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_lem5}{Lemma 5} of the previous post on continuous semimartingales. It only remains to show that $Y\equiv\int\xi\,dX$ is a predictable FV process. However, its variation is given by $\int_0^t\vert\xi\vert\,\vert dX\vert$, which is finite. Also, $\Delta Y=\xi\Delta X$ is a product of predictable processes and, hence, is predictable. So $Y=Y_-+\Delta Y$ is predictable.
+\end{proof}
+
+Finally, it is possible to extend Lemma \ref{scn_pfv_lem4} to all predictable FV processes.
+
+\begin{theorem}\label{scn_pfv_thm7}
+If {\it X} and {\it Y} are predictable FV processes then the following are equivalent.
+\begin{itemize}
+\item For all $A\in\mathcal{P}$, if $\int1_A\,dY=0$ then $\int1_A\,dX=0$ (almost surely).
+\item $X=X_0+\int\xi\,dY$ for some {\it Y}-integrable predictable process $\xi$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+First, suppose that $X=X_0+\int\xi\,dY$ for a {\it Y}-integrable process $\xi$. Given $A\in\mathcal{P}$, write $V=\int1_A\,dY$. Applying associativity of integration, $\int1_A\,dX=\int1_A\xi\,dY=\int\xi\,dV$. So, if $V=0$ almost surely then it follows that $\int1_A\,dX=0$.
+
+Now, suppose that the first condition holds.
+By Lemma \ref{scn_pfv_lem5}, there are predictable processes $\vert\alpha\vert=\vert\beta\vert=1$ such that $V\equiv\int\alpha\,dX$ and $W\equiv\int\beta\,dY$ are increasing. Then, $\int1_A\,dW=0$ implies that $\int1_A\,dY=\int1_A\beta\,dW=0$ so, by hypothesis, $\int1_A\,dX=0$. Hence, $\int1_A\,dV=\int1_A\alpha\,dX=0$. Then, Lemma \ref{scn_pfv_lem4} says that there is a predictable {\it W}-integrable process $\gamma$ such that $V=\int\gamma\,dW$. Using associativity of integration, $\xi\equiv\alpha\gamma\beta$ is {\it Y}-integrable and
+$$
+\int\xi\,dY=\int\alpha\gamma\,dW=\int\alpha\,dV=X-X_0
+$$
+as required.
+\end{proof}
+
+
+%\begin{theorem}\label{scn_pfv_thm6}
+%If {\it A} and {\it B} are predictable FV processes then the following are equivalent.
+%\begin{itemize}
+%\item For all bounded predictable $\xi$, if $\int\xi\,dB=0$ (almost surely) then $\int\xi\,dA=0$.
+%\item $A=A_0+\int\alpha\,dB$ for some {\it B}-integrable process $\alpha$.
+%\end{itemize}
+%\end{theorem}
+%\begin{proof}
+%First, suppose that $A=A_0+\int\alpha\,dB$ for a {\it B}-integrable process $\alpha$. Then, if $\xi$ is a bounded predictable process, write $V=\int\xi\,dB$. Applying associativity of integration, $\int\xi\,dA=\int\xi\alpha\,dB=\int\alpha\,dV$. So, if $V=0$ almost surely then it follows that $\int\xi\,dA=0$.
+%
+%Now, suppose that first condition holds. It is possible to prove this result by generalising from the case where {\it A} and {\it B} are continuous. So, let $A^c_t\equiv A_t-\sum_{s\le t}\Delta A_s$ and $B^c_t\equiv B_t-\sum_{s\le t}\Delta B_s$ be their continuous parts. By Theorem \ref{scn_pfv_thm4} (or \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_lem4}{Lemma 4} of the previous post) there is a predictable $\zeta$ such that $\vert\zeta\vert=1$ and $V^c\equiv\int\zeta\,dB^c$ is increasing.
+%
+%Suppose that $\xi$ is a bounded predictable process with $\int\xi\,dV^c=0$ (almost surely). However, this is equal to $\int\xi\zeta1_{\{\Delta B=0\}}\,dB$. So, by the condition of the theorem, $\int\xi\zeta1_{\{\Delta B=0\}}\,dA=0$. Integrating $\zeta1_{\{\Delta A=0\}}$ with respect to this shows that $\int\xi\,dA^c=0$. So, \href{\broot/2010/05/03/girsanov-transformations/#scn_girsanov_lem7}{as previously shown} for the case of continuous processes, there is a predictable {\it V}-integrable process $\tilde\alpha$ with $A^c=A_0+\int\tilde\alpha\,dV$.
+%
+%Now, consider the integral $\int1_{\{\Delta A\not=0,\Delta B=0\}}\,dB$. As $\Delta A$ can only be nonzero at a countable set of times, this is a sum over $1_{\{\Delta A\not=0,\Delta B=0\}}\Delta B$, which is zero. So $\int1_{\{\Delta A\not=0,\Delta B=0\}}\,dA$ is zero. This shows that $\Delta A=0$ at all times for which $\Delta B=0$. So, we can define the predictable process
+%$$
+%\alpha=1_{\{\Delta B=0\}}\tilde\alpha\zeta+1_{\{\Delta B\not=0\}}\Delta A/\Delta B
+%$$
+%Integrating with respect to the variation of {\it B},
+%$$
+%\int_0^t\vert\alpha\vert\vert\,dB\vert = \int_0^t\vert\tilde\alpha\vert\,dV^c+\sum_{s\le t}\vert\Delta A\vert,
+%$$
+%which is finite. So, $\alpha$ is {\it B}-integrable and
+%$$
+%\setlength\arraycolsep{2pt}
+%\begin{array}{rl}
+%\displaystyle\int_0^t\alpha\,dB&\displaystyle=\int_0^t\tilde\alpha\,dV^c+\sum_{s\le t}\Delta A_s\smallskip\\
+%&\displaystyle=A^c_t-A_0+\sum_{s\le t}\Delta A_s=A_t-A_0.
+%\end{array}
+%$$
+%\end{proof}
+%
+%Rather than generalising the case for continuous processes to obtain Theorem \ref{scn_pfv_thm6}, it is also possible to prove it more directly.  Suppose that the first condition holds and that first suppose that {\it A} and {\it B} have integrable total variation on $\R_+$. This means that we can define the following finite signed measures on $(\R_+\times\Omega,\mathcal{P})$,
+%$$
+%\mu(\xi)=\E\left[\int_0^\infty\xi\,dA\right],\ \nu(\xi)=\E\left[\int\xi\,dB\right]
+%$$
+%for bounded predictable $\xi$. Then $\alpha$ can be defined to be the \href{http://en.wikipedia.org/wiki/Radon\%E2\%80\%93Nikodym_theorem}{Radon-Nikodym derivative} $d\mu/d\nu$. The case where {\it A} and {\it B} do not necessarily have integrable variation can be handled by localisation.
+
+\subsection*{Proof of Theorem 1}
+
+I will now give a proof of the equivalence of the four statements in Theorem \ref{scn_pfv_thm1}. As this is rather involved, it will be split up into several smaller lemmas. First, using results already established in these notes, the implications 1 \iftex$\implies$\fi\ifblog&rArr;\fi 2 \iftex$\implies$\fi\ifblog&rArr;\fi 3 \iftex$\implies$\fi\ifblog&rArr;\fi 4 are not difficult to prove.
+
+\iftex{\it Proof of 1 $\implies$ 2:}\fi\ifblog <i>Proof of 1&nbsp;&rArr;&nbsp;2:</i>\fi\
+It is an \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{elementary property} of quadratic variations that $[X]^c$ vanishes if {\it X} is an FV process. $\Box$
+
+\iftex{\it Proof of 2 $\implies$ 3:}\fi\ifblog <i>Proof of 2&nbsp;&rArr;&nbsp;3:</i>\fi\
+As the \href{http://en.wikipedia.org/w/index.php?title=Cauchy\%E2\%80\%93Schwarz_inequality&oldid=432846488}{Cauchy-Schwarz inequality} gives $([X,M]^c)^2\le[X]^c[M]^c=0$, the quadratic covariation $[X,M]_t$ just consists of the pure jump component $\sum_{s\le t}\Delta X_s\Delta M_s$. Applying Lemma \ref{scn_pfv_lem3},
+$$
+[X,M]=\int\Delta X\,dM.
+$$
+Since stochastic integration with locally bounded integrands \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preserves the local martingale property}, $[X,M]$ is a local martingale. $\Box$
+
+
+\iftex{\it Proof of 3 $\implies$ 4:}\fi\ifblog <i>Proof of 3&nbsp;&rArr;&nbsp;4:</i>\fi\
+As cadlag bounded martingales are special cases of local martingales, this is trivial.$\Box$
+
+This only leaves the implication 4 \iftex$\implies$\fi\ifblog&rArr;\fi 1, which is the most difficult but, also, the furthest reaching part of the theorem. This implication will be used later in these notes to give quick proofs of the main decomposition theorem for locally integrable semimartingales, from which celebrated results such as the Doob-Meyer decomposition theorem follow as corollaries. We break the proof of 4 \iftex$\implies$\fi\ifblog&rArr;\fi 1 into several lemmas.
+
+\begin{lemma}\label{scn_pfv_lem8}
+Let $\tau$ be a stopping time and {\it U} be an integrable and $\mathcal{F}_\tau$-measurable random variable such that $\mathbb{E}[U\vert\mathcal{F}_{\tau-}]=0$. Then, $M\equiv U1_{[\tau,\infty)}$ is a martingale.
+\end{lemma}
+\begin{proof}
+As {\it U} is $\mathcal{F}_\tau$-measurable, {\it M} is adapted. 
+For it to be a martingale, it is sufficient to show that $\E[1_AM_t]=\E[1_AM_\infty]$ for all $t\in\R_+$ and $A\in\mathcal{F}_t$.
+However,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[1_AM_\infty]-\E[1_AM_t]&\displaystyle=\E[1_A1_{\{\tau < \infty\}}U]-\E[1_A1_{\{t\ge\tau\}}U]\smallskip\\
+&=\displaystyle\E\left[1_A1_{\{t<\tau<\infty\}}U\right].
+\end{array}
+$$
+This vanishes, as $A\cap\{t < \tau < \infty\}\in\mathcal{F}_{\tau-}$ and $\mathbb{E}[U\vert\mathcal{F}_{\tau-}]=0$
+\end{proof}
+
+Substituting martingales of the form given by Lemma \ref{scn_pfv_lem8} into the quadratic covariation term $[X,M]$ gives the following. As stopping times are allowed to be infinite, I take $\Delta X_\tau$ to be zero whenever $\tau=\infty$.
+
+\begin{lemma}\label{scn_pfv_lem9}
+Let {\it X} be a semimartingale satisfying property 4 of Theorem \ref{scn_pfv_thm1}. Then, $\Delta X_\tau$ is $\mathcal{F}_{\tau-}$-measurable for all stopping times $\tau$.
+\end{lemma}
+\begin{proof}
+If {\it U} is a bounded $\mathcal{F}_\tau$-measurable random variable satisfying $\E[U\vert\mathcal{F}_{\tau-}]=0$, Lemma \ref{scn_pfv_lem8} says that $M\equiv1_{[\tau,\infty)}U$ is a martingale. So, the quadratic variation
+$$
+[X,M]_t=\sum_{s\le t}\Delta X_s\Delta M_s=1_{\{\tau\le t\}}\Delta X_\tau U
+$$
+is a local martingale. Let $\sigma_n$ be a sequence of stopping times increasing to infinity such that $[X,M]^{\sigma_n}$ are uniformly integrable martingales. Writing
+$$
+[X,M]_{\sigma_n}=1_{\{\sigma_n\ge\tau\}}\Delta X_\tau U
+$$
+shows that $1_{\{\sigma_n\ge\tau\}}\Delta X_\tau U$ is integrable and has zero expectation. We have to be careful here, because we do not know that $\Delta X_\tau$ is itself integrable. However, choosing any bounded $\mathcal{F}_{\tau}$-measurable random variable {\it V}, we can take $U=V-\E[V\vert\mathcal{F}_{\tau-}]$. If {\it V} is nonnegative,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[1_{\{\sigma_n\ge\tau\}}V\E[\vert\Delta X_\tau\vert\vert\mathcal{F}_{\tau-}]\right]
+&\displaystyle=\E\left[1_{\{\sigma_n\ge\tau\}}\E[V\vert\mathcal{F}_{\tau-}]\vert\Delta X_\tau\vert\right]\smallskip\\
+&\displaystyle=\E\left[1_{\{\sigma_n\ge\tau\}}\left\vert\Delta X_\tau(V-U)\right\vert\right].
+\end{array}
+$$
+In particular, taking $V=1_{\{\vert\Delta X_\tau\vert < K\}}$ for positive {\it K}, then $\Delta X_\tau V$ is bounded and this expectation is finite. So, $1_{\{\sigma_n\ge\tau\}}V\E[\vert\Delta X_\tau\vert\vert\mathcal{F}_{\tau-}]$ is almost surely finite. Letting {\it K} and {\it n} increase to infinity shows that $\E[\vert\Delta X_\tau\vert\vert\mathcal{F}_{\tau-}]$ is almost surely finite.
+
+We can now take $V={\rm sgn}(\Delta X_\tau-\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}])$ to obtain
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left\vert\Delta X_\tau-\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}]\right\vert\vert\mathcal{F}_{\tau-}\right]
+&\displaystyle=\E\left[(\Delta X_\tau-\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}])V\vert\mathcal{F}_{\tau-}\right]\smallskip\\
+&\displaystyle=\E\left[\Delta X_\tau U\vert\mathcal{F}_{\tau-}\right].
+\end{array}
+$$
+So, $1_{\{\sigma_n\ge\tau\}}\left\vert\Delta X_\tau-\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}]\right\vert$ has zero expectation. Letting {\it n} increase to infinity shows that $\Delta X_\tau=\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}]$ is $\mathcal{F}_{\tau-}$-measurable.
+\end{proof}
+
+This is getting close to showing that {\it X} is predictable. For a process {\it X} to be predictable, it is certainly a necessary condition that $1_{\{\tau < \infty\}}X_\tau$ is $\mathcal{F}_{\tau-}$-measurable for stopping times $\tau$. It is \emph{not} a sufficient condition though. For example, Poisson processes satisfy this property with respect to their natural filtration (in fact, $\mathcal{F}_\tau=\mathcal{F}_{\tau-}$ in this case), but are not predictable. However, this condition is strong enough to be able to find a predictable process which coincides with $\Delta X$ at all jump times of {\it X}.
+
+
+\begin{lemma}\label{scn_pfv_lem10}
+Let {\it X} be a cadlag adapted process such that $\Delta X_\tau$ is $\mathcal{F}_{\tau-}$-measurable for all stopping times $\tau$. Then, there exists a predictable process $\xi$ with $\Delta X=1_{\{\Delta X\not=0\}}\xi$.
+\end{lemma}
+\begin{proof}
+Fix $\epsilon > 0$ and define an increasing sequence of stopping times $\tau_n$ by $\tau_0=0$ and
+$$
+\tau_{n+1}=\inf\left\{t > \tau_n\colon\vert\Delta X_t\vert\ge\epsilon\right\}.
+$$
+Now, as $\Delta X_{\tau_n}$ is $\mathcal{F}_{\tau_n-}$-measurable, there exist predictable processes $\xi^n$ such that $1_{\{\tau_n < \infty\}}\xi^n_{\tau_n}=\Delta X_{\tau_n}$. So,
+$$
+\xi\equiv\sum_{n=1}^\infty1_{(\tau_{n-1},\tau_n]}\xi^n
+$$
+is a predictable process satisfying $1_{\{\tau_n < \infty\}}\xi_{\tau_n}=\Delta X_{\tau_n}$. This shows that $\xi_t=\Delta X_t$ at all times for which $\vert\Delta X_t\vert\ge\epsilon$.
+
+For any positive integer {\it m}, the argument above shows that there exists a predictable process $\xi^m$ with $\xi^m_t=\Delta X_t$ at all times for which $\vert\Delta X_t\vert\ge1/m$. Then, $\xi^m_t\to\Delta X_t$ as {\it m} goes to infinity, whenever $\Delta X_t\not=0$. So, we can take
+$$
+\xi_t=1_{\{\lim_{m\to\infty}\xi^m_t{\rm\ exists}\}}\lim_{m\to\infty}\xi^m_t.
+$$
+\end{proof}
+
+With these lemmas completed, we can now prove the implication 4 \iftex$\implies$\fi\ifblog&rArr;\fi\ 1 in Theorem \ref{scn_pfv_thm1}. That {\it X} has locally finite variation follows from an \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_lem5}{intermediate lemma} given in the proof of the Bichtelerie-Delacherie theorem. The only technical issue is that, there, only locally integrable semimartingales were considered whereas now we do not assume any such restriction. This issue will be avoided by applying a small trick to reduce to the case where {\it X} has bounded jumps. Next, in the case where $X=1_{[\tau,\infty)}$ consists of a single jump of size 1, the fact that {\it X} is predictable is given by the \href{\broot/2011/05/26/predictable-stopping-times-2/}{characterisation of predictable times} as being 'fair'. The general case can be reduced to the single unit jump situation by looking at the integral of a predictable process with respect to {\it X}, forcing its jumps to be of size 1.
+
+\iftex{\it Proof of 4 $\implies$ 1:}\fi\ifblog <i>Proof of 4&nbsp;&rArr;&nbsp;1:</i>\fi\
+Start by fixing an $\epsilon > 0$.
+%By lemmas \ref{scn_pfv_lem8} and \ref{scn_pfv_lem9}, there exists a predictable process $\xi$ with $\Delta X=1_{\{\Delta X\not=0\}}\xi$. Then, the process $Y\equiv\int1_{\{\vert\xi\vert > \epsilon\}}\xi^{-1}\,dX$ has bounded jumps $\Delta Y=\xi\Delta X=1_{\{\vert\Delta X\vert > \epsilon\}}$. So, {\it Y} is locally bounded and
+%$$
+%[Y,M]=\int1_{\{\vert\xi\vert > \epsilon\}}\xi^{-1}\,d[X,M]
+%$$
+%for any
+By lemmas \ref{scn_pfv_lem8} and \ref{scn_pfv_lem9}, there exists a predictable process $\xi$ with $\Delta X=1_{\{\Delta X\not=0\}}\xi$. Let us set $Y=\int(1+\vert\xi\vert)^{-1}\,dX$, so that $\Delta Y=(1+\vert\Delta X\vert)^{-1}\Delta X$ is uniformly bounded by 1. So, {\it Y} is a locally bounded process and
+$$
+[Y,M]=\int(1+\vert\xi\vert)^{-1}\,d[X,M]
+$$
+for any uniformly bounded cadlag martingale {\it M}. By property 4 together with the fact that stochastic integration preserves the local martingale property, this shows that $[Y,M]$ is a local martingale. Using \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_lem5}{Lemma 5} from the post on the Bichteler-Dellacherie theorem, this implies that {\it Y} is an FV process.
+
+To show that {\it Y} is predictable, let $\tau_{n,\epsilon}$ denote the {\it n}'th time at which {\it X} has a jump $\vert\Delta X\vert > \epsilon$. These are stopping times such that $\bigcup_{n\in\N}\bigcup_{\epsilon\in\Q_+}[\tau_{n,\epsilon}]$ covers the jump times of {\it X} and {\it Y}. We already know that $Y_{\tau_{n,\epsilon}}$ is $\mathcal{F}_{\tau_{n,\epsilon}-}$-measurable. If we can show that $\tau_{n,\epsilon}$ are predictable times, then \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{Lemma 4} of the previous post will show that {\it Y} is predictable . So, Theorem \ref{scn_pfv_thm6} will imply that $X=X_0+\int(1+\vert\xi\vert)\,dY$ is a predictable FV process.
+
+Fix $\epsilon > 0$ and $n\in\N$. The process $Z=\int1_{\{\vert\xi\vert > \epsilon\}}\xi^{-1}\,dX$ has jumps $\Delta Z=1_{\{\vert\Delta X\vert > \epsilon\}}$, so that $\tau_{n,\epsilon}$ is the {\it n}'th jump time of {\it Z}. Also, {\it Z} is the integral of the bounded process $1_{\{\vert\xi\vert > \epsilon\}}(1+\vert\xi\vert)\xi^{-1}$ with respect to {\it Y}, so is an FV process. This means that, for any bounded cadlag martingale, we can calculate the quadratic covariation
+$$
+[Z,M]_t=\sum_{s\le t}\Delta Z_s\Delta M_s=\sum_{m=1}^\infty1_{\{\tau_{m,\epsilon}\le t\}}\Delta M_{\tau_{m,\epsilon}}.
+$$
+Since this is a local martingale,
+$$
+1_{[\tau_{n,\epsilon},\infty)}\Delta M_{\tau_{n,\epsilon}}=[X,M]^{\tau_{n,\epsilon}}-[X,M]^{\tau_{n-1,\epsilon}}
+$$
+is also a local martingale. Finally, Theorem 1 of the \href{\broot/2011/05/26/predictable-stopping-times-2/}{previous post on predictable stopping times} shows that $\tau_{n,\epsilon}$ is predictable.$\Box$
+
+\subsection*{Notes}
+
+Theorem \ref{scn_pfv_thm1} goes a long way towards proving decomposition results such as the Doob-Meyer decomposition, which states that every \href{\broot/2009/12/22/class-d-processes/}{class (D)} \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{submartingale} uniquely decomposes as the sum of a martingale and a cadlag predictable increasing process (starting from 0). I will cover this in a later post. It is also true that most other approaches to the Doob-Meyer decomposition do, at some point, require proving the equivalence of statements 1 and 4 -- at least, for the case where {\it X} has integrable variation.
+
+A cadlag adapted process {\it X} of integrable variation and satisfying property 4 above is alternatively known as {\it natural}. In that case, there are various ways of re-stating the definition of natural processes (of integrable variation and starting from zero) other than requiring $[X,M]$ to be a local martingale for all cadlag bounded martingales {\it M}. Any of the following equations can be used instead, and are used in the literature,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[[X,M]_\infty\right]=0,\smallskip\\
+&\displaystyle\E\left[\int_0^\infty\Delta M\,dX\right] =0,\smallskip\\
+&\displaystyle\E\left[\int_0^\infty M_{-}\,dX\right]=\E\left[M_\infty X_\infty\right],\smallskip\\
+&\displaystyle\E\left[\int_0^\infty{}^p\xi\,dX\right]=\E\left[\int_0^\infty\xi\,dX\right].
+\end{array}
+$$
+In the final equation here, ${}^p\xi$ denotes the {\it predictable projection} of bounded measurable processes $\xi$.
+
+The equivalence stated in Theorem \ref{scn_pfv_thm1} does not require {\it X} to be of integrable variation. So, it is a rather stronger result than that normally used when proving the equivalence of predictable FV and natural processes. In these notes, Theorem \ref{scn_pfv_thm1} will represent the main part of the proof of the Doob-Meyer decomposition whereas, in most approaches, it represents a much smaller part.
+
+Interestingly, in the original statement of the Doob-Meyer decomposition the increasing part of the decomposition was required to be natural, rather than predictable. It was only later that Catherine Dol\'eans proved the equivalence of the properties of being natural and being predictable.
+
+%A cadlag increasing process {\it A} is {\it natural} if $A_\infty$ is integrable and the equality
+%$$
+%\E\left[\int_0^\infty\Delta M\,dA\right]=0
+%$$
+%holds for all bounded cadlag martingales {\it M} Kallenberg (\href{http://books.google.co.uk/books?id=TBgFslMy8V4C\&lpg=PP1\&dq=Foundations\%20of\%20Modern\%20Probability}{Foundations of Modern Probability}). $\E[[M,A]_\infty]=0$ \href{http://books.google.co.uk/books?id=mJkFuqwr5xgC&lpg=PP1&ots=K2BQa5leRu&dq=protter\%20stochastic\%20integration\%20and\%20differential\%20equations&pg=PP1#v=onepage&q&f=false}{Protter, \ifblog<i>\fi\iftex\it\fi Stochastic Calculus and Differential Equations\ifblog</i>\fi}
+
+%$M_s=\E[1_F\vert\mathcal{F}_s]$
+%$$
+%\E[1_FA_t]=\E\left[\int_0^tM_{s-}\,dA_s\right].
+%$$
+% \href{http://en.wikipedia.org/wiki/Special:BookSources/0124914500}{M\'etivier \& Pellaumail, \ifblog</i>\fi\iftex\it\fi Stochastic %Integration\ifblog</i>\fi}
+
+%$\E[{}^pH\cdot A]=\E[H\cdot A]$. (\href{http://en.wikipedia.org/wiki/Special:BookSources/0849377153}{He, Wang, Yan, \ifblog<i>\fi\iftex\it\fi Semimartingale Theory and Stochastic Calculus \ifblog</i>\fi} \href{http://en.wikipedia.org/wiki/Special:BookSources/3110086743}{M\'etivier, \ifblog<i>\fi\iftex\it\fi Semimartingales \ifblog</i>\fi}
+
+\end{document}

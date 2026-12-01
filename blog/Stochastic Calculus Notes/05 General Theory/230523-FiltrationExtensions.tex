@@ -1,0 +1,448 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{extend_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Extending Filtered Probability Spaces}\fi
+
+
+
+In stochastic calculus it is common to work with processes adapted to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $\img (\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$.
+As with \href{\broot/2023/06/11/probability-space-extensions-and-relative-products/}{probability space extensions},
+It can sometimes be necessary to enlarge the underlying space to introduce additional events and processes.
+For example, many diffusions and \href{\broot/2009/12/24/local-martingales/}{local martingales} can be expressed as an integral with respect to Brownian motion but, sometimes, it may be necessary to enlarge the space to make sure that it includes a Brownian motion to work with.
+Also, in the theory of stochastic differential equations, finding solutions can sometimes require enlarging the space.
+
+Extending a probability space is a relatively straightforward concept, which I covered in an \href{\broot/2023/06/11/probability-space-extensions-and-relative-products/}{earlier post}.
+Extending a filtered probability space is the same, except that it also involves enlarging the filtration $\img\{\mathcal F_t\}_{t\ge0}$.
+It is important to do this in a way which does not destroy properties of existing processes, such as their distributions conditional on the filtration at each time.
+
+%To start with, consider an extension $\pi$ of $(\Omega,\mathcal F,\P)$ to a larger space $(\Omega',\mathcal F',\P')$
+%$$
+%\pi\colon(\Omega',\mathcal F',\P')\to(\Omega,\mathcal F,\P).
+%$$
+%This is simply a measurable map $\pi\colon\Omega'\to\Omega$ preserving probabilities, $\P'(\pi^{-1}(E))=\P(E)$ for events $E\in\mathcal F$.
+%So, by construction events $E\in\mathcal F$ lift to events $\pi^{-1}(E)\in\mathcal F'$ with the same probabilities. Random variables $X$ defined on $(\Omega,\mathcal F,\P)$ lift to variables $X^*$ with the same distribution defined on $(\Omega',\mathcal F',\P')$, given by $X^*(\omega)\equiv X(\pi(\omega))$. The variable $X^*$ will also be written as $\pi^*X$ although, in practice, it will often still be written as $X$ and we simply note that we are now working with respect to the enlarged the probability space.
+
+Let's consider a filtered probability space $\img(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$. An enlargement
+$$
+\pi\colon (\Omega',\mathcal F',\{\mathcal F'_t\}_{t\ge0},\P')\to(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)
+$$
+is, firstly, an extension of the probability spaces. It is a map from $\Omega'$ to $\Omega$ measurable with respect to $\img\mathcal F'$ and $\img\mathcal F$, and preserving probabilities. So $\P'(\pi^{-1}E)=\pi(E)$ for all $\img E\in\mathcal F$.
+In addition, it is required to be $\img\mathcal F'_t/\mathcal F_t$ measurable for each time $t\ge0$, meaning that $\img\pi^{-1}(E)\in\mathcal F'_t$ for all $\img E\in\mathcal F_t$. Consequently, any adapted process $X_t$ lifts to an adapted process $X^*_t=\pi^*X_t$ on the larger space, defined by $X^*_t(\omega)=X_t(\pi(\omega))$.
+
+As with extensions of probability spaces, this can be considered in two steps.
+First, we extend to the filtered probability space on $\Omega'$ with induced sigma-algebra $\img\pi^*\mathcal F$ consisting of sets $\pi^{-1}E$ for $\img E\in\mathcal F$, and to the filtration $\img\pi^*\mathcal F_t$. 
+This is essentially a no-op, since events and random variables on the original filtered probability space are in one-to-one correspondence with those on the enlarged space, up to zero probability events.
+Next, the sigma-algebras are enlarged to $\img\mathcal F'\supseteq\pi^*\mathcal F$ and $\img\mathcal F'_t\supseteq\pi^*\mathcal F_t$. This is where new random events are added to the event space and filtration.
+
+Such arbitrary extensions are too general for many uses in stochastic calculus where we merely want to add in some additional source of randomness.
+Consider, for example, a standard Brownian motion $B$ defined on the original space so that, for any times $s < t$, $B_t-B_s$ is normal and \emph{independent} of $\img\mathcal F_s$. Does it necessarily lift to a Brownian motion on the enlarged space? The answer to this is no! It need not be the case that $B^*_t-B^*_s$ is independent of $\img\mathcal F'_s$.
+For an extreme case, consider the situation where $\img(\Omega',\mathcal F',\P')=(\Omega,\mathcal F,\P)$ and $\pi$ is the identity, so there is no enlargement of the sample space. If the filtration is is extended to the maximum, $\img\mathcal F'_t=\mathcal F$, consider what happens to our Brownian motion.
+The increment $B_t-B_s$ is $\img\mathcal F'_s$-measurable, so is not independent of it. In fact, conditioned on $\img\mathcal F'_0$, the entire path of $B$ is deterministic. It is definitely not a Brownian motion with respect to this new filtration.
+Similarly, \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingales}, submartingales and supermartingales will not remain as such if we pass to this enlarged filtration.
+
+The idea is that, if $\img Y=\E[X\vert\mathcal F_t]$ for random variables $X,Y$ defined on our original probability space, then this relation should continue to hold in the extension. It is required that $\img Y^*=\E[X^*\vert\mathcal F'_t]$.
+This is exactly \emph{relative independence} of $\img\mathcal F'_t$ and $\img\pi^*\mathcal F$ over $\img\pi^*\mathcal F_t$.
+
+Recall that two sigma-algebras $\img\mathcal G$ and $\img\mathcal H$ are \href{\broot/2023/06/11/probability-space-extensions-and-relative-products/#extend_def3}{relatively independent} over a third $\img\mathcal K\subseteq\mathcal G\cap\mathcal H$ if
+$$
+\P(A\cap B) = \E\left[\P(A\vert\mathcal K)\P(B\vert\mathcal K)\right]
+$$
+for all $\img A\in\mathcal G$ and $\img B\in\mathcal H$. 
+The following properties are each equivalent to this definition;
+\begin{itemize}
+\item $\img\E[XY\vert\mathcal K]=\E[X\vert\mathcal K]\E[Y\vert\mathcal K]$ for all bounded $\img\mathcal G$-measurable random variables $X$ and $\img\mathcal H$-measurable $Y$.
+\item $\img\E[X\vert\mathcal G]=\E[X\vert\mathcal K]$ for all bounded $\img\mathcal H$-measurable $X$.
+\item $\img\E[X\vert\mathcal H]=\E[X\vert\mathcal K]$ for all bounded $\img\mathcal G$-measurable $X$.
+\end{itemize}
+This leads us to the idea of a \emph{standard} extension of filtered probability spaces.
+
+\begin{definition}\label{def1}
+An extension of filtered probability spaces
+$$
+\pi\colon(\Omega',\mathcal F', \{\mathcal F'_t\}_{t\ge0},\P')\to(\Omega,\mathcal F, \{\mathcal F_t\}_{t\ge0},\P)
+$$
+is standard if, for each time $t\ge0$, the sigma-algebras $\img\mathcal F'_t$ and $\img\pi^*\mathcal F$ are relatively independent over $\img\pi^*\mathcal F_t$.
+\end{definition}\more
+
+The definition above can be stated as saying that the extension is standard if, given $\img Y=\E[X\vert\mathcal F_t]$ for bounded $\img\mathcal F$-measurable random variable $X$, then $\img Y^*=\E[X^*\vert\mathcal F'_t]$.\more
+
+An obvious way to try to extend a filtered probability space $\img (\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$ is to take its product with another such space $\img (\Lambda,\mathcal G,\{\mathcal G_t\}_{t\ge0},\Q)$,
+\begin{equation}\label{eq1}
+(\Omega',\mathcal F',\{\mathcal F'_t\}_{t\ge0},\P')
+=(\Omega\times\Lambda,\mathcal F\otimes\mathcal G,\{\mathcal F_t\otimes\mathcal G_t\}_{t\ge0},\P\times\Q)
+\end{equation}
+with $\img\pi\colon\Omega'\to\Omega$ being the projection $\img\pi(\omega,\lambda)=\omega$. This preserves probabilities, by definition of the product measure $\P'$, so defines an extension of filtered probability spaces.
+This is something we might try if, for example, a construction requires the existence of a Brownian motion. We can define a separate space containing a Brownian motion, and then join it to our space by taking the product.
+
+\begin{lemma}\label{lem2}
+The extension $\pi$ to the product filtered probability space $\img(\Omega',\mathcal F',\{\mathcal F'_t\}_{t\ge0},\P')$ defined above is standard.
+\end{lemma}
+\begin{proof}
+Let $\rho\colon\Omega'\to\Lambda$ be the projection $\rho(\omega,\lambda)=\lambda$. By definition of the product measure, $\img\pi^*\mathcal F$ and $\img\rho^*\mathcal G$ are independent.
+
+Consider $\img Y=\E[X\vert\mathcal F_t]$ for time $t\ge0$ and bounded $\img\mathcal F$-measurable random variable $X$.
+Lifting to the extension, $\img Y^*=\E[X^*\vert\pi^*\mathcal F_t]$. For bounded random variables $U,V$ which are, respectively, $\img\pi^*\mathcal F_t$ and $\img\rho^*\mathcal G_t$ measurable,
+$$
+\E[Y^*UV]=\E[Y^*U]\E[V]=\E[X^*U]\E[V]=\E[X^*UV].
+$$
+The first and last inequalities are using independence of $\img\pi^*\mathcal F$ and $\img\rho^*\mathcal G$, and the center one us using the definition of the conditional expectation of $X^*$.  By the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/}{monotone class theorem}, this extends to the case where $UV$ is replaced by any bounded $\img\mathcal F_t\otimes\mathcal G_t$ measurable random variable.
+So, $\img Y^*=\E[X^*\vert\mathcal F_t\otimes\mathcal G_t]$ as required.
+\end{proof}
+
+
+\subsection*{Preserved Properties}
+\label{sec2}
+
+Consider, again, our Brownian motion $B$ lifted to $B^*$ under a standard extension. For times $s < t$, $B_t-B_s$ is independent of $\img\mathcal F_s$ and, by conditional independence $B^*_t-B^*_s$ will be independent of $\img\mathcal F'_s$, so it remains a Brownian motion with respect to the extended filtration. More generally, \href{\broot/2010/07/12/markov-processes/}{Markov processes} remain Markov under standard extensions. In particular, this includes all \href{\broot/2010/11/23/levy-processes/}{L\'evy processes}.
+
+
+\begin{lemma}\label{lem3}
+Suppose that $X$ is a Markov process with transition function $\{P_t\}_{t\ge0}$, and $\pi$ is a standard extension of the underlying probability space. Then, $X^*$ is a Markov process with the same transition function
+\end{lemma}
+\begin{proof}
+Let $X$ be a Markov process with transition function $P_\cdot$ on measurable space $E$. For times $s < t$ this means that $\img\E[f(X_t)\vert \mathcal F_s]=P_{t-s}f(X_s)$ for bounded measurable $f\colon E\to\R$. As $f(X_t)$ is $\img\mathcal F$-measurable, the definition of standard extensions gives $\img\E[f(X^*_t)\vert \mathcal F'_s]=P_{t-s}f(X^*_s)$ so $X^*$ is a Markov process with the same transition function.
+\end{proof}
+
+
+Look again at the situation where we take the product with an auxiliary space $\img(\Lambda,\mathcal G,\{\mathcal G_t\}_{t\ge0},\Q)$ to create an extension $\pi\colon\Omega'\to\Omega$ to the product $\Omega'=\Omega\times\Lambda$ given by projecting on the first component, $\pi(\omega,\lambda)=\omega$. Lemma \ref{lem2} told us that this is standard. However, it also says that the projection $\rho(\omega,\lambda)=\lambda$ onto the second component is a standard extension of the auxiliary space.
+So, if this auxiliary space was constructed to contain a Brownian motion, it remains a Brownian motion when lifted to the extension. Hence, we have constructed a standard extension of the original space which contains this Brownian motion independent of the original filtration.
+
+In situations where the filtration is generated by the Markov process, lemma \ref{lem3} generalizes to an 'if and only if' condition.
+
+\begin{lemma}\label{lem4}
+Suppose that $X$ is a Markov process on the underlying filtered probability space, and that $\img\mathcal F$ is generated by $X$ and $\img\mathcal F_0$.
+Then, extension $\pi$ of the filtered probability space is standard if and only if $X^*$ is Markov.
+\end{lemma}
+\begin{proof}
+Saying that the filtration is generated by $X$ and $\img\mathcal F_0$ means that it is the smallest $\sigma$-algebra containing $\img\mathcal F_0$ and with respect to which each $X_t$ is measurable for all times $t$.
+
+If the extension is standard, then $X^*$ is standard by lemma \ref{lem3}, so only the reverse implication needs to be shown. Suppose that $X^*$ Markov, and fix a time $t\ge0$. For bounded random variable $Y$ measurable with respect to $\{X_s\}_{s\ge t}$, the Markov property says that $\img\E[Y\vert\mathcal F_t]=\E[Y\vert X_t]$ and $\img\E[Y^*\vert\mathcal F'_t]=\E[Y^*\vert X^*_t]$. Hence, for any bounded $\img\mathcal F_t$-measurable random variable $Z$, setting $U=ZY$,
+$$
+\begin{aligned}
+\E[U^*\;\vert\pi^*\mathcal F_t]
+&=\pi^*\E[U\;\vert\mathcal F_t]\\
+&=\pi^*(Z\E[Y\;\vert X_t])\\
+&=Z^*\E[Y^*\vert X^*_t]\\
+&=Z^*\E[Y^*\vert\mathcal F'_t]\\
+&=\E[U^*\vert\mathcal F'_t].
+\end{aligned}
+$$
+As the condition of the lemma says that $\img\mathcal F$ is generated by $\img\mathcal F_t$ and $\{X_s\}_{s\ge t}$, the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{monotone class theorem implies} that this holds if $U$ is replaced by any bounded $\img\mathcal F$-measurable random variable, so $\img\pi^*\mathcal F$ and $\img\mathcal F'_t$ are relatively independent over $\img\pi^*\mathcal F_t$, so the extension is standard.
+\end{proof}
+
+Lemma \ref{lem4} implies that any space containing a Markov process can be considered as a standard extension of the process defined on its own canonical space.
+That is, we start with a Markov process $X^*$ taking values in a measurable space $E$ and defined on $\img(\Omega',\mathcal F', \{\mathcal F'_t\}_{t\ge0},\P')$. Then define a new space $\Omega$ consisting of all functions $\R_+\to E$ and let $X$ be its canonical process $X_t(\omega)=\omega(t)$. We define a map $\pi\colon\Omega'\to\Omega$ taking $\omega'$ to $\omega\in\Omega$ defined by $\omega(t)=X^*_t(\omega')$. Then, the filtration generated by $X$ and measure $\P=\pi^*\P'$ gives a filtered probability space on $\Omega$. We can think of $\P$ as the distribution of $X^*$, and $\pi$ is the map to the paths of $X$ with this distribution. As $X$ will be a Markov process under its natural filtration, lemma \ref{lem4} guarantees that $\pi$ is a standard extension.
+Additionally, if the paths of $X^*$ are continuous or right-continuous, then the same can be imposed on $X$ so, for example, any filtered probability space containing a Brownian motion can be realized as a standard extension of \href{https://en.wikipedia.org/wiki/Classical_Wiener_space}{Wiener space} with the Wiener measure.
+
+Standard extensions also preserve other important properties of processes.
+
+\begin{lemma}\label{lem5}
+A standard extension of a filtered probability space preserves the (\href{\broot/2009/12/24/local-martingales/}{local}) \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale}, submartingale and supermartingale properties.
+\end{lemma}
+\begin{proof}
+It is sufficient to consider the case where $X$ is a (local) submartingale, since applying this to $-X$ covers the supermartingale case and applying to both $X$ and $-X$ gives the result for martingales.
+So, suppose that $X$ is a submartingale and $s < t$ are fixed times. 
+By conditional independence,
+$$
+\E\left[X^*_t\vert\mathcal F'_s\right]=\E\left[X_t\vert\mathcal F_s\right]^*\ge X_s^*,
+$$
+so that $X^*$ is a submartingale. Now, suppose that $X$ is a local submartingale, so there exist stopping times $\tau_n$ increasing to infinity such that $1_{\{\tau_n > 0\}}X^{\tau_n}$ are submartingales. From what we have already proven,
+$$
+\left(1_{\{\tau_n > 0\}}X^{\tau_n}\right)^*=1_{\{\tau^*_n > 0\}}X^{\tau^*_n}
+$$
+are submartingales and, as $\tau^*_n$ are $\img\mathcal F'_\cdot$-stopping times increasing to infinity, $X^*$ is a local submartingale.
+\end{proof}
+
+An important class of processes is that of \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}. These are good integrators in the sense of stochastic integration, so if we are using stochastic integrals then it will be important to know that these remain semimartingales in an extension of the underlying space, with integrals which are preserved by the extension. That is,
+
+\begin{equation}\label{eq2}
+\int_0^t\xi^*\,dX^*=\pi^*\int_0^t\xi\,dX.
+\end{equation}
+
+If we already know that $X^*$ is a semimartingale then this is indeed true.
+
+Before proceeding, I make a brief comment regarding stochastic integrals in general. In these notes, the underlying filtration was assumed to be complete in order to choose cadlag versions. I do not do that here, since extending filtrations by taking a product (\ref{eq1}) could break this assumption. You can add the step of completing each filtration if you like, although I will just assume that stochastic integration and semimartingale decompositions are performed with respect to the completion.
+
+\begin{lemma}\label{lem6}
+Let $\pi$ be an extension of the underlying filtered probability space and $X$ be an adapted process such that $X^*$ is a semimartingale. Then, $X$ is a semimartingale and if $\xi$ is a predictable process such that $\xi^*$ is $X^*$-integrable, then $\xi$ is $X$-integrable and (\ref{eq2}) holds.
+\end{lemma}
+\begin{proof}
+For any \emph{elementary} predictable process $\xi$, it is immediate from \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{the definition} that $\xi^*$ is elementary and the elementary integrals (\ref{eq2}) agree.
+As extensions preserve probability, they also preserve convergence in probability and, by bounded convergence in probability, it follows that $\int_0^t\xi^*\,dX^*$ is $\img\pi^*\mathcal F_t$-measurable for all bounded predictable processes $\xi$, so we can \emph{define}
+$$
+\pi^*\int_0^t\xi\,dX=\int_0^t\xi^*\,dX^*
+$$
+guaranteeing that (\ref{eq2}) holds. As this satisfies bounded convergence in probability and agrees with the definition for elementary integrands, \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{it follows that} $X$ is a semimartingale satisfying (\ref{eq2}) for bounded integrands.
+
+Now, suppose that $\xi$ is a predictable process such that $\xi^*$ is $X^*$ integrable, we need to show that $\xi$ is $X$-integrable.
+So, let $\lvert\zeta^n\rvert\le\lvert\xi\rvert$ be a sequence of bounded predictable processes tending to zero. Applying (\ref{eq2}) for bounded integrands,
+$$
+\pi^*\int_0^t\zeta^n\,dX=\int_0^t(\zeta^n)^*\,dX^*\to0
+$$
+by \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{dominated convergence in probability} as $n$ goes to infinity. Hence, $\int^t_0\zeta^n\,dX$ tends to zero in probability, \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{showing that} $\xi$ is $X$-integrable. Finally, in a similar way, suppose that $\lvert\zeta^n\rvert\le\lvert\xi\rvert$ be a sequence of bounded predictable processes tending to $\xi$. By bounded convergence in probability,
+$$
+\begin{aligned}
+\pi^*\int_0^t\xi\,dX
+&=\lim_n\pi^*\int_0^t\zeta^n\,dX\\
+&=\lim_n\int_0^t(\zeta^n)^*\,dX^*\\
+&=\int\xi^*\,dX^*
+\end{aligned}
+$$
+as required.
+\end{proof}
+
+In general, however, knowing that $X$ is a semimartingale is not sufficient to guarantee that $X^*$ is, so that lemma \ref{lem6} cannot be applied. For example, $X$ could be a standard Brownian motion, and if we enlarge the filtration so that $\img\mathcal F'_0$ is generated by $\{X_t\}_{t\ge0}$ then, conditioned on this, $X$ will be deterministic with unbounded variation over finite time intervals, so not a semimartingale. Even if we know that $X^*$ is a semimartingale, then knowing that $\xi$ is $X$-integrable is not sufficient to say that $\xi^*$ is $X^*$-integrable. As an example, we can \href{\broot/2010/06/02/failure-of-pathwise-integration-for-fv-processes/}{consider a case} where $X$ has finite variation, so remains a semimartingale in any enlarged filtration, but $Y=\int\xi\,dX$ is not of finite variation over a finite time interval. As above, enlarging the filtration so that $Y_t$ is $\img\mathcal F'_0$-measurable for all $t$ means that $Y^*$ will not be a semimartingale, so $\xi^*$ is not $X^*$-integrable.
+
+These deficiencies in preserving stochastic integration and the semimartingale property are all fixed in standard extensions.
+
+\begin{lemma}\label{lem7}
+Let $\pi$ be a standard extension of the underlying filtered probability space. Then, a semimartingale $X$ remains a semimartingale in the extension.
+
+Furthermore, a predictable process $\xi$ in the original space is $X$-integrable if and only if $\xi^*$ is $X^*$-integrable, in which case the stochastic integrals (\ref{eq2}) agree.
+\end{lemma}
+\begin{proof}
+Proving that $X^*$ is a semimartingale is actually rather tricky if we try to directly show that it satisfies the \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{original definition} used in these notes. That is, the stochastic integral exists for bounded integrands satisfying bounded convergence in probability. The problem is, when we pass to the extension, there can be many more predictable processes, and constructing their integral in terms of integration in the original space can be tricky.
+However, the alternative definition of semimartingales as the sum of a local martingale and an FV process, as stated by the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/}{Bichteler-Dellacherie theorem}, tells us that $X^*$ is a semimartingale as an immediate consequence of lemma \ref{lem5}.
+
+I will make use of the \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_cor3}{alternative condition} that $\xi$ is $X$-integrable if there is a semimartingale $Y$ satisfying
+$$
+\int(1+\lvert\xi\rvert)^{-1}\,dY=\int(1+\lvert\xi\rvert)^{-1}\xi\,dX.
+$$
+We know that $Y^*$ is a semimartingale from what we have already shown. As the integrands are bounded, lemma \ref{lem6} says that (\ref{eq2}) can be used,
+$$
+\int(1+\lvert\xi^*\rvert)^{-1}\,dY^*=\int(1+\lvert\xi^*\rvert)^{-1}\xi^*\,dX^*.
+$$
+So, $\xi^*$ is $X^*$-integrable as required.
+\end{proof}
+
+
+Let's now look back at the example of extending a filtered probability space by taking its product with another such space. We saw in lemma \ref{lem2} that this is a standard extension so, by lemma \ref{lem7}, it preserves the values of stochastic integrals. However, it is possible to go much further and describe the value of stochastic integrals in the extended space in terms of integrals in the original space.
+To recap, we take the product (\ref{eq1}) of the base space $\Omega$ with an auxiliary space $\Lambda$ to obtain the product $\Omega'=\Omega\times\Lambda$ with product filtration also described by (\ref{eq1}). The extension map $\pi$ is just projection $\pi(\omega,\lambda)=\omega$ onto the first component of $\Omega\times\Lambda$.
+
+For any $\lambda\in\Lambda$ we can project a stochastic process $\xi$ defined on the extended space $\Omega'$ to a process $\xi^\lambda$ on the base space,
+$$
+\xi^\lambda_t(\omega)=\xi_t(\omega,\lambda).
+$$
+This is a left-inverse of lifting, so that lifting a process $\xi$ from the base space and projecting it back down gives the original process, $(\pi^*\xi)^\lambda=\xi$.
+By lemma \ref{lem7}, any semimartingale $X$ on the base space lifts to a semimartingale $X^*$.
+
+\begin{lemma}\label{lem8}
+Let $X$ be a semimartingale on $\Omega$ and $\xi$ be a real-valued predictable process on $\Omega'=\Omega\times\Lambda$. Then, $\xi^\lambda$ is predictable and $\xi$ is $X^*$-integrable if and only if $\xi^\lambda$ is $X$-integrable for $\Q$-almost all $\lambda\in\Lambda$. In that case,
+\begin{equation}\label{eq3}
+\int_0^t\xi\,dX^*\,(\omega,\lambda)=\int_0^t\xi^\lambda\,dX\,(\omega)
+\end{equation}
+for $\P'$-almost all $(\omega,\lambda)$.
+\end{lemma}
+Just a word on the notation in (\ref{eq3}). As stochastic integrals are just random variables, they are really functions on the underlying probability space and can expressed by their values corresponding to each $\omega\in\Omega$ or $(\omega,\lambda)\in\Omega'$. While we usually do not explicitly include these sample points in expressions involving random variables, it does simplify things in this case, so they are included.
+
+\begin{proof}
+For any \emph{elementary} predictable process $\xi$, it is immediate from \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{the definition} that $\xi^\lambda$ is elementary and the elementary integrals (\ref{eq3}) agree.
+By the monotone class theorem, $\xi^\lambda$ is predictable whenever $\xi$ is predictable and, by bounded convergence in probability, (\ref{eq3}) extends to all bounded predictable $\xi$.
+
+Now, suppose that $\xi^\lambda$ is $X$-integrable for almost all $\lambda$. We need to show that $\xi$ is $X^*$-integrable. So, consider any sequence of bounded predictable processes $\lvert\alpha^n\rvert\le\lvert\xi\rvert$ tending to zero. Hence, by (\ref{eq3})
+$$
+\int\alpha^n\,dX^*\,(\omega,\lambda)
+=\int(\alpha^n)^\lambda\,dX\,(\omega).
+$$
+For any $\lambda$ such that $\xi^\lambda$ is $X$-integrable, the right hand side of this identity tends to zero in probability, by dominated convergence. Since this holds for almost all $\lambda$, it tends to zero in probability jointly w.r.t. $(\omega,\lambda)$, \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{showing that} $\xi$ is $X^*$-integrable.
+If instead we choose $\alpha^n\to\xi$ then, again by dominated convergence in probability, the equality tends to (\ref{eq3}).
+
+It remains to show that, if $\xi$ is $X^*$-integrable then $\xi^\lambda$ is $X$-integrable for almost all $\lambda$, which is the trickiest part of this proof. Continuous semimartingales are easiest, since they \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_thm1}{decompose uniquely} as
+\begin{equation}\label{eq4}
+X=M+A
+\end{equation}
+for local martingale $M$ and continuous \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} $A$ starting from $0$.
+As noted following equation (\ref{eq2}) above, such decompositions are understood to be adapted to the completion of the filtration.
+By lemma \ref{lem5}, this decomposition is preserved by standard extensions, $X^*=M^*+A^*$ for local martingale $M^*$ and continuous FV process $A^*$.
+That $\xi$ is $X^*$-integrable \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_thm2}{is equivalent to}
+\begin{equation}\label{eq5}
+\int_0^t\xi^2\,d[M^*]+\int_0^t\lvert\xi\rvert\,\lvert dA^*\rvert < \infty
+\end{equation}
+almost surely for each time $t$.
+As \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variations} are defined by taking limits in probability of finite sums and extensions preserve probability, they also preserve quadratic variations, $[M^*]=[M]^*$. So, evaluating (\ref{eq5}) on sample paths gives
+$$
+\int_0^t(\xi^\lambda)^2\,d[M]+\int_0^t\lvert\xi^\lambda\rvert\,\lvert dA\rvert < \infty 
+$$
+almost surely, for $\Q$-almost all $\lambda$ and, hence, $\xi^\lambda$ is $X$-integrable.
+
+Only the noncontinuous case remains, which we will handle in a similar way after extracting out any problematic jumps. First, consider subtracting out large jumps by looking at $X-Y$ where $Y_t=\sum_{s\le t}1_{\{\lvert\Delta X_s\rvert > 1\}}\Delta X_s$. As $Y$ just consists of finitely many jumps over finite horizons, $\xi^\lambda$ is automatically $Y$-integrable and $\xi$ is $Y^*$-integrable. So, it is enough to prove the result with $X$ replaced by $X-Y$, which has jumps bounded by $1$.
+
+Without loss of generality, we assume that $X$ has jumps bounded by $1$. In particular, this means that it is \href{\broot/2009/12/23/localization/#scn_local_sec2}{locally integrable}, so decomposition (\ref{eq4}) holds where, now, $A$ \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{is a predictable FV process} rather than being necessarily continuous. Furthermore, if $\xi\Delta X^*$ was locally integrable, then $\xi$ is $X^*$-integrable \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm3}{if and only if} (\ref{eq5}) holds almost surely. Then, we could argue as in the continuous case.
+As we include non locally integrable situations, then we subtract out the large values of $\xi\Delta X^*$. To do this, set
+$$
+Y_t=\sum_{s\le t}1_{\{\lvert\xi_s\Delta X^*_s\rvert > 1\}}\Delta X^*_s.
+$$
+This is a process defined on $\Omega'$ with finitely many jumps over finite horizons, all of which are bounded by $1$. So, it has locally integrable variation and decomposition (\ref{eq4}) can be applied,
+$$
+Y=N+B
+$$
+for local martingale $N$ and predictable FV process $B$.
+The idea is that restricting to the base space preserves the decomposition. That is, $Y^\lambda=N^\lambda+B^\lambda$, where $N^\lambda$ is a local martingale and $B^\lambda$ is predictable FV for almost all $\lambda$. The fact that $N^\lambda$ is a local martingale is not immediately obvious, so I prove this in a moment, but first show why it gives the result.
+
+
+As $\xi$ is $Y$-integrable, it is also $(X^*-Y)$-integrable, and this integral has jumps bounded by $1$ and hence is locally integrable. So, (\ref{eq5}) applies 
+$$
+\int_0^t\xi^2\,d[M^*-N]+\int_0^t\lvert\xi\rvert\,\lvert d(A^*-B)\rvert < \infty
+$$
+(almost surely).
+Equivalently, evaluating along sample paths,
+$$
+\int_0^t(\xi^\lambda)^2\,d[M-N^\lambda]+\int_0^t\lvert\xi^\lambda\rvert\,\lvert d(A-B^\lambda)\rvert < \infty
+$$
+almost surely for almost all $\lambda$. From the fact that $\xi^\lambda\Delta(X-Y^\lambda)$ is bounded by $1$ and so locally integrable, combined with the decomposition
+$$
+X-Y^\lambda=(M-N^\lambda)+(A-B^\lambda)
+$$
+into local martingale and predictable FV terms, \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm3}{this means that} $\xi^\lambda$ is $(X-Y^\lambda)$-integrable and, hence, is $X$-integrable for almost all $\lambda$.
+
+It just remains to provide the promised proof of the statement above that $N^\lambda$ is a local martingale for almost all $\lambda$. Start by choosing measurable $U_k,V_k\subseteq\R$ ($k=1,2,\ldots$) such that $U_k\times V_k$ partition the set $\{(x,y)\in\R^2\colon \lvert xy\rvert > 1\}$ and define the processes,
+$$
+Z^k_t=\sum_{s\le t}1_{\{\Delta X_s\in V_k\}}\Delta X_s.
+$$
+These have finitely many jumps bounded by $1$ over each finite horizon, so decompose as $Z^k=P^k+C^k$ for local martingales $P^k$ and predictable FV processes $C^k$. Lifting up to the product space and integrating gives,
+$$
+\begin{aligned}
+\sum_{s\le t}1_{\{(\xi_s,\Delta X^*_s)\in U_k\times V_k\}}\Delta X^*_s
+&=\int_0^t1_{\{\xi\in U_k\}}d(Z^k)^*\\
+&=\int_0^t1_{\{\xi\in U_k\}}d(P^k)^*+\int_0^t 1_{\{\xi\in U_k\}}d(C^k)^*\\
+&\equiv\tilde P^k_t+\tilde C^k_t.
+\end{aligned}
+$$
+Here, $\tilde P^k$ and $\tilde C^k$ are used to represent the integrals in the right hand side and, being an integral with respect to a local martingale, $\tilde P^k$ is a local martingale.
+For any stopping time $\tau$ such that $Y$ has integrable variation on the interval $[0,\tau]$, then $\tilde C^k$ has \href{\broot/2011/10/03/special-semimartingales/#scn_ss_lem2}{expected variation bounded by that of the left hand side} in the expression above. Summing over $k$ this is absolutely convergent in $L^1$ over each such interval,
+$$
+Y=\sum_k\tilde P^k+\sum_k\tilde C^k.
+$$
+So, by uniqueness of the decomposition into local martingale and predictable FV terms, $N=\sum_k\tilde P^k$. Hence, we obtain
+$$
+N^\lambda=\sum_k\int1_{\{\xi^\lambda\in U_k\}}\,dP^k
+$$
+almost surely. Each summand on the right hand side is an integral with respect to a local martingale, so is a local martingale and, as the sum is locally convergent in $L^1$, this implies that $N^\lambda$ is almost surely a local martingale.
+\end{proof}
+
+\subsection*{Combining Extensions}
+\label{sec3}
+
+Since we sometimes want to extend a filtered probability space more than a single time, I look at how these combine.
+Consider an extension $\pi$ of the original filtered probability space, and then a further extension $\rho$ of this.
+$$
+(\Omega'',\mathcal F'',\{\mathcal F''_t\}_{t\ge0},\P'')\xrightarrow{\rho}
+(\Omega',\mathcal F',\{\mathcal F'_t\}_{t\ge0},\P')\xrightarrow{\pi}
+(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P).
+$$
+These can be combined into a single extension $\phi=\pi\circ\rho$ of the original space,
+$$
+\phi\colon(\Omega'',\mathcal F'',\{\mathcal F''_t\}_{t\ge0},\P'')\to(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P).
+$$
+
+\begin{lemma}\label{lem9}
+If $\pi$ and $\rho$ are standard extensions, then so is $\phi=\pi\circ\rho$.
+\end{lemma}
+\begin{proof}
+For time $t\ge 0$ and bounded $\img\mathcal F$-measurable random variable $X$, set $\img Y=\E[X\vert\mathcal F_t]$.
+As $\pi$ is standard, we have $\img\pi^*Y=\E[\pi^*X\vert\mathcal F'_t]$. Then, as $\rho$ is standard, we have
+$$
+\phi^*Y=\rho^*\pi^*Y=\rho^*\E[\pi^*X\vert\mathcal F'_t]=\E[\rho^*\pi^*X\vert\mathcal F''_t]=\E[\phi^*X\vert\mathcal F''_t]
+$$
+so $\phi$ is a standard extension.
+\end{proof}
+
+
+Next, consider two separate extensions of the same underlying space. Both of these will add in some additional source of randomness, and we would like to combine them into a single extension.
+$$
+(\Omega_1,\mathcal F^1,\{\mathcal F_t^1\}_{t\ge0},\P_1)\xrightarrow{\pi_1}
+(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)\xleftarrow{\pi_2}
+(\Omega_2,\mathcal F^2,\{\mathcal F_t^2\}_{t\ge0},\P_2)
+$$
+As extensions of probability spaces, these can be combined into a single extension known as the \href{\broot/2023/06/11/probability-space-extensions-and-relative-products/#extend_def4}{relative product} $\phi=\pi_1\circ\rho_1=\pi_2\circ\rho_2$,
+$$
+\arraycolsep=1.4pt\begin{array}{ccc}
+(\Omega',\mathcal F',\P')\ &\xrightarrow{\displaystyle\ \rho_1\ }&(\Omega_1,\mathcal F^1,\P_1)\medskip\\
+{\rho_2}\Big\downarrow\,\ &\searrow^{\hspace{-0.3em}\displaystyle\phi}&\,\Big\downarrow{\pi_1}\medskip\\
+(\Omega_2,\mathcal F^2,\P_2)\,&\xrightarrow{\displaystyle\ \pi_2\ }&\,(\Omega,\mathcal F,\P)
+\end{array}
+$$
+The sample space $\Omega'=\Omega_1\otimes_\Omega\Omega_2$ is the fiber product consisting of pairs $(\omega_1,\omega_2)$ in $\Omega_1\times\Omega_2$ with $\pi_1(\omega_1)=\pi(\omega_2)$, and $\rho_1,\rho_2$ are the projection maps taking $(\omega_1,\omega_2)$ to, respectively, $\omega_1$ and $\omega_2$.
+The sigma-algebra $\img\mathcal F'$ is generated by $\img\rho_1^*\mathcal F^1$ and $\img\rho_2^*\mathcal F^2$, and these two sigma-algebras are relatively independent over $\img\phi^*\mathcal F$, which is sufficient to uniquely define $\P'$.
+This relative product of probability spaces is not guaranteed to exist although, as discussed in the \href{\broot/2023/06/11/probability-space-extensions-and-relative-products/}{post on probability space extensions}, it does for 'regular' extensions which is almost always sufficient. If it exists, the relative product is uniquely defined.
+
+The relative product generalizes to filtered probability spaces. All that needs to be done is to define the filtration $\img\{\mathcal F'_t\}_{t\ge0}$ on $\img(\Omega,\mathcal F',\P')$, which can be done in the minimal sense, so that $\img\mathcal F'_t$ is the sigma-algebra generated by $\img\rho^*_1\mathcal F_t^1\cup\rho^*_2\mathcal F_t^2$. This gives a commutative square of filtered probability space extensions
+$$
+\arraycolsep=1.4pt\begin{array}{ccc}
+(\Omega',\mathcal F',\{\mathcal F'_t\}_{t\ge0},\P')\ &\xrightarrow{\displaystyle\ \rho_1\ }&(\Omega_1,\mathcal F^1,\{\mathcal F_t^1\}_{t\ge0},\P_1)\medskip\\
+{\rho_2}\Big\downarrow\qquad&\searrow^{\hspace{-0.3em}\displaystyle\phi}&\,\Big\downarrow{\pi_1}\medskip\\
+(\Omega_2,\mathcal F^2,\{\mathcal F_t^2\}_{t\ge0},\P_2)\,&\xrightarrow{\displaystyle\ \pi_2\ }&(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)
+\end{array}
+$$
+with $\phi=\pi_1\circ\rho_1=\pi_2\circ\rho_2$ containing $\pi_1$ and $\pi_2$ as sub-extensions.
+
+\begin{definition}\label{def10}
+The filtered probability space extension
+$$
+\phi\colon(\Omega',\mathcal F', \{\mathcal F'_t\}_{t\ge0},\P')\to(\Omega,\mathcal F, \{\mathcal F_t\}_{t\ge0},\P)
+$$
+constructed above is the \emph{relative product} of $\pi_1$ and $\pi_2$.
+\end{definition}
+
+If we have two standard extensions of the same underlying filtered probability space then their relative product combines them into a single standard extension containing both of the original ones as sub-extensions.
+
+\begin{lemma}\label{lem11}
+Let $\pi_1$ and $\pi_2$ be extensions of a filtered probability space with relative product $\phi=\pi_1\circ\rho_1=\pi_2\circ\rho_2$.
+
+If $\pi_1$ is standard then so is $\rho_2$ and, similarly, if $\pi_2$ is standard then so is $\rho_1$.
+
+In particular, if $\pi_1$ and $\pi_2$ are both standard, then so are $\rho_1$, $\rho_2$ and $\phi$.
+\end{lemma}
+\begin{proof}
+For brevity, I will use $\img\mathcal F^*$, $\img\mathcal F^{1*}$ and $\img\mathcal F^{2*}$ to denote, respectively, the induced sigma-algebras $\img\phi^*\mathcal F$, $\img\rho_1^*\mathcal F^1$ and $\img\rho_2^*\mathcal F^2$.
+First suppose that $\pi_1$ is standard.
+If $U$ is bounded $\img\mathcal F_t^{1*}$ measurable then
+$$
+\E[U\vert\mathcal F^{2*}]=\E[U\vert\mathcal F^*]=\E[U\vert\mathcal F_t^*].
+$$
+The first equality uses the fact that $\img\mathcal F^{1*}$ and $\img\mathcal F^{2*}$ are relatively independent over $\img\mathcal F^*$.  The second equality uses the fact that $\pi_1$ is standard so that $\img\mathcal F_t^{1*}$ and $\img\mathcal F^*$ are conditionally independent over $\img\mathcal F_t^*$.
+In particular, the right hand side is measurable with respect to $\img\mathcal F_t^{2*}\subseteq\mathcal F^{2*}$ giving,
+$$
+\E[U\vert\mathcal F^{2*}]=\E[U\vert\mathcal F_t^{2*}].
+$$
+So, if $X=UV$ for $V$ bounded and $\img\mathcal F_t^{2*}$-measurable,
+$$
+\E[X\vert\mathcal F^{2*}]
+=\E[U\vert\mathcal F^{2*}]V
+=\E[U\vert\mathcal F_t^{2*}]V
+=\E[X\vert\mathcal F_t^{2*}].
+$$
+The \href{\broot/2019/10/27/the-functional-monotone-class-theorem/}{monotone class theorem} extends this to all bounded $\img\mathcal F'_t$ measurable $X$,  so $\rho_2$ is standard.
+
+If $\pi_2$ is standard then, in exactly the same way, this implies that $\rho_1$ is standard. If both $\pi_1$ and $\pi_2$ are standard, lemma \ref{lem9} shows that $\phi=\pi_1\circ\rho_1$ is standard.
+\end{proof}
+
+\subsection*{Notes}
+\label{sec4}
+
+Extending filtered probability spaces is a basic underlying concept although, in much of the theory, we do not need to invoke it explicitly. Some constructions or results may require the existence of a Brownian motion, and simply state that it exists as a condition for the result to hold. See, for example, the \href{\broot/2010/07/28/bessel-processes/#scn_bp_thm5}{stochastic differential equation for Bessel processes} of order 0, or the \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm5}{representation of local martingales as Brownian integrals}.
+However, to \emph{apply} the results, we may need to extend the space to introduce a Brownian motion if one does not already exist.
+One area where extensions are required in the theory is that of weak solutions to stochastic differential equations which, by definition, exist in an extension of the original space.
+
+\end{document}

@@ -1,0 +1,184 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Compensators of Counting Processes}\fi
+
+A \emph{counting process}, {\it X}, is defined to be an \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted} stochastic process starting from zero which is piecewise constant and right-continuous with jumps of size 1. That is, letting $\tau_n$ be the first time at which $X_t=n$, then
+$$
+X_t=\sum_{n=1}^\infty 1_{\{\tau_n\le t\}}.
+$$
+By the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_def1}{debut theorem}, $\tau_n$ are stopping times. So, {\it X} is an increasing integer valued process counting the arrivals of the stopping times $\tau_n$.
+A basic example of a counting process is the \href{\broot/2010/06/24/poisson-processes/}{Poisson process}, for which $X_t-X_s$ has a Poisson distribution independently of $\mathcal{F}_s$, for all times $t > s$, and for which the gaps $\tau_n-\tau_{n-1}$ between the stopping times are independent exponentially distributed random variables. As we will see, although Poisson processes are just one specific example, every quasi-left-continuous counting process can actually be reduced to the case of a Poisson process by a time change.
+As always, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$.
+
+Note that, as a counting process {\it X} has jumps bounded by 1, it is \href{\broot/2009/12/23/localization/#scn_local_lem8}{locally integrable} and, hence, the \href{\broot/2011/11/22/compensators/}{compensator} {\it A} of {\it X} exists. This is the unique right-continuous predictable and \href{\broot/2011/11/22/compensators/#scn_comp_lem9}{increasing} process with $A_0=0$ such that $X-A$ is a \href{\broot/2009/12/24/local-martingales/}{local martingale}. For example, if {\it X} is a Poisson process of rate $\lambda$, then the compensated Poisson process $X_t-\lambda t$ is a martingale. So, the compensator of {\it X} is the continuous process $A_t=\lambda t$. More generally, {\it X} is said to be \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def6}{quasi-left-continuous} if $\P(\Delta X_\tau=0)=1$ for all \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping times} $\tau$, which is equivalent to the compensator of {\it X} being \href{\broot/2011/11/22/compensators/#scn_comp_cor3}{almost surely continuous}. Another simple example of a counting process is $X=1_{[\tau,\infty)}$ for a stopping time $\tau > 0$, in which case the compensator of {\it X} is just the same thing as \href{\broot/2011/12/20/compensators-of-stopping-times/}{the compensator of $\tau$}.
+
+As I will show in this post, compensators of quasi-left-continuous counting processes have many parallels with the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation} of continuous local martingales. For example, \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{\iftex L\'evy's\fi\ifblog L&eacute;vy's\fi\ characterization} states that a local martingale {\it X} starting from zero is standard Brownian motion if and only if its quadratic variation is $[X]_t=t$. Similarly, as we show below, a counting process is a homogeneous Poisson process of rate $\lambda$ if and only if its compensator is $A_t=\lambda t$. It was also \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm5}{shown previously in these notes} that a continuous local martingale {\it X} has a finite limit $X_\infty=\lim_{t\to\infty}X_t$ if and only if $[X]_\infty$ is finite. Similarly, a counting process {\it X} has finite value $X_\infty$ at infinity if and only if the same is true of its compensator. Another property of a continuous local martingale {\it X} is that it is \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{constant over all intervals} on which its quadratic variation is constant. Similarly, a counting process {\it X} is constant over any interval on which its compensator is constant. Finally, it is known that every continuous local martingale is simply a \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{continuous time change of standard Brownian motion}. In the main result of this post (Theorem \ref{scn_ccomp_thm5}), we show that a similar statement holds for counting processes. That is, every quasi-left-continuous counting process is a continuous time change of a Poisson process of rate 1.\more
+
+We start with the following result, which can be used to calculate the characteristic function of a quasi-left-continuous counting process in terms of its compensator. This result is similar to the fact that, for a continuous local martingale {\it X}, the process $\exp(aX_t-\frac12a^2[X]_t)$ is a local martingale. In fact, in both cases, this reduces to the statement that the \href{\broot/2010/01/20/itos-lemma/#scn_ito_sec2}{\iftex Dol\'eans\fi\ifblog Dol&eacute;ans\fi\ exponential} of a local martingale is itself a local martingale.
+
+\begin{lemma}\label{scn_ccomp_lem1}
+Let {\it X} be a quasi-left-continuous counting process with compensator {\it A}. Then, {\it A} is a continuous increasing process such that
+\begin{equation}\label{scn_ccomp_eq1}
+\exp\left(aX_t-(e^a-1)A_t\right)
+\end{equation}
+is a local martingale for all $a\in\C$.
+
+Furthermore, for any $a\in\C$ such that $e^a\not=1$, {\it A} is the \emph{unique} continuous increasing process such that $A_0=0$ and (\ref{scn_ccomp_eq1}) is a local martingale.
+\end{lemma}
+\begin{proof}
+As {\it X} is quasi-left-continuous and increasing, its compensator {\it A} is a \href{\broot/2011/11/22/compensators/#scn_comp_cor3}{continuous} \href{\broot/2011/11/22/compensators/#scn_comp_lem9}{increasing} process with $A_0=0$.
+
+Set $Y_t=\exp(aX_t)$. As {\it X} is a counting process, we have $\Delta X=1$ at each jump time of {\it X} and, hence, $Y_t=e^aY_{t-}$ or, equivalently, $\Delta Y_t=(e^a-1)Y_{t-}$. As {\it Y} is a pure jump process,
+$$
+Y_t-Y_0=\sum_{s\le t}\Delta Y_s=(e^a-1)\int_0^tY_{s-}\,dX_s.
+$$
+Now, set $b=e^a-1$ and let $M_t$ be the process defined by (\ref{scn_ccomp_eq1}). Then, $M_t=e^{-bA_t}Y_t$. Integration by parts gives
+\begin{equation}\label{scn_ccomp_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle M_t-M_0&\displaystyle=\int_0^te^{-bA_s}\,dY_s-b\int_0^tM_{s-}\,dA_s\smallskip\\
+&\displaystyle=b\int_0^te^{-bA_s}Y_{s-}\,dX_s-b\int_0^tM_{s-}\,dA_s\smallskip\\
+&\displaystyle=b\int_0^tM_{s-}\,d(X_s-A_s).
+\end{array}
+\end{equation}
+As the processes all have finite variation, this is just the standard integration by parts formula for Lebesgue-Stieltjes integration. Alternatively, using the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm3}{stochastic integration by parts formula}, the fact that the processes have finite variation means that \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{the quadratic variation term is zero}. Note that equation (\ref{scn_ccomp_eq2}) just says that {\it M} is the \href{\broot/2010/01/25/the-generalized-ito-formula/#scn_genito_sec2}{\iftex Dol\'eans\fi\ifblog Dol&eacute;ans\fi\ exponential} of $b(X-a)$. By \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preservation of the local martingale property}, {\it M} is a local martingale as required.
+
+Conversely, consider any fixed $a\in\C$ such that $e^a\not=1$. Suppose that {\it A} is a continuous increasing process with $A_0=0$ and such that the process {\it M} defined by (\ref{scn_ccomp_eq1}) is a local martingale. By (\ref{scn_ccomp_eq2}), we have
+$$
+X_t-A_t=b^{-1}\int_0^tM_{s-}^{-1}\,dM_s.
+$$
+By \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preservation of the local martingale property}, this means that $X-A$ is a local martingale and, hence, {\it A} is the compensator of {\it X}.
+\end{proof}
+
+The following result characterizes Poisson processes among the class of counting processes, and can be compared with \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{\iftex L\'evy's\fi\ifblog L&eacute;vy's\fi\ characterization of Brownian motion} which characterizes Brownian motion among the class of continuous local martingales.
+
+\begin{lemma}\label{scn_ccomp_lem2}
+Let {\it X} be a counting process and $\lambda$ be a positive real number. Then, {\it X} is a Poisson process with rate $\lambda$ if and only if its compensator is $A_t\equiv\lambda t$.
+\end{lemma}
+\begin{proof}
+\href{\broot/2010/06/24/poisson-processes/#scn_pp_thm4}{It was previously shown}, in the post on Poisson processes, that a counting process {\it X} is a Poisson process of rate $\lambda$ if and only if $X_t-\lambda t$ is a local martingale. Alternatively, putting $A_t=\lambda t$ and $a=ib$ in Lemma \ref{scn_ccomp_lem1}, then {\it X} has compensator $\lambda t$ if and only if
+$$
+M_t\equiv\exp(ibX_t-(e^{ib}-1)\lambda t)
+$$
+is a local martingale for all $b\in\R$. As this is uniformly bounded over finite intervals, it is equivalent to {\it M} being a martingale, or that $X_t-X_s$ has the characteristic function $\exp((e^{ib}-1)\lambda(t-s))$ independently of $\mathcal{F}_s$, for all $t > s$. Noting that this is the characteristic function of the Poisson distribution with parameter $\lambda(t-s)$ gives the result.
+\end{proof}
+
+Next, we show that a counting process tends to a finite limit at infinity if and only if the same is true of its compensator. This can be compared to the result that \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm5}{a continuous local martingale converges to a finite limit at infinity if and only if the same is true of its quadratic variation}. In fact, it can be seen that the proof below applies to any increasing process {\it X} with uniformly bounded jumps.
+
+\begin{lemma}\label{scn_ccomp_lem3}
+Let {\it X} be a counting process with compensator {\it A}. Then, with probability one, we have $X_\infty < \infty$ if and only if $A_\infty < \infty$.
+\end{lemma}
+\begin{proof}
+Letting $\tau$ be the first time at which {\it X} hits the positive integer {\it n}, then $X_\tau\le n$, so \href{\broot/2011/11/22/compensators/#scn_comp_lem9}{we have}
+$$
+\E[A_\tau]=\E[X_\tau]\le n.
+$$
+Therefore, $A_\tau < \infty$ almost surely. On the event $X_\infty < n$, this gives $\tau=\infty$ and, hence, $A_\infty < \infty$ outside of a set of zero probability. Letting {\it n} increase to infinity shows that, almost surely, $A_\infty < \infty$ whenever $X_\infty < \infty$.
+
+Conversely, for positive integer {\it n}, let $\tau$ be the first time at which $A_t\ge n$. Then, $A_t < n$ for all $t < \tau$. Furthermore, as {\it X} has jumps bounded by 1, \href{\broot/2011/11/22/compensators/#scn_comp_lem2}{the same is true of \iftex$A$\fi\ifblog<i>A</i>\fi}. Therefore, $A_\tau < n+1$ and, as above, we get the inequality
+$$
+\E[X_\tau]=\E[A_\tau] < n+1.
+$$
+So, $X_\tau < \infty$ almost surely. On the event $A_\infty < \infty$, this gives $\tau=\infty$ and, hence, $X_\infty < \infty$ outside of a set of zero probability. Letting {\it n} increase to infinity shows that, almost surely, $X_\infty < \infty$ whenever $A_\infty < \infty$.
+\end{proof}
+
+Recall that a continuous local martingale \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{is constant on the same intervals on which its quadratic variation is constant}. This result can also be modified to apply to counting processes and, more generally, to locally integrable increasing processes. That is, an increasing process {\it X} is constant on any interval for which its compensator is constant. Note that the converse does not hold here. For example, a Poisson process of rate $\lambda > 0$ is piecewise constant, and is constant over the intervals between its jump times. However, its compensator $A_t=\lambda t$ is not constant on any nontrivial intervals.
+
+\begin{lemma}\label{scn_ccomp_lem4}
+Let {\it X} be an adapted, right-continuous and increasing process with compensator {\it A}. Then, {\it X} is almost-surely constant on all intervals on which {\it A} is constant. That is, with probability 1, we have $X_t=X_s$ for all times $s < t$ for which $A_s=A_t$.
+\end{lemma}
+\begin{proof}
+For each pair of positive real numbers $s,\epsilon > 0$, define the stopping time
+$$
+\tau_{s,\epsilon}=\inf\left\{t\ge s\colon A_t\ge A_s+\epsilon\right\}.
+$$
+As \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_cor2}{this is predictable}, there exists stopping times $\tau_n < \tau_{u,\epsilon}$ increasing to $\tau_{u,\epsilon}$. Letting {\it n} increase to infinity,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[X_{\tau_{s,\epsilon}-}-X_s\right]&\displaystyle=\lim_{n\to\infty}\E\left[X_{\tau_n}-X_s\right]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[A_{\tau_n}-A_s]\le\epsilon.
+\end{array}
+$$
+Now, for any time $t > s$ at which $A_t=A_s$, right-continuity of the compensator implies that $\tau_{s,\epsilon}$ is strictly greater than {\it t},
+$$
+\E\left[\sup_{t > s}1_{\{A_t=A_s\}}(X_t-X_s)\right]\le\E\left[X_{\tau_{s,\epsilon-}}-X_s\right]\le\epsilon.
+$$
+However, this inequality holds for all positive $\epsilon$, so the expectation of $\sup_{t > s}1_{\{A_t=A_s\}}(X_t-X_s)$ must be zero, showing that this term is almost-surely zero. By countable additivity, with probability 1, we have that $X_t=X_s$ for all $t > s$ for which $A_t=A_s$ and such that {\it s} is rational. Finally, right-continuity of {\it X} and {\it A} extends this statement to all real {\it s}.
+\end{proof}
+
+Finally, we prove the main result of this post, that every quasi-left-continuous process is a continuous time-change of a homogeneous Poisson process. For example, consider a totally inaccessible stopping time $\tau$ such that $\tau < \infty$, and let {\it A} be its compensator. Then, $X=1_{[\tau,\infty)}$ is a quasi-left-continuous counting process, so we can write $X_t=Y_{A_t}$ for a Poisson process {\it Y}. Then, $A_\tau$ is the first jump time of {\it Y}, so it must have the exponential distribution with parameter 1. Therefore, Theorem \ref{scn_ccomp_thm5} gives a significant generalization of \href{\broot/2011/12/20/compensators-of-stopping-times/#scn_stcomp_cor6}{Corollary 6} of the previous post.
+
+Theorem \ref{scn_ccomp_thm5} can also be compared with the statement that every continuous local martingale is a \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{continuous time change of standard Brownian motion}. Similarly, here we must also consider a possible enlargement of the underlying probability space. That is, we consider a probability space $(\Omega^\prime,\mathcal{F}^\prime,\P^\prime)$ and a measurable onto map $f\colon\Omega^\prime\to\Omega$ preserving probabilities, so $\P(A)=\P^\prime(f^{-1}(A))$ for all $A\in\mathcal{F}$. Then, any random variable $X\colon\Omega\to\R$ can be lifted to the random variable $X^\prime=X\circ f$ on the space $\Omega^\prime$. Similarly, any stochastic process can be lifted to a process defined on $\Omega^\prime$. We do not need to consider enlargements of the filtration, so that we just set
+$$
+\mathcal{F}^\prime_t=\left\{f^{-1}(A)\colon A\in\mathcal{F}_t\right\}
+$$
+(and, if necessary, add in any zero probability sets to keep the filtration complete). Then, we enlarge the probability space by working under the filtered probability space $(\Omega^\prime,\mathcal{F}^\prime,\{\mathcal{F}^\prime_t\}_{t\ge0},\P^\prime)$. By doing this, it is always possible to assume that there exists a Poisson process independent of the original filtration $\mathcal{F}_\cdot$. That is, if $(E,\mathcal{E},\mu)$ is any probability space which has a Poisson process defined on it, we can take $\Omega^\prime=\Omega\times E$, $\mathcal{F}^\prime=\mathcal{F}\otimes\mathcal{E}$, $\P^\prime=\P\otimes\mu$, and let $f\colon\Omega\times E\to\Omega$ be the projection onto $\Omega$.
+
+It can be seen from the proof of Theorem \ref{scn_ccomp_thm5} that enlarging the probability space is only necessary if $A_\infty$ is finite (equivalently, by Lemma \ref{scn_ccomp_lem3}, $X_\infty$ is finite) with positive probability. This is because, in this case, the process {\it X} only has finitely many jumps, so that the Poisson process {\it Y} cannot be expressed purely as a function of {\it X}, and it may be necessary to add extra randomness to the probability space in order to construct {\it Y}.
+
+\begin{theorem}\label{scn_ccomp_thm5}
+Any quasi-left-continuous counting process {\it X} is a continuous time-change of a homogeneous Poisson process of rate 1 (possibly under an enlargement of the probability space).
+
+More precisely, let {\it A} be the compensator of {\it X}. Then, there exists a Poisson process {\it Y} of rate 1, with respect to a filtration $\{\mathcal{G}_t\}_{t\ge 0}$, such that, for each $t\ge0$, $\omega\mapsto A_t(\omega)$ is a $\mathcal{G}_\cdot$-stopping time and $X_t=Y_{A_t}$.
+\end{theorem}
+\begin{proof}
+Without loss of generality, we can suppose that the underlying filtration $\{\mathcal{F}_t\}_{t\ge0}$ is right-continuous. If not, we can replace $\mathcal{F}_t$ by $\mathcal{F}_{t+}=\bigcap_{s > t}\mathcal{F}_s$, which does not affect the conditions of the theorem.
+Now, define the random times
+$$
+\tau_t=\inf\left\{s\ge 0\colon A_s > t\right\}.
+$$
+By continuity of the compensator, we have $A_{\tau_t}=t\wedge A_\infty$.
+Also, as $\{\tau_t < s\}=\{A_s > t\}\in\mathcal{F}_s$, $\tau_t$ \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem4}{is a stopping time}. \href{\broot/2011/11/22/compensators/#scn_comp_lem9}{Then},
+$$
+\E[X_{\tau_t}]=E[A_{\tau_t}]\le t,
+$$
+so the process $Z_t\equiv X_{\tau_t}$ is integrable.
+Now, define the new filtration $\mathcal{G}^0_t=\mathcal{F}_{\tau_t}$ and the local martingale $M=X-A$. As the stopped process $M^{\tau_t}$ is dominated in $L^1$ (by $t\wedge Z_t$), \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{it is a proper martingale}.
+By \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[Z_t-A_{\tau_t}\;\vert\mathcal{F}_{\tau_s}]&\displaystyle=\lim_{u\to\infty}\E[M_{\tau_t\wedge u}\;\vert\mathcal{F}_{\tau_s}]\smallskip\\
+&\displaystyle=\lim_{u\to\infty}M_{\tau_s\wedge u}=Z_s-A_{\tau_s},
+\end{array}
+$$
+for all $t\ge s$, so $Z_t-A_{\tau_t}$ is a $\mathcal{G}^0_\cdot$-martingale.
+For any fixed time {\it t}, we have $\tau_{A_t}\ge t$ and {\it A} is constant on the interval $[t,\tau_{A_t}]$.
+By Lemma \ref{scn_ccomp_lem4}, {\it X} is also constant on this interval. So,
+$$
+X_t=X_{\tau_{A_t}}=Z_{A_t}.
+$$
+This shows that {\it X} is a continuous time-change of {\it Z}. We also need to show that {\it Z} is a counting process. That is, it needs to be shown that {\it Z} is right-continuous, increasing and piecewise-constant with $Z_0=0$, and jumps $\Delta Z\in\{0,1\}$. However, as $Z_{A_t}$ satisfies these properties for the continuous increasing process {\it A}, it follows that {\it Z} also satisfies these properties on the interval $[0,A_\infty)$. Also, by construction, {\it Z} is constant on $[A_\infty,\infty)$ and left-continuous at $A_\infty$, so it is indeed a counting process.
+
+We have shown that {\it Z} is a counting process with compensator $A_{\tau_t}=t\wedge A_\infty$. If it is known that $A_\infty=\infty$ almost surely, then Lemma \ref{scn_ccomp_lem2} implies that {\it Z} is a Poisson process and we are done. More generally, it is necessary to enlarge the underlying probability space. By doing so, we can assume the existence of a Poisson process, {\it U} (with respect to its natural filtration) of rate 1, which is independent of $\mathcal{F}_\infty$. Then, $U_t-t$ is a martingale under its natural filtration. By independence, letting $\mathcal{G}_\cdot$ be the filtration generated by $\mathcal{G}^0_\cdot$ and {\it U}, then $Z_t-t\wedge A_\infty$ and $U_t-t$ remain martingales under this enlarged filtration. As $A_\infty$ is a $\mathcal{G}_\cdot$-stopping time, if we set $Y_t=Z_t+U_t-U_{t\wedge A_\infty}$ then
+$$
+Y_t-t = (Z_t-t\wedge A_\infty)+(U_t-t)-(U_{t\wedge A_\infty}-t\wedge A_\infty)
+$$
+is a $\mathcal{G}$-martingale. Therefore, {\it Y} is a counting process with compensator {\it t} and, by Lemma \ref{scn_ccomp_lem2}, is a Poisson process of rate 1. Finally, as $A_t\le A_\infty$,
+$$
+Y_{A_t}=Z_{A_t}+U_{A_t}-U_{A_t\wedge A_\infty}=Z_{A_t}=X_t
+$$
+as required.
+\end{proof}
+
+\end{document}

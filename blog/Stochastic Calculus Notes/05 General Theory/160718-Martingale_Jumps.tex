@@ -1,0 +1,351 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Constructing Martingales with Prescribed Jumps}\fi
+
+In this post we will describe precisely which processes can be realized as the jumps of a \href{\broot/2009/12/24/local-martingales/}{local martingale}. This leads to very useful decomposition results for processes -- see Theorem \ref{scn_mj_thm10} below, where we give a decomposition of a process {\it X} into martingale and predictable components. As I will explore further in future posts, this enables us to construct particularly useful decompositions for local martingales and \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}.
+
+Before going any further, we start by defining the class of local martingales which will be used to match prescribed jump processes. The \emph{purely discontinuous} local martingales are, in a sense, the orthogonal complement to the class of continuous local martingales.
+
+\begin{definition}\label{scn_mj_def1}
+A local martingale {\it X} is said to be purely discontinuous iff {\it XM} is a local martingale for all continuous local martingales {\it M}.
+\end{definition}
+
+The class of purely discontinuous local martingales is often denoted as $\mathcal{M}_{\rm loc}^{\rm d}$.
+Clearly, any linear combination of purely discontinuous local martingales is purely discontinuous. I will investigate $\mathcal{M}_{\rm loc}^{\rm d}$ in more detail later but, in order that we do have plenty of examples of such processes, we show that all \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV} local martingales are purely discontinuous.
+
+\begin{lemma}\label{scn_mj_lem2}
+Every FV local martingale is purely discontinuous.
+\end{lemma}
+\begin{proof}
+If {\it X} is an FV local martingale and {\it M} is a continuous local martingale then we can compute the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic covariation},
+$$
+[X,M]_t=\sum_{s\le t}\Delta X_s\Delta M_s=0.
+$$
+The first equality follows because {\it X} is an \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{FV process}, and the second because {\it M} is continuous. So, $XM=XM-[X,M]$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{is a local martingale} and {\it X} is purely discontinuous.
+\end{proof}
+
+Next, an important property of purely discontinuous local martingales is that they are determined uniquely by their jumps. Throughout these notes, I am considering two processes to be equal whenever they are equal \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+
+\begin{lemma}\label{scn_mj_lem3}
+Purely discontinuous local martingales are uniquely determined by their initial value and jumps.
+That is, if {\it X} and {\it Y} are purely discontinuous local martingales with $X_0=Y_0$ and $\Delta X = \Delta Y$, then $X=Y$.
+\end{lemma}
+\begin{proof}
+Setting $M=X-Y$ we have $M_0=0$ and $\Delta M = 0$. So, {\it M} is a continuous local martingale and $M^2= MX-MY$ is a local martingale starting from zero. Hence, \href{\broot/2009/12/24/local-martingales/#scn_locmart_lem2}{it is a supermartingale} and we have
+$$
+\E[M_t^2]\le\E[M_0^2]=0.
+$$
+So $M_t=0$ almost surely and, by right-continuity, $M=0$ up to evanescence.
+\end{proof}
+
+Note that if {\it X} is a continuous local martingale, then the constant process $Y_t=X_0$ has the same initial value and jumps as {\it X}. So Lemma \ref{scn_mj_lem3} has the immediate corollary.
+
+\begin{corollary}\label{scn_mj_cor4}
+Any local martingale which is both continuous and purely discontinuous is almost surely constant.
+\end{corollary}
+
+Recalling that the jump process, $\Delta X$, of a cadlag adapted process {\it X} is \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def11}{thin}, we now state the main theorem of this post and describe precisely those processes which occur as the jumps of a local martingale.
+
+\begin{theorem}\label{scn_mj_thm5}
+Let {\it H} be a thin process. Then, $H=\Delta X$ for a local martingale {\it X} if and only if
+\begin{enumerate}
+\item $\sqrt{\sum_{s\le t}H_s^2}$ is \href{\broot/2009/12/23/localization/#scn_local_def4}{locally integrable}.
+\item $\E[1_{\{\tau < \infty\}}H_\tau\;\vert\mathcal{F}_{\tau-}]=0$ (a.s.) for all \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping times} $\tau$.
+\end{enumerate}
+Furthermore, {\it X} can be chosen to be purely discontinuous with $X_0=0$, in which case it is unique.
+\end{theorem}\more
+
+The proof of this theorem will be given \href{#scn_mj_sec2}{further below}. For now, I will explain the two conditions of the theorem in a bit more detail. The first condition, that $\sqrt{\sum_{s\le t}H^2_s}$ is locally integrable (as a process with time variable {\it t}), is perhaps more easily understood if it is broken into two separate statements, as in the following lemma. As the jumps of a locally integrable process \href{\broot/2009/12/23/localization/#scn_local_lem9}{is itself locally integrable}, the first condition of the lemma must be satisfied if {\it H} is to be realized as the jumps of a local martingale. Similarly, as \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_thm1}{local martingales are semimartingales}, their jumps \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor2}{must also satisfy the second condition}. Recall that, in these notes, a process {\it H} being locally integrable is equivalent to the nonnegative increasing process $\sup_{s\le t}\lvert H_s\rvert$ being locally integrable.
+
+\begin{lemma}\label{scn_mj_lem6}
+Let {\it H} be a thin process. Then, $\sqrt{\sum_{s\le t}H_s^2}$ is locally integrable if and only the following are satisfied,
+\begin{enumerate}
+\item {\it H} is locally integrable.
+\item $\sum_{s\le t}H_s^2$ is almost surely finite for each $t\in\R_+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Writing $Y_t=\sum_{s\le t}H_s^2$, we need to show that the two statements are equivalent to {\it Y} being locally $L^{1/2}$-integrable. First, if {\it Y} is $L^{1/2}$-integrable then it is almost-surely finite at each time and $\Delta Y = H^2$. So, $H^2$ \href{\broot/2009/12/23/localization/#scn_local_lem8}{is locally $L^{1/2}$-integrable} and {\it H} is locally integrable.
+
+Conversely, if {\it Y} is almost surely finite then, again, we have $\Delta Y=H^2$ and local integrability of {\it H} \href{\broot/2009/12/23/localization/#scn_local_lem8}{implies that} $H^2$ and {\it Y} are locally $L^{1/2}$-integrable.
+\end{proof}
+
+Now, I move on to explaining the second condition of Theorem \ref{scn_mj_thm5}. For convenience, I will set $H_\infty=0$ for any process {\it H} in this post, so the condition can be written as $\E[H_\tau\;\vert\mathcal{F}_{\tau-}]=0$ for predictable times $\tau$. Note that this conditional expectation is only well-defined in the case that {\it H} satisfies the integrability condition that $\E[\lvert H_\tau\rvert\;\vert\mathcal{F}_{\tau-}]$ is almost surely finite. Fortunately, \href{\broot/2009/12/23/localization/#scn_local_lem11}{this is guaranteed by local integrability}, so the first statement of the theorem ensures this.
+
+The second condition of Theorem \ref{scn_mj_thm5} can be understood in terms of \emph{predictable projections}.
+The process {\it K} defined by the following lemma is called the predictable projection of {\it H}, and is denoted by ${}^p\!H$. This is a thin predictable process satisfying
+$$
+{}^p\!H_\tau=\E[H_\tau\;\vert\mathcal{F}_{\tau-}]\ \ {\rm(a.s.)}
+$$
+for all predictable stopping times $\tau$. In fact, the predictable projection theorem says that it is the \emph{unique} predictable process satisfying this, although this statement is outside of the scope of this post. The second condition of Theorem \ref{scn_mj_thm5} can be written succinctly as ${}^p\!H=0$.
+
+\begin{lemma}\label{scn_mj_lem7}
+Let {\it H} be a locally integrable thin process. Then, there exists a unique thin process {\it K} satisfying
+\begin{enumerate}
+\item $K_\tau=0$ (a.s.) for all totally inaccessible stopping times $\tau$.
+\item $K_\tau=\E[H_\tau\;\vert\mathcal{F}_{\tau-}]$ (a.s.) for all predictable stopping times $\tau$.
+\end{enumerate}
+Furthermore, {\it K} is a predictable process.
+\end{lemma}
+\begin{proof}
+Letting $B\subseteq\R_+\times\Omega$ be the \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm14}{accessible component} of the graph $\{H\not=0\}$, \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm14}{Theorem 15} of the post on predictable stopping times says that there is a sequence $\{\tau_n\}_{n=1,2,\ldots}$ of predictable stopping times such that $\tau_m\not=\tau_n$ whenever $m\not=n$ and $B\subseteq\bigcup_n[\tau_n]$. Define the thin process
+$$
+K=\sum_{n=1}^\infty\E[H_{\tau_n}\;\vert\mathcal{F}_{\tau_n-}]1_{[\tau_n]}.
+$$
+For any $\mathcal{F}_{\tau_n-}$-measurable random variables $U_n$, the process $U_n1_{[\tau_n]}$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{is predictable}, so the same is true of the sum $\sum_nU_n1_{[\tau_n]}$, and we see that {\it K} is predictable.
+
+Next, if $\tau$ is a totally inaccessible time, then $K_\tau=0$ follows immediately from the definition. If $\tau$ is predictable then predictability of {\it K} implies that $K_\tau$ is $\mathcal{F}_{\tau-}$-measurable. If {\it U} is an $\mathcal{F}_{\tau-}$-measurable random variable such that $UH_\tau$ is integrable,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[UH_\tau]
+&\displaystyle=\sum_n\E[1_{\{\tau=\tau_n\}}UH_\tau]
++\E[1_{\{\tau\not\in\{\tau_1,\tau_2,\ldots\}\}}UH_\tau]\smallskip\\
+&\displaystyle=\sum_n\E[1_{\{\tau=\tau_n\}}UH_{\tau_n}]=\sum_n\E[1_{\{\tau=\tau_n\}}UK_{\tau_n}]\smallskip\\
+&\displaystyle=\E[UK_\tau].
+\end{array}
+$$
+showing that the second statement holds.
+
+Finally, it remains to show that any other thin process $\tilde K$ satisfying the two statements is equal to {\it K}. By the first property, $\tilde K_\tau=K_\tau=0$ at all totally inaccessible times. So, we just need to show that they are equal at a predictable stopping time $\tau$. For $\tau=\tau_n$, the definition of {\it K} gives
+$$
+\tilde K_\tau=\E[H_\tau\;\vert\mathcal{F}_{\tau-}]= K_\tau
+$$
+as required. So, only the case where $\tau\not=\tau_n$ (all {\it n}) whenever $\tau < \infty$ remains. In this case, however, the definition of $\{\tau_n\}$ and {\it K} shows that $H_\tau=K_\tau=0$, so the equality still holds.
+\end{proof}
+
+The predictable projection of the jumps of a local martingale is always zero, explaining the necessity of the second statement of Theorem \ref{scn_mj_thm5}.
+
+\begin{lemma}\label{scn_mj_lem8}
+The jumps of a local martingale {\it X} satisfy ${}^p\!\Delta X = 0$.
+\end{lemma}
+\begin{proof}
+The conclusion is equivalent to $\E[\Delta X_\tau\;\vert\mathcal{F}_{\tau-}]=0$ for each predictable stopping time $\tau$. This was previously shown in the proof of \href{\broot/2011/11/22/compensators/#scn_comp_lem2}{Lemma 2} of the post on compensators.
+\end{proof}
+
+Now, consider a thin process {\it H} which is locally integrable. If its predictable projection is not zero then we can instead look at the difference $H-{}^p\!H$. It should be clear from the definition that this has zero predictable projection, so Theorem \ref{scn_mj_thm5} can be used to construct a local martingale with jumps $\Delta X=H-{}^p\!H$. It still needs to be shown that the first condition of the theorem is satisfied, so the result is not immediate. However, it is not difficult to show that the following result follows from Theorem \ref{scn_mj_thm5}.
+
+\begin{theorem}\label{scn_mj_thm9}
+Let {\it H} be a thin process such that $\sqrt{\sum_{s\le t}H_s^2}$ is locally integrable. Then, there exists a unique purely discontinuous local martingale {\it X} with $X_0=0$ such that either (and then, both) of the following equivalent statements hold.
+\begin{enumerate}
+\item $\Delta X = H - {}^p\!H$
+\item $H - \Delta X$ is predictable.
+\end{enumerate}
+\end{theorem}
+
+I will not give the proof of this now, as it drops out of the \href{#scn_mj_sec2}{proof below} of Theorem \ref{scn_mj_thm5}. Instead, I will prove that the following very general decomposition result as a straightforward consequence of the previous theorem. Note that, unlike previous decompositions, such as those for \href{\broot/2011/10/03/special-semimartingales/}{special semimartingales} and \href{\broot/2016/07/18/the-doob-meyer-decomposition-for-quasimartingales/}{quasimartingales}, the following result does not assume any special properties of the process {\it X} other than a restriction on the size of its jumps and that it be adapted.
+
+\begin{theorem}\label{scn_mj_thm10}
+Let {\it X} be an adapted, locally integrable and cadlag process such that $\sum_{s\le t}\Delta X_s^2$ is almost surely finite for each finite time $t$. Then, there is a unique decomposition
+\begin{equation}\label{scn_mj_eq1_1}
+X = M + A
+\end{equation}
+where {\it M} is a purely discontinuous local martingale and {\it A} is a predicable process with $A_0=0$.
+\end{theorem}
+\begin{proof}
+\href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{As shown in a previous post}, an adapted cadlag process {\it A} is predictable if and only if $\Delta A$ is predictable. So, any local martingale {\it M} with $M_0=X_0$ satisfies the conclusion of the theorem if and only if $\Delta A = \Delta X - \Delta M$ is predictable. Then, existence and uniqueness is given by Theorem \ref{scn_mj_thm9} with $H=\Delta X$.
+\end{proof}
+
+The jumps of the process {\it A} in decomposition \ref{scn_mj_eq1_1} can be identified as the predictable projection of the jumps of {\it X}. Note that the following result also applies to the \href{\broot/2011/11/22/compensators/}{compensator} of {\it X}, whenever it exists.
+
+\begin{lemma}\label{scn_mj_lem11}
+Suppose that a cadlag process {\it X} decomposes as $X=M+A$ for a local martingale {\it M} and predictable process {\it A}.
+
+Then, $\Delta A = {}^p\!\Delta X$.
+\end{lemma}
+\begin{proof}
+\href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{As previously shown}, predictability of {\it A} implies that ${}^p\!\Delta A = \Delta A$. So,
+$$
+\Delta A = {}^p\!\Delta A = {}^p\!\Delta X - {}^p\!\Delta M = {}^p\!\Delta X.
+$$
+\end{proof}
+
+\subsection*{Proof of Theorems 5 and 9}
+\label{scn_mj_sec2}
+
+We aim to prove the following.
+
+\begin{lemma}\label{scn_mj_lem12}
+Let {\it H} be a thin process such that $\sqrt{\sum_{s\le t}H_s^2}$ is locally integrable. Then, there exists a purely discontinuous local martingale {\it X} such that $X_0=0$ and
+$$
+\Delta X = H - {}^p\!H.
+$$
+\end{lemma}
+
+Once this is done, the proofs of Theorems \ref{scn_mj_thm5} and \ref{scn_mj_thm9} will follow quickly. We start with a simple special case. Throughout the remainder of this post, {\it H} will always denote a thin process.
+
+\begin{lemma}\label{scn_mj_lem13}
+If $\sum_{s\le t}\lvert H_s\rvert$ is locally integrable, then the process {\it X}, as in Lemma \ref{scn_mj_lem12}, exists and is an FV process.
+\end{lemma}
+\begin{proof}
+Set $Y_t=\sum_{s\le t} H_s$. This is a locally integrable FV process with $\Delta Y_t = H_t$ for $t > 0$. So, the \href{\broot/2011/11/22/compensators/#scn_comp_def1}{compensator} {\it A} of {\it Y} exists. Its jump process \href{\broot/2011/11/22/compensators/#scn_comp_lem2}{is equal to} $\Delta A={}^p\!\Delta Y = {}^p\!H$. Then, $X=Y-A$ is an FV local martingale with
+$$
+\Delta X = \Delta Y - \Delta A = H - {}^p\!H.
+$$
+as required.
+\end{proof}
+
+The general result will follow by using Lemma \ref{scn_mj_lem13} and taking limits. I will take limits in $L^2$, for which that following will inequality will be used.
+
+\begin{lemma}\label{scn_mj_lem14}
+If {\it X} exists as in Lemma \ref{scn_mj_lem12} and is an FV process, then
+$$
+\E\left[[X]_\infty\right]\le\E\left[\sum_{t\ge0}H_t^2\right].
+$$
+\end{lemma}
+\begin{proof}
+As {\it H} is thin, its support $\{H\not=0\}$ is \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm15}{contained in the union of graphs of a sequence of stopping times} $\tau_n$ such that $\tau_m\not=\tau_n$ whenever $m\not=n$ and $\tau_n < \infty$, and each $\tau_n$ is either predictable or totally inaccessible. For each {\it n} where $\tau_n$ is predictable, we have ${}^p\!H_{\tau_n}=\E[H_{\tau_n}\;\vert\mathcal{F}_{\tau_n-}]$ so,
+$$
+\E\left[\left(H_{\tau_n}-{}^p\!H_{\tau_n}\right)^2\right]+\E\left[{}^p\!H_{\tau_n}^2\right]
+=\E\left[H_{\tau_n}^2\right].
+$$
+On the other hand, $H_{\tau_n}-{}^p\!H_{\tau_n}=H_{\tau_n}$ whenever $\tau_n$ is totally inaccessible. In either case,
+$$
+\E\left[\left(H_{\tau_n}-{}^p\!H_{\tau_n}\right)^2\right]\le\E\left[H_{\tau_n}^2\right].
+$$
+
+Then, as {\it X} is an FV process, \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{the quadratic variation satisfies}
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[[X]_\infty\right]&\displaystyle=\E\left[\sum_{t\ge0}(\Delta X_t)^2\right]
+=\E\left[\sum_{t\ge0}\left(H_t-{}^p\!H_t\right)^2\right]\smallskip\\
+&\displaystyle=\sum_n\E\left[\left(H_{\tau_n}-{}^p\!H_{\tau_n}\right)^2\right]
+\le\sum_n\E\left[H_{\tau_n}^2\right]\smallskip\\
+&\displaystyle=\E\left[\sum_{t\ge0}H_t^2\right].
+\end{array}
+$$
+\end{proof}
+
+By using lemma \ref{scn_mj_lem13} and taking $L^2$-limits, we can now prove the following.
+
+\begin{lemma}\label{scn_mj_lem15}
+If $\sum_{t\ge0}H_t^2$ is integrable then {\it X} as in Lemma \ref{scn_mj_lem12} exists.
+\end{lemma}
+\begin{proof}
+Define the sequence of thin processes $H^n=1_{\{\lvert H\rvert > 1/n\}}H$ for $n=1,2,\ldots$. Then, $\lvert H^n\rvert\le n(H^n)^2$, so
+$$
+\sum_{t\ge0}\lvert H^n_t\rvert\le n\sum_{t\ge0}(H^n_t)^2.
+$$
+This is integrable so, by lemma \ref{scn_mj_lem13}, there is a purely discontinuous local martingale $X^n$ such that $X^n_0=0$ and $X^n=H^n-{}^p\!H^n$. For any $m\ge n$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\sup_{t\ge0}\left(X^m_t-X^n_t\right)^2\right]
+&\displaystyle\le 4\E\left[[X^m-X^n]_\infty\right]\smallskip\\
+&\displaystyle\le 4\E\left[\sum_{t\ge0}(H^m_t-H^n_t)^2\right]\smallskip\\
+&\displaystyle\le 4\E\left[\sum_{t\ge0}1_{\{\lvert H_t\rvert\le 1/n\}}H_t^2\right]
+\end{array}
+$$
+The first inequality here is a \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem2}{consequence of the Ito isometry} for local martingales, and the second inequality is from Lemma \ref{scn_mj_lem14} above.
+By dominated convergence, this tends to 0 as {\it n} goes to infinity. Hence, $X^n$ tends uniformly to a limit {\it X} in $L^2$,
+$$
+\E\left[\sup_{t\ge0}\left(X^n_t-X_t\right)^2\right]\to0
+$$
+as $n\to\infty$.
+So, {\it X} is a cadlag $L^2$-integrable martingale. If {\it M} is a continuous and uniformly bounded local martingale then, as $X^n$ is purely discontinuous, $X^nM$ is a local martingale and, as it is dominated in $L^2$, it is a martingale. Taking the limit in $L^2$ as {\it n} goes to infinity shows that $XM$ is a martingale, so {\it X} is purely discontinuous. Taking limits in $L^2$ as {\it n} goes to infinity, we see that
+$$
+{}^p\!H^n_\tau=\E[H^n_\tau\;\vert\mathcal{F}_{\tau-}]\to\E[H_\tau\;\vert\mathcal{F}_{\tau-}]={}^p\!H_\tau
+$$
+for predictable $\tau$. Also, if $\tau$ is totally inaccessible, then ${}^p\!H^n_\tau={}^p\!H_\tau=0$. So, in either case,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\Delta X_{\tau} &\displaystyle=\lim_{n\to\infty}\Delta X^n_\tau = \lim_{n\to\infty}(H^n_\tau-{}^p\!H^n_\tau)\smallskip\\
+&\displaystyle=H_\tau-{}^p\!H_\tau.
+\end{array}
+$$
+\end{proof}
+
+Now, any thin process {\it H} satisfying the condition of Lemma \ref{scn_mj_lem12} can be decomposed as follows.
+
+\begin{lemma}\label{scn_mj_lem16}
+If $\sqrt{\sum_{s\le t}H_s^2}$ is locally integrable then we can decompose
+$$
+H = J + K
+$$
+where {\it J},{\it K} are thin processes with $\sum_{s\le t}\lvert J_s\rvert$ locally integrable and $\sum_{t\ge0}K_t^2$ integrable.
+\end{lemma}
+\begin{proof}
+Start with a sequence $\epsilon_1,\epsilon_2,\ldots$ of positive reals (whose precise values will be chosen later), and define the processes
+$$
+Y^n_t=\sum_{s\le t}1_{\{\lvert H_s\rvert\le\epsilon_n\}}H_s^2
+$$
+and the stopping times
+$$
+\tau_n=\inf\left\{t\ge0\colon Y^n_t\ge2^{-n}\right\}.
+$$
+Dominated convergence implies that $Y^{\epsilon_n}_t\to0$ in the limit as $\epsilon_n\to0$ for each positive {\it t}. In particular, by taking $\epsilon_n$ small enough, we can ensure that
+$$
+\P(\tau_n\le n)=\P(Y^n_n\ge2^{-n})\le2^{-n}\to0
+$$
+as $n\to\infty$.
+Then, the stopped process $(Y^n)^{\tau_n}$ is bounded by $2^{-n}+\epsilon_n$. Again choosing $\epsilon_n$ small enough, we can ensure that $(Y^n)^{\tau_n}$ is bounded by $2^{1-n}$.
+Define the thin process
+$$
+K_t=1_{\bigcup_n\{t\le \tau_n,\lvert H_t\rvert\le\epsilon_n\}}H_t.
+$$
+Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\sum_tK_t^2&\displaystyle\le\sum_n\sum_{t\le\tau_n}1_{\{\lvert H_t\rvert\le\epsilon_n\}}H_t^2\smallskip\\
+&\displaystyle\le\sum_nY^n_{\tau_n}\le\sum_n2^{1-n}=2,
+\end{array}
+$$
+which trivially has finite expectation. Now set $J=H-K$. We have,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\sum_{s\le t\wedge\tau_n}\lvert J_s\rvert &\displaystyle\le\sum_{s\le t\wedge\tau_n}1_{\{\lvert H_s\rvert > \epsilon_n\}}\lvert H_s\rvert\smallskip\\
+&\displaystyle\le\epsilon_n^{-1} \sum_{s\le t}H_s^2 < \infty.
+\end{array}
+$$
+Letting {\it n} go to infinity, we see that the process $Z_t\equiv\sum_{s\le t}\lvert J_s\rvert$ is almost-surely finite, and has jumps $\lvert J_t\rvert\le\lvert H_t\rvert$ which, by lemma \ref{scn_mj_lem6} is locally integrable, showing that {\it Z} \href{\broot/2009/12/23/localization/#scn_local_lem8}{is locally integrable}.
+\end{proof}
+
+We immediately obtain the proof of Lemma \ref{scn_mj_lem12}.
+
+\iftex{\it Proof of Lemma \ref{scn_mj_lem12}:}\fi\ifblog<i>Proof of Lemma \ref{scn_mj_lem12}:</i>\fi\
+Let $H=J+K$ be the decomposition as in Lemma \ref{scn_mj_lem16}. By lemmas \ref{scn_mj_lem13} and \ref{scn_mj_lem15}, there exists a purely discontinuous local martingales {\it Y} and {\it Z} with $\Delta Y = J-{}^p\!J$ and $\Delta Z = K-{}^p\!K$. Setting $X=Y+Z$ gives the result.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+Now, Theorem \ref{scn_mj_thm5} follows easily.
+
+\iftex{\it Proof of Theorem \ref{scn_mj_thm5}:}\fi\ifblog<i>Proof of Lemma \ref{scn_mj_thm5}:</i>\fi\
+The second condition of the theorem says that ${}^p\!H=0$. So, by Lemma \ref{scn_mj_lem12}, there exists a purely discontinuous local martingale {\it X} with $X_0=0$ and $\Delta X = H$. Uniqueness of {\it X} follows from Lemma \ref{scn_mj_lem3} -- purely discontinuous local martingales are uniquely determined by their jumps and initial value.
+
+Conversely, suppose that $H=\Delta X$ for a local martingale {\it X}. Then, $\sum_{s\le t}H_s^2$ \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor2}{is almost surely finite} and {\it H} \href{\broot/2009/12/23/localization/#scn_local_lem10}{is locally integrable}. So, by Lemma \ref{scn_mj_lem6} above, $\sum_{s\le t}\sqrt{H_s^2}$ is locally integrable. Furthermore, Lemma \ref{scn_mj_lem8} above shows that ${}^p\!H={}^p\!\Delta X=0$, so the second statement of the Theorem is satisfied.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+Finally, we can prove Theorem \ref{scn_mj_thm9}.
+
+\iftex{\it Proof of Theorem \ref{scn_mj_thm9}:}\fi\ifblog<i>Proof of Lemma \ref{scn_mj_thm9}:</i>\fi\
+That there exists a purely discontinuous local martingale {\it X} with $X_0=0$ and $\Delta X=H-{}^p\!H$ is stated by Lemma \ref{scn_mj_lem12}. Then, $H-\Delta X={}^p\!H$ is predictable.
+
+It just remains to show that if {\it Y} is any purely discontinuous local martingale with $Y_0=0$ and $H-\Delta Y$ predictable, then $Y=X$. However, this condition shows that $\Delta(Y-X)$ is predictable and, therefore, $Y-X$ is a predictable local martingale. This implies that $Y-X$ \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem5}{is continuous}. Then, Lemma \ref{scn_mj_lem3} above implies that $Y=X$.
+
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\end{document}

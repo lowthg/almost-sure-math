@@ -1,0 +1,247 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Doob-Meyer Decomposition}\fi
+
+The Doob-Meyer decomposition was a very important result, historically, in the development of stochastic calculus. This theorem states that every \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_sec2}{cadlag submartingale} uniquely decomposes as the sum of a \href{\broot/2009/12/24/local-martingales/}{local martingale} and an increasing \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable process}. For one thing, if {\it X} is a square-integrable martingale then \href{http://en.wikipedia.org/w/index.php?title=Jensen\%27s_inequality&oldid=467979624#General_inequality_in_a_probabilistic_setting}{Jensen's inequality} implies that $X^2$ is a submartingale, so the Doob-Meyer decomposition guarantees the existence of an increasing predictable process $\langle X\rangle$ such that $X^2-\langle X\rangle$ is a local martingale. The term $\langle X\rangle$ is called the \emph{predictable quadratic variation} of {\it X} and, by using a version of the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm5}{Ito isometry}, can be used to define stochastic integration with respect to square-integrable martingales. For another, \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales} were historically defined as \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_cor2}{sums of local martingales and finite variation processes}, so the Doob-Meyer decomposition ensures that all local submartingales are also semimartingales. Going further, the Doob-Meyer decomposition is used as an important ingredient in many proofs of the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/}{Bichteler-Dellacherie theorem}.
+
+The approach taken in these notes is somewhat different from the historical development, however. We introduced \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} and semimartingales early on, without requiring much prior knowledge of the general theory of stochastic processes. We have also developed the \href{\broot/2011/03/11/the-general-theory-of-semimartingales/}{theory of semimartingales}, such as proving the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{Bichteler-Dellacherie theorem}, using a stochastic integration based method. So, the Doob-Meyer decomposition does not play such a pivotal role in these notes as in some other approaches to stochastic calculus. In fact, the \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{special semimartingale decomposition} already states a form of the Doob-Meyer decomposition in a more general setting. So, the main part of the proof given in this post will be to show that all local submartingales are semimartingales, allowing the decomposition for special semimartingales to be applied.
+
+The Doob-Meyer decomposition is especially easy to understand in discrete time, where it reduces to the much simpler \href{http://en.wikipedia.org/w/index.php?title=Doob_decomposition_theorem&oldid=461403613}{Doob decomposition}. If $\{X_n\}_{n=0,1,2,\ldots}$ is an integrable discrete-time process \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted to a filtration} $\{\mathcal{F}_n\}_{n=0,1,2,\ldots}$, then the Doob decomposition expresses {\it X} as
+\begin{equation}\label{scn_dm_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X_n&\displaystyle=M_n+A_n,\smallskip\\
+\displaystyle A_n&\displaystyle=\sum_{k=1}^n\E\left[X_k-X_{k-1}\;\vert\mathcal{F}_{k-1}\right].
+\end{array}
+\end{equation}
+As \href{\broot/2011/10/03/special-semimartingales/}{previously discussed}, {\it M} is then a martingale and {\it A} is an integrable process which is also predictable, in the sense that $A_n$ is $\mathcal{F}_{n-1}$-measurable for each $n > 0$. Furthermore, {\it X} is a submartingale if and only if $\E[X_n-X_{n-1}\vert\mathcal{F}_{n-1}]\ge0$ or, equivalently, if {\it A} is almost surely increasing.
+
+Moving to continuous time, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$ with time index {\it t} ranging over the nonnegative real numbers. Then, the continuous-time version of (\ref{scn_dm_eq1}) takes {\it A} to be a right-continuous and increasing process which is predictable, in the sense that it is measurable with respect to the \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{\salg\ generated by the class of left-continuous and adapted processes}. Often, the Doob-Meyer decomposition is stated under additional assumptions, such as {\it X} being of class (D) or satisfying some similar uniform integrability property. To be as general possible, the statement I give here only requires {\it X} to be a local submartingale, and furthermore states how the decomposition is affected by various stronger hypotheses that {\it X} may satisfy.
+
+\begin{theorem}[Doob-Meyer]\label{scn_dm_thm1}
+Any local submartingale {\it X} has a unique decomposition
+\begin{equation}\label{scn_dm_eq2}
+X=M+A,
+\end{equation}
+where {\it M} is a local martingale and {\it A} is a predictable increasing process starting from zero.
+
+Furthermore,
+\begin{enumerate}
+\item if {\it X} is a proper submartingale, then {\it A} is integrable and satisfies
+\begin{equation}\label{scn_dm_eq3}
+\E[A_\tau]\le\E[X_\tau-X_0]
+\end{equation}
+for all uniformly bounded stopping times $\tau$.
+\item {\it X} is of \href{\broot/2009/12/22/class-d-processes/}{class (DL)} if and only if {\it M} is a proper martingale and {\it A} is integrable, in which case
+\begin{equation}\label{scn_dm_eq4}
+\E[A_\tau]=\E[X_\tau-X_0]
+\end{equation}
+for all uniformly bounded stopping times $\tau$.
+\item {\it X} is of class (D) if and only if {\it M} is a uniformly integrable martingale and $A_\infty$ is integrable. Then, $X_\infty=\lim_{t\to\infty}X_t$ and $M_\infty=\lim_{t\to\infty}M_t$ exist almost surely, and (\ref{scn_dm_eq4}) holds for all (not necessarily finite) stopping times $\tau$.
+\end{enumerate}
+\end{theorem}\more
+
+Note that, by definition, local submartingales and local martingales are always cadlag processes and, hence, in decomposition (\ref{scn_dm_eq2}), {\it A} is automatically required to be cadlag. So, right-continuity of {\it A} did not have to be explicitly stated. Also, Theorem \ref{scn_dm_thm1} implies that any local submartingale {\it X} decomposes as a local martingale plus a finite variation process. As mentioned above, this implies that \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_cor2}{\iftex$X$\fi\ifblog<i>X</i>\fi\ is a semimartingale}. Here, we work in the opposite direction, proving first that every local submartingale is a semimartingale and, then, use this to give a proof of Theorem \ref{scn_dm_thm1}. Recall that, in these notes, a cadlag adapted process {\it X} is \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{defined to be a semimartingale} if and only if the stochastic integral $\int\xi\,dX$ is defined for all bounded predictable integrands $\xi$.
+
+\begin{lemma}\label{scn_dm_lem2}
+Every local submartingale is a semimartingale.
+\end{lemma}
+\begin{proof}
+It \href{\broot/2010/03/03/existence-of-the-stochastic-integral/#scn_intexists_thm1}{was prevously shown that} {\it X} is a semimartingale if, for each fixed $t\in\R_+$, the set
+\begin{equation}\label{scn_dm_eq5}
+\left\{\int_0^t\xi\,dX\colon\vert\xi\vert\le1,\;\xi{\rm\ is\ elementary}\right\}
+\end{equation}
+is bounded in probability. This characterization was also stated as part of the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{Bichteler-Dellacherie} theorem, and is what we will use to show that a local submartingale {\it X} is a semimartingale. The proof is similar to the earlier proof that \href{\broot/2010/03/22/martingales-are-integrators}{local martingales are semimartingales}. \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem6}{By localization}, we can suppose that {\it X} is a proper submartingale.
+
+For any elementary process $\xi$ and fixed time $t > 0$, there exist times $0=t_0 \le t_1\le\cdots \le t_n=t$ such that
+$$
+1_{(0,t]}\xi=\sum_{k=1}^n\xi_{t_k}1_{(t_{k-1},t_k]},
+$$
+and $\xi_{t_k}$ are $\mathcal{F}_{t_{k-1}}$-measurable random variables. Consider the discrete-time process $\tilde X_k=X_{t_k}-X_0$, which is a submartingale adapted to the discrete filtration $\mathcal{\tilde F}_k=\mathcal{F}_{t_k}$. Applying the Doob decomposition (\ref{scn_dm_eq1}) to $\tilde X$, we can write $\tilde X_k=M_k+A_k$, where {\it M} is a discrete-time martingale and {\it A} is increasing with $\E[A_n]=\E[\tilde X_n]$.
+So, if $\vert\xi\vert\le1$,
+\begin{equation}\label{scn_dm_eq6}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\left\vert\sum_{k=1}^n\xi_{t_k}(A_k-A_{k-1})\right\vert\ge K\right)&\displaystyle\le\P\left(A_n\ge K\right)\smallskip\\
+&\displaystyle\le K^{-1}\E[A_n]\smallskip\\
+&\displaystyle=K^{-1}\E[X_t-X_0]
+\end{array}
+\end{equation}
+for all $K > 0$.
+Also, as \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_lem4}{previously shown in the proof that martingales are semimartingales}, there exists a constant $c > 0$, independent of choice of {\it X}, $\xi$ and {\it K}, such that
+\begin{equation}\label{scn_dm_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\left\vert\sum_{k=1}^n\xi_{t_k}(M_k-M_{k-1})\right\vert\ge K\right)&\displaystyle\le\frac{c}{K}\E[\vert M_n\vert]\smallskip\\
+&\displaystyle\le\frac{c}{K}\E\left[\vert \tilde X_n\vert + A_n\right]\smallskip\\
+&\displaystyle\le\frac{2c}{K}\E\left[\vert X_t-X_0\vert\right].
+\end{array}
+\end{equation}
+Combining (\ref{scn_dm_eq6}) and (\ref{scn_dm_eq7}) gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\P\left(\left\vert\int_0^t\xi\,dX\right\vert > K\right)&\displaystyle\le&\displaystyle\P\left(\left\vert\sum_{k=1}^n\xi_{t_k}(A_k-A_{k-1})\right\vert\ge\frac{K}{2}\right)\smallskip\\
+&&\displaystyle+\P\left(\left\vert\sum_{k=1}^n\xi_{t_k}(M_k-M_{k-1})\right\vert\ge\frac{K}{2}\right)\smallskip\\
+&\displaystyle\le&\displaystyle\frac{4c+2}{K}\E\left[\vert X_t-X_0\vert\right].
+\end{array}
+$$
+So, choosing {\it K} large, the probability on the left hand side can be made as small as we like, independently of $\xi$. This shows that the set (\ref{scn_dm_eq5}) is bounded in probability as required.
+\end{proof}
+
+With Lemma \ref{scn_dm_lem2} out of the way, all the ingredients are now in place to give a proof of the Doob-Meyer decomposition. This is just an application of the \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{special semimartingale decomposition} from an earlier post, although there is still a small amount of work required to show that the compensator {\it A} is indeed increasing. Let us start by proving the first part of Theorem \ref{scn_dm_thm1} where it is only assumed that {\it X} is a local submartingale.
+
+\begin{lemma}\label{scn_dm_lem3}
+Every local submartingale {\it X} uniquely decomposes as $X=M+A$, where {\it M} is a local martingale and {\it A} is an increasing predictable process starting from zero.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{scn_dm_lem2}, we know that {\it X} is a semimartingale. Also, as it is a local submartingale, \href{\broot/2009/12/23/localization/#scn_local_lem10}{\iftex$X$\fi\ifblog<i>X</i>\fi\ is locally integrable}. So, \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{it uniquely decomposes} as $X=M+A$, where {\it M} is a local martingale and {\it A} is a \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV process} with $A_0=0$. It only remains to be shown that {\it A} is increasing. 
+
+As $A=X-M$ is a local submartingale, there exist stopping times $\tau_n$ increasing to infinity such that $A^{\tau_n}$ are submartingales. Also, \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{as \iftex$A$\fi\ifblog<i>A</i>\fi\ is predictable}, $\tau_n$ can be chosen such that $A^{\tau_n}$ has uniformly bounded and, hence, integrable total variation. Then, by the \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{properties of submartingales},
+\begin{equation}\label{scn_dm_eq8}
+\E\left[\int_0^{\tau_n}\vert\xi\vert\,dA\right]\ge0
+\end{equation}
+for any bounded elementary process $\xi$. Let us denote the set of uniformly bounded predictable processes for which (\ref{scn_dm_eq8}) holds by {\it S}. Then, as just shown, {\it S} contains all bounded elementary processes. Next, consider a sequence $\{\xi^m\}_{m=1,2,\ldots}$ of predictable processes in {\it S}, uniformly bounded by a constant {\it K}, and converging to the limit $\xi$. As $A^{\tau_n}$ has integrable total variation, dominated convergence gives
+$$
+\E\left[\int_0^{\tau_n}\vert\xi\vert\,dA\right]=\lim_{m\to\infty}\E\left[\int_0^{\tau_n}\vert\xi^m\vert\,dA\right]\ge0.
+$$
+So, $\xi\in S$. Therefore, by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{monotone class theorem}, {\it S} contains all uniformly bounded predictable processes.
+
+Now, as {\it A} is a predictable FV process, it \href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_lem5}{can be written as} $A=A^+-A^-$ where $A^+$ and $A^-$ are increasing processes, and $A^-=-\int\xi\,dA$ for some predictable process $0\le\xi\le1$. By (\ref{scn_dm_eq8}),
+$$
+\E\left[A^-_{\tau_n}\right]=-\E\left[\int_0^{\tau_n}\xi\,dA\right]\le0.
+$$
+Letting {\it n} increase to infinity, monotone convergence gives $\E[A^-_\infty]=0$. Finally, as it is nonnegative and increasing, we almost surely have $A^-_t=0$ for all {\it t} and, hence, $A=A^+$ is increasing.
+\end{proof}
+
+To complete the proof of Theorem \ref{scn_dm_thm1}, just the `furthermore' part remains to be shown. That is, under the additional hypotheses for {\it X} we obtain stronger properties satisfied by {\it M} and {\it A}. We prove this now. Note that nowhere in this part of the proof requires the fact that {\it A} is predictable, just that it is an increasing process starting from zero.
+
+{\it Proof of Theorem \ref{scn_dm_thm1}:}\\
+Suppose that {\it X} is a proper submartingale. Then, choose stopping times $\tau_n$ increasing to infinity such that the stopped processes $M^{\tau_n}$ are proper martingales. For any uniformly bounded stopping time $\tau$, \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling} says that $X_{\tau_n\wedge\tau}$ is integrable with expectation bounded by $\E[X_\tau]$. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[A_{\tau_n\wedge\tau}]&\displaystyle=\E[X_{\tau_n\wedge\tau}-M^{\tau_n}_\tau]\smallskip\\
+&\displaystyle\le\E[X_\tau-M_0]\smallskip\\
+&\displaystyle=\E[X_\tau-X_0].
+\end{array}
+$$
+Letting {\it n} increase to infinity and using monotone convergence gives inequality (\ref{scn_dm_eq3}) so, in particular, {\it A} is integrable.
+
+Now, suppose that {\it X} is of class (DL). Then, it is a \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm4}{proper submartingale} so, as shown above, {\it A} is integrable. As it is also nonnegative and increasing, {\it A} is dominated in $L^1$ on each bounded interval. So, $M=X-A$ is of class (DL) and, hence, is a proper martingale. Then, for any uniformly bounded stopping time $\tau$, \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling} gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[A_\tau]&\displaystyle=\E[X_\tau-M_\tau]\smallskip\\
+&\displaystyle=\E[X_\tau-M_0]\smallskip\\
+&\displaystyle=\E[X_\tau-X_0].
+\end{array}
+$$
+This proves equality (\ref{scn_dm_eq4}).
+
+Conversely, suppose that {\it M} is a proper martingale and {\it A} is integrable. Then, {\it M} is of class (DL) and, as it is dominated in $L^1$ on finite intervals, {\it A} is also of class (DL). Therefore, $X=M+A$ is of class (DL).
+
+Now, suppose that {\it X} is of class (D). In particular, it is of class (DL) and, as shown above, {\it M} is a proper martingale and {\it A} is integrable. By \href{\broot/2009/12/20/martingale-convergence/#scn_conv_thm1}{submartingale convergence}, the limit $X_\infty=\lim_{t\to\infty}X_t$ exists almost-surely. Applying (\ref{scn_dm_eq3}) and monotone convergence,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[A_\tau]&\displaystyle=\lim_{t\to\infty}\E[A_{\tau\wedge t}]\smallskip\\
+&\displaystyle=\lim_{t\to\infty}\E[X_{\tau\wedge t}-X_0]\smallskip\\
+&\displaystyle=\E[X_\tau-X_0].
+\end{array}
+$$
+The last equality here uses uniform integrability of $X_{\tau\wedge t}$ over $t\ge0$, since {\it X} is of class (D). So, (\ref{scn_dm_eq3}) holds for all stopping times and, by taking $\tau=\infty$, we see that $A_\infty$ is integrable. As it is dominated in $L^1$, {\it A} is in class (D). So, $M=X-A$ is also in class (D) and, hence, is a uniformly integrable martingale.
+
+Conversely, suppose that {\it M} is a uniformly integrable martingale and that $A_\infty$ is integrable. Then, \href{\broot/2009/12/22/class-d-processes/#scn_ui_lem3}{\iftex$M$\fi\ifblog<i>M</i>\fi\ is of class (D)} and, as it is dominated in $L^1$, {\it A} is also of class (D). So, $X=M+A$ is of class (D) as required. \qed
+
+\subsection*{Approximating the Compensator}
+\label{scn_dm_sec2}
+
+The process {\it A} appearing in decomposition (\ref{scn_dm_eq2}) is called the \href{\broot/2011/11/22/compensators/}{compensator} of {\it X}. By definition, it is the unique predictable FV process, starting from zero, such that $X-A$ is a local martingale. However, this is considerably different from the definition of the compensator in the dicrete-time Doob decomposition (\ref{scn_dm_eq1}). In this section, I will show how the continuous-time compensator does arise as the limit of discrete-time compensators along partitions. As previously discussed for \href{\broot/2011/11/22/compensators/#scn_comp_sec3}{approximating the compensator} of integrable variation processes, we start by defining the notion of a stochastic partition, {\it P}, of $\R_+$. This is just a sequence of stopping times
+$$
+0=\tau_0\le\tau_1\le\tau_2\le\cdots\uparrow\infty.
+$$
+The mesh of the partition is denoted by $\vert P\vert=\sup_n(\tau_n-\tau_{n-1})$. For a process {\it X}, we calculate the compensator along the partition {\it P} as the process $A^P_t$ defined by
+\begin{equation}\label{scn_dm_eq9}
+A^P_t=\sum_{n=1}^\infty1_{\{\tau_{n-1} < t\}}\E\left[X_{\tau_n}-X_{\tau_{n-1}}\;\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+Here, we are only going to consider processes {\it X} which are submartingales of class (D). This ensures that the limit $X_\infty=\lim_{t\to\infty}X_t$ exists, and that $X_\tau$ is integrable for all stopping times $\tau$. So, the expectations in (\ref{scn_dm_eq9}) are well defined.
+
+If {\it X} is a class (D) submartingale, then Theorem \ref{scn_dm_thm1} says that $X=M+A$ for a uniformly integrable martingale {\it M} and predictable increasing process {\it A} starting from zero and such that $A_\infty$ is integrable. Therefore, by optional sampling, we have $M_\tau=\E[M_\infty\vert\mathcal{F}_\tau]$ for each stopping time $\tau$. This implies that $\E[M_{\tau_n}-M_{\tau_{n-1}}\vert\mathcal{F}_{\tau_{n-1}}]=0$, so (\ref{scn_dm_eq9}) can be rewritten as
+\begin{equation}\label{scn_dm_eq10}
+A^P_t=\sum_{n=1}^\infty1_{\{\tau_{n-1} < t\}}\E\left[A_{\tau_n}-A_{\tau_{n-1}}\;\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+This expresses $A^P$ in terms of the integrable and increasing process {\it A}. In the case where {\it X} is \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def6}{quasi-left-continuous}, so that {\it A} is continuous, the approximation to the compensator calculated along partitions {\it P} converges uniformly to {\it A} as the mesh goes to zero. Here, $\vert P\vert\xrightarrow{\rm P}0$ denotes the limit as the mesh $\vert P\vert$ goes to zero in probability.
+
+\begin{theorem}\label{scn_dm_thm4}
+Let {\it X} be a cadlag and quasi-left-continuous submartingale of class (D), and {\it A} be as in decomposition (\ref{scn_dm_eq2}). Then, $A^P\to A$ uniformly in $L^1$ as $\vert P\vert\to0$ in probability. That is,
+\begin{equation}\label{scn_dm_eq11}
+\lim_{\vert P\vert\xrightarrow{\rm P}0}\E\left[\sup_{t\ge0}\vert A^P_t-A_t\vert\right]=0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+As {\it X} is quasi-left-continuous, \href{\broot/2011/11/22/compensators/#scn_comp_cor3}{its compensator \iftex$A$\fi\ifblog<i>A</i>\fi\ is continuous}. Then, (\ref{scn_dm_eq10}) expresses $A^P$ in terms of the continuous process {\it A} of integrable total variation. \href{\broot/2011/11/22/compensators/#scn_comp_thm10}{Theorem 10} of the post on compensators then states that the limit (\ref{scn_dm_eq11}) holds.
+\end{proof}
+
+In the case where {\it X} is not quasi-left-continuous, then convergence to the compensator is not guaranteed in such a strong sense as above. As was previously shown \href{\broot/2011/12/20/compensators-of-stopping-times/#scn_stcomp_sec3}{by an example}, even in the very simple case where $X=1_{[\tau,\infty)}$ for some stopping time $\tau$, it is not guaranteed that the limit of $A^P_t$ exists in probability as the mesh goes to zero. Instead, we have to work with respect to weak convergence in $L^1$.
+
+\begin{theorem}\label{scn_dm_thm5}
+Let {\it X} be a cadlag submartingale of class (D), and {\it A} be as in decomposition (\ref{scn_dm_eq2}). Then, $A^P_\tau\to A_\tau$ weakly in $L^1$ as $\vert P\vert\to0$ in probability, for any random time $\tau\colon\Omega\to\R_+\cup\{\infty\}$. That is,
+\begin{equation}\label{scn_dm_eq12}
+\lim_{\vert P\vert\xrightarrow{\rm P}0}\E\left[YA^P_\tau\right]=\E\left[YA_\tau\right]
+\end{equation}
+for all uniformly bounded random variables {\it Y}.
+\end{theorem}
+\begin{proof}
+As in the proof of Theorem \ref{scn_dm_thm4}, we note that (\ref{scn_dm_eq10}) expresses $A^P$ in terms of the integrable variation process {\it A}. \href{\broot/2011/11/22/compensators/#scn_comp_thm11}{Theorem 11} of the post on compensators states that the limit (\ref{scn_dm_eq12}) holds.
+\end{proof}
+
+\subsection*{Notes}
+\label{scn_dm_sec3}
+
+As discussed above, the approach used to prove the Doob-Meyer decomposition in this post is quite different from the methods which are often used elsewhere. This is because we have already developed much of the theory of semimartingales independently of the Doob-Meyer decomposition, so it seems natural to simply apply this theory here rather than starting from scratch. I will, however, briefly outline some alternative approaches which are sometimes used.
+
+One method of proving the existence of the Doob-Meyer decomposition is via the \emph{Dol\'eans measure} of a class (D) cadlag submartingale {\it X}. This is a finite measure on the predictable \salg\ $\mathcal{P}$ satisfying
+$$
+\mu(\xi)=\E\left[\int_0^\infty\xi\,dX\right]
+$$
+for all bounded elementary processes $\xi$. Proving that the function $\mu$ does extend to a measure can be done by a relatively straightforward application of the \href{http://en.wikipedia.org/w/index.php?title=Carath\%C3\%A9odory\%27s_extension_theorem&oldid=465774047}{Caratheodory extension theorem}. Next, the Dol\'eans measure is used to define the following finite measure on the underlying measurable space $(\Omega,\mathcal{F}_t)$. Given any bounded $\mathcal{F}_t$-measurable random variable {\it Y}, choose a cadlag modification of the $\mathcal{F}_{\cdot+}$-martingale $M_t=\E[Y\vert\mathcal{F}_{t+}]$. Then, letting $M_{t-}=\lim_{s\uparrow\uparrow t}M_s$, define $\nu_t(Y)$ by
+$$
+\nu_t(Y)=\mu(M_-).
+$$
+It can be shown that $\nu_t$ is absolutely continuous with respect to $\P$, so the \href{http://en.wikipedia.org/w/index.php?title=Radon\%E2\%80\%93Nikodym_theorem&oldid=466708916}{Radon-Nikodym derivative}
+$$
+A_t=\frac{d\nu_t}{d\P}
+$$
+exists. Furthermore, {\it A} is adapted, increasing and right-continuous in probability. So, it has a right-continuous modification. Also, from the construction, it is straightforward to show that $X-A$ is a martingale and
+\begin{equation}\label{scn_dm_eq13}
+\E\left[M_tA_t\right]=\E\left[\int_0^tM_{s-}\,dA_s\right]
+\end{equation}
+for all cadlag and bounded martingales {\it M}. The fact that {\it A} is predictable follows from (\ref{scn_dm_eq13}) together with the techniques developed in the earlier post on \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV processes}. Filling in the details, this provides a proof of the Doob-Meyer decomposition for class (D) submartingales.
+
+The method just described, making use of the Dol\'eans measure of {\it X}, is close to the standard `classical' proof of the Doob-Meyer decomposition. The method is closely related to the idea of \emph{dual predictable projection}, which is sometimes employed in the proof. The most difficult part is showing that any process {\it A} satisfying (\ref{scn_dm_eq13}) is indeed predictable.
+
+An alternative method which is sometimes used is to construct the compensator {\it A} directly, by taking the limit of the discrete approximation along a sequence of partitions. That is, prove Theorem \ref{scn_dm_thm5} without assuming a-priori that the compensator {\it A} exists. Again, showing that the process {\it A} is indeed predictable is often the most tricky part of this approach. Similarly, the decomposition could be constructed by first proving Theorem \ref{scn_dm_thm4}. This would prove the Doob-Meyer decomposition for quasi-left-continuous cadlag submartingales where, now, the compensator {\it A} is the unique \emph{continuous} increasing process starting from zero such that $X-A$ is a martingale. Extending to general cadlag submartingales is relatively straightforward. We would simply subtract out the jumps of {\it X} which occur at predictable times, and construct the \href{\broot/2011/12/20/compensators-of-stopping-times/#scn_stcomp_lem3}{compensators at these jump times} explicitly.
+
+Finally, as quite a lot of the theory of semimartingales and stochastic integration has already been developed in these notes, and was drawn upon in the proof given here, I think that it is worth briefly mentioning what was really needed for the proof above.
+The main point is that, for every submartingale {\it X}, the set (\ref{scn_dm_eq5}) is bounded in probability. Furthermore, this implies that the quadratic variation $[X]$ exists. Sometimes, semimartingales are \emph{defined} as cadlag adapted processes such that (\ref{scn_dm_eq5}) is bounded in probability. Then, quadratic variations and covariations of semimartingales always exist. This allows us to define the vector space {\it V} of semimartingales {\it X} such that $[X]_\infty$ is integrable, with the inner product $\langle X,Y\rangle=\E[[X,Y]_\infty]$. So, for any submartingale {\it X} such that $[X]_\infty$ is integrable, we can define {\it M} to be the orthogonal projection in {\it V} of {\it X} onto the subspace of uniformly square integrable martingales. In these notes, this projection was done as part of the proof of the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_sec2}{Bichteler-Dellacherie theorem}. The process $A=X-M$ obtained is characterized by the property that $[A,N]$ is a local martingale for all local martingales {\it N}, which we showed is \href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_thm1}{equivalent to \iftex$A$\fi\ifblog<i>A</i>\fi\ being a predictable FV process}.
+\end{document}

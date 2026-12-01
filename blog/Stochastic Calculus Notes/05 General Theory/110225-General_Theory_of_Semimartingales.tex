@@ -1,0 +1,35 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The General Theory of Semimartingales}\fi
+
+Having completed the series of posts applying the methods of stochastic calculus to various \href{\broot/stochastic-calculus/#special_processes}{special types of processes}, I now return to the development of the theory.
+The next few posts of these notes will be grouped under the heading `The General Theory of Semimartingales'. Subjects which will be covered include the classification of \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping times}, integration with respect to continuous and predictable \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV processes}, decompositions of special semimartingales, the Bichteler-Dellacherie theorem, the \href{http://en.wikipedia.org/w/index.php?title=Doob\%E2\%80\%93Meyer_decomposition_theorem&oldid=395698062}{Doob-Meyer decomposition} and the theory of quasimartingales.
+
+One of the main results is the Bichteler-Dellacherie theorem describing the class of \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales} which, in these notes, were defined to be cadlag adapted processes with respect to which the stochastic integral can be defined (that is, they are \emph{good integrators}). It was shown that these include the \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_cor2}{sums of local martingales and FV processes}. The Bichteler-Dellacherie theorem says that this is the full class of semimartingales. Classically, semimartingales were defined as a sum of a local martingale and an FV process so, an alternative statement of the theorem is that the classical definition agrees with the one used in these notes.
+Further results, such as the Doob-Meyer decomposition for submartingales and Rao's decomposition for quasimartingales, will follow quickly from this.
+
+Logically, the structure of these notes will be almost directly opposite to the historical development of the results. Originally, much of the development of the stochastic integral was based on the Doob-Meyer decomposition which, in turn, relied on some advanced ideas such as the predictable and dual predictable projection theorems. However, here, we have already introduced stochastic integration without recourse to such general theory, and can instead make use of this in the theory. The reasons I have taken this approach are as follows. First, stochastic integration is a particularly straightforward and useful technique for many applications, so it is desirable to introduce this early on. Second, although it is possible to use the general theory of processes in the construction of the integral, such an approach seems rather distinct from the intuitive understanding of stochastic integration as well as superfluous to many of its properties. So it seemed more natural from the point of view of these notes to define the integral first, guided by the properties of the (non-stochastic) Lebesgue integral, then show how its elementary properties follow from the definitions, and develop the further theory later.
+\more
+
+In particular, the proof I will give of the Bichteler-Dellacherie theorem is very different from the standard method. A standard way of proving this result goes roughly as follows. Given a process satisfying the necessary conditions show that, under an equivalent change of measure, the process becomes a quasimartingale. This measure change is rather arbitrary, requiring an application of the \href{http://en.wikipedia.org/w/index.php?title=Hahn\%E2\%80\%93Banach_theorem&oldid=414078319}{Hahn-Banach theorem}. Rao's theorem, which is an extension of the Doob-Meyer decomposition to quasimartingales, gives the required decomposition. Finally, it is shown that the decomposition still exists after changing back to the original measure. On the other hand, the method used here only requires working under the original measure.  As the processes under consideration have well-defined \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variations} and covariations, we can use this to decompose the space of semimartingales into the local martingales plus an `orthogonal complement'. This complement consists of the semimartingales $A$ such that $[M,A]$ is a local martingale for all martingales $M$ (and, in the continuous case, is simply the set of semimartingales with zero quadratic variation). The proof of the Bichteler-Dellacherie theorem and related semimartingale decompositions reduces to showing that this orthogonal complement consists precisely of the predictable FV processes.
+
+\end{document}

@@ -1,0 +1,395 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Purely Discontinuous Local Martingales}\fi
+
+The \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/}{previous post} introduced the idea of a \emph{purely discontinuous local martingale}. In the context of that post, such processes were used to construct local martingales with prescribed jumps, and enabled us to obtain uniqueness in the constructions given there. However, purely discontinuous local martingales are a very useful concept more generally in martingale and semimartingale theory, so I will go into more detail about such processes now. To start, we restate the definition from the previous post.
+
+\begin{definition}\label{scn_pdm_def1}
+A \href{\broot/2009/12/24/local-martingales/}{local martingale} {\it X} is said to be purely discontinuous iff {\it XM} is a local martingale for all continuous local martingales {\it M}.
+\end{definition}
+
+We can show that every local martingale decomposes uniquely into continuous and purely discontinuous parts. \href{\broot/2010/04/01/continuous-local-martingales/}{Continuous local martingales} are well understood -- for instance, \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{they can always be realized as time-changed Brownian motions}. On the other hand, as we will see in a moment, purely discontinuous local martingales can be realized as limits of \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV processes}, and arguments involving FV local martingales can often to be extended to the purely discontinuous case. So, decomposition (\ref{scn_pdm_eq1}) below is useful as it allows arguments involving continuous-time local martingales to be broken down into different approaches involving their continuous and purely discontinuous parts. As always, two processes are considered to be equal if they are \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{equivalent up to evanescence}.
+
+\begin{theorem}\label{scn_pdm_thm2}
+Every local martingale {\it X} decomposes uniquely as
+\begin{equation}\label{scn_pdm_eq1}
+X = X^{\rm c} + X^{\rm d}
+\end{equation}
+where $X^{\rm c}$ is a continuous local martingale with $X^{\rm c}_0=0$ and $X^{\rm d}$ is a purely discontinuous local martingale.
+\end{theorem}
+\begin{proof}
+As the process $H=\Delta X$ is, by definition, equal to the jump process of a local martingale then it satisfies the hypothesis of \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_thm5}{Theorem 5} of the previous post. So, there exists a purely discontinuous local martingale $X^{\rm d}$ with $\Delta X^{\rm d}=H=\Delta X$. We can take $X^{\rm d}_0=X_0$ so that $X^{\rm c}=X-X^{\rm d}$ is a continuous local martingale starting from 0.
+
+If $X=\tilde X^{\rm c}+\tilde X^{\rm d}$ is another such decomposition, then $\tilde X^{\rm d}$ and $X^{\rm d}$ have the same jumps and initial value so, by \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem3}{Lemma 3} of the previous post, $\tilde X^{\rm d}=X^{\rm d}$.
+\end{proof}
+
+Throughout the remainder of this post, the notation $X^{\rm c}$ and $X^{\rm d}$ will be used to denote the continuous and purely discontinuous parts of a local martingale {\it X}, as given by decomposition (\ref{scn_pdm_eq1}). Using the notation $\mathcal{M}_{\rm loc}$, $\mathcal{M}_{{\rm loc},0}^{\rm c}$ and $\mathcal{M}_{\rm loc}^{\rm d} $ respectively for the spaces of local martingales, continuous local martingales starting from zero and the purely discontinuous local martingales, Theorem \ref{scn_pdm_thm2} can be expressed succinctly as
+\begin{equation}\label{scn_pdm_eq2}
+\mathcal{M}_{\rm loc} = 
+\mathcal{M}_{{\rm loc},0}^{\rm c} \oplus
+\mathcal{M}_{\rm loc}^{\rm d}.
+\end{equation}
+That is, $\mathcal{M}_{\rm loc}$ is the \href{https://en.wikipedia.org/wiki/Direct_sum}{direct sum} of $\mathcal{M}_{{\rm loc},0}^{\rm c}$ and $\mathcal{M}_{\rm loc}^{\rm d}$. Definition \ref{scn_pdm_thm2} identifies the purely discontinuous local martingales to be, in a sense, orthogonal to the continuous local martingales. Then, (\ref{scn_pdm_eq2}) can be understood as the decomposition of $\mathcal{M}_{\rm loc}$ into the direct sum of the closed subspace $\mathcal{M}_{{\rm loc},0}^{\rm c}$ and its \href{https://en.wikipedia.org/wiki/Orthogonal_complement}{orthogonal complement}. This does in fact give an alternative, elementary, and commonly used, method of proving decomposition (\ref{scn_pdm_eq1}). As we have already shown the rather strong result of  \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_thm5}{Theorem 5} from the previous post, the quickest way of proving the decomposition was to simply apply this result. I'll give more details on the more elementary approach \href{\broot/2016/08/08/purely-discontinuous-local-martingales/#scn_pdm_sec3}{further below}.
+
+Definition \ref{scn_pdm_def1} used above for the class of purely discontinuous local martingales was very convenient for our purposes, as it leads immediately to the proof of Theorem \ref{scn_pdm_thm2}. However, there are many alternative characterizations of such processes. For example, they are precisely the processes which are limits of FV local martingales in a strong enough sense. They can also be characterized in terms of their \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variations and covariations}.
+\href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{Recall} that the quadratic variation and covariation are FV processes with jumps $\Delta[X]=(\Delta X)^2$ and $\Delta[X,Y]=\Delta X\Delta Y$, so that they can be decomposed into continuous and pure jump components,
+\begin{equation}\label{scn_pdm_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X]_t &\displaystyle=[X]^c_t+\sum_{s\le t}(\Delta X_s)^2,\smallskip\\
+\displaystyle [X,Y]_t &\displaystyle=[X,Y]^c_t+\sum_{s\le t}\Delta X_s\Delta Y_s.
+\end{array}
+\end{equation}
+The following theorem gives several alternative characterizations of the class of purely discontinuous local martingales.
+
+\begin{theorem}\label{scn_pdm_thm3}
+For a local martingale {\it X}, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is purely discontinuous.
+\item $[X,Y]=0$ for all continuous local martingales {\it Y}.
+\item $[X,Y]^c=0$ for all local martingales {\it Y}.
+\item $[X]^c=0$.
+\item there exists a sequence $\{X^n\}_{n=1,2,\ldots}$ of FV local martingales such that
+$$
+\E\left[\sup_{t\ge0}(X^n_t-X_t)^2\right]\to0.
+$$
+\end{enumerate}
+\end{theorem}\more
+
+\iftex{\it Proof of 1 $\Rightarrow$ 5:}\fi\ifblog <i>Proof of 1&nbsp;&rArr;&nbsp;5:</i>\fi\
+Setting $H=\Delta X$, \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem12}{in the previous post} we constructed a purely discontinuous local martingale $\tilde X$ satisfying $\Delta\tilde X = H-{}^p\!H=H$ via a sequence $X^n$ of FV local martingales with
+$$
+\E\left[\sup_{t\ge0}(X^n_t-\tilde X_t)^2\right]\to0.
+$$
+The sequence $X^n$ was constructed in Lemmas  \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem13}{13},  \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem15}{15} and  \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem16}{16} of that post.
+
+Without loss of generality, we can set $\tilde X_0=X^n_0=X_0$. Then, $\tilde X$ has the same initial value and the same jumps as {\it X}. So, $\tilde X = X$.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 5 $\Rightarrow$ 4:}\fi\ifblog <i>Proof of 5&nbsp;&rArr;&nbsp;4:</i>\fi\
+For any FV process {\it Y} \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{we have the identity}
+$$
+[X]^c=[Y-X]^c\le[Y-X].
+$$
+Letting $X^n$ be FV local martingales as in statement 5,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\E\left[[X]^c_\infty\right]&\displaystyle\le\E\left[[X^n-X]_\infty\right]\smallskip\\
+&\displaystyle\le\E\left[\sup_{t\ge0}(X^n_t-X_t)^2\right]\to0.
+\end{array}
+$$
+The second inequality is a \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem2}{consequence of the Ito isometry}. 
+So, $[X]^c=0$ as required.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 4 $\Rightarrow$ 3:}\fi\ifblog <i>Proof of 4&nbsp;&rArr;&nbsp;3:</i>\fi\
+If $[X]^c=0$ then the \href{https://en.wikipedia.org/wiki/Cauchy?Schwarz_inequality}{Cauchy-Schwarz inequality} gives
+$$
+\lvert [X,Y]^c\rvert\le\sqrt{[X]^c[Y]^c}=0.
+$$
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 3 $\Rightarrow$ 2:}\fi\ifblog <i>Proof of 3&nbsp;&rArr;&nbsp;2:</i>\fi\
+For any continuous local martingale {\it Y}, $[X,Y]$ \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{is continuous}, so $[X,Y]=[X,Y]^c=0$.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+\iftex{\it Proof of 2 $\Rightarrow$ 1:}\fi\ifblog <i>Proof of 2&nbsp;&rArr;&nbsp;1:</i>\fi\
+If {\it Y} is a continuous local martingale, then $XY=XY-[X,Y]$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{is a local martingale} and, hence, {\it X} is purely discontinuous.
+\ \ifblog\end{proof}\fi\iftex$ \Box$\fi
+
+In the previous post, it was shown that \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem2}{FV local martingales are purely discontinuous}. In the opposite direction, we can say exactly when a purely discontinuous local martingale is an FV process.
+
+\begin{lemma}\label{scn_pdm_lem4}
+A purely discontinuous local martingale {\it X} is an FV process if and only if $\sum_{s\le t}\lvert\Delta X_s\rvert$ is almost surely finite for each $t\in\R_+$.
+\end{lemma}
+\begin{proof}
+For any cadlag process {\it X}, the sum $\sum_{s\le t}\lvert \Delta X_s\rvert$ is bounded by the variation of {\it X} over the interval $[0,t]$ and hence, is almost surely finite if {\it X} is an FV process.
+
+Conversely, if $\sum_{s\le t}\lvert\Delta X_s\rvert$ is almost surely finite, we can define the process $V_t=\sum_{s\le t}\Delta X_s$. This is an FV process with $\Delta V = \Delta X$. If {\it X} is a local martingale then \href{\broot/2009/12/23/localization/#scn_local_sec2}{it is locally integrable} and, hence, so is {\it V}. So, letting {\it A} be the \href{\broot/2011/11/22/compensators/#scn_comp_def1}{compensator} of {\it V}, \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem11}{its jumps satisfy}
+$$
+\Delta A={}^p\!\Delta V={}^p\!\Delta X.
+$$
+As {\it X} is a martingale, \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem8}{this is zero}, and {\it A} is continuous.
+So, $M=X_0+V-A$ is an FV local martingale with $\Delta M=\Delta X$. \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem3}{Therefore}, $X=M$ and {\it X} is FV.
+\end{proof}
+
+Common cases of purely discontinuous local martingales which are not FV processes include some \href{\broot/2010/11/23/levy-processes/}{L\'evy processes}. For a real-valued L\'evy process {\it X} with charactistics $(\Sigma,b,\nu)$ then, as previously shown, \href{\broot/2011/02/25/properties-of-levy-processes/#scn_levyprop_thm4}{it is locally integrable if and only if} $\int_{\lvert x\rvert\ge1}\lvert x\rvert\,d\nu(x)$ is finite, in which case it is integrable. Furthermore, using the notations of these notes, \href{\broot/2011/02/25/properties-of-levy-processes/#scn_levyprop_lem5}{it is a martingale iff}
+$$
+b^\prime\equiv b+\int\left(x-\frac{\lvert x\rvert}{1+\lvert x\rvert}\right)\,d\nu(x)=0
+$$
+Then, \href{\broot/2010/11/23/levy-processes/#scn_levy_thm5}{the quadratic variation satisfies} $[X]^c_t=\Sigma t$, so {\it X} is purely discontinuous iff $\Sigma=0$. Then, {\it X} \href{\broot/2011/02/25/properties-of-levy-processes/#scn_levyprop_thm2}{is an FV process iff}
+$$
+\int 1\wedge \lvert x\rvert\,d\nu(x) < \infty.
+$$
+For example, the purely discontinuous L\'evy process with jump measure
+$$
+d\nu(x)=x^{-2}e^{-\lvert x\rvert}\,dx
+$$
+and $b=0$ is an example of a purely discontinuous local martingale with infinite variation over all non-trivial intervals. Further examples are given by the symmetric stable L\'evy processes with exponents $1 < \alpha < 2$, which have L\'evy measure
+$$
+d\nu(x)=\lvert x\rvert^{-1-\alpha}\,dx.
+$$
+
+\subsection*{The Local Martingale Decomposition}
+\label{scn_pdm_sec2}
+
+I will now look at the properties of decomposition (\ref{scn_pdm_eq1}). First, the continuous part of the quadratic covariation is the quadratic covariation of the continuous parts.
+
+\begin{lemma}\label{scn_pdm_lem5}
+If {\it X} and {\it Y} are local martingales then
+\begin{equation}\label{scn_pdm_eq4}
+[X,Y]^c=[X^{\rm c},Y^{\rm c}].
+\end{equation}
+\end{lemma}
+\begin{proof}
+From bilinearity of covariations,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X,Y]^c
+&\displaystyle=[X^{\rm c},Y^{\rm c}]^c+[X^{\rm c},Y^{\rm d}]^c+[X^{\rm d},Y]^c\smallskip\\
+&\displaystyle=[X^{\rm c},Y^{\rm c}]^c=[X^{\rm c},Y^{\rm c}].
+\end{array}
+$$
+The second equality here is using property 3 of Theorem \ref{scn_pdm_thm3}, and the final equality uses the fact that \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{the quadratic covariation of continuous processes is continuous}.
+\end{proof}
+
+Some approaches, (\ref{scn_pdm_eq4}) is used as the \emph{definition} of the quadratic covariation. That is, for continuous local martingales, $[X,Y]$ is the unique continuous FV process starting from zero such that $XY-[X,Y]$ is a local martingale. Then, for non-continuous local martingales, (\ref{scn_pdm_eq4}) defines the covariation of the continuous parts and, from (\ref{scn_pdm_eq3}), the covariation of {\it X} and {\it Y} is given by
+$$
+[X,Y]_t=[X^{\rm c},Y^{\rm c}]_t+\sum_{s\le t}\Delta X_s\Delta Y_s.
+$$
+
+As decomposition (\ref{scn_pdm_eq1}) is often applied to $L^p$-integrable martingales, it is useful to know whether it preserves $L^p$-integrability. In the \href{\broot/2009/12/23/localization/#scn_local_def4}{local sense}, this is trivial.
+
+\begin{lemma}\label{scn_pdm_lem6}
+If {\it X} is locally an $L^p$-integrable martingale, any $1 < p\le\infty$, then so are $X^{\rm c}$ and $X^{\rm d}$.
+\end{lemma}
+\begin{proof}
+As $X^{\rm c}$ is continuous, it is locally bounded and hence, is locally $L^p$-integrable. Then, $X^{\rm d}=X-X^{\rm c}$ is locally $L^p$-integrable whenever {\it X} is.
+\end{proof}
+
+Showing that the decomposition preserves square integrable martingales is also straightforward.
+
+\begin{lemma}\label{scn_pdm_lem7}
+If {\it X} is a cadlag square integrable martingale then so are $X^{\rm c}$ and $X^{\rm d}$ and,
+\begin{equation}\label{scn_pdm_eq5}
+\E\left[(X^{\rm c}_t)^2\right]+
+\E\left[(X^{\rm d}_t)^2\right]=\E\left[X_t^2\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By property 2 of Theorem \ref{scn_pdm_thm3}, $[X^{\rm c},X^{\rm d}]=0$ and, hence,
+$$
+\E\left[[X^{\rm c}]_t\right]
++\E\left[[X^{\rm d}]_t\right]
+=\E\left[[X]_t\right].
+$$
+The \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem3}{Ito isometry} then implies that $X^{\rm c}$ and $X^{\rm d}$ are square-integrable martingales and gives (\ref{scn_pdm_eq5}).
+\end{proof}
+
+The case of $L^p$-integrability for $p\not=2$ is rather more complicated. Looking at the maximum process
+$$
+X^*_t\equiv\sup_{s\le t}\lvert X_s\rvert
+$$
+of a local martingale {\it X}, we can use the \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/}{Burkholder-Davis-Gundy inequality} to show that $L^p$-integrability is preserved by decomposition (\ref{scn_pdm_eq1}). Using $\lVert U\rVert_p$ to denote the {\it p}-norm, $\E[\lvert U\rvert^p]^{1/p}$, of a random variable,
+
+\begin{lemma}\label{scn_pdm_lem8}
+For each $1 \le p < \infty$ there exists a constant $c_p\in\R_+$ such that, for all local martingales {\it X} and times {\it t},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lVert (X^{\rm c})^*_t\rVert_p&\displaystyle\le c_p\lVert X^*_t\rVert_p,\smallskip\\
+\displaystyle\lVert (X^{\rm d})^*_t\rVert_p&\displaystyle\le c_p\lVert X^*_t\rVert_p.
+\end{array}
+$$
+\end{lemma}
+\begin{proof}
+Using $[X^{\rm c},X^{\rm d}]=0$ from property 3 of Theorem \ref{scn_pdm_thm3},
+$$
+[X^{\rm c}]
++[X^{\rm d}]
+=[X].
+$$
+So $[Y]\le[X]$, with $Y=X^{\rm c}$ or $Y=X^{\rm d}$. The \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm1}{Burkholder-Davis-Gundy inequality} says that there are positive constants $k_p\le K_p$ such that
+$$
+k_p\lVert M^*_t\rVert_p\le\lVert M_0\rVert_p+\lVert[M]_t^{1/2}\rVert_p\le K_p\lVert M^*_t\rVert_p
+$$
+for all local martingales {\it M}. Hence,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \lVert Y^*_t\rVert_p&\displaystyle \le k_p^{-1}(\lVert Y_0\rVert_p+\lVert[Y]_t^{1/2}\rVert_p)\smallskip\\
+&\displaystyle \le k_p^{-1}(\lVert X_0\rVert_p+\lVert[X]_t^{1/2}\rVert_p)\smallskip\\
+&\displaystyle \le k_p^{-1}K_p\lVert X^*_t\rVert
+\end{array}
+$$
+and the result holds with $c_p=k_p^{-1}K_p$.
+\end{proof}
+
+When {\it p} is strictly greater than 1, Lemma \ref{scn_pdm_lem8} can be used to show that decomposition (\ref{scn_pdm_eq1}) does indeed preserve the class of $L^p$-integrable martingales.
+
+\begin{lemma}\label{scn_pdm_lem9}
+For any $1 < p < \infty$, if {\it X} is an $L^p$-integrable cadlag martingale then so are $X^{\rm c}$ and $X^{\rm d}$. Furthermore, there exists a constant $c_p$, independently of the choice of martingale {\it X}, such that
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lVert X^{\rm c}_t\rVert_p&\displaystyle\le c_p\lVert X_t\rVert_p,\smallskip\\
+\displaystyle\lVert X^{\rm d}_t\rVert_p&\displaystyle\le c_p\lVert X_t\rVert_p.
+\end{array}
+$$
+\end{lemma}
+\begin{proof}
+Setting $Y=X^{\rm c}$ or $Y=X^{\rm d}$ then, with $c_p$ as in Lemma \ref{scn_pdm_lem8},
+\begin{equation}\label{scn_pdm_eq6}
+\lVert Y^*_t\rVert_p
+\le c_p\lVert X^*_t\rVert_p
+\le c_p\frac{p}{p-1}\lVert X_t\rVert_p.
+\end{equation}
+The second inequality here is \href{\broot/2009/12/21/martingale-inequalities/#scn_mi_thm1}{Doob's $L^p$ martingale inequality}. In particular, $Y^*$ is integrable, so\href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{{\it Y} is of class (DL) and is a proper martingale}. Using the trivial bound $\lVert Y_t\rVert_p\le\lVert Y^*_t\rVert_p$, replacing $c_pp/(p-1)$ by $c_p$ in (\ref{scn_pdm_eq6}) gives the result.
+\end{proof}
+
+An obvious question to ask now, is whether Lemma \ref{scn_pdm_lem9} holds when {\it p} is equal to 1. I will not do so now, but it is possible to construct cadlag martingales whose continuous and purely discontinuous parts are not integrable and, therefore, are not proper martingales. So, Lemmas \ref{scn_pdm_lem8} and \ref{scn_pdm_lem9} are as far as we go in showing when the decomposition preserves integrability and the martingale property.
+
+\subsection*{Notes}
+\label{scn_pdm_sec3}
+
+Above, we gave a very short proof of the local martingale decomposition in Theorem \ref{scn_pdm_thm2}. This was possible because it follows quickly from the results of the \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_thm5}{previous post} on constructing local martingales with prescribed jumps. Looking in more depth at the theory required, the constructions of the previous post required the theory of \href{\broot/2011/11/22/compensators/#scn_comp_def1}{compensators}. So, a full understanding of the proof of Theorem \ref{scn_pdm_thm2} does require some relatively advanced stochastic calculus theory. However, the decomposition is actually rather straightforward and can be understood -- at least, for locally square integrable martingales -- as nothing much more than \href{https://en.wikipedia.org/w/index.php?title=Hilbert_space&oldid=731123204#Orthogonal_complements_and_projections}{orthogonal projection} in Hilbert space. Decomposition (\ref{scn_pdm_eq1}) could have been stated and proven in these notes immediately following \href{\broot/2009/12/24/local-martingales/}{the definition of local martingales} without requiring any of the development of stochastic integration or of the general theory. I did consider using such an elementary proof in the main body of the post above. However, the theory of compensators and the results of the previous post would still be required to describe the properties of purely discontinuous local martingales, such as in Theorem \ref{scn_pdm_thm3}, so it would have been of limited benefit. Instead, I will now give an outline of how Theorem \ref{scn_pdm_thm2} can be proved with elementary properties of local martingales, and which is also closer to the approach used in many texts on the subject.
+
+Use $\mathcal{\tilde M}^2$ to denote the space of martingales {\it X} which can be expressed as
+$$
+X_t = \E[X_\infty\;\vert\mathcal{F}_t]
+$$
+for a square integrable random variable $X_\infty$. Replacing $X_\infty$ by $\E[X_\infty\;\vert\mathcal{F}_\infty]$ if necessary, we can suppose that $X_\infty$ is $\mathcal{F}_\infty$-measurable. \href{\broot/2009/12/20/martingale-convergence/}{Martingale convergence} tells us that $\mathcal{\tilde M}^2$ is equal to the space of $L^2$-bounded martingales and that, almost surely, $X_\infty=\lim_{t\to\infty}X_t$. Although martingale convergence is not vital to the proof given here, it does help with the notation. We identify two elements of $\mathcal{\tilde M}^2$ if, at each time, they are almost surely equal. This is weaker than \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{equivalence up to evanescence}, although it is the same if cadlag modifications are used.
+
+The space of random variables $U\in L^2(\Omega,\mathcal{F}_\infty,\P)$ can be identified with the space of $X\in\mathcal{\tilde M}^2$ by setting $X_t=\E[U\;\vert\mathcal{F}_t]$. The standard inner product $\langle U,V\rangle=\E[UV]$ in $L^2$ can be applied to $\mathcal{\tilde M}^2$,
+$$
+\langle X,Y\rangle = \E[X_\infty Y_\infty].
+$$
+So, $\mathcal{\tilde M}^2$ together with this inner product \href{https://en.wikipedia.org/w/index.php?title=Lp_space&oldid=731784779#Special_cases}{is a Hilbert space}.
+The $L^2$-bounded purely discontinuous martingales can be identified as the orthogonal complement of the set of continuous martingales starting from zero, which we denote by $\mathcal{\tilde M}^{2\rm c}_0$. That is, $\mathcal{\tilde M}^2_{{\rm cts},0}$ consists of the set of continuous $\mathcal{\tilde M}^{2\rm c}_0$ with $X_0=0$.
+
+\begin{lemma}\label{scn_pdm_lem10}
+A cadlag martingale $X\in\mathcal{\tilde M}^2$ is purely discontinuous if and only if $\langle X,Y\rangle=0$ for all $Y\in\mathcal{\tilde M}^{2\rm c}_0$.
+\end{lemma}
+\begin{proof}
+First, if {\it X} is purely discontinuous then {\it XY} is a local martingale for all $Y\in\mathcal{\tilde M}^{2\rm c}_0$. As $X^2$ and $Y^2$ \href{\broot/2009/12/22/class-d-processes/#scn_ui_lem4}{are class (D)}, the same is true for $XY$. So, {\it XY} is a proper martingale and, by uniform integrability and the martingale property,
+$$
+\E[X_\infty Y_\infty]=\lim_{t\to\infty}\E[X_t Y_t]=\E[X_0Y_0]=0.
+$$
+
+Conversely, suppose that $\langle X,Y\rangle=0$ for all {\it Y} in $\mathcal{\tilde M}^{2\rm c}_0$. Then, for any continuous $Y\in\mathcal{\tilde M}^2$, time $s\ge0$ and $A\in\mathcal{F}_s$, the process
+$$
+M_t=1_A1_{\{t\ge s\}}(Y_t-Y_s)
+$$
+is a continuous martingale starting from zero with $M_\infty=1_A(Y_\infty-Y_s)$, so
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[1_AX_\infty Y_\infty]-\E[1_AX_sY_s]&\displaystyle=\E[1_AX_\infty Y_\infty]-\E[1_AX_\infty Y_s]\smallskip\\
+&\displaystyle=\langle X,M\rangle=0.
+\end{array}
+$$
+So $X_sY_s=\E[X_\infty Y_\infty\;\vert\mathcal{F}_s]$ and {\it XY} is a martingale. By localization, this implies that {\it XY} is a local martingale for all continuous local martingales {\it Y}.
+\end{proof}
+
+Now, for $L^2$-bounded martingales, decomposition (\ref{scn_pdm_eq1}) reduces to an orthogonal projection.
+
+\begin{theorem}\label{scn_pdm_thm11}
+Every $X\in\mathcal{\tilde M}^2$ decomposes uniquely as
+$$
+X=X^{\rm c}+X^{\rm d}
+$$
+where $X^{\rm c}\in\mathcal{\tilde M}^{2\rm c}_0$ and $X^{\rm d}$ is purely discontinuous.
+\end{theorem}
+\begin{proof}
+This is just \href{https://en.wikipedia.org/w/index.php?title=Hilbert_space&oldid=731123204#Orthogonal_complements_and_projections}{orthogonal projection} of {\it X} into the subspace $\mathcal{\tilde M}^{2\rm c}_0$, for which it just needs to be shown that $\mathcal{\tilde M}^{2\rm c}_0$ is closed.
+To prove this, consider any sequence $X^n\in\mathcal{\tilde M}^{2\rm c}_0$ converging to a limit {\it X} in $L^2$. Then, as previously shown, \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_cor4}{{\it X} is continuous}.
+\end{proof}
+
+So far, we have shown how to prove decomposition (\ref{scn_pdm_eq1}) for square integrable martingales using only basic properties of martingales. A straightforward localization procedure extends this to all locally square integrable martingales. However, not all martingales are locally square integrable, so it still remains to be shown that the result extends to general local martingales. In many approaches, a decomposition such as the following is used.
+
+\begin{lemma}\label{scn_pdm_lem12}
+Every local martingale can be decomposed as the sum of a locally bounded martingale and an FV local martingale.
+\end{lemma}
+\begin{proof}
+Recall from the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{Bichteler-Dellacherie theorem} that every semimartingale is the sum of a locally bounded martingale and an FV process. Alternatively, if {\it X} is a local martingale then, $V_t\equiv\sum_{s\le t}1_{\{\lvert\Delta X_s\rvert\ge1\}}\Delta X_s$ has locally integrable variation and $X-V$ is locally bounded. Then, letting {\it A} be the \href{\broot/2011/11/22/compensators/#scn_comp_def1}{compensator} of {\it V}, {\it A} \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{is locally bounded} and $V-A$ is an FV local martingale. So
+$$
+X=(X-V+A)+(V-A)
+$$
+decomposes {\it X} as the sum of a locally bounded martingale and an FV local martingale.
+\end{proof}
+
+As FV local martingales are purely discontinuous and locally bounded processes are trivially locally square integrable, Lemma \ref{scn_pdm_lem12} allows decomposition (\ref{scn_pdm_eq1}) to be extended from the locally square integrable martingales to all local martingales. However, Lemma \ref{scn_pdm_lem12} did require either the Bichteler-Dellacherie theorem as stated in these notes, or the theory of compensators. So, it cannot be said to be elementary.
+
+A more elementary approach is to instead approximate local martingales by square-integrable ones. By localization, we need only consider martingales of the form
+$$
+X_t=\E[X_\infty\;\vert\mathcal{F}_t]
+$$
+for some integrable random variable $X_\infty$. Then, choose a sequence, $X^n_\infty$, of square integrable random variables such that $\E[\lvert X^n_\infty-X_\infty\rvert]$ tends to zero. Setting $X^n_t=\E[X^n_\infty\;\vert\mathcal{F}_t]$, we can apply the decomposition for square integrable martingales,
+$$
+X^n=(X^n)^{\rm c}+(X^n)^{\rm d}.
+$$
+To complete the proof, it just needs to be shown that this converges to the decomposition for {\it X}. For that, it is enough to show that $(X^n)^{\rm c}$ \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm5}{converges in the ucp topology}. In fact, such convergence does hold as shown by the following result, which is related to \href{\broot/2009/12/21/martingale-inequalities/#scn_mi_thm1}{Doob's martingale inequality}.
+
+\begin{lemma}\label{scn_pdm_lem13}
+If {\it X} is a cadlag martingale, then the continuous part satisfies
+$$
+\P\left((X^{\rm c})^*_t\ge K\right)\le\frac1K\E\left[\lvert X_t\rvert\right].
+$$
+\end{lemma}
+\begin{proof}
+Define the stopping time
+$$
+\tau = \inf\left\{s\ge0\colon\lvert X^{\rm c}_s\rvert\ge K\right\}.
+$$
+As the stopped process $(X^{\rm c})^\tau$ is a uniformly bounded local martingale, the product $(X^{\rm c} X^{\rm d})^\tau$ will be a local martingale and, as it is bounded by $K(\lvert X\rvert+K)$, \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{it is of class (DL) and is a proper martingale} starting from zero. So, by \href{\broot/2009/12/20/optional-sampling/}{optional sampling} it has zero expectation at time $\tau\wedge t$ giving,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\E\left[(X^{\rm c}_{\tau\wedge t})^2\right]
+&\displaystyle=\E\left[X^{\rm c}_{\tau\wedge t}X_{\tau\wedge t}\right]
+-\E\left[X^{\rm c}_{\tau\wedge t}X^{\rm d}_{\tau\wedge t}\right]\smallskip\\
+&\displaystyle=\E\left[X^{\rm c}_{\tau\wedge t}X_{\tau\wedge t}\right].
+\end{array}
+$$
+Next, by continuity, we have $\tau\le t$ and $\lvert X^{\rm c}_{\tau\wedge t}\rvert= K$ whenever $(X^{\rm c})^*_t\ge K$ so,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\P\left((X^{\rm c})^*_t\ge K\right)
+&\displaystyle=\P\left(\lvert X^{\rm c}_{t\wedge\tau}\rvert\ge K\right)
+\le K^{-2}\E\left[(X^{\rm c}_{\tau\wedge t})^2\right]\smallskip\\
+&\displaystyle=K^{-2}\E\left[X^{\rm c}_{\tau\wedge t}X_{\tau\wedge t}\right]
+\le K^{-1}\E\left[\lvert X_{\tau\wedge t}\rvert\right]\smallskip\\
+&\displaystyle\le K^{-1}\E\left[\lvert X_t\rvert\right].
+\end{array}
+$$
+The first inequality here is \href{https://en.wikipedia.org/wiki/Markov's_inequality}{Markov's inequality}.
+\end{proof}
+
+This concludes the outline of the alternative proof of Theorem \ref{scn_pdm_thm2}. Although it is longer than that given further above, note that we did not make use of any stochastic calculus theory beyond the basic theory of filtrations and processes, and properties of $L^2$ spaces. The main idea is the orthogonal projection used in Theorem \ref{scn_pdm_thm11}.
+
+\end{document}

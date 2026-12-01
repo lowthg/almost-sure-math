@@ -1,0 +1,434 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Compensators}\fi
+
+A very common technique when looking at general stochastic processes is to break them down into separate martingale and drift terms. This is easiest to describe in the discrete time situation. So, suppose that $\{X_n\}_{n=0,1,\ldots}$ is a stochastic process adapted to the discrete-time filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_n\}_{n=0,1,\ldots},\P)$. If {\it X} is integrable, then it is possible to decompose it into the sum of a martingale {\it M} and a process {\it A}, starting from zero, and such that $A_n$ is $\mathcal{F}_{n-1}$-measurable for each $n\ge1$. That is, {\it A} is a \emph{predictable} process. The martingale condition on {\it M} enforces the identity
+$$
+A_n-A_{n-1}=\E[A_n-A_{n-1}\vert\mathcal{F}_{n-1}]=\E[X_n-X_{n-1}\vert\mathcal{F}_{n-1}].
+$$
+So, {\it A} is uniquely defined by
+\begin{equation}\label{scn_comp_eq1}
+A_n=\sum_{k=1}^n\E\left[X_k-X_{k-1}\vert\mathcal{F}_{k-1}\right],
+\end{equation}
+and is referred to as the \emph{compensator} of {\it X}. This is just the predictable term in the \href{\broot/2011/10/03/special-semimartingales/}{Doob decomposition} described at the start of the previous post.
+
+In continuous time, where we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$, the situation is much more complicated. There is no simple explicit formula such as (\ref{scn_comp_eq1}) for the compensator of a process. Instead, it is defined as follows.
+
+\begin{definition}\label{scn_comp_def1}
+The compensator of a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted} process {\it X} is a \href{\broot/2011/07/18/predictable-fv-processes/}{predictable FV process} {\it A}, with $A_0=0$, such that $X-A$ is a \href{\broot/2009/12/24/local-martingales/}{local martingale}.
+\end{definition}
+
+For an arbitrary process, there is no guarantee that a compensator exists. From the previous post, however, we know exactly when it does. The processes for which a compensator exists are precisely the \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{special semimartingales} or, equivalently, the \href{\broot/2009/12/23/localization/#scn_local_def4}{locally integrable} \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}. Furthermore, if it exists, then the compensator is uniquely defined \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}. Definition \ref{scn_comp_def1} is considerably different from equation (\ref{scn_comp_eq1}) describing the discrete-time case. However, we will show that, at least for processes with integrable variation, the continuous-time definition does follow from the limit of discrete time compensators calculated along ever finer partitions (\href{\broot/2011/11/22/compensators/#scn_comp_sec3}{see below}).
+
+Although we know that compensators exist for all locally integrable semimartingales, the notion is often defined and used specifically for the case of adapted processes with locally integrable variation or, even, just integrable increasing processes. As with all \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV processes}, these are semimartingales, with stochastic integration for locally bounded integrands coinciding with Lebesgue-Stieltjes integration along the sample paths.
+As an example, consider a homogeneous \href{\broot/2010/06/24/poisson-processes/}{Poisson process} {\it X} with rate $\lambda$. The compensated Poisson process $M_t=X_t-\lambda t$ is a martingale. So, {\it X} has compensator $\lambda t$.
+
+We start by describing the jumps of the compensator, which can be done simply in terms of the jumps of the original process. Recall that the set of jump times $\{t\colon\Delta X_t\not=0\}$ of a cadlag process are \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm15}{contained in the graphs of a sequence of stopping times}, each of which is either \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def1}{predictable} or \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def9}{totally inaccessible}. We, therefore, only need to calculate $\Delta A_\tau$ separately for the cases where $\tau$ is a predictable stopping time and when it is totally inaccessible.
+
+For the remainder of this post, it is assumed that the underlying filtered probability space is \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete}. Whenever we refer to the compensator of a process {\it X}, it will be understood that {\it X} is a special semimartingale. Also, the jump $\Delta X_t$ of a process is defined to be zero at time $t=\infty$.
+
+\begin{lemma}\label{scn_comp_lem2}
+Let {\it A} be the compensator of a process {\it X}. Then, for a stopping time $\tau$,
+\begin{enumerate}
+\item $\Delta A_\tau=0$ if $\tau$ is totally inaccessible.
+\item $\Delta A_\tau=\E\left[\Delta X_\tau\vert\mathcal{F}_{\tau-}\right]$ if $\tau$ is predictable.
+\end{enumerate}
+\end{lemma}\more
+\begin{proof}
+As {\it A} is a \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{cadlag predictable process}, we have $\Delta A_\tau=0$ if $\tau$ is totally inaccessible. Only the second statement remains to be proven.
+
+Suppose that $\tau$ is predictable. By definition of the compensator, the process $M=X-A$ is a local martingale. Then, \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{as $A_\tau$ is $\mathcal{F}_{\tau-}$-measurable},
+$$
+\Delta A_\tau=\mathbb{E}[\Delta A_\tau\vert\mathcal{F}_{\tau-}]=\mathbb{E}[\Delta X_\tau\vert\mathcal{F}_{\tau-}]
+-\mathbb{E}[\Delta M_\tau\vert\mathcal{F}_{\tau-}].
+$$
+It just needs to be shown that $\mathbb{E}[\Delta M_\tau\vert\mathcal{F}_{\tau-}]$ is almost surely zero. By localising, we can suppose without loss of generality that $\Delta M$ is integrable. From the \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_thm1}{classification of predictable stopping times}, we know that $N\equiv\Delta M_\tau1_{[\tau,\infty)}$ is a local martingale. Integrating any bounded predictable process $\xi$ with respect to {\it N} \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{gives a local martingale} $\tilde N=\xi_\tau\Delta M_\tau1_{[\tau,\infty)}$ which, as it is dominated in $L^1$, is a proper martingale.
+By \href{\broot/2009/12/20/optional-sampling/}{optional sampling},
+$$
+\E\left[\xi_\tau\Delta M_\tau\right]=\E\left[\tilde N_\tau\right]=0.
+$$
+As every bounded $\mathcal{F}_{\tau-}$-measurable random variable can be written in the form $\xi_\tau$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{for a predictable process} $\xi$, this gives $\E[\Delta M_\tau\vert\mathcal{F}_{\tau-}]=0$ as required.
+\end{proof}
+
+In particular, this result shows that the compensator of any continuous special semimartingale is itself continuous. We can go further than this, though, and show that all \emph{quasi-left-continuous} processes have continuous compensators.
+Recall that a cadlag process {\it X} is \emph{quasi-left-continuous} if $X_{\tau-}=X_\tau$ (almost-surely) for all predictable stopping times $\tau$. This covers many kinds of processes which are commonly studied, such as \href{\broot/2010/07/14/feller-processes/}{Feller processes} which, in particular, includes all \href{\broot/2010/11/23/levy-processes/}{L\'evy processes}. So, even when studying non-continuous processes, it is often still the case that the compensator is continuous.
+
+\begin{corollary}\label{scn_comp_cor3}
+If {\it X} is quasi-left-continuous then its compensator is a continuous FV process.
+
+Furthermore, if {\it X} is increasing, then it is quasi-left-continuous \emph{if and only if} its compensator is continuous.
+\end{corollary}
+\begin{proof}
+If {\it A} is the compensator of {\it X}, then Lemma \ref{scn_comp_lem2} implies that $\Delta A_\tau=0$ at any inaccessible stopping time $\tau$ and, for predictable times $\tau$,
+$$
+\Delta A_\tau=\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}]=0.
+$$
+The final equality uses the fact that {\it X} is quasi-left-continuous, so $\Delta X_\tau=0$.
+
+Conversely, suppose that {\it X} is increasing with a continuous compensator. Then,
+$$
+\E[\Delta X_\tau\vert\mathcal{F}_{\tau-}]=\Delta A_t=0.
+$$
+for any predictable stopping time $\tau$. However, as {\it X} is increasing, $\Delta X_\tau$ is nonnegative, so $\Delta X_\tau=0$ almost surely.
+\end{proof}
+
+
+The \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm1}{decomposition of special semimartingales} given in the previous post can be modified to obtain a unique decomposition for all semimartingales, whether locally integrable or not.
+This can be done by subtracting out all jumps which are larger than 1 to obtain a locally bounded semimartingale and applying the decomposition to this to obtain equation (\ref{scn_comp_eq2}) below.
+Lemma \ref{scn_comp_lem2} implies that the jumps of the martingale term {\it M} obtained by doing this are uniformly bounded and, hence, {\it M} is a locally bounded martingale.
+Note that, by combining the final two terms on the right hand side of (\ref{scn_comp_eq2}) into a single finite variation term, we decompose the semimartingale {\it X} into a locally bounded martingale and an FV process, as stated in the \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{Bichteler-Dellacherie theorem}.
+
+\begin{lemma}\label{scn_comp_lem4}
+Every semimartingale {\it X} decomposes uniquely as
+\begin{equation}\label{scn_comp_eq2}
+X_t=M_t+A_t+\sum_{s\le t}1_{\{\vert\Delta X_s\vert > 1\}}\Delta X_s,
+\end{equation}
+where {\it M} is a locally bounded martingale and {\it A} is a predictable FV process with $A_0=0$.
+
+Furthermore, $\Delta A$ is bounded by 1 and, hence, $\Delta M=1_{\{\vert\Delta X\vert\le1\}}\Delta X-\Delta A$ is bounded by 2.
+\end{lemma}
+\begin{proof}
+As {\it X} is cadlag, it can only have finitely many jumps larger than 1 in any finite interval, so
+$$
+V_t\equiv\sum_{s\le t}1_{\{\vert\Delta X_s\vert > 1\}}\Delta X_s
+$$
+is a well-defined FV process. So, $Y\equiv X-V$ is a semimartingale with jumps bounded by 1. Therefore, {\it Y} \href{\broot/2009/12/23/localization/#scn_local_lem8}{is locally bounded} and, in particular, is locally integrable. Applying the special semimartingale decomposition $Y=M+A$ gives (\ref{scn_comp_eq1}). It still remains to show that {\it M} is locally bounded.
+
+Now, for any predictable stopping time $\tau$, Lemma \ref{scn_comp_lem2} gives
+$$
+\vert\Delta A_\tau\vert\le\E[\vert\Delta Y_\tau\vert\;\vert\mathcal{F}_\tau]\le1.
+$$
+So $\vert\Delta A\vert\le1$ and $\vert\Delta M\vert\le\vert\Delta Y\vert+\vert\Delta A\vert\le2$ as required. In particular, $\Delta M$ is uniformly bounded, so {\it M} is a locally bounded martingale.
+\end{proof}
+
+Recall that, for a locally bounded integrand $\xi$, stochastic integration preserves the properties of being a \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{local martingale}, and also, of being a \href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_thm6}{predictable FV process}. Consequently, if a process {\it X} has compensator {\it A}, then $\int\xi\,dX$ has compensator $\int\xi\,dA$. So, taking compensators commutes with stochastic integration. This can be generalised slightly to non-locally-bounded integrands.
+
+\begin{lemma}\label{scn_comp_lem5}
+Suppose that {\it X} has compensator {\it A} and that $\xi$ is a predictable {\it X}-integrable process such that $\int\xi\,dX$ is locally integrable. Then, $\xi$ is {\it A}-integrable and $\int\xi\,dX$ has compensator $\int\xi\,dA$.
+\end{lemma}
+\begin{proof}
+This is just a restatement of \href{\broot/2011/10/03/special-semimartingales/#scn_ss_thm3}{Theorem 3} of the previous post. We can write $X=M+A$ for a local martingale {\it M}. Then, $\xi$ is both {\it M}-integrable and {\it A}-integrable. Furthermore, $\int\xi\,dA$ is a predictable FV process and $\int\xi\,dX-\int\xi\,dA=\int\xi\,dM$ is a local martingale.
+\end{proof}
+
+Similarly, taking the compensator of a process commutes with \href{\broot/2010/04/20/time-changed-brownian-motion/}{continuous time-changes}. A time-change is defined by a set of finite stopping times $\{\tau_t\colon t\in\R_+\}$ such that $\tau_s\le\tau_t$ whenever $s\le t$, and we say that this defines a continuous time-change if $t\mapsto\tau_t$ is almost-surely continuous. This can be used to transform the filtration into the time-changed filtration $\mathcal{\tilde F}_t\equiv\mathcal{F}_{\tau_t}$. Similarly, if {\it X} is any stochastic process, then $\tilde X_t\equiv X_{\tau_t}$ is the time-changed process. We say that $\tilde X$ is a continuous time-change of {\it X}. If {\it X} is progressively measurable then $\tilde X$ will be $\mathcal{\tilde F}_t$-\href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{adapted}.
+
+%Further down, we will show that continuous time-changes allow all quasi-left-continuous counting processes to be transformed into homogeneous Poisson processes, similar to the way in which continuous local martingales can be expressed as  \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{continuous time-changes of Brownian motion}. For now, we show that continuous time changes commute with taking compensators.
+
+\begin{lemma}\label{scn_comp_lem6}
+Suppose that {\it X} has compensator {\it A} and that $\{\tau_t\}_{t\ge0}$ is a continuous time-change.
+Then, $\tilde A_t\equiv A_{\tau_t}$ is the compensator of the time-changed process $\tilde X_t\equiv X_{\tau_t}$, with respect to the filtration $\mathcal{\tilde F}_t\equiv\mathcal{F}_{\tau_t}$.
+\end{lemma}
+\begin{proof}
+By definition, $M=X-A$ is a local martingale so, as previously shown, the time changed process $\tilde M_t\equiv M_{\tau_t}$ \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_lem3}{is a local martingale} with respect to $\mathcal{\tilde F}_\cdot$.
+
+This shows that $\tilde X-\tilde A$ is an $\mathcal{\tilde F}_\cdot$-local martingale. It remains to show that $\tilde A$ is a predictable FV process. First, as the time change is continuous, $\tilde A$ will be cadlag. Furthermore, the variation of $\tilde A$ over an interval $[0,t]$ is equal to the variation of {\it A} over $[\tau_0,\tau_t]$, which is almost surely finite. Also, as previously shown, continuous time changes take \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_lem4}{predictable processes to predictable processes}. Therefore, $\tilde A$ is a predictable FV process.
+\end{proof}
+
+\subsection*{Processes with Locally Integrable Variation}
+\label{scn_comp_sec2}
+
+We now specialise to processes with locally integrable variation. To say that a cadlag adapted process {\it X} has locally integrable variation means that there is a sequence of stopping times $\tau_n$ increasing to infinity, and such that the variations $\int_0^{\tau_n}\,\vert dX\vert$ are all integrable. This is equivalent to {\it X} being a locally integrable FV process.
+
+\begin{lemma}\label{scn_comp_lem7}
+Let {\it X} be a cadlag adapted process. Then, the following are equivalent.
+\begin{itemize}
+\item {\it X} has locally integrable variation.
+\item{\it X} is a locally integrable FV process.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+If {\it X} has locally integrable variation then, in particular, it has locally finite variation and must be an FV process. It only needs to be shown that, for FV processes, the property of being locally integrable is equivalent to having locally integrable variation. However, local integrability of a cadlag adapted process is \href{\broot/2009/12/23/localization/#scn_local_lem8}{equivalent to the local integrability of its jumps}. Also, the variation process $V_t=\int_0^t\,\vert dX\vert$ has jumps $\Delta V=\vert\Delta X\vert$. This gives
+\iftex
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X {\rm\ is\ locally\ integrable}&\displaystyle\iff \Delta X{\rm\ is\ locally\ integrable}\smallskip\\
+&\displaystyle\iff \Delta V{\rm\ is\ locally\ integrable}\smallskip\\
+&\displaystyle\iff V{\rm\ is\ locally\ integrable}
+\end{array}
+$$
+\fi\ifblog
+<p><table align="center" style="text-align:left;border:none;"><tr><td style="text-align:right;border:none"><i>X</i> is locally integrable</td><td style="border:none">&hArr;</td><td style="border:none">$\Delta X$ is locally integrable</td></tr><tr><td style="border:none"></td><td style="border:none">&hArr;</td><td style="border:none">$\Delta V$ is locally integrable</td></tr><tr><td style="border:none"></td><td style="border:none">&hArr;</td><td style="border:none"><i>V</i> is locally integrable</td></tr></table></p>
+\fi
+as required.
+\end{proof}
+
+In particular, as \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{cadlag predictable processes are locally bounded}, this means that compensators automatically have locally integrable variation. However, if {\it X} has locally integrable variation, then we can go a bit further and bound the expected variation of its compensator.
+
+\begin{lemma}\label{scn_comp_lem8}
+Let {\it X} be a cadlag adapted process with locally integrable variation, and let {\it A} be its compensator. Then,
+\begin{equation}\label{scn_comp_eq3}
+\E\left[\int_0^\tau\vert\xi\vert\,\vert dA\vert\right]\le\E\left[\int_0^\tau\vert\xi\vert\,\vert dX\vert\right]
+\end{equation}
+for all stopping times $\tau$ and predictable processes $\xi$. Furthermore, if the right hand side of (\ref{scn_comp_eq3}) is finite then
+\begin{equation}\label{scn_comp_eq4}
+\E\left[\int_0^\tau\xi\,dA\right]=\E\left[\int_0^\tau\xi\,dX\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By applying \href{http://en.wikipedia.org/w/index.php?title=Monotone_convergence_theorem&oldid=460110079#Lebesgue_monotone_convergence_theorem}{monotone convergence} to (\ref{scn_comp_eq3}) and \href{http://en.wikipedia.org/w/index.php?title=Dominated_convergence_theorem&oldid=460110708}{dominated convergence} to (\ref{scn_comp_eq4}), it is enough to consider the case where $\xi$ is bounded. Furthermore, replacing $\xi$ by $1_{[0,\tau]}\xi$ if necessary, we only need to consider the case with $\tau=\infty$.
+
+Suppose that $\xi$ is bounded, and let $M=X-A$. Then, $\int\xi\,dM$ \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{is a local martingale}. So, there exists stopping times $\tau_n$ increasing to infinity such that $\int_0^{t\wedge\tau_n}\xi\,dM$ are uniformly integrable martingales, hence have zero expectation, and such that $X^{\tau_n}$ has integrable variation. Therefore,
+\begin{equation}\label{scn_comp_eq5}
+\E\left[\int_0^{\tau_n}\xi\,dX\right]=\E\left[\int_0^{\tau_n}\xi\,dA\right].
+\end{equation}
+As {\it A} is a predictable FV process, \href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_lem5}{there exists a predictable process} $\alpha$ with $\vert\alpha\vert=1$ such that $\int\alpha\,dA=\int\,\vert dA\vert$ is the variation of {\it A}. Replacing $\xi$ by $\vert\xi\vert\alpha$ in (\ref{scn_comp_eq5}) gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^{\tau_n}\vert\xi\vert\,\vert dA\vert\right]&\displaystyle=\E\left[\int_0^{\tau_n}\vert\xi\vert\alpha\,dA\right]\smallskip\\
+&\displaystyle=\E\left[\int_0^{\tau_n}\vert\xi\vert\alpha\,dX\right]\smallskip\\
+&\displaystyle\le\E\left[\int_0^{\tau_n}\vert\xi\,\vert\vert dX\vert\right].
+\end{array}
+$$
+Letting {\it n} increase to infinity and using monotone convergence gives (\ref{scn_comp_eq3}).
+
+Now, suppose that the right hand side of (\ref{scn_comp_eq3}) is finite. Then, $N\equiv\int\xi\,dX-\int\xi\,dA$ is a local martingale with integrable variation, so is a martingale dominated in $L^1$. Therefore, $\E[N_\infty]=0$, giving (\ref{scn_comp_eq4}).
+\end{proof}
+
+We can go even further and restrict to increasing processes. In that case, compensators are themselves increasing, and we get equality between expectations of stochastic integrals with respect to a process and with respect to its compensator. This is sometimes used for the definition of the compensator.
+
+\begin{lemma}\label{scn_comp_lem9}
+Let {\it X} be a cadlag, adapted and locally integrable increasing process. Then, its compensator {\it A} is also increasing and,
+\begin{equation}\label{scn_comp_eq6}
+\E\left[\int_0^\tau\xi\,dX\right]=\E\left[\int_0^\tau\xi\,dA\right]
+\end{equation}
+for all stopping times $\tau$ and nonnegative predictable processes $\xi$.
+
+Furthermore, the compensator {\it A} of {\it X} is the \emph{unique} right-continuous predictable and increasing process with $A_0=0$ which satisfies (\ref{scn_comp_eq6}) for all nonnegative predictable $\xi$ and $\tau\equiv\infty$.
+\end{lemma}
+\begin{proof}
+\href{\broot/2011/07/18/predictable-fv-processes/#scn_pfv_lem5}{As with all predictable FV processes}, {\it A} decomposes into the difference of increasing processes, $A=A^+-A^-$, and there is a predictable set {\it S} such that $A^-=-\int1_S\,dA$. Choose stopping times $\tau_n$ increasing to infinity such that $\int_0^{\tau_n}1_S\,dX$ are integrable. Then, (\ref{scn_comp_eq4}) gives
+$$
+\E[A^-_{\tau_n}]=-\E\left[\int_0^{\tau_n}1_S\,dX\right]\le0.
+$$
+So, $A^-_{\tau_n}=0$ almost surely. Therefore, $A_\infty=0$ and, as it is increasing from 0, {\it A} is identically zero. So, $A=A^+$ is increasing.
+
+Now, let $\xi$ be a nonnegative predictable process. By monotone convergence, it is enough to prove (\ref{scn_comp_eq6}) in the case where $\xi$ is bounded. Then, there exists stopping times $\tau_n$ increasing to infinity such that $\int_0^{\tau_n}\xi\,dX$ are integrable. Equation (\ref{scn_comp_eq4}) gives
+$$
+\E\left[\int_0^{\tau_n\wedge\tau}\xi\,dX\right]=\E\left[\int_0^{\tau_n\wedge\tau}\xi\,dA\right].
+$$
+Letting {\it n} go to infinity and using monotone convergence gives the result.
+
+We now prove the `furthermore' part of the lemma. It just needs to be shown that if {\it A} is right-continuous, predictable and increasing with $A_0=0$, then identity (\ref{scn_comp_eq6}) just for the case with $\tau=\infty$ is enough to guarantee that {\it A} is the compensator of {\it X}. Equivalently, that $M\equiv X-A$ is a local martingale.
+
+As {\it X} is locally integrable, there exists a sequence of stopping times $\tau_n$ increasing to infinity such that $X_{\tau_n}-X_0$ is integrable. Then, for any nonnegative predictable $\xi$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^\infty\xi\,dX^{\tau_n}\right]&\displaystyle=\E\left[\int_0^\infty1_{(0,\tau_n]}\xi\,dX\right]\smallskip\\&\displaystyle=\E\left[\int_0^\infty1_{(0,\tau_n]}\xi\,dA\right]\smallskip\\&\displaystyle=\E\left[\int_0^\infty\xi\,dA^{\tau_n}\right].
+\end{array}
+$$
+In particular, taking $\xi=1$ shows that $A_{\tau_n}$ is integrable and, hence, that $1_{\{\tau_n > 0\}}M^{\tau_n}$ is integrable. Then, letting $\xi$ be any nonnegative \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary integrand} gives $\E[\int\xi\,dM^{\tau_n}]=0$ and, so, $1_{\{\tau_n > 0\}}M^{\tau_n}$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{is a martingale}. Therefore, $X-A$ is a local martingale as required.
+\end{proof}
+
+\subsection*{Approximation by the Discrete-Time Compensator}
+\label{scn_comp_sec3}
+
+The definition of the compensator of a continuous-time process given by Definition \ref{scn_comp_def1} above does appear to be considerably different from the much simpler case of discrete-time compensators given by equation (\ref{scn_comp_eq1}). It is natural to ask whether the continuous-time situation does really arise from the discrete-time formula applied in the limit over small time steps. For processes with integrable variation this is indeed the case, although some care does need to be with how we take the limit. The idea is to discretise time using a \href{http://en.wikipedia.org/w/index.php?title=Partition_of_an_interval&oldid=442411254}{partition}, apply (\ref{scn_comp_eq1}) to obtain an approximation to the compensator, then take the limit under the appropriate topology as the mesh of the partition goes to zero.
+
+Define a stochastic partition of $\R_+$ to be a sequence of stopping times
+$$
+0=\tau_0\le\tau_1\le\tau_2\le\cdots\uparrow\infty.
+$$
+The mesh of the partition is denoted by $\vert P\vert=\sup_n(\tau_n-\tau_{n-1})$.
+Then, given an integrable process {\it X} we define its compensator along {\it P} by
+\begin{equation}\label{scn_comp_eq7}
+A^P_t=\sum_{n=1}^\infty1_{\{\tau_{n-1} < t\}}\E\left[X_{\tau_n}-X_{\tau_{n-1}}\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+Now letting the mesh of {\it P} go to zero, the question is whether or not $A^P$ tends to {\it A}. The precise answer will depend on the topology in which we take the limit. However, in the quasi-left-continuous case it turns out that convergence occurs uniformly in $L^1$, which is about as strong a mode of convergence as we could have hoped for. There is one further technical point; the mesh $\vert P\vert$ is itself a random variable. So, in taking the limit as $\vert P\vert$ goes to zero, it is also necessary to state the topology under which $\vert P\vert\to0$ is to be understood. In order to obtain a strong result, it is best to use as weak a topology as possible. I use convergence in probability, denoted by $\vert P\vert\xrightarrow{\rm P}0$ here.
+
+\begin{theorem}\label{scn_comp_thm10}
+Let {\it X} be a cadlag adapted process with integrable total variation, and {\it A} be its compensator. If {\it X} is quasi-left-continuous or, \href{#scn_comp_cor3}{more generally}, if {\it A} is continuous, then $A^P$ tends uniformly to {\it A} in $L^1$. That is,
+$$
+\E\left[\sup_{t\in\R_+}\left\vert A^P_t-A_t\right\vert\right]\to0
+$$
+as $\vert P\vert\xrightarrow{\rm P}0$.
+\end{theorem}
+
+Stated explicitly, this convergence means that for each $\epsilon > 0$ there exists a $\delta > 0$ such that $\E[\sup_t\vert A^P_t-A_t\vert] < \epsilon$ for all partitions {\it P} satisfying $\P(\vert P\vert > \delta) < \delta$. Or, in terms of sequences, if $P_n$ is a sequence of partitions with $\vert P_n\vert$ tending to zero in probability, then $\sup_t\vert A^{P_n}_t-A_t\vert$ tends to zero in $L^1$.
+
+The proof of Theorem \ref{scn_comp_thm10} will be given in a moment but, first, let's consider what happens when {\it A} is not continuous. Then Theorem \ref{scn_comp_thm10} does not apply, and convergence does not occur uniformly in $L^1$. In fact, $A^P$ need not converge to {\it A} in $L^1$ at any positive time. Even if we were to just look at the weaker notion of convergence in probability, the limit still need not exist. As I'll show using an example in an upcoming post, what can go wrong is that, at a jump time of {\it A}, the approximation $A^P$ can randomly overshoot or undershoot the jump by an amount and probability which does not vanish as the mesh goes to zero. In a sense, though, the jump in the approximation will match that of {\it A} on average. We can capture this, rather weak notion of convergence, by the \href{http://en.wikipedia.org/w/index.php?title=Weak_topology&oldid=460030797}{weak topology} on $L^1$. A sequence $Z_n$ of integrable random variables is said to converge weakly to the (integrable) limit {\it Z} if $\E[Z_nY]\to\E[ZY]$ as {\it n} goes to infinity for any bounded random variable {\it Y}. As an example demonstrating that weak convergence does not imply convergence in probability, consider a sequence $X_n$ of independent random variables, each with the uniform distribution on [-1,1]. This cannot possibly converge to anything in probability but, with respect to the sigma-algebra generated by $\{X_n\}$, it does converge to zero in the weak topology. If {\it Y} is measurable with respect to finitely many of the $X_n$ then, by independence, $\E[X_nY]=0$ for all but finitely many {\it n}. The set of such {\it Y} is dense in $L^1$, from which it follows that $\E[X_nY]\to0$ as $n\to\infty$ for all integrable {\it Y}, so $X_n\to0$ weakly.
+
+Now, it is true that the discrete-time approximations $A^P$ do converge weakly to the compensator at each time.
+
+\begin{theorem}\label{scn_comp_thm11}
+Let {\it X} be a cadlag adapted process with integrable total variation, and {\it A} be its compensator. Then $A^P$ tends to {\it A} under the weak topology in $L^1$ at each time. More precisely, for any random time $\tau\colon\Omega\to\R_+\cup\{\infty\}$,
+$$
+A^P_\tau\to A_\tau
+$$
+weakly in $L^1$ as $\vert P\vert\xrightarrow{\rm P}0$.
+\end{theorem}
+
+Stated explicitly, this means that for each uniformly bounded random variable {\it Y} and constant $\epsilon > 0$, there exists $\delta > 0$ such that $\vert\E[(A^P_\tau-A_\tau)Y]\vert < \epsilon$ for all partitions {\it P} satisfying $\P(\vert P\vert > \delta) < \delta$. Or, in terms of sequences, if $P_n$ is a sequence of partitions with mesh tending to zero in probability and {\it Y} is a uniformly bounded random variable, then $\E[A^{P_n}_\tau Y]\to\E[A_\tau Y]$. Also note that, in Theorem \ref{scn_comp_thm11}, the time $\tau$ is any random time, not necessarily a stopping time.
+
+In some approaches, Theorem \ref{scn_comp_thm10}, \ref{scn_comp_thm11}, or an equivalent, is used to prove the existence of compensators in the first place. That is, these results are proved without the a-priori assumption that compensators exist. In the treatment given in these notes we have already proved the existence of the compensator by other means, and just need to show that the approximations do indeed converge to the expected limit.
+
+Before moving on the proofs of these two theorems, let us note some simple facts concerning the definitions. First, for the sake of brevity, given any process $Z_n$ depending on the discrete parameter {\it n}, I will use the notation $\delta Z_n$ to denote the difference $Z_n-Z_{n-1}$. As the process {\it X} has integrable variation, the same is true for {\it A} (Lemma \ref{scn_comp_lem8}). Therefore $X-A$ is an $L^1$-dominated local martingale, so is \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{a true martingale}, and is uniformly integrable. So $\E[X_\tau-X_\sigma\vert\mathcal{F}_\sigma]=\E[A_\tau-A_\sigma\vert\mathcal{F}_\sigma]$ for any stopping times $\sigma\le\tau$. We can rewrite the definition of $A^P$ to express it in terms of the compensator {\it A} instead of {\it X}. Doing this, equation (\ref{scn_comp_eq7}) is replaced by
+\begin{equation}\label{scn_comp_eq8}
+A^P_t=\sum_{n=1}^\infty1_{\{\tau_{n-1} < t\}}\E\left[\delta A_{\tau_n}\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+Equivalently, $A^P$ is left-continuous and is constant over each of the intervals $(\tau_{n-1},\tau_n]$, with $A^P_0=0$ and
+\begin{equation}\label{scn_comp_eq9}
+\delta A^P_{\tau_n}=\E\left[\delta A_{\tau_n}\vert\mathcal{F}_{\tau_{n-1}}\right].
+\end{equation}
+In particular, \href{http://en.wikipedia.org/w/index.php?title=Jensen\%27s_inequality&oldid=457808134}{Jensen's inequality} gives $\E[\vert\delta A^P_{\tau_n}\vert]\le\E[\vert\delta A_{\tau_n}\vert]$. So, summing over {\it n}, the expected total variation of $A^P$ is
+\begin{equation}\label{scn_comp_eq10}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\sum_{n=1}^\infty\left\vert\delta A^P_{\tau_n}\right\vert\right]\le\E\left[\sum_{n=1}^\infty\vert\delta A_{\tau_n}\vert\right],
+\end{array}
+\end{equation}
+which is bounded by the expected total variation of {\it A}.
+
+
+\iftex{\it Proof of Theorem \ref{scn_comp_thm10}:}\fi\ifblog<em>Proof of Theorem \ref{scn_comp_thm10}:</em>\fi\
+Corollary \ref{scn_comp_cor3} tells us that {\it A} is continuous whenever {\it X} is quasi-left-continuous. Let us start by considering the case where the {\it A} has total variation bounded by some positive constant {\it K}, and define the process $M_n=A_{\tau_n}-A^P_{\tau_n}$ over nonnegative integer {\it n}. This is a discrete-time $\mathcal{F}_{\tau_n}$-adapted process and (\ref{scn_comp_eq9}) tells us that $\E[\delta M_n\vert\mathcal{F}_{\tau_{n-1}}]=0$. So, {\it M} is a martingale. Then, we can obtain the following sequence of inequalities,
+\begin{equation}\label{scn_comp_eq11}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\sup_nM_n^2\right]&\displaystyle\le4\lim_{n\to\infty}\E[M_n^2]\smallskip\\
+&\displaystyle=4\sum_n\E[(\delta M_n)^2]\smallskip\\
+&\displaystyle\le8\sum_n\E\left[(\delta A_{\tau_n})^2+\E[\delta A_{\tau_n}\vert\mathcal{F}_{n-1}]^2\right]\smallskip\\
+&\displaystyle\le16\sum_n\E[(\delta A_{\tau_n})^2]\\
+&\displaystyle\le16K\E\left[\sup_n\vert \delta A_{\tau_n}\vert\right].
+\end{array}
+\end{equation}
+The first line is \href{\broot/2009/12/21/martingale-inequalities/}{Doob's \ifblog<i>L</i><sup>2</sup>\fi\iftex$L^2$\fi\ martingale inequality}. The second is the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito isometry} which, in discrete-time, just consists in expanding out $M_n^2$ as $\sum_{j,k\le n}\delta M_j\delta M_k$ and then noting that the martingale property implies that $\E[\delta M_j\delta M_k]=0$ for all $j\not=k$. The third line is using (\ref{scn_comp_eq9}) to expand $\delta M_n$ as the difference of $\delta A_{\tau_n}$ and $\E[\delta A_{\tau_n}\vert\mathcal{F}_{\tau_{n-1}}]$, and the \href{http://en.wikipedia.org/w/index.php?title=Cauchy\%E2\%80\%93Schwarz_inequality&oldid=461446157}{Cauchy-Schwarz inequality} to bound by the sum of squares. The fourth line is using \href{http://en.wikipedia.org/w/index.php?title=Jensen\%27s_inequality&oldid=457808134}{Jensen's inequality} to move the square inside the conditional expectation. The final line is using $(\delta A_{\tau_n})^2\le\vert\delta A_{\tau_n}\vert\sup_n\vert\delta A_n\vert$, summing over {\it n} and bounding $\sum_n\vert\delta A_{\tau_n}\vert$ by {\it K}, as was assumed above.
+
+Next, using the fact that $A^P$ is constant on each interval $(\tau_{n-1},\tau_n]$,
+$$
+\sup_{t\in(\tau_{n-1},\tau_n]}\vert A^P_t-A_t\vert\le\vert M_n\vert+\sup_{t\in(\tau_{n-1},\tau_n]}\vert A_{\tau_n}-A_t\vert.
+$$
+If we square, take the supremum over {\it n}, and take the expected value of this, then use (\ref{scn_comp_eq11}) to bound the $\E[\sup_n M_n^2]$ term, we obtain the bound
+\begin{equation}\label{scn_comp_eq12}
+\E\left[\sup_{t\in\R_+}(A^P_t-A_t)^2\right]\le(32K+2)\E\left[\sup_{\vert t-s\vert \le\vert P\vert}\vert A_t-A_s\vert\right].
+\end{equation}
+However, as {\it A} is continuous with finite total variation, it is uniformly continuous. That is, $\vert A_t-A_s\vert$ tends to zero as $\vert t-s\vert$ goes to zero. So, if $P_n$ is a sequence of partitions with mesh going to zero in probability, then $\sup_{\vert t-s\vert\le\vert P_n\vert}\vert A_t-A_s\vert$ tends to zero in probability as {\it n} goes to infinity. As {\it A} is uniformly bounded by {\it K}, dominated convergence implies that the right hand side of (\ref{scn_comp_eq12}) tends to zero as $\vert P\vert$ goes to zero in probability and, therefore $A^P\to A$ uniformly in $L^2$ and, hence, in $L^1$. This completes the proof when {\it A} has uniformly bounded variation.
+
+Finally, consider the case where {\it A} has integrable total variation $V_\infty$. Then, for any fixed $K > 0$ let $\tau$ be the first time at which the variation of {\it A} hits {\it K}. This is a stopping time, and the stopped process $B\equiv A^\tau$ has variation bounded by {\it K}. Letting $C=A-A^\tau$, then we can define the compensators of {\it B} and {\it C} on the partition {\it P} as above. By linearity of the definition, $A^P=B^P+C^P$ and
+$$
+\sup_{t\in\R_+}\vert A^P_t-A\vert\le\sup_{t\in\R_+}\vert B^P_t-B_t\vert+\sup_{t\in\R_+}\vert C^P_t-C_t\vert.
+$$
+By the argument above, the first term on the right hand side tends to zero in $L^1$ as the mesh of {\it P} goes to zero in probability. The second term is bounded by the total variation of $C^P$ and {\it C}, so its expected value is bounded by twice the expected variation of {\it C}. If the $V_t$ is the variation of {\it A} over intervals $[0,t]$ then the total variation of {\it C} is $V_\infty-V_\tau$. Then,
+$$
+\limsup_{\vert P\vert\to0}\E\left[\sup_{t\in\R_+}\vert A^P_t-A_t\vert\right]\le2\E\left[ V_\infty-V_\tau\right]
+$$
+However, $V_\infty-V_\tau$ is bounded by $V_\infty$ and, as {\it K} goes to infinity, then $\tau$ goes to infinity. Dominated convergence shows that the right hand side can be made as small as we like by making {\it K} large, so the left hand side is zero as required.
+$\Box$\\
+\\
+
+Now that the proof of Theorem \ref{scn_comp_thm10} is out of the way, we can move on to the case where the compensator is not continuous and give a proof of Theorem \ref{scn_comp_thm11}. In this case, we do not obtain uniform convergence in $L^1$ as discussed above and, instead, only manage weak convergence. One way of proving is to justify the following sequence of equalities and limit. Letting {\it M} be a cadlag version of the process $M_t=\E[1_{\{t < \tau\}}Y\vert\mathcal{F}_t]$ and $M^P_t=\sum_n1_{\{\tau_{n-1} < t\le\tau_n\}}M_{\tau_{n-1}}$ be an approximation on the partition {\it P},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[A^P_\tau Y\right]&\displaystyle=\sum_n\E\left[\delta A_{\tau_n}M_{\tau_{n-1}}\right]\smallskip\\
+&\displaystyle=\E\left[\int_0^\infty M^P\,dA\right]\smallskip\\
+&\displaystyle\to\E\left[\int_0^\infty M_{s-}\,dA_s\right]\smallskip\\
+&\displaystyle=\E\left[\int_0^\infty Y1_{[0,\tau]}\,dA\right]\smallskip\\
+&\displaystyle=\E\left[A_\tau Y\right]
+\end{array}
+$$
+The limit here is just using the fact that $M^P_s\to M_{s-}$ as the mesh of {\it P} goes to zero. So, according to this method, convergence in the weak topology is a consequence of \href{http://en.wikipedia.org/w/index.php?title=Dominated_convergence_theorem&oldid=460110708}{dominated convergence}.
+However, as we already have Theorem \ref{scn_comp_thm10} giving the result when the compensator is continuous, we can simplify the proof of Theorem \ref{scn_comp_thm11}. It is only necessary to prove the case where {\it A} has a single discontinuity at a predictable stopping time, which can then be pieced together with the continuous case to obtain the result.
+
+\begin{lemma}\label{scn_comp_lem12}
+Suppose that $A=U1_{[\sigma,\infty)}$ for a predictable stopping time $\sigma > 0$ and integrable $\mathcal{F}_{\sigma-}$-measurable random variable {\it U}. Then, $A^P_\tau\to A_\tau$ weakly in $L^1$ for all random times $\tau$.
+\end{lemma}
+\begin{proof}
+Let us first suppose that $\tau$ is a stopping time, and let {\it Y} be any uniformly bounded random variable. Also, suppose for now that the filtration is right-continuous, so that we can take a cadlag version of the martingale $M_t=\E[Y\vert\mathcal{F}_t]$. This is uniformly bounded and, by optional sampling, we have $M_{\tau_n}=\E[Y\vert\mathcal{F}_{\tau_n}]$. Expanding out $A^P_\tau$ using equation (\ref{scn_comp_eq8}), which is absolutely convergent in $L^1$ by (\ref{scn_comp_eq10}), we obtain,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[A^P_\tau Y\right]&\displaystyle=\sum_n\E\left[1_{\{\tau_{n-1} < \tau\}}\E[\delta A_{\tau_n}\vert\mathcal{F}_{\tau_{n-1}}]Y\right]\smallskip\\
+&\displaystyle=\sum_n\E\left[1_{\{\tau_{n-1} < \tau\}}M_{\tau_{n-1}}\delta A_{\tau_n}\right].
+\end{array}
+$$
+However, $\delta A_{\tau_n}$ is zero unless $\tau_{n-1} < \sigma\le\tau_n$, in which case it is equal to {\it U}. So, letting $\tau^P_*$ denote the maximum $\tau_n$ less than $\sigma$,
+$$
+\E[A^P_\tau Y]=\E[1_{\{\tau^P_* < \tau\}}M_{\tau^P_*}U]
+$$
+Letting the mesh of {\it P} go to zero, $\tau^P_*$ tends to $\sigma$ from the left,
+$$
+\lim_{\vert P\vert\to0}\E[A^P_\tau Y]=\E\left[1_{\{\sigma \le\tau,\sigma < \infty\}}M_{\sigma-}U\right].
+$$
+Now, as $\sigma$ is predictable, there exists a sequence of stopping times $\sigma_m$ strictly increasing to $\sigma$. Then, $M_{\sigma_m}=\E[Y\vert\mathcal{F}_{\sigma_m}]$ tends to $M_{\sigma-}$ but, by \href{\broot/2009/12/06/upcrossings-downcrossings-and-martingale-convergence/#scn_upcrossings_thm8}{Levy's upwards convergence theorem}, it also converges to $\E[Y\vert\mathcal{F}_{\sigma-}]$.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lim_{\vert P\vert\to0}\E[A^P_\tau Y]&\displaystyle=\E\left[1_{\{\sigma \le\tau,\sigma < \infty\}}\E[Y\vert\mathcal{F}_{\sigma-}]U\right]\smallskip\\
+&\displaystyle=\E\left[1_{\{\sigma \le\tau,\sigma < \infty\}}YU\right]\smallskip\\
+&\displaystyle=\E\left[A_\tau Y\right]
+\end{array}
+$$
+as required. Here, we have used the fact that {\it U} is $\mathcal{F}_{\sigma-}$-measurable. This proves the case where $\tau$ is a stopping time.
+
+Now, suppose that $\tau$ is any random time. Noting that, from the definition, $\delta A^P_{\tau_n}$ is zero whenever $\tau_{n-1}\ge\sigma$,
+\begin{equation}\label{scn_comp_eq13}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[1_{\{\tau\ge\sigma\}} A^P_\tau Y]&\displaystyle=\E[1_{\{\tau\ge\sigma\}}A^P_\sigma Y]\smallskip\\
+&\displaystyle\to\E[1_{\{\tau\ge\sigma\}}A_\sigma Y]\smallskip\\
+&\displaystyle=\E[1_{\{\tau\ge\sigma\}}A_\tau Y]
+\end{array}
+\end{equation}
+as the mesh of {\it P} goes to zero in probability. This limit follows from the argument above applied to $1_{\{\tau\ge\sigma\}}Y$.
+On the other hand, let $\sigma_m$ be a sequence of stopping times strictly increasing to $\sigma$. Without loss of generality, we can suppose that {\it U} and {\it Y} are nonnegative. Then, as $A^P$ is increasing,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[1_{\{\tau < \sigma\}}A^P_\tau Y]&\displaystyle\le\E[1_{\{\tau\le\sigma_m\}}A^P_{\sigma_m}Y]+\E[1_{\{\sigma_m < \tau < \sigma\}}A^P_\sigma Y]\smallskip\\
+&\displaystyle\to\E[1_{\{\tau\le\sigma_m\}}A_{\sigma_m}Y]+\E[1_{\{\sigma_m < \tau < \sigma\}}A_\sigma Y]
+\end{array}
+$$
+Again, this limit follows from the argument above, at the stopping times $\sigma_m$ and $\sigma$. The first term on the right-hand-side is zero, as $A_{\sigma_m}=0$. The second term can be made as small as we like by choosing {\it m} large. So, combining this with (\ref{scn_comp_eq13}) gives
+$$
+\E[A^P_\tau Y]\to\E[1_{\{\tau\ge\sigma\}}A_\tau Y]=\E[A_\tau Y]
+$$
+as required.
+
+This completes the proof of the lemma in the case where the filtration is right-continuous, so that the martingale {\it M} has a cadlag version. The only reason why a cadlag version was required was so that the optional sampling result $M_\tau=\E[Y\vert\mathcal{F}_\tau]$ holds for stopping times $\tau$, and so that the left-limit $M_{\sigma-}=\lim_{s\uparrow\uparrow\sigma}M_s$ is well-defined. However, it is not necessary for right-continuity of the filtration for us to be able to satisfy these properties. Rather than taking a cadlag version of {\it M}, there always exists a version with left and right limits everywhere which is \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{right-continuous outside of a fixed countable set}. Furthermore, \href{\broot/2009/12/20/optional-sampling/#scn_sampling_sec3}{optional sampling still holds} for such versions, and the argument above carries through unchanged.
+\end{proof}
+
+Combining this lemma with Theorem \ref{scn_comp_thm10} completes the proof of Theorem \ref{scn_comp_thm11}.
+
+\ifblog<em>Proof of Theorem \ref{scn_comp_thm11}:</em>\fi\iftex{\it Proof of Theorem \ref{scn_comp_thm11}:}\fi\
+As the compensator {\it A} \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{is predictable}, there exists a sequence of predictable stopping times $\sigma_n > 0$ such that $\sigma_m\not=\sigma_n$ whenever $m\not=n$ and $\sigma_n < \infty$, and such that $\bigcup_n[\sigma_n]$ contains all the jump times of {\it A}. So, we can decompose {\it A} into a continuous term plus a sum over its jumps
+$$
+A=A^c+\sum_{m=1}^\infty1_{[\sigma_m,\infty)}\Delta A_{\sigma_m}.
+$$
+Furthermore, the sum of the variations of these terms is equal to the variation of {\it A}, so it converges uniformly in $L^1$. This means that we can calculate the compensator of each these terms along the partition {\it P}, multiply by a uniformly bounded random variable {\it Y}, and take expectations to get
+$$
+\E[A^P_\tau Y]=\E\left[(A^c)^P_\tau Y\right]+\sum_{m=1}^\infty\E\left[\left(1_{[\sigma_m,\infty)}\Delta A_{\sigma_m}\right)^P_\tau Y\right].
+$$
+The term $\E[(A^c)^P_\tau Y]$ converges to $\E[A^c_\tau Y]$ as the mesh of the partition goes to zero, by Theorem \ref{scn_comp_thm10}. As {\it A} is predictable, so that $\Delta A_{\sigma_m}$ is $\mathcal{F}_{\sigma_m-}$-measurable, Lemma \ref{scn_comp_lem12} guarantees that the terms inside the sum converge to $\E[(1_{[\sigma_m,\infty)}\Delta A_{\sigma_m})_\tau Y]$. Also, equation (\ref{scn_comp_eq10}) says that the terms inside the sum are bounded by $\E[\vert \Delta A_{\sigma_m} Y\vert]$, which has finite sum. So, dominated convergence allows us to exchange the limit with the summation,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lim_{\vert P\vert\to0}\E\left[A^P_\tau Y\right]&\displaystyle=\lim_{\vert P\vert\to0}\E[(A^c)^P_\tau Y]+\sum_{m=1}^\infty\lim_{\vert P\vert\to0}\E\left[\left(1_{[\sigma_m,\infty)}\Delta A_{\sigma_m}\right)^P_\tau Y\right]\smallskip\\
+&\displaystyle=\E\left[A^c_\tau Y\right]+\sum_{n=1}^\infty\E\left[\left(1_{[\sigma_n,\infty)}\Delta A_{\sigma_m}\right)_\tau Y\right]\smallskip\\
+&\displaystyle=\E[A_\tau Y]
+\end{array}
+$$
+as required.$\Box$
+
+\end{document}
