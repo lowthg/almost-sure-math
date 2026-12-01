@@ -1,0 +1,361 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{kc_}
+
+\begin{document}
+
+\iftex\subsection*{The Kolmogorov Continuity Theorem}\fi
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 1: Fractional Brownian motion with H = 1/4, 1/2, 3/4"]<a href="https://almostsure.files.wordpress.com/2020/10/fractionalbm.png"><img class="size-full wp-image-2599 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2020/10/fractionalbm.png" alt="Fractional BM" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2010_fractionalbm.png}
+\caption{Fractional Brownian motion with H = 1/4, 1/2, 3/4}
+\end{figure}
+\fi
+
+One of the common themes throughout the theory of continuous-time stochastic processes, is the importance of choosing good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{versions} of processes.
+Specifying the finite distributions of a process is not sufficient to determine its sample paths so, if a continuous modification exists, then it makes sense to work with that.
+A relatively straightforward criterion ensuring the existence of a continuous version is provided by Kolmogorov's continuity theorem.
+
+For any positive real number $\gamma$, a map $f\colon E\to F$ between metric spaces {\it E} and {\it F} is said to be $\gamma$-H\"older continuous if there exists a positive constant {\it C} satisfying
+$$
+d(f(x),f(y))\le Cd(x,y)^\gamma
+$$
+for all $x,y\in E$.
+The smallest value of {\it C} satisfying this inequality is known as the $\gamma$-H\"older coefficient of $f$.
+H\"older continuous functions are always continuous and, at least on bounded spaces, is a stronger property for larger values of the coefficient $\gamma$.
+So, if {\it E} is a bounded metric space and $\alpha\le\beta$, then every $\beta$-H\"older continuous map from {\it E} is also $\alpha$-H\"older continuous.
+In particular, 1-H\"older and Lipschitz continuity are equivalent.
+
+Kolmogorov's theorem gives simple conditions on the pairwise distributions of a process which guarantee the existence of a continuous modification but, also, states that the sample paths $t\mapsto X_t$ are almost surely locally H\"older continuous.
+That is, they are almost surely H\"older continuous on every bounded interval.
+To start with, we look at real-valued processes.
+Throughout this post, we work with repect to a probability space $(\Omega,\mathcal F, \P)$.
+There is no need to assume the existence of any filtration, since they play no part in the results here
+
+\begin{theorem}[Kolmogorov]\label{thm:1}
+Let $\{X_t\}_{t\ge0}$ be a real-valued stochastic process such that there exists positive constants $\alpha,\beta,C$ satisfying
+$$
+\E\left[\lvert X_t-X_s\rvert^\alpha\right]\le C\lvert t-s\vert^{1+\beta},
+$$
+for all $s,t\ge0$.
+Then, X has a continuous modification which, with probability one, is locally $\gamma$-H\"older continuous for all $0 < \gamma < \beta/\alpha$.
+\end{theorem}\more
+
+As an example, consider a standard Brownian motion {\it X}. In this case, $X_t-X_s$ is a centred normal variable of variance $\lvert t-s\rvert$. Hence,
+$$
+\E[\lvert X_t-X_s\rvert^\alpha]=\E[\lvert N\rvert^\alpha]\lvert t-s\rvert^{\alpha/2}
+$$
+for a standard normal {\it N}.
+Theorem \ref{thm:1} can be applied so long as we take $\alpha > 2$.
+In that case, $\beta=\alpha/2-1$ and we see that Brownian motion is locally $\gamma$-H\"older continuous for all $\gamma < 1/2-1/\alpha$.
+By choosing $\alpha$ as large as we like, this demonstrates that Brownian motion is locally $\gamma$-H\"older continuous for all $\gamma < 1/2$.
+In the other direction, it is not hard to show that it cannot be 1/2-H\"older continuous on any nontrivial interval.
+
+More generally, theorem \ref{thm:1} can be applied to fractional Brownian motion.
+These are centred Gaussian processes whose finite distributions can be defined by the pairwise covariances.
+I do not show that these finite distributions are well-defined here (i.e., that the covariance matrix is positive semi-definite).
+The point is that once we have constructed the finite distributions, Kolmogorov's theorem ensures the existence of a continuous modification.
+
+\begin{example}\label{ex:1}
+Fractional Brownian motion, $\{B_t\}_{t\ge0}$, of Hurst parameter H (strictly between 0 and 1), is a centred Gaussian process such that $B_t-B_s$ has standard deviation $\lvert t- s\rvert^H$ for all $s,t\ge0$.
+
+This has a continuous modification which, with probability one, is locally $\gamma$-H\"older continuous for all $\gamma < H$.
+\end{example}
+
+As in the example of standard Brownian motion above, which is actually just fractional Brownian motion with Hurst parameter 1/2, we can compute
+$$
+\E[\lvert X_t-X_s\rvert^\alpha]=\E[\lvert N\rvert^{\alpha}]\lvert t-s\rvert^{\alpha H}
+$$
+and, so, theorem \ref{thm:1} applies with $\beta=\alpha H-1$ and $\gamma$-H\"older continuity holds for all $\gamma < H-1/\alpha$.
+Again, letting $\alpha$ go to infinity, shows that it holds for all $\gamma < H$, as claimed.
+In the reverse direction, it is not difficult to show that the fractional Brownian motion is not {\it H}-H\"older continuous.
+So, with increasing value of {\it H}, the sample paths of fractional brownian motion become smoother, in a sense.
+This can be seen visually for the paths shown in figure 1 above.
+
+The continuity theorem can be generalised in a couple of ways.
+Firstly, the process need not be real-valued but, rather, can take values in a complete metric space.
+Secondly, the (time) index need not be restricted to be the nonnegative reals, but can be allowed to take values in any subset of $\R^d$.
+
+\begin{theorem}\label{thm:2}
+Let E be a separable and complete metric space, $S\subseteq\R^d$, and $\{U_x\}_{x\in S}$ be a collection of E-valued random variables.
+If $\alpha,\beta,C$ are positive constants satisfying
+\begin{equation}\label{eq:1}
+\E\left[d(U_x,U_y)^\alpha\right]\le C\lVert x-y\rVert^{d+\beta}
+\end{equation}
+for all $x,y\in S$, then $U_x$ has a continuous modification. Furthermore, with probability one, this modification is almost surely $\gamma$-H\"older continuous on all bounded sets for all $0 < \gamma < \beta/\alpha$.
+\end{theorem}
+
+Theorem \ref{thm:1} is just the special case of this result where $E=\R$, $d=1$ and $S=\R_+$. The proof is given further down.
+The requirement for the metric space to be \emph{separable}, so that it has a countable dense subset, is only really to ensure that $d(U_x,U_y)$ are measurable random variables.
+I was also a bit unclear in the statement of inequality (\ref{eq:1}) as to the meaning of the norm $\lVert\cdot\rVert$ on $\R^d$.
+We could, for example, use the $L^p$-norm for any $1\le p < \infty$, defined by $\lVert x\rVert_p=(\lvert x_1\rvert^p+\cdots+\lvert x_d\rvert^p)^{1/p}$.
+Alternatively, the $L^\infty$ norm given by $\lVert x\rVert_\infty=\max(\lvert x_1\rvert,\ldots,\lvert x_d\rvert)$ can be used.
+The fact that these are all equivalent,
+$$
+\lVert x\rVert_\infty\le\lVert x\rVert_p\le d^{1/p}\lVert x\rVert_\infty,
+$$
+means that it does not matter which is used.
+The only difference is in the value of the arbitrary constant {\it C}, and does not affect whether the condition of theorem \ref{thm:2} is satisfied.
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 2: A Brownian Sheet"]<a href="https://almostsure.files.wordpress.com/2020/10/browniansheet.jpg"><img class="size-full wp-image-3315 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2020/10/browniansheet.jpg" alt="A Brownian sheet" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=300pt]{../../images/2010_browniansheet.png}
+\caption{A Brownian sheet}
+\end{figure}
+\fi
+
+As an example application of theorem \ref{thm:2}, we can construct generalisations of Brownian motion varying over a multidimensional index set.
+The 2-dimensional case is called a \emph{Brownian sheet}, and a sample is plotted in figure 2 above.
+This can represent a continuous random path, which itself varies randomly over time.
+Such processes may be used to build models of interest rates where, at any moment in time, we have an entire yield curve representing the interest rates for all maturities, and these also vary randomly over time.
+
+\begin{lemma}\label{lem:3}
+For each positive integer d, there exists a zero mean Gaussian stochastic process $\{W_t\colon t\in\R_+^d\}$ with covariance
+$$
+\E[W_sW_t]=\prod_{i=1}^d s_i\wedge t_i,
+$$
+for all $s,t\in\R_+^d$.
+This has a continuous modification, which is locally $\gamma$-H\"older continuous for all $\gamma < 1/2$.
+\end{lemma}
+\begin{proof}
+I make use of the standard result that, for any (real) inner product space {\it V}, we can define a joint normal collection of random variables $X(v)$, over $v\in V$, with zero mean and such that $\E[X(u)X(v)]=\langle u,v\rangle$ for all $u,v\in V$.
+In fact, joint normal variables can be defined for any positive semidefinite covariance matrix, which applies here since,
+$$
+\sum_{i,j=1}^nc_ic_j\E[X(v_i)X(v_j)]=\left\langle\sum_{i=1}^nc_iv_i,\sum_{j=1}^nc_jv_j\right\rangle\ge0.
+$$
+Take {\it V} to be $L^2(\R_+^d,\lambda)$ with $\lambda$ being the Lebesgue measure.
+Define,
+$$
+W_t=X(1_{[0,t)})
+$$
+for all $t\in\R_+^d$, with $[0,t)$ denoting the set of all $s\in\R_+^d$ with $s_i < t_i$ ($i=1,\ldots,d$).
+We then have,
+$$
+\begin{aligned}
+\E[W_sW_t]&=\int 1_{[0,s)}1_{[0,t)}d\lambda\\
+&=\int\cdots\int 1_{\{u_1 < s_1\wedge t_1,\ldots,u_d < s_d\wedge t_d\}}du_1\cdots du_d\\
+&=\prod_{i=1}^d s_i\wedge t_i
+\end{aligned}
+$$
+as required.
+
+It remains to show that {\it W} has a modification with the stated H\"older continuity and, for this, it is sufficient to prove the result for index {\it t} restricted to bounded sets of the form $[0,T]^d$, as the full result will follow by letting {\it T} increase to infinity.
+For $s,t\in[0,T]^d$,
+$$
+\begin{aligned}
+\E[(W_s-W_t)^2]&=
+\int\left(1_{[0,s)}-1_{[0,t)}\right)^2d\lambda\\
+&\le\sum_{i=1}^d\int \prod_{j\not=i}1_{\{u_j < T\}}1_{\{s_i\wedge t_i\le u_i\le s_i\vee t_i\}}d\lambda(u)\\
+&=T^{d-1}\sum_{i=1}^d\lvert t_i-s_i\rvert\\
+&=T^{d-1}\lVert t-s\rVert_1.
+\end{aligned}
+$$
+
+
+Hence, for any fixed $\alpha > 0$, there exists a constant {\it C} satisfying
+$$
+\E[\lvert W_s-W_t\rvert^\alpha]\le C\lVert t-s\rVert_1^{\alpha/2}.
+$$
+Theorem \ref{thm:2} can be applied so long as $\alpha > 2d$.
+In this case, we take $\beta=\alpha/2-d$ and see that the continuous modification is $\gamma$-H\"older continuous for all $\gamma < 1/2-d/\alpha$.
+Letting $\alpha$ increase to infinity gives the result.
+\end{proof}
+
+\subsection*{Proof of the Continuity Theorem}
+\label{sec:2}
+
+To show that a process $\{U_x\}_{x\in S}$ is H\"older continuous, we need to bound
+$$
+\sup\left\{d(U_x,U_y)\colon x,y\in S,\ \lVert x-y\rVert < \epsilon\right\}.
+$$
+In particular, this should be bounded of the form $\epsilon^\gamma$ for small $\epsilon$.
+This depends on the joint distribution of $d(U_x,U_y)$ as {\it x} and {\it y} vary so, if all that we are given to work with is the inequality (\ref{eq:1}) for the individual distributions, then it is not easy to obtain a good bound.
+One, rather extreme, upper bound on a set of nonnegative real numbers is given by their sum.
+This does at least allow us to make use of the linearity of expectation,
+$$
+\begin{aligned}
+\E\left[\sup_{\lVert x-y\rVert < \epsilon}d(U_x,U_y)^\alpha\right]
+&\le\sum_{\lVert x-y\rVert < \epsilon}\E\left[d(U_x,U_y)^\alpha\right]\\
+&\le\sum_{\lVert x-y\rVert < \epsilon}C\epsilon^{d+\beta}.
+\end{aligned}
+$$
+In cases of interest, the set {\it S} will be infinite, and the sum on the right hand side will contain infinitely many terms, so will diverge.
+As it is, this is not much help.
+However, if we restrict {\it x} and {\it y} to lie on a regular grid whose spacing is of order $\epsilon$, this idea does lead to useful bounds.
+Then, combining with the triangle inequality to split $d(U_x,U_y)$ as a finite sum of terms like $d(U_{x^\prime},U_{y^\prime})$ for pairs $(x^\prime,y^\prime)$ lying on such grids, we can obtain reasonable bounds for more general points {\it x} and {\it y}.
+Choosing grids of spacing $2^{-n}$ for integer {\it n} works well.
+This leads to considering the restriction of $U_x$ to \emph{dyadic} points $x=(x_1,\ldots,x_d)$ where each $x_k$ is of the form $2^{-n}a$ for integer {\it a}.
+As I stated theorem \ref{thm:2} in a rather general form, where {\it S} can be any subset of $\mathbb R^d$ not necessarily including the dyadic points, this adds a slight complication.
+However, it is easily resolved by approximating the dyadic grid points by elements of {\it S} instead, and we obtain a proof of H\"older continuity on a dense set of points.
+
+\begin{lemma}\label{lem:4}
+Let E be a separable complete metric space, S be a subset of the unit d-cube $[0,1)^d$, and $\{U_x\}_{x\in S}$ be a collection of E-valued random variables satisfying (\ref{eq:1}).
+
+Then, there exists a countable dense subset $\tilde S\subseteq S$ such that, with probability one, $x\mapsto U_x$ is $\gamma$-H\"older continuous on $\tilde S$ for all $\gamma < \beta/\alpha$.
+In particular, the $\gamma$-H\"older coefficient $C_\gamma$ satisfies $\E[C_\gamma^\alpha] < \infty$.
+\end{lemma}
+\begin{proof}
+For each nonnegative integer {\it n}, we let $\mathbb D_n$ denote the set of dyadic numbers of the form $x=2^{-n}a$ for integer $0\le a < 2^n$.
+Also, let $I_n(x)$ be the dyadic interval $[x,x+2^{-n})$.
+
+Moving from 1 dimension to {\it d} dimensions, we let $\mathbb D^d_n$ be the collection of $x=(x_1,\ldots,x_d)$ such that each $x_k$ is in $\mathbb D_n$, and write
+$$
+I_n(x)=I_n(x_1)\times\cdots\times I_n(x_d)\subseteq[0,1)^d.
+$$
+We note that, for each {\it n}, these sets form a partition of $[0,1)^d$.
+Let $\mathbb{\tilde D}_n^d$ denote the set of $x\in\mathbb D_n^d$ such that $I_n(x)$ has nonempty intersection with {\it S} and, for any such {\it x}, choose $\theta_n(x)\in I_n(x)\cap S$.
+Then, define the finite subset of {\it S},
+$$
+S_n=\left\{\theta_n(x)\colon x\in\mathbb{\tilde D}_n^d\right\}.
+$$
+Note that, whatever the choice of $\theta_n(x)$, it will lie in $I_{n+1}(y)$ for some $y\in\mathbb{\tilde D}_{n+1}^d$.
+Hence, $\theta_{n+1}(y)$ can be chosen to equal $\theta_n(x)$ and, by doing this, we ensure that $S_n\subseteq S_{n+1}$.
+We take $\tilde S=\bigcup_{n=0}^\infty S_n$.
+This is easily seen to be dense in {\it S}. Consider $x\in S$, which will be contained in $I_n(y)$ for some $y\in\mathbb{\tilde D}_n^d$.
+Then $\tilde y=\theta_n(y)$ is in $\tilde S$ and $\lVert x-\tilde y\rVert_\infty < 2^{-n}$.
+As {\it n} can be as large as we like, this shows that $\tilde S$ is dense.
+
+Consider the random variables,
+$$
+\begin{aligned}
+&Y_n=\sup\left\{d(U_{\theta_n(x)},U_{\theta_{n+1}(y)})\colon x\in\mathbb{\tilde D}_n^d,\ y\in\mathbb{\tilde D}_{n+1}^d\cap I_n(x)\right\},\\
+&Z_n=\sup\left\{d(U_{\theta_n(x)},U_{\theta_n(y)})\colon x,y\in\mathbb{\tilde D}_n^k,\ \lVert x-y\rVert_\infty\le2^{-n}\right\}.
+\end{aligned}
+$$
+We note that there are at most $2^{nd}$ possible values of $x\in\mathbb{\tilde D}_n^d$.
+Then, there are at most $2^d$ possible values for {\it y} in $\mathbb{\tilde D}_{n+1}^d\cap I_n(x)$ and, then, $\lVert\theta_n(x)-\theta_{n+1}(y)\rVert_\infty < 2^{-n}$.
+Similarly, if $y\in\mathbb{\tilde D}_n^d$ and $\lVert x-y\rVert_\infty\le2^{-n}$, then $x_k-y_k$ is equal to $\pm2^{-n}$ or 0, for each $k=1,\ldots,d$.
+Hence, there are at most $3^d$ possible values for {\it y} and, then, $\lVert \theta_n(x)-\theta_n(y)\rVert_\infty < 2^{1-n}$.
+We suppose that inequality (\ref{eq:1}) holds using the $L^\infty$ norm, so that,
+$$
+\begin{aligned}
+\E\left[Y_n^\alpha\right]
+&\le\sum_{
+x\in\mathbb{\tilde D}_n^d,\ y\in\mathbb{\tilde D}_{n+1}^d\cap I_n(x)
+}\E\left[d(U_{\theta_n(x)},U_{\theta_{n+1}(y)})^\alpha\right]\\
+&\le C2^{nd}2^d2^{-n(d+\beta)}=C2^d2^{-n\beta},\\
+\E\left[Z_n^\alpha\right]
+&\le\sum_{x,y\in\mathbb{\tilde D}_n^k,\ \lVert x-y\rVert_\infty\le2^{-n}}\E\left[d(U_{\theta_n(x)},U_{\theta_n(y)})^\alpha\right]\\
+&\le C2^{nd}3^d2^{(1-n)(d+\beta)}
+=C6^d2^{-(n-1)\beta}.
+\end{aligned}
+$$
+Consequently, for $\gamma < \beta/\alpha$, if we set $\tilde Y_n=2^{n\gamma}Y_n$ and $\tilde Z_n=2^{n\gamma}Z_n$ then,
+$$
+\begin{aligned}
+&\E\left[\tilde Y_n^\alpha\right]\le C2^d2^{-n(\beta-\alpha\gamma)},\\
+&\E\left[\tilde Z_n^\alpha\right]\le C6^d2^{\beta-n(\beta-\alpha\gamma)}.
+\end{aligned}
+$$
+By the sums of geometric series, these have bounded sum over {\it n}.
+%So, by the \href{https://en.wikipedia.org/wiki/Borel\%E2\%80\%93Cantelli_lemma}{Borel--Cantelli lemma}, with probability one there exists a positive integer {\it N} such that $Y_n < 2^{-n\gamma}$ and $Z_n < 2^{-n\gamma}$ for all $n\ge N$.
+%We will show that, for any particular value of {\it N}, $x\mapsto U_x$ is H\"older continuous on $\tilde S$.
+
+For distinct $x,y\in\tilde S$, choose integer $n\ge0$ with
+$$
+2^{-(n+1)} < \lVert x-y\rVert_\infty\le2^{-n}.
+$$
+Also, choose $m\ge n$ large enough that {\it x} and {\it y} are both in $S_m$.
+For each integer $n\le k\le m$ choose $x_k,y_k\in\mathbb{D}_k^d$ such that $x\in I_k(x_k)$ and $y\in I_k(y_k)$.
+By construction, $\theta(x_m)=x$ and $x_{k+1}\in I_k(x_k)$, and similarly for {\it y}. Furthermore, $\lVert x_n-y_n\rVert_\infty\le2^{-n}$.
+Hence, by the triangle inequality,
+$$
+\begin{aligned}
+d(U_x,U_y)
+&\le d(U_{\theta_n(x_n)},U_{\theta_n(y_n)})\\
+&\quad +\sum_{k=n}^{m-1}\left(d(U_{\theta_k(x_k)},U_{\theta_{k+1}(x_{k+1})})+d(U_{\theta_k(y_k)},U_{\theta_{k+1}(y_{k+1})}\right)\\
+&\le Z_n+2 \sum_{k=n}^{m-1}Y_k\\
+&=2^{-n\gamma}\left(\tilde Z_n+2\sum_{k=n}^\infty2^{k-n}\tilde Y_k\right)\\
+&\le2^\gamma\lVert x-y\rVert_\infty^\gamma\left(\tilde Z_n+2(1-2^{-\gamma})^{-1}\sup_{k\ge n}\tilde Y_k\right)\\
+\end{aligned}
+$$
+Hence, the $\gamma$-H\"older coefficient on $\tilde S$ satisfies,
+$$
+C_\gamma\le 2^{\gamma}\sup_{n}\tilde Z_n+2^{\gamma+1}(1-2^{-\gamma})^{-1}\sup_{n}\tilde Y_n.
+$$
+Raising to the power of $\alpha$ gives
+$$
+C_\gamma^\alpha \le 2^{\alpha(1+\gamma)}\sum_n\tilde Z_n^\alpha+2^{\alpha(2+\gamma)}(1-2^{-\gamma})^{-\alpha}\sum_n\tilde Y_n^\alpha,
+$$
+which has finite expectation, as required.
+\end{proof}
+
+This is the hard part of the proof over with now.
+Constructing the continuous modification over bounded index sets is straightforward.
+
+\begin{lemma}\label{lem:5}
+Let E be a separable and complete metric space, $S\subseteq\R^d$ be bounded, and $\{U_x\}_{x\in S}$ be a collection of E-valued random variables satisfying inequality (\ref{eq:1}).
+Then $U_x$ has a continuous modification. Furthermore, with probability one, this modification is $\gamma$-H\"older continuous for all $0 < \gamma < \beta/\alpha$, and the H\"older coefficient satisfies $\E[C_\gamma^\alpha] < \infty$.
+\end{lemma}
+\begin{proof}
+By scaling, if necessary, we can suppose without loss of generality that {\it S} is contained in the unit {\it d}-cube $[0,1)^d$.
+Then, applying lemma \ref{lem:4}, there exists a countable dense subset $\tilde S$ on which, for all $\gamma < \beta/\alpha$, the $\gamma$-H\"older coefficient $C_\gamma$ satisfies $\E[C_\gamma^\alpha] < \infty$.
+We can let $A\subseteq\Omega$ be the event on which $C_\gamma < \infty$ for all $\gamma < \beta/\alpha$  and, then, choosing any fixed $e\in E$, define the modification,
+$$
+\tilde U(\omega)=\begin{cases}
+\lim_{\substack{y\to x\\ y\in\tilde S}}U_y(\omega),&{\rm if\ }\omega\in A,\\
+e,&{\rm otherwise}.
+\end{cases}
+$$
+By uniform continuity, the limit over {\it y} exists and defines a $\gamma$-H\"older continuous map on {\it S} with coefficient $C_\gamma$.
+It only remains to show that this is indeed a modification.
+So, choosing $x\in S$ and a sequence $x_n\in\tilde S$ tending to $x$, Fatou's lemma gives,
+$$
+\begin{aligned}
+\E[d(U_x,\tilde U_x)^\alpha]
+&\le\liminf_{n\to\infty}\E[d(U_x,U_{x_n})^\alpha]\\
+&\le\lim_{n\to\infty}C\lVert x-x_n\rVert^{d+\beta}\\
+&=0.
+\end{aligned}
+$$
+Hence $d(U_x,\tilde U_x)=0$ and, so, $\tilde U_x=U_x$ almost surely.
+\end{proof}
+
+Completing the proof by extending to unbounded index sets is now almost a formality.
+
+\begin{proof}[of Theorem \ref{thm:2}]
+For each positive integer {\it n}, let $S_n$ be the set of $x\in S$ with $\lVert x\rVert\le n$.
+This is an increasing sequence of bounded subsets of {\it S}, which eventually contains any given bounded subset.
+Lemma \ref{lem:5} provides continuous modifications $\{U^n_x\}_{x\in S_n}$ which, furthermore, are $\gamma$-H\"older continuous for each $\gamma < \beta/\alpha$.
+It is standard that, up to probability one, there can be at most one continuous modification on each set.
+To be precise, choosing countable dense subsets $\tilde S_n\subseteq S_n$, the set $A_n$ of all $\omega\in\Omega$ for which $U^n_x(\omega)=U^{n+1}_x(\omega)$ over $x\in\tilde S_n$ is measurable with probability one.
+Furthermore, by continuity, $U^n(\omega)$ and $U^{n+1}(\omega)$ agree on all of $S_n$, for all $\omega\in A_n$.
+Hence, $A=\bigcap_nA_n$ has probability one and, fixing any $e\in E$, the required global modification is given by
+$$
+\tilde U_x(\omega) = \begin{cases}
+U^n_x(\omega),&{\rm for\ }\omega\in A,{\rm\ and\ }x\in S_n,\\
+e,&{\rm for\ }\omega\not\in A.
+\end{cases}
+$$
+This is clearly $\gamma$-H\"older continuous on any bounded subset of {\it S}, since it either agrees with $U^n$ for sufficiently large {\it n} or is constant.
+\end{proof}
+
+\end{document}
