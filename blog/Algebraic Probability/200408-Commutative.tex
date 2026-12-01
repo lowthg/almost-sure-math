@@ -1,0 +1,223 @@
+% In progress
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Commutative *-Probability Spaces}\fi
+
+Note: this is an incomplete post which is not uploaded to the blog.
+
+\begin{lemma}
+Let $(\Omega,\mathcal F,\P)$ be a classical probability space. Then, $(L^\infty(\P),\P)$ is a W*-probability space.
+\end{lemma}
+\begin{proof}
+It is straightforward that $(L^\infty(\P),\P)$ is a bounded nondegenerate *-probability space ???, so we just need to show that the unit ball is strongly complete. However, as the \href{\broot/2020/01/04/operator-topologies/#op_lem12}{strong topology coincides with convergence in probability}, this is standard.
+\end{proof}
+
+Theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm2}{2} on noncommutative probability spaces.
+
+\begin{theorem}
+Every commutative W*-probability space is isomorphic to $(L^\infty(\P),\P)$ for some classical probability space $(\Omega,\mathcal F,\P)$.
+\end{theorem}
+
+\begin{lemma}\label{comm_lem1a}
+Let $\mu$ be a probability measure on locally compact space $X$. Then
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \mu\colon C_0(X)\to\C,\smallskip\\
+&\displaystyle\mu(f)=\int f\,d\mu.
+\end{array}
+$$
+is a state. In particular, if $\mu$ is a regular measure with full support, then $(C_0(X),\mu)$ is a C*-probability space.
+\end{lemma}
+\begin{proof}
+It is immediate that $\mu$ defines a positive linear map on $C_0(X)$. By standard properties of probability measures,
+$$
+\mu(\overline f f)=\lvert\mu(f)\rvert^2+\mu\left(\lvert f-\mu(f)\rvert^2\right)\ge\lvert\mu(f)\rvert^2.
+$$
+So, the norm ??? on $\mu$ as a positive linear map satisfies $\lVert\mu\rVert\le1$.
+
+As it is regular, there exists a sequence $K_n$ of compact subsets of $X$ such that $\mu(K_n)\to\mu(X)=1$. Then, by standard properties of locally compact spaces, there exists $g_n\in C_0(X)$ such that $1_{K_n}\le g_n\le1$. Then, $\mu(K_n)\le\mu(\overline g_ng_n)\le\mu(g_n)\le1$. So, $\mu(g_n)$ and $\mu(\overline g_ng_n)$ both tend to 1, showing that $\lVert \mu\rVert=1$, and $\mu$ is a state as required.
+
+Now, suppose that $\mu$ has full support. For any nonzero $f\in C_0(X)$ then the set $\{\overline f f > 0\}$ is open and has positive measure, so $\mu(\overline ff) > 0$. In particular, if $f\in C_0(X)$ satisfies $\lVert f\rVert_\infty=0$ then $\mu(\overline ff)=0$ and, hence, $f=0$. So, $\mu$ defines a nondegenerate state. Finally, as $C_0(X)$ is a C*-algebra, $(C_0(X),\mu)$ \href{\broot/2020/04/07/completions-of-probability-spaces/#comp_thm9}{is a C*-probability space}.
+\end{proof}
+
+Theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm10}{10} on noncommutative probability spaces.
+
+\begin{theorem}
+Every commutative C*-probability space is isomorphic to $(C_0(X),\mu)$ for some regular probability measure $\mu$ with full support on a locally compact space $X$.
+\end{theorem}
+
+\subsection*{C*-probability spaces}
+
+
+\begin{theorem}[Riesz--Markov]
+Let $X$ be a locally compact space and $p$ be a state on $C_0(X)$. Then, there is a unique regular probability measure $\mu$ on $X$ such that $p(f)=\mu(f)$ for all $f\in C_0(X)$. Furthermore, $p$ is nondegenerate if and only if $\mu$ has full support.
+\end{theorem}
+\begin{proof}
+The existence and uniqueness of the regular measure $\mu$ is directly stated by the \href{https://en.wikipedia.org/wiki/Riesz\%E2\%80\%93Markov\%E2\%80\%93Kakutani_representation_theorem}{Riesz--Markov representation theorem}. This furthermore states that $\mu(X)$ is the operator norm of $p$ which, being a state, \href{\broot/2020/04/07/completions-of-probability-spaces/#comp_lem11}{is equal to 1}. We already showed in lemma \ref{comm_lem1a} that $p$ is nondegenerate when $\mu$ has full support. Conversely, suppose that $p$ is nondegenerate, and let $U\subseteq X$ be nonempty and open. As $U$ is locally compact, there exists a nonzero $f\in C_0(U)$. Extending $f$ to be zero outside of $U$, we obtain nonzero $f\in C_0(X)$. By nondegeneracy, $p(\lvert fg\rvert^2)=\lVert fg\rVert_2\not=0$ for some $g\in C_0(X)$. Replacing $f$ by $\lvert fg\rvert^2$ if necessary, we obtain nonnegative $f\in C_0(X)$ which vanishes outside of $U$ and for which $\mu(f) > 0$. By scaling, we can assume that $f\le1$ and, hence, $\mu(U)\ge\mu(f) > 0$. So, $\mu$ has full support.
+\end{proof}
+
+
+\begin{definition}
+Let $\mathcal A$ be a commutative *-algebra. Then, a \emph{character} on $\mathcal A$ is a nonzero *-homomorphism $\chi\colon\mathcal A\to\C$.
+
+The space of characters is denoted by $\hat{\mathcal A}$, and we equip with the weakest topology making the map $\mathcal A\to\C$, $a\mapsto\chi(a)$ continuous for each $a\in\mathcal A$.
+\end{definition}
+
+\begin{lemma}
+Every character on a commutative *-algebra is a state.
+\end{lemma}
+\begin{proof}
+Let $\chi$ be a character on commutative *-algebra $\mathcal A$. By definition, it is linear and satisfies $\chi(a^*)=\overline{\chi(a)}$, so is real, and
+$$
+\chi(a^*a)=\overline{\chi(a)}\chi(a)\ge0,
+$$
+so is positive. Similarly,
+$$
+\lvert\chi(a)\rvert^2=\overline{\chi(a)}\chi(a)=\chi(a^*a),
+$$
+so that $\lVert\chi\rVert\le1$ and, choosing any $\chi(a)\not=0$ shows that $\lVert\chi\rVert=1$. Hence, $\chi$ is a state.
+\end{proof}
+
+\begin{lemma}
+Let $\mathcal A$ be a commutative C*-algebra. Then,
+\begin{itemize}
+\item each character $\chi$ is continuous, so that $\lvert\chi(a)\rvert\le\lVert a\rVert$ for all $a\in\mathcal A$.
+\item $\hat{\mathcal A}$ is a locally compact space, and is compact when $\mathcal A$ is unitial.
+\item for any $a\in\mathcal A$, the map
+\begin{equation}\label{comm_eq1a}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi_a\colon\hat{\mathcal A}\to\C,\smallskip\\
+&\displaystyle
+\pi_a(\chi)=\chi(a)
+\end{array}
+\end{equation}
+is in $C_0(X)$.
+\item the map $\mathcal A\to C_0(\hat{\mathcal A})$ is a *-homomorphism.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+We first extend $\chi$ to a *-homomorphism $\C\oplus\mathcal A\to\C$ by $\chi(\lambda+a)=\lambda+\chi(a)$ for $\lambda\in\C$ and $a\in\mathcal A$. Then, setting $K=\lVert a\rVert$, there exists ??? a self-adjoint $b\in\mathcal A$ such that $K^2-a^*a=b^2=b^*b$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+K^2-\overline{\chi(a)}\chi(a)
+&\displaystyle=\chi(K^2-a^*a)\smallskip\\
+&\displaystyle=\chi(b^*b)=\overline{\chi(b)}\chi(b)\ge0,
+\end{array}
+$$
+so that $\lvert\chi(a)\rvert\le K$ as required.
+
+Next, let us take $\hat{\mathcal A}_0$ to be the space of all *-homomorphisms $\mathcal A\to\C$ (including the zero homomorphism). This is a subset of the space $\mathcal S$ of all maps $f\colon\mathcal A\to\C$ satisfying $\lvert f(a)\rvert\le\lVert a\rVert$ which, under the topology of pointwise convergence, is compact by ???. As the *-algebra operations on $\mathcal A$ are norm-continuous, and are continuous on $\C$, $\hat{\mathcal A}_0$ is a closed subset of $\mathcal S$, so is itself compact. Then, as $\hat{\mathcal A}$ is equal to $\hat{\mathcal A}_0$ minus one point (the element mapping $\mathcal A$ identically to zero), it is locally compact.
+Now suppose that $\mathcal A$ is unitial. Then, $\chi\in\hat{\mathcal A}_0$ is nonzero if and and only if $\chi(1)=1$, so $\hat{\mathcal A}$ is a closed subset of $\hat{\mathcal A}_0$ and, hence, is compact.
+
+For the second point, continuity of $\pi_a$ is immediate from the definition of the topology on $\hat{\mathcal A}$. Also, for any $\epsilon > 0$, the set of $\chi\in\hat{\mathcal A}_0$ satisfying $\lvert\chi(a)\rvert \ge \epsilon$ is closed, so is compact, and is contained in $\hat{\mathcal A}$. Therefore, $\pi_a\in C_0(\hat{\mathcal A})$.
+
+That $a\mapsto\pi_a$ is a *-homomorphism is just a matter of checking that it preserves the *-algebra operations,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi_{\lambda a+\mu b}(\chi)=\chi(\lambda a+\mu b)=\lambda\chi(a)+\mu\chi(b)=(\lambda\pi_a+\mu\pi_n)(\chi)\smallskip\\
+&\displaystyle
+\pi_{ab}(\chi)=\chi(ab)=\chi(a)\chi(b)=(\pi_a\pi_b)(\chi)\smallskip\\
+&\displaystyle
+\pi_{a^*}(\chi)=\chi(a^*)=\overline{\chi(a)}=\pi_a^*(\chi)
+\end{array}
+$$
+for all $a,b\in\mathcal A$, $\lambda,\mu\in\C$ and $\chi\in\hat{\mathcal A}$.
+\end{proof}
+
+\href{https://en.wikipedia.org/w/index.php?title=Gelfand_representation&oldid=949640377#Statement_of_the_commutative_Gelfand\%E2\%80\%93Naimark_theorem}{commutative Gelfand--Naimark theorem}
+
+\begin{theorem}[Gelfand--Naimark]
+Let $\mathcal A$ be a commutative C*-algebra. Then, the map $\mathcal A\to C_0(\hat{\mathcal A})$, $a\mapsto\pi_a$ given by (\ref{comm_eq1a}) is a *-isomorphism.
+\end{theorem}
+
+\begin{theorem}
+Let $(\mathcal A,p)$ be a commutative C*-probability space. Then, there is a unique regular probability measure $\mu$ on $\hat{\mathcal A}$ satisfying $\mu(\pi_a)=p(a)$ for all $a\in\mathcal A$. In that case, $\mu$ has full support and,
+$$
+(\mathcal A,p)\cong(C_0(\hat{\mathcal A}),\mu),
+$$
+where the isomorphism is given by $a\mapsto\pi_a$.
+\end{theorem}
+
+\begin{theorem}\label{comm_thm1a}
+Let $(\mathcal A,p)$ be a C*-probability space. Then, there exists a unique regular probability measure on $\mu$ such that $\mu(\pi(a))=p(a)$ for all $a\in\mathcal A$. Then,
+$$
+\pi\colon(\mathcal A,p)\to(C_0(\hat{\mathcal A}),\mu)
+$$
+is an isomorphism of probability spaces.
+\end{theorem}
+
+
+\subsection*{W*-Probability Spaces}
+
+\begin{lemma}
+Let $X$ be a locally compact space.
+\end{lemma}
+
+\begin{theorem}
+Let $(\mathcal A,p)$ be a W*-probability space. Then, letting $\mu$ be the regular probability measure on $\hat{\mathcal A}$ given by $\mu$, the natural homomorphisms
+$$
+(\mathcal A,p)\cong(C(\hat{\mathcal A}),\mu)\cong (L^\infty(\mu),\mu)
+$$
+are isomorphisms.
+\end{theorem}
+\begin{proof}
+As W*-probability spaces are also C*-probability spaces, the first homomorphism is an isomorphism by theorem \ref{comm_thm1a}. As $p$ is nondegenerate the second homomorphism, which I will denote by $\varphi$, is one-to-one. It needs to be shown that it is also onto.
+
+A bounded sequence $f_n\in C(\hat{\mathcal A})$ converges strongly to 0 if and only if $\mu(g^*f_n^*f_ng)\to0$ for all $g\in C(\hat{\mathcal A})$ and, by bounded convergence, this is equivalent to $f_n\to0$ in probability. So, the strong topology on the unit ball of $C(\hat{\mathcal A})$ corresponds with convergence in probability on the image of the unit ball under $\varphi$ which, therefore, is complete. However, as $\mu$ is regular, the unit ball of $C(\hat{\mathcal A})$ is dense in the unit ball of $L^\infty(X)$ under convergence in probability. So
+
+As ultraweak convergence on $C(\hat{\mathcal A})$ corresponds with the $\sigma(L^\infty,L^1)$ topology on $L^\infty(\mu)$, it follows that the image of the unit ball under $\varphi$ is complete in $L^\infty(\mu)$. So, 
+
+As $\mu$ is a regular measure, for any $f\in L^\infty(\hat{\mathcal A})$, there is a uniformly bounded sequence $f_n\in C(\hat{\mathcal A})$ with $f_n\to f$ in probability (w.r.t. $\mu$), so is a Cauchy. Then, by bounded convergence $f_n$ is \href{\broot/2020/01/04/operator-topologies/#op_lem12}{ultraweakly} Cauchy and, by weak completeness of the unit ball, has a weak limit $g\in C(\hat{\mathcal A})$. So, for any $h\in C(\hat{\mathcal A})$,
+$$
+\mu(gh)=\lim_n\mu(f_nh)=\mu(fh).
+$$
+Then, for any $h\in L^\infty(\hat{\mathcal A})$ we can similarly choose a bounded sequence $h_n\in C(\hat{\mathcal A})$ converging to $h$ in probability, so that
+$$
+\mu((f-g)h)=\lim_n\mu((f-g)h_n)=0.
+$$
+In particular, taking $h={\rm sgn}(f-g)$ gives $\mu(\lvert f-g\rvert)=0$ so that $[g]=[f]$ as required.
+\end{proof}
+
+\begin{theorem}
+Let $\mathcal A$ be a von Neumann algebra. Then, the natural maps are isomorphisms,
+$$
+\mathcal A\cong C(\hat{\mathcal A})\cong L^\infty(\hat{\mathcal A})/\mathcal N
+$$
+where $\mathcal N$ is the *-ideal of functions in $L^\infty(\mathcal A)$ supported on a meagre set.
+\end{theorem}
+
+
+\subsection*{Homomorphisms}
+
+\begin{lemma}
+Let $(\Omega,\mathcal F,\P)$ be a probability space and $X$ be a polish space. Then, for any countably additive *-homomorphism $\varphi\colon L^\infty(X)\to L^\infty(\P)$, there exists a measurable $f\colon\Omega\to X$ such that $\varphi=f^*$.
+\end{lemma}
+
+\end{document}
+

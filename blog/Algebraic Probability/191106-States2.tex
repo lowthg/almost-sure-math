@@ -1,0 +1,397 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Algebraic Probability (Continued)}\fi
+
+Continuing on from the \href{\broot/2019/11/10/algebraic-probability/}{previous post}, I look at cases where the abstract concept of states on algebras correspond to classical probability measures. Up until now, we have considered commutative real algebras but, before going further, it will help to look instead at algebras over the complex numbers $\C$. In the commutative case, we will see that this is equivalent to using real algebras, but can be more convenient, and in the non-commutative case it is essential. When using complex algebras, we will require the existence of an \emph{involution}, which can be thought of as a generalisation of complex conjugation.
+
+Recall that, by an \href{\broot/2019/11/10/algebraic-probability/#ap_def1}{algebra} $\mathcal A$ over a field $K$, we mean that $\mathcal A$ is a $K$-vector space together with a binary product operation satisfying associativity, distributivity over addition, compatibility with scalars, and which has a multiplicative identity.
+
+\begin{definition}\label{ap2_def1}
+A *-algebra $\mathcal A$ is an algebra over $\C$ together with an \emph{involution}, which is a unary operator $\mathcal A\to\mathcal A$, $a\mapsto a^*$, satisfying,
+\begin{enumerate}
+\item Anti-linearity: $(\lambda a+\mu b)^*=\bar\lambda a^*+\bar\mu b^*$.
+\item $(ab)^*=b^*a^*$.
+\item $a^{**}=a$
+\end{enumerate}
+for all $a,b\in\mathcal A$ and $\lambda,\mu\in\C$.
+\end{definition}\more
+
+Here, I am using $\bar\lambda$ to denote the complex conjugate of $\lambda\in\C$.
+Examples of *-algebras include:
+\begin{itemize}
+\item $\C$ is a *-algebra, with involution given by complex conjugation.
+\item The algebra $\C[X_1,X_2,\ldots,X_n]$ of complex polynomials over indeterminates $X_1,\ldots,X_n$ is a commutative *-algebra. Involution, $f\mapsto f^*$ is given by taking complex conjugates of the polynomial coefficients.
+\item For a topological space $X$, the collection $C(X)$ of continuous functions $f\colon X\to\C$ is a commutative *-algebra, where addition and multiplication are defined pointwise, and involution is pointwise complex conjugation, $f^*(x)=\overline{f(x)}$.
+\item For a (complex) \href{https://en.wikipedia.org/wiki/Hilbert_space}{Hilbert space} $\mathcal H$, the space $B(\mathcal H)$ of bounded linear operators $a\colon\mathcal H\to\mathcal H$ is a *-algebra. Involution is defined as the operator \href{https://en.wikipedia.org/wiki/Hermitian_adjoint}{adjoint}, so $\langle a^*x,y\rangle=\langle x,ay\rangle$ for all $x,y\in\mathcal H$.
+\end{itemize}
+
+A homomorphism $f\colon\mathcal A\to\mathcal B$ of *-algebras is a map from $\mathcal A$ to $\mathcal B$ preserving the algebra operations,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle f(\lambda a+\mu b)=\lambda f(a)+\mu f(b),\smallskip\\
+&\displaystyle f(ab)=f(a)f(b),\smallskip\\
+&\displaystyle f(1)=1,\smallskip\\
+&\displaystyle f(a^*)=f(a)^*,
+\end{array}
+$$
+for all $a,b\in\mathcal A$ and $\lambda,\mu\in\C$. Sometimes, such maps are called *-homomorphisms to distinguish them from algebra homomorphisms which need not preserve the involution. Also, we will occasionally want to consider \emph{non-unitial} *-algebras, for which the existence of the unit $1$ is not required. For homomorphisms of non-unitial *-algebras, we simply drop the requirement that $f(1)=1$.
+
+An element $a$ of a *-algebra is called \emph{self-adjoint} or \emph{real}, if $a^*=a$. Using $\mathcal A_{\rm sa}$ to denote the set of self-adjoint elements of $\mathcal A$, anti-linearity implies that $\mathcal A_{\rm sa}$ is closed under taking real linear combinations, so is a vector subspace of $\mathcal A$ over the real numbers. The product of two self-adjoint elements need not be self adjoint. Considering $a,b\in\mathcal A_{\rm sa}$, the identity $(ab)^*=ba$ shows that the product $ab$ is in $\mathcal A_{\rm sa}$ if and only if $a$ and $b$ commute.
+Finding self-adjoint elements of an algebra is easy enough. For an element $a$ then $a^*+a$ and $a^*a$ are both self-adjoint,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle(a^*+a)^*=a^{**}+a^*=a^*+a,\smallskip\\
+&\displaystyle (a^*a)^*=a^*a^{**}=a^*a.
+\end{array}
+$$
+Also, the identity $1\in\mathcal A$ is automatically self-adjoint,
+$$
+1^*=1^*1=(1^*1)^*=1^{**}=1.
+$$
+Every $a\in\mathcal A$ can be uniquely decomposed into its real and imaginary parts,
+\begin{equation}\label{ap2_eqri}
+a=x+iy,
+\end{equation}
+for self-adjoint $x,y$, which are given by
+$$
+x=\frac12(a^*+a),\ y=\frac{i}2(a^*-a).
+$$
+
+Commutative *-algebras are equivalent to commutative real algebras (precisely, they are \href{https://en.wikipedia.org/wiki/Equivalence_of_categories}{equivalent categories}).
+For any commutative *-algebra $\mathcal A$, the subset $\mathcal A_{\rm sa}$ of self-adjoint elements is a commutative real algebra. In the opposite direction, if $\mathcal A$ is a commutative real algebra, then we can consider its \href{https://en.wikipedia.org/wiki/Complexification}{complexification} $\mathcal A^{\C}=\mathcal A\otimes_{\R}\C$. Every element of $\mathcal A^\C$ can be written uniquely as $x\otimes1+y\otimes i$ for $x,y\in\mathcal A$, which is written more simply as $x+iy$. Multiplication and involution are given by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle(x+iy)(x^\prime+iy^\prime)=(xx^\prime-yy^\prime)+i(xy^\prime+yx^\prime),\smallskip\\
+&\displaystyle(x+iy)^*=x-iy,
+\end{array}
+$$
+which makes $\mathcal A^\C$ into a commutative *-algebra. The self-adjoint elements of $\mathcal A^\C$ are precisely $x+i0$ for $x\in\mathcal A$. Hence, $x\mapsto x+i0$ gives an isomorphism of real algebras from $\mathcal A$ to $\mathcal A^\C_{\rm sa}$. Hence, up to isomorphism, any commutative real algebra can be considered as the set of self-adjoint elements of a commutative *-algebra. Conversely, (\ref{ap2_eqri}) shows that any commutative *-algebra $\mathcal A$ is isomorphic to the complexification of the real algebra $\mathcal A_{\rm sa}$.
+
+\emph{States} on *-algebras are defined as follows.
+
+\begin{definition}\label{ap2_def2}
+Let $\mathcal A$ be a *-algebra. Then, a linear map $p\colon\mathcal A\to\C$ is
+\begin{enumerate}
+\item \emph{real}, or \emph{self-adjoint}, if $p(a^*)=\overline{p(a)}$ for all $a\in\mathcal A$.
+\item \emph{positive} if $p(a^*a)\ge0$ for all $a\in\mathcal A$.
+\item a \emph{state} if it is positive and $p(1)=1$.
+\end{enumerate}
+\end{definition}
+
+It can be seen that $p\colon\mathcal A\to\C$ is self-adjoint if and only if $p(a)$ is real for all $a\in\mathcal A_{\rm sa}$. If $p$ is positive then it must also be self-adjoint. Noting that, for $a\in\mathcal A_{\rm sa}$, the value $p(a^2)=p(a^*a)$ is a nonnegative real number so, writing $a$ as a combination of squares,
+\begin{equation}\label{ap2_eqsq}
+a=\frac12((1+a)^2-1^2-a^2),
+\end{equation}
+shows that $p(a)$ is real.
+
+We previously defined the concept of \href{\broot/2019/11/10/algebraic-probability/#ap_def2}{states on commutative real algebras}, and have noted above that there is an equivalence between commutative real algebras and commutative *-algebras. The definitions of states on real and *-algebras are consistent with this equivalence. For a state $p$ on a commutative *-algebra $\mathcal A$, its restriction, $q$, to $\mathcal A_{\rm sa}$ is a state. Conversely, any state $q\colon\mathcal A_{\rm sa}\to\R$ extends uniquely to a state on $\mathcal A$. By writing $a\in\mathcal A$ in terms if its real and imaginary parts (\ref{ap2_eqri}) then, by linearity, we have $p(a)=q(x)+iq(y)$. The linear map $p$ satisfies positivity,
+$$
+p(a^*a)=p(x^2)+p(y^2)=q(x^2)+q(y^2)\ge0
+$$
+so is a state. This means that the theorems stated in the previous post concerning states on commutative real algebras can be translated to statements for *-algebras. We start with \href{\broot/2019/11/10/algebraic-probability/#ap_thm3}{theorem 3} of that post.
+
+\begin{theorem}\label{ap2_thm3}
+Let $p$ be a state on *-algebra $\mathcal A$, and $a\in\mathcal A$ be self-adjoint. Then, there exists a probability measure $\mu$ on $\R$ such that
+$$
+p(f(a))=\int f(x)d\mu(x)
+$$
+for all polynomials $f\in\C[X]$.
+\end{theorem}
+
+We do not need to assume that $\mathcal A$ is commutative here, as it only depends only the restriction of $p$ to the subalgebra generated by $a$, which is always commutative. We also translate \href{\broot/2019/11/10/algebraic-probability/#ap_thm5}{theorem 5} of the previous post to the language of *-algebras.
+
+\begin{theorem}\label{ap2_thm4}
+Let $p$ be a state on *-algebra $\mathcal A$ and $a_1,a_2,\ldots,a_m$ be commuting self-adjoint elements of $\mathcal A$ satisfying Carleman's condition
+$$
+\sum_{n=1}^\infty p(a_k^{2n})^{-\frac1{2n}}=\infty.
+$$
+Then, there exists a unique probability measure $\mu$ on $\R^m$ such that
+$$
+p(f(a_1,\ldots,a_m))=\int f(x_1,\ldots,x_m)d\mu(x_1,\ldots,x_m)
+$$
+for all polynomials $f\in\C[X_1,\ldots,X_m]$.
+\end{theorem}
+Again, only the restriction of $p$ to the subalgebra generated by $a_1,\ldots,a_m$ is important for the statement of this theorem, and this subalgebra is necessarily a commutative *-algebra.
+
+Before moving on, we note a simple but extremely useful inequality for states and positive linear maps on a *-algebra. If $p\colon\mathcal A\to\C$ is positive, then $(a,b)\mapsto p(a^*b)$ defines a semi-inner product on $\mathcal A$. Hence, the \href{https://en.wikipedia.org/wiki/Cauchy\%E2\%80\%93Schwarz_inequality}{Cauchy--Schwarz inequality} applies,
+\begin{equation}\label{ap2_eqcs}
+\lvert p(a^*b)\rvert^2\le p(a^*a)p(b^*b).
+\end{equation}
+
+
+\subsection*{Bochner's Theorem}
+
+An alternative method by which states on *-algebras lead to classical probability measures is via groups of unitary elements. An element $u$ of a *-algebra $\mathcal A$ is called \emph{unitary} if it satisfies
+$$
+u^*u=uu^*=1.
+$$
+States on a *-algebra automatically imply probability distributions on the unit circle $\mathbb S^1=\{z\in\C\colon\lvert z\rvert=1\}$ associated to each unitary element.
+
+\begin{theorem}\label{ap2_thm5}
+Let $p$ be a state on *-algebra $\mathcal A$, and $u\in\mathcal A$ be unitary. Then, there is a unique probability measure $\mu$ on $\mathbb S^1$ satisfying
+$$
+p(u^n)=\int x^nd\mu(x)
+$$
+for all $n\in\Z$.
+\end{theorem}
+
+Groups of unitary elements also lead to probability measures on more general spaces, although continuity requirements are imposed. As an example, we have an equivalence between probability measures on $\R^n$ and states defined on certain spaces of unitary algebra elements.
+
+\begin{theorem}\label{ap2_thm6}
+Let $p$ be a state on *-algebra $\mathcal A$, and $\{u_x\colon x\in\R^n\}$ be unitary elements of $\mathcal A$ satisfying $u_xu_y=u_{x+y}$. If $x\mapsto p(u_x)$ is continuous, then there is a unique probability measure $\mu$ on $\R^n$ satisfying
+$$
+p(u_x)=\int e^{ix\cdot y}d\mu(y)
+$$
+for all $x\in\R^n$.
+\end{theorem}
+
+Theorems \ref{ap2_thm5} and \ref{ap2_thm6} are both instances of a much more general form of \href{https://en.wikipedia.org/wiki/Bochner's_theorem}{Bochner's theorem}. For a \href{https://en.wikipedia.org/wiki/Locally_compact_abelian_group}{locally compact abelian group} $G$, we denote its dual group by $\widehat G$. This is the set of continuous group homomorphisms $\chi\colon G\to\mathbb S^1$, and is itself a locally compact abelian group under the multiplication rule $(\phi\cdot\chi)(x)=\phi(x)\chi(x)$ and topology of uniform convergence on compact sets. The elements $x\in G$ can also be considered as maps $\widehat G\to\mathbb S^1$ under the action $\chi\mapsto\chi(x)$. This identifies elements of $G$ with elements of the dual of $\widehat G$ which, by \href{https://en.wikipedia.org/wiki/Pontryagin_duality}{Pontryagin duality}, is an isomorphism. That is, the natural map from $G$ to its double-dual is an isomorphism. So, really, we have a pair $(G,\widehat G)$ of locally compact abelian groups and a pairing $G\times\widehat G\to\mathbb S^1$, $(x,\chi)\mapsto\chi(x)$, with respect to which $\widehat G$ is the dual of $G$ and $G$ is the dual of $\widehat G$. Important examples of dual pairs of locally compact abelian groups are:
+\begin{itemize}
+\item $\Z$ and $\mathbb S^1$ are dual groups under the pairing $(n,\omega)\mapsto\omega^n$.
+\item $\R^n$ is self-dual under the pairing $(x,y)\mapsto e^{2\pi ix\cdot y}$.
+\item For any $n\ge1$, the quotient $\Z/(n)$ under addition is self-dual under the pairing $(x,y)\mapsto e^{2\pi ixy/n}$.
+\item if $(G,\widehat G)$ and $(H,\widehat H)$ are pairs of dual groups then so is $(G\times H,\widehat G\times\widehat H)$.
+\end{itemize}
+
+We now give the general statement of Bochner's theorem.
+
+\begin{theorem}\label{ap2_thm7}
+Let $p$ be a state on *-algebra $\mathcal A$ and $G$ be a locally compact abelian group. If $\{u_x\colon x\in G\}$ are unitary elements of $\mathcal A$ satisfying $u_xu_y=u_{x+y}$, and $x\mapsto p(u_x)$ is continuous, then there is a unique regular probability measure $\mu$ on $\widehat G$ satisfying
+\begin{equation}\label{ap2_eqbp}
+p(u_x)=\int \chi(x)d\mu(\chi)
+\end{equation}
+for all $x\in X$.
+\end{theorem}
+
+\href{https://en.wikipedia.org/wiki/Regular_measure}{Regularity} of the probability measure simply means that, for any Borel $S\subseteq\widehat G$, $\mu(S)$ is the supremum of $\mu(K)$ over compact $K\subseteq S$. This is a technicality which is not needed for for spaces with a countable base for the topology as, then, all probability measures are regular.
+
+In the opposite direction, start with any group $G$, which I will express multiplicatively, so the group composition of two elements $x,y$ will be written as $xy$. We construct the \href{https://en.wikipedia.org/wiki/Group_ring}{group algebra} $\C[G]$. Elements of $a\in\C[G]$ can be defined as formal sums
+\begin{equation}\label{ap2_eqga}
+a=\sum_{x\in G}\lambda_xu_x
+\end{equation}
+where $\lambda_x\in\C$ is zero outside of a finite subset of $G$, so (\ref{ap2_eqga}) can be thought of as a finite sum. Multiplication and involution are given by
+$$
+u_xu_y=u_{xy},\ u_x^*=u_{x^{-1}}.
+$$
+This makes $\C[G]$ into a *-algebra, with $u_x$ being unitary elements and $u_1$ being the identity, and is commutative if $G$ is commutative (i.e., abelian). If $G$ is a locally compact abelian group, then elements of the dual $\widehat G$ can be extended to operate on all of $\C[G]$ by,
+$$
+\chi\left(\sum_{x\in G}\lambda_xu_x\right)=\sum_{x\in G}\lambda_x\chi(x).
+$$
+Any probability measure $\mu$ on $\widehat G$ defines a state $p$ on $\C[G]$ as,
+$$
+p(a)=\int\chi(a)d\mu(\chi),
+$$
+so that (\ref{ap2_eqbp}) holds. Noting that $\chi(a^*a)=\overline{\chi(a)}\chi(a)\ge0$, we see that $p$ is a state. Hence, Bochner's theorem provides a one-to-one mapping between states on $\C[G]$ such that $x\mapsto p(u_x)$ is continuous and regular probability measures on $\widehat G$.
+
+\subsection*{The Riesz--Markov Representation Theorem}
+
+I will now look at the \href{https://en.wikipedia.org/wiki/Riesz\%E2\%80\%93Markov\%E2\%80\%93Kakutani_representation_theorem}{Riesz--Markov representation theorem}, and consider how states on certain *-algebras correspond naturally to probability measures on locally compact topological spaces. For any space $X$, we use $C(X)$ to denote the space of continuous functions $X\to\C$, with the algebra operations of addition and multiplication defined pointwise, and involution being pointwise complex conjugation. This expresses $C(X)$ as a *-algebra. We start with \href{https://en.wikipedia.org/wiki/Compact_space}{compact} spaces which, by convention, I take to be Hausdorff. For a compact space $X$, the theorem can be stated as follows.
+
+\begin{theorem}\label{ap2_thm8}
+Let $X$ be a compact space and $p$ be a state on $C(X)$. Then, there is a unique regular probability measure $\mu$ on $X$ satisfying
+\begin{equation}\label{ap2_eqrr}
+p(f)=\int f(x)d\mu(x)
+\end{equation}
+for all $f\in C(X)$.
+\end{theorem}
+
+A few comments are in order. In most statements of the theorem, nonnegativity of of the state is required in the sense that $p(f)\ge0$ whenever $f\ge0$. However, this is implied by definition \ref{ap2_def2} for states on a *-algebra, since $p(f)=p(\sqrt f^2)\ge0$. Sometimes, continuity of $p$ is also required but, again, this is implied by our definition of a state. By Cauchy--Schwarz (\ref{ap2_eqcs}), and using the fact that $f^*f\le\lVert f\rVert^2$,
+$$
+\lvert p(f)\rvert=\lvert p(1^*f)\rvert\le\sqrt{p(1^*1)p(f^*f)}\le\sqrt{p(\lVert f\rVert^2)}=\lVert f\rVert.
+$$
+In the opposite direction, every probability measure $\mu$ on $X$ defines a state on $C(X)$, given by (\ref{ap2_eqrr}). So, theorem \ref{ap2_thm8} gives a one-to-one correspondence between states on $C(X)$ and regular probability measures on $X$.
+
+There is a more general form of the Riesz-Markov theorem which applies to \href{https://en.wikipedia.org/wiki/Locally_compact_space}{locally compact spaces}. This involves linear functions on the space $C_0(X)$ of continuous functions $f\colon X\to\C$ which vanish at infinity. To be precise, this means that for each $\epsilon > 0$, there exists a compact $K\subseteq X$ such that $\lvert f\rvert < \epsilon$ on $X\setminus K$. If $X$ is not itself compact, then the constant function $1$ is not in $C_0(X)$. This results in $C_0(X)$ being a \emph{non-unitial} *-algebra.
+
+Recall that, so far, we are requiring algebras to contain a multiplicative identity, or unit.
+When we do not assume that an identity exists, then I will refer to the algebra as \emph{non-unitial}. Note that this does not mean that the algebra does not contain a multiplicative identity, it just means that we do not require it. So, a non-unitial algebra may or may not be unitial.
+
+As non-unitial algebras need not contain a multiplicative identity, definition \ref{ap2_def2} cannot be used, as the equality $p(1)=1$ is undefined. So, we need to extend the definition of a state to include non-unitial *-algebras. For the algebra $C_0(X)$, we have the norm $\lVert f\rVert$ equal to the supremum of $\lvert f(x)\rvert$ over $x\in X$ which, in fact, gives $C_0(X)$ the structure of a \href{https://en.wikipedia.org/wiki/C*-algebra}{C*-algebra}. In this case, the \href{https://en.wikipedia.org/wiki/Operator_norm}{operator norm} can be used, which I will denote by $\lVert p\rVert_{\rm op}$, and is the smallest nonnegative real number satisfying
+$$
+\lvert p(f)\rvert\le\lVert p\rVert_{\rm op}\lVert f\rVert
+$$
+for all $f\in C_0(X)$, and is infinite if there is no such real number. States on C*-algebras can be defined using the condition $\lVert p\rVert_{\rm op}=1$ in place of $p(1)=1$. However, definition (\ref{ap2_def2}) for the unitial case did not require any additional structure on the *-algebra, such as a C*-norm. We would prefer to not require any such structure when considering the non-unitial case either.
+
+Suppose that we have a non-unitial *-algebra $\mathcal A$. This can always be embedded in the unitial *-algebra $\C\oplus\mathcal A$, elements of which can be uniquely expressed as $\lambda+a$ for $\lambda\in\C$ and $a\in\mathcal A$. Multiplication and involution in $\C\oplus\mathcal A$ are defined as,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle(\lambda+a)(\mu+b)=\lambda\mu+(\lambda b+\mu a+ab),\smallskip\\
+&\displaystyle(\lambda+a)^*=\bar\lambda+a^*.
+\end{array}
+$$
+This makes $\C\oplus\mathcal A$ into a unitial *-algebra, with unit $1+0$. In the case where $\mathcal A=C_0(X)$ for a locally compact space $X$, it can be seen that $\C\oplus\mathcal A$ is isomorphic to $C(X^*)$, where $X^*$ is the \href{https://en.wikipedia.org/wiki/Alexandroff_extension}{compactification} of $X$ formed by adding a `point at infinity'. Next, consider a linear map $p\colon\mathcal A\to\C$ which is self-adjoint and positive, so that $p(a^*)=\overline{p(a)}$ and $p(a^*a)\ge0$ for all $a\in\mathcal A$. For each real $K$, there is a unique extension of $p$ to a self-adjoint linear map $p^\prime\colon\C\oplus\mathcal A\to\C$ satisfying $p^\prime(1+0)=K$, given by,
+$$
+p^\prime(\lambda+a)=\lambda K+ p(a).
+$$
+We would like $p^\prime$ to be a state on $\C\oplus\mathcal A$, which requires it to be positive and also that $K=1$. We ask, for what values of $K$ is this positive? To answer this, we compute
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle p^\prime\left((\lambda+ a)^*(\lambda+ a)\right)&\displaystyle=p^\prime\left(\bar\lambda\lambda+(\bar\lambda a+\lambda a^*+a^*a)\right)\smallskip\\
+&\displaystyle=\bar\lambda\lambda K+2\Re[\bar\lambda p(a)]+p(a^*a).
+\end{array}
+$$
+This is positive for all $\lambda\in\C$ if and only if
+$$
+Kt^2+2\lvert p(a)\rvert t+p(a^*a)\ge0
+$$
+for all $t\in\R$. By the standard result for quadratics, this is equivalent to
+$$
+\lvert p(a)\rvert^2\le Kp(a^*a).
+$$
+This suggests defining a norm of the positive linear map $p$ by
+\begin{equation}\label{ap2_sn}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lVert p\rVert &\displaystyle= \inf\left\{K\in\R^+\colon \lvert p(a)\rvert^2\le Kp(a^*a){\rm\ for\ all\ }a\in\mathcal A\right\}\smallskip\\
+&\displaystyle=\sup\left\{\lvert p(a)\rvert^2\colon a\in\mathcal A, p(a^*a)\le1\right\}.
+\end{array}
+\end{equation}
+So, $p$ can be extended to a state on $\C\oplus\mathcal A$ if and only if $\lVert p\rVert\le1$. We would want equality to hold since, otherwise, the state on $\C\oplus\mathcal A$ assigns nonzero probability to the `point at infinity'. We arrive at the following definition of states on non-unitial *-algebras.
+
+\begin{definition}\label{ap2_def9}
+Let $\mathcal A$ be a (non-unitial) *-algebra. Then, a linear map $p\colon\mathcal A\to\C$ is
+\begin{enumerate}
+\item \emph{real}, or \emph{self-adjoint}, if $p(a^*)=\overline{p(a)}$ for all $a\in\mathcal A$.
+\item \emph{positive} if it is self-adjoint and $p(a^*a)\ge0$ for all $a\in\mathcal A$.
+\item a \emph{state} if it is positive and $\lVert p\rVert=1$.
+\end{enumerate}
+\end{definition}
+
+Note that, here, positive maps are required to also be self-adjoint. In the unitial case, (\ref{ap2_eqsq}) was used to express $a\in\mathcal A_{\rm sa}$ as a combination of squares and imply that $p$ is self-adjoint, so it was not required as part of the definition. However, that made use of the unit, so does not apply in the non-unitial case.
+
+We had better check that this definition of a state coincides with definition \ref{ap2_def2} when it applies. Suppose that the algebra $\mathcal A$ does, in fact, contain a unit. The Cauchy--Schwarz  inequality (\ref{ap2_eqcs}) can be applied,
+$$
+\lvert p(a)\rvert^2=\lvert p(1^*a)\rvert^2\le p(1^*1)p(a^*a)=p(1)p(a^*a),
+$$
+with equality holding at $a=1$. So, $\lVert p\rVert=p(1)$.
+Hence, definition \ref{ap2_def9} coincides with \ref{ap2_def2} for the unitial case.
+We now state the extension of the Riesz--Markov representation theorem to locally compact spaces.
+
+\begin{theorem}\label{ap2_thm10}
+Let $X$ be a locally compact space and $p\colon C_0(X)\to\C$ be a state. Then, there is a unique regular probability measure $\mu$ on $X$ such that
+$$
+p(f)=\int f(x)d\mu(x)
+$$
+for all $f\in C_0(X)$.
+\end{theorem}
+
+Since statements of the theorem, such as the one given at \href{https://en.wikipedia.org/w/index.php?title=Riesz\%E2\%80\%93Markov\%E2\%80\%93Kakutani_representation_theorem&oldid=917286345#The_representation_theorem_for_the_continuous_dual_of_C0(X)}{Wikipedia}, usually make use of the operator norm of $p$ rather than the norm defined by (\ref{ap2_sn}) above, we check that they agree.
+
+\begin{lemma}\label{ap2_lem11}
+Let $X$ be a locally compact space and $p\colon C_0(X)\to\C$ be positive. Then, $\lVert p\rVert=\lVert p\rVert_{\rm op}$.
+\end{lemma}
+\begin{proof}
+Consider $f\in C_0(X)$ satisfying $0\le f\le 1$. Then $f^2\le f$ giving,
+$$
+p(f)^2\le \lVert p\rVert p(f^2)\le \lVert p\rVert p(f).
+$$
+So, $p(f)\le\lVert p\rVert$. Next, suppose that $\lvert f\rvert\le 1$. Then, by what we have just shown, $p(f^*f)\le\lVert p\rVert$ so,
+$$
+\lvert p(f)\rvert^2\le\lVert p\rVert p(f^*f)\le\lVert p\rVert^2.
+$$
+Taking the supremum over all such $f$ shows that $\lVert p\rVert_{\rm op}\le\lVert p\rVert$. To prove the reverse inequality, consider any $g\in C_0(X)$ with $\lvert g\rvert\le1$ and apply the Cauchy--Schwarz inequality (\ref{ap2_eqcs}),
+$$
+\lvert p(g^*f)\rvert^2\le p(g^*g)p(f^*f)\le \lVert p\rVert_{\rm op}p(f^*f).
+$$
+Now, for each $n\ge1$, by the definition of $C_0(X)$, there exists a compact $K\subseteq X$ such that $\lvert f\rvert\le1/n$ outside of $K$. By standard properties of locally compact spaces, there exists continuous $g_n\colon X\to[0,1]$ with compact support such that $g_n=1$ on $K$. Then, $\lVert g_nf-f\rVert\le1/n$. Assuming that $\lVert p\rVert_{\rm op}$ is finite, so that $p$ is norm-continuous,
+$$
+\lvert p(f)\rvert^2=\lim_{n\to\infty}\lvert p(g_n^*f)\rvert^2\le\lVert p\rVert_{\rm op}p(f^*f),
+$$
+giving $\lVert p\rVert\le\lVert p\rVert_{\rm op}$ as required.
+\end{proof}
+
+
+\subsection*{The Commutative Gelfand--Naimark theorem}
+
+The \href{https://en.wikipedia.org/wiki/Gelfand_representation}{commutative Gelfand--Naimark theorem} shows that general commutative C*-algebras can be represented as spaces of continuous functions on a locally compact space. This enables the Riesz--Markov theorem described above to be applied, so that states on such algebras are in one-to-one correspondence with regular probability measures.
+
+For any (non-unitial) *-algebra $\mathcal A$, we define a character to be a *-homomorphism $\chi\colon\mathcal A\to\C$ which does not vanish everywhere. The collection of all characters is denoted $\widehat{\mathcal A}$, and can be given the weak topology, which is the weakest topology making the maps $\chi\mapsto\chi(a)$ continuous, for each $a\in\mathcal A$. It can be seen that this makes $\widehat{\mathcal A}$ into a locally compact space and, in the case that $\mathcal A$ has a unit, a compact space.
+
+In the case where $\mathcal A=C_0(X)$ for a locally compact space, then we have a natural map $X\to\widehat{\mathcal A}$ given by $x\mapsto\chi_x$, where $\chi_x(f)=f(x)$. This can be seen to be a homeomorphism, so the space of characters allows us to reconstruct the space $X$, up to homeomorphism, from the abstract representation of $C_0(X)$ as a *-algebra. In the opposite direction, for any (non-unitial) *-algebra $\mathcal A$, we have a natural map $\mathcal A\to C_0(\widehat{\mathcal A})$ given by $a\mapsto f_a$, where $f_a(\chi)=\chi(a)$. The Gelfand--Naimark theorem states that this is an isomorphism precisely when $\mathcal A$ is a (non-unitial) commutative C*-algebra and, hence, gives an equivalence between locally compact spaces and commutative C*-algebras.
+
+For a (non-unitial) *-algebra to be a C*-algebra, we require that it has a norm $\lVert\cdot\rVert$ satisfying the usual norm inequalities,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\lVert\lambda a\rVert=\lvert\lambda\rvert\lVert a\rVert,\smallskip\\
+&\displaystyle\lVert a+b\rVert\le\lVert a\rVert+\lVert b\rVert,\smallskip\\
+&\displaystyle\Vert ab\rVert\le\lVert a\rVert\lVert b\rVert,
+\end{array}
+$$
+for all $\lambda\in\C$ and $a\in\mathcal A$, together with the C*-norm identity,
+$$
+\lVert a^*a\rVert=\lVert a\rVert^2.
+$$
+In order to be a true norm, rather than just a semi-norm, we require $\lVert a\rVert > 0$ for all $a\not=0$ and, to be a C*-algebra, $\mathcal A$ should be complete with respect to this norm. Combining the Gelfand--Naimark theorem with theorem \ref{ap2_thm10} gives an equivalence between states on a C*-algebra and regular probability measures on its character space.
+
+\begin{theorem}\label{ap2_thm11}
+Let $\mathcal A$ be a (non-unitial) commutative C*-algebra and $p\colon\mathcal A\to\C$ be a state. Then, there exists a unique regular probability measure $\mu$ on $\widehat{\mathcal A}$ such that
+$$
+p(a)=\int\chi(a)d\mu(\chi)
+$$
+for all $a\in\mathcal A$.
+\end{theorem}
+
+This theorem can be used even in the case where $\mathcal A$ is not a C*-algebra, by first constructing a C* completion. Let us suppose that $\mathcal A$ is a (non-unitial) *-algebra and that $p\colon\mathcal A\to\C$ is a state. As previously noted, this defines a semi-inner product $\langle x,y\rangle=p(x^*y)$ on $\mathcal A$, which can only fail to be a true inner product as it need not be positive definite. Also, every $a\in\mathcal A$ defines a linear operator on $\mathcal A$ given by left-multiplication, $x\mapsto ax$. We define $\lVert a\rVert_p$ to be the operator norm,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lVert a\rVert_p &\displaystyle= \inf\left\{K\in\R^+\colon p(x^*a^*ax)\le K^2p(x^*x){\rm\ for\ all\ }x\in\mathcal A\right\}\smallskip\\
+&\displaystyle=\sup\left\{p(x^*a^*ax)^{1/2}\colon x\in\mathcal A, p(x^*x)\le1\right\}.
+\end{array}
+$$
+This need not be finite but, if it is, then we will say that $a$ is \emph{bounded}. Repeated applications of the Cauchy--Schwarz inequality can be used to show that $p((a^*a)^n)^{\frac1{2n}}$ is increasing in $n$ and, if the algebra is commutative,
+$$
+\lVert a\rVert_p=\lim_{n\to\infty}p((a^*a)^n)^{\frac1{2n}}.
+$$
+If every $a\in\mathcal A$ is bounded, then $\lVert\cdot\rVert_p$ will satisfy all of the requirements of a C*-norm other than, possibly, positive definiteness and completeness. Furthermore, the state satisfies
+$$
+\lvert p(a)\rvert\le\lVert a\rVert_p,
+$$
+so is continuous with respect to this norm. We can take the completion $\mathcal A\to\overline{\mathcal A}$ with respect to this norm, which will be a C*-algebra, and $p$ has a unique continuous extension to $\overline{\mathcal A}$.
+
+We use $\mathcal A_p$ to denote the space of \emph{continuous} characters $\chi\colon\mathcal A\to\C$. By definition, these satisfy $\lvert\chi(a)\rvert\le K\lVert a\rVert_p$ for some $K\in\R^+$. In fact, we can take $K=1$. To see this, use the homomorphism property $\chi(a^n)=\chi(a)^n$ to obtain
+$$
+\lvert\chi(a)\rvert=\lvert\chi(a^n)\rvert^{\frac1n}\le\left(K\lVert a^n\rVert_p\right)^{\frac1n}\le K^{\frac1n}\lVert a\rVert_p.
+$$
+Taking the limit as $n$ goes to infinity shows that a character is continuous if and only if
+$$
+\lvert\chi(a)\rvert\le\lVert a\rVert_p
+$$
+for all $a\in\mathcal A$. Every $\chi\in\widehat{\mathcal A}_p$ has a unique continuous extension to $\overline{\mathcal A}$ and, conversely, characters on a C*-algebra can be shown to be continuous, so every character on $\overline{\mathcal A}$ restricts to a continuous character on $\mathcal A$. This identifies $\widehat{\mathcal A}_p$ with the space of characters on $\overline{\mathcal A}$.
+
+With this notation, theorem \ref{ap2_thm11} can be applied to the C*-algebra $\overline{\mathcal A}$. Subject to boundedness conditions, this gives a natural representation of a state on a commutative *-algebra as the expectation under a regular probability measure on an algebra of continuous functions on a locally compact space.
+
+\begin{theorem}\label{ap2_thm12}
+Let $p$ be a state on (non-unitial) commutative *-algebra $\mathcal A$ such that each $a\in\mathcal A$ is bounded. Then, there exists a unique regular probability measure $\mu$ on $\widehat{\mathcal A}_p$ satisfying
+$$
+p(a)=\int\chi(a)d\mu(\chi)
+$$
+for all $a\in\mathcal A$.
+\end{theorem}
+
+\end{document}

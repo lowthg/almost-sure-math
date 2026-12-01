@@ -1,0 +1,280 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Noncommutative Probability Spaces}\fi
+
+In classical probability theory, we start with a \emph{sample space} $\Omega$, a collection $\mathcal F$ of \emph{events}, which is a \href{https://en.wikipedia.org/wiki/Sigma-algebra}{sigma-algebra} on $\Omega$, and a probability \href{https://en.wikipedia.org/wiki/Measure_(mathematics)}{measure} $\P$ on $(\Omega,\mathcal F)$. The triple $(\Omega,\mathcal F,\P)$ is a \href{https://en.wikipedia.org/wiki/Probability_space}{probability space}, and the collection $L^\infty(\Omega,\mathcal F,\P)$ of bounded complex-valued random variables on the probability space forms a commutative algebra under pointwise addition and products. The measure $\P$ defines an expectation, or integral with respect to $\P$, which is a linear map
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+L^\infty(\Omega,\mathcal F,\P)\to\C,\smallskip\\
+&\displaystyle
+X\mapsto\E[X]=\int X(\omega)d\P(\omega).
+\end{array}
+$$
+
+In this post I provide definitions of probability spaces from the algebraic viewpoint. Statements of some of their first properties will be given in order to justify and clarify the definitions, although any proofs will be left until later posts. In the algebraic setting, we begin with a \href{\broot/2019/12/08/algebras/}{*-algebra} $\mathcal A$, which takes the place of the collection of bounded random variables from the classical theory. It is not necessary for the algebra to be represented as a space of functions from an underlying sample space. Since the individual points $\omega\in\Omega$ constituting the sample space are not required in the theory, this is a \emph{pointless} approach. By allowing multiplication of `random variables' in $\mathcal A$ to be noncommutative, we incorporate probability spaces which have no counterpart in the classical setting, such as are used in \href{\broot/2019/11/23/algebraic-probability-quantum-theory/}{quantum theory}. The second and final ingredient is a \emph{state} on the algebra, taking the place of the classical expectation operator. This is a linear map $p\colon\mathcal A\to\C$ satisfying the positivity constraint $p(a^*a)\ge1$ and, when $\mathcal A$ is unitial, the normalisation condition $p(1)=1$. \emph{Algebraic}, or \emph{noncommutative} probability spaces are completely described by a pair $(\mathcal A,p)$ consisting of a *-algebra $\mathcal A$ and a state $p$. Noncommutative examples include the *-algebra of bounded linear operators on a Hilbert space with \emph{pure} state $p(a)=\langle\xi,a\xi\rangle$ for a fixed unit vector $\xi$.\more
+
+Previously, I defined a \href{\broot/2019/12/08/states-on-algebras/#state_def5}{\iftex\emph{*-probability space}\fi\ifblog<i>*-probability space</i>\fi} to be a pair $(\mathcal A,p)$ consisting of a *-algebra and a state. This is, by itself, too simplistic to serve as a definition in keeping with the classical, commutative, theory. As an example, consider the commutative algebra $\mathcal A=\C[X]$ of complex polynomials in a single variable and define a state $p\colon\mathcal A\to\C$ by,
+$$
+p(f)=\int_0^1 f(x)\,dx.
+$$
+Then, $(\mathcal A,p)$ is a representation of the standard Lebesgue or uniform measure on the unit interval. However, there are many other choices of algebras that could have been used including,
+\begin{itemize}
+\item linear combinations of exponentials, $x\mapsto e^{-ax}$ for nonegative $a$, in which case the state is given by the Laplace transform.
+\item linear combinations of complex exponentials, $x\mapsto e^{iax}$ for real $a$, in which case the state is given by the Fourier transform.
+\item the space $C([0,1])$ of continuous complex-valued functions on the unit interval.
+\item the space $L^\infty([0,1])$ of bounded complex-valued measurable functions on the unit interval.
+\end{itemize}
+The state represents the same uniform distribution in all these cases, but this is not transparent from the algebras, no two of which are isomorphic. Other than $L^\infty([0,1])$, all of the algebras above are too small to correspond to the space of bounded random variables. The probability of an event $E\subseteq[0,1]$ is given, in terms of the state, by $p(1_E)$, with $1_E$ being the indicator function. However, of the algebras above, only $L^\infty([0,1])$ contains the indicator functions. Furthermore, homomorphisms to $(\mathcal A,p)$ from another *-probability space $(\mathcal A^\prime,p^\prime)$ are given by *-homomorphisms $\varphi\colon\mathcal A^\prime\to\mathcal A$. We should choose $\mathcal A$ as large as possible in order to include the image of all such homomorphisms. The best choice of algebra to represent the uniform distribution is, therefore, the space $L^\infty([0,1])$.
+
+According to the considerations above, if we start with a *-algebra $\mathcal A$ and state $p$ then, in order to capture the concept of the space of bounded random variables, the algebra should be enlarged as far as possible. This can be done by taking limits of sequences or, more generally, of \href{https://en.wikipedia.org/wiki/Net_(mathematics)}{nets} to complete $\mathcal A$. So consider a net $a_\alpha\in\mathcal A$. If possible, we should take the limit $a=\lim_\alpha a_\alpha$ and add this to our algebra. For the state to be extended to the larger algebra, we would need $p(a)=\lim_\alpha p(a_\alpha)$ to converge. Moreover, for elements $x,y\in\mathcal A$, the value of $p(xay)$ can be defined as the limit of $p(xa_\alpha y)$, so long as this converges.
+
+Making these ideas precise, use the \href{\broot/2020/01/04/operator-topologies/}{weak} topology on $\mathcal A$, defined as the weakest topology making the maps
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\mathcal A\to\C,\smallskip\\
+&\displaystyle
+a\mapsto p(xay)
+\end{array}
+$$
+continuous for each $x,y\in\mathcal A$. A net $a_\alpha\in\mathcal A$ is weakly Cauchy convergent if and only if $p(xa_\alpha y)$ converges in $\C$, for all $x,y\in\mathcal A$, and tends to a limit $a$ if $p(xa_\alpha y)\to p(xay)$.
+To avoid the kinds of pathologies that occur for unbounded sequences of random variables, we will restrict consideration to uniformly bounded sequences or nets. The $L^2(p)$ \href{\broot/2019/12/08/algebras/#alg_eq1}{seminorm} on $\mathcal A$ is $\lVert x\rVert_2=\sqrt{p(x^*x)}$. Next, the $L^\infty(p)$ \href{\broot/2019/12/08/algebras/#alg_eq3}{seminorm} of $a\in\mathcal A$ is the operator norm of the left-multiplication map $x\mapsto ax$,
+$$
+\lVert a\rVert_\infty=\sup\left\{\lVert ax\rVert_2\colon x\in\mathcal A, \lVert x\rVert_2\le1\right\}.
+$$
+An element $a\in\mathcal A$ is (uniformly) bounded iff $\lVert a\rVert_\infty$ is finite. So, we would want weakly Cauchy nets $a_\alpha\in\mathcal A$ with $\lVert a_\alpha\rVert_\infty$ uniformly bounded to have a weak limit in $\mathcal A$. By scaling, it is enough to consider limits of nets in the \emph{unit ball},
+$$
+\mathcal A_1=\left\{a\in\mathcal A\colon\lVert a_\alpha\rVert_\infty\le1\right\}.
+$$
+So, $\mathcal A_1$ should be \emph{weakly complete}. Also, as the algebra is to reflect the concept of bounded random variables, we should insist that $\lVert a\rVert_\infty$ is finite for every $a\in\mathcal A$. Finally, any $a,b\in\mathcal A$ with $\lVert a-b\rVert_\infty=0$ are effectively equal as far as the state is concerned, so should be identified. This corresponds to the process of identifying almost surely equal random variables in classical probability theory. So, $a=0$ whenever $\lVert a\rVert_\infty=0$ or, \href{\broot/2019/12/08/states-on-algebras/#state_lem12}{equivalently}, if $p(xay)=0$ for all $x,y\in\mathcal A$. States with this property are called \href{\broot/2019/12/08/states-on-algebras/#state_label1}{nondegenerate}.
+
+The considerations above lead to the definition of \emph{noncommutative probability spaces}. Recall that for unitial algebra $\mathcal A$, a state is a positive linear map $p\colon\mathcal A\to\C$ satisfying the normalisation $p(1)=1$. As we do not require algebras to contain a unit $1$, this normalisation is not well-defined in general, so the alternative \href{\broot/2019/12/08/states-on-algebras/#state_def4}{normalisation condition} $\lVert p\rVert=1$ is used. In fact, although it is not explicitly required by the definition, we will see that all NC probability spaces are unitial.
+
+\begin{definition}\label{prob_def1}
+A W*-probability space (or NC probability space) is a pair $(\mathcal A,p)$, where $\mathcal A$ is a *-algebra and $p\colon\mathcal A\to\C$ is a nondegenerate state, with respect to which $\mathcal A_1$ is weakly complete and every $a\in\mathcal A$ is bounded.
+\end{definition}
+
+This definition was arrived at by the argument outlined above. In the commutative case it can be shown to correspond, up to isomorphism, with classical probability spaces. In the noncommutative case, it is sufficiently general to apply to quantum theory. NC probability spaces according to this definition also come with nice mathematical properties which I will describe. The term `W*-probability space' is used, as we can show that $\mathcal A$ is a von Neumann algebra, also known as a W*-algebra.
+
+Comparing with the definitions of noncommutative probability spaces in the literature, however, there does not seem to be a consistent standard. Different authors use different definitions, although it is usual to start with a *-algebra $\mathcal A$ and a state $p$ fitting into one of the following cases:
+\begin{itemize}
+\item $\mathcal A$ is unitial, with no further restriction.
+\item $\mathcal A$ is a (possibly nonunitial) \href{https://en.wikipedia.org/wiki/C*-algebra}{C*-algebra}.
+\item $\mathcal A$ is a \href{https://en.wikipedia.org/wiki/Von_Neumann_algebra}{von Neumann algebra} and $p$ is \href{\broot/2020/01/12/normal-maps/}{normal}.
+\end{itemize}
+In addition, it is common to require the state to satisfy one or more of the following.
+\begin{itemize}
+\item $p$ is tracial, so that $p(ab)=p(ba)$ for all $a,b\in\mathcal A$.
+\item $p$ is faithful, so that $a=0$ whenever $\lVert a\rVert_2=0$.
+\item $p$ is nondegenerate, so that $a=0$ whenever $\lVert a\rVert_\infty=0$.
+\end{itemize}
+
+The tracial and faithful conditions are much too strong for our considerations -- for example, a pure state on the algebra of bounded linear operators on a Hilbert space is neither tracial nor faithful. Nondegeneracy of the state is a considerably weaker requirement than being faithful and, \href{\broot/2019/12/08/states-on-algebras/#state_lem13}{as we saw previously}, it is always possible to pass to a nondegenerate state by quotienting out by the ideal of $a\in\mathcal A$ with $\lVert a\rVert_\infty=0$.
+
+Other than the explanation given above, there are plenty of reasons to adopt definition \ref{prob_def1}, since the resulting category of W*-probability spaces satisfies various desirable properties. I will state some of these properties here, but leave the proofs for later posts.
+
+First, the definition covers classical probability spaces. Given any such space $(\Omega,\mathcal F,\P)$, use $L^\infty(\Omega,\mathcal F,\P)$ (or $L^\infty(\P)$ for short) to denote the space of bounded and complex-valued random variables identified up to almost sure equivalence. This forms a *-algebra, and the expectation operator (denoted by $\P$ or $\E$) is a state. Then, $(L^\infty(\P),\P)$ is a W*-probability space. In fact, the converse is true, and commutative W*-probability spaces correspond to classical probability spaces.
+
+\begin{theorem}\label{prob_thm2}
+Every commutative W*-probability space $(\mathcal A,p)$ is isomorphic to $(L^\infty(\P),\P)$ for some classical probability space $(\Omega,\mathcal F,\P)$.
+\end{theorem}
+
+More generally, for noncommutative spaces, definition \ref{prob_def1} corresponds with the  \href{https://en.wikipedia.org/wiki/Von_Neumann_algebra}{von Neumann algebra} construction of NC probability spaces. Recall that a von Neumann algebra $\mathcal A$ on a Hilbert space $\mathcal H$ is a *-subalgebra of the space $B(\mathcal H)$ of bounded linear operators which contains the identity and is closed under the \href{\broot/2020/01/04/operator-topologies/}{operator topologies}. It does not matter which of the weak, strong, ultraweak or ultrastrong topologies is used, as the property of a *-algebra to be closed turns out to be an equivalent statement for each of them. A linear map $p\colon\mathcal A\to\C$ is normal if it is ultraweakly or ultrastrongly continuous, or if it is weakly or strongly continuous on the unit ball $\mathcal A_1$ (again, these are all \href{\broot/2020/01/12/normal-maps/#normal_thm5}{equivalent conditions}). More generally, an abstract von Neumann algebra is *-isomorphic to a von Neumann algebra on some Hilbert space.
+
+\begin{theorem}\label{prob_thm3}
+The pair $(\mathcal A,p)$ is a W*-probability space if and only if $\mathcal A$ is a von Neumann algebra and $p$ is a nondegenerate normal state.
+\end{theorem}
+
+It could be argued that this characterisation is a little unsatisfactory, since the definition of a normal state given above depends on the choice of representation of $\mathcal A$ as an algebra of operators on a Hilbert space, which will not be unique. However, it is well-known that the normality of a state can be defined algebraically in terms of its behaviour on projections. An element $E\in\mathcal A$ is a projection iff $E^*E=E$, and a pair of projections $E,F$ are orthogonal if $EF=0$. Then, a state $p\colon\mathcal A\to\C$ is normal if and only if
+$$
+\sum_{i\in I}p(E_i)=1
+$$
+for all maximal collections $\{E_i\colon i\in I\}$ of pairwise orthogonal projections.
+
+The state need not be nondegenerate in order to define a W*-probability space. We just need to \href{\broot/2019/12/08/states-on-algebras/#state_lem13}{factor through the quotient} $\mathcal A/\mathcal N$, with $\mathcal N$ being the *-ideal of elements satisfying $\lVert a\rVert_\infty=0$. I denote the extension of $p$ to the quotient by $p^\prime$, so that $p^\prime([a])=p(a)$ for all $a\in\mathcal A$.
+
+\begin{theorem}\label{prob_thm4}
+Let $\mathcal A$ be a von Neumann algebra and $p\colon\mathcal A\to\C$ be a normal state. Then, $(\mathcal A/\mathcal N,p^\prime)$ is a W*-probability space.
+\end{theorem}
+
+Theorems \ref{prob_thm3} and \ref{prob_thm4} reduce W*-probability to the study of von Neumann algebras and normal states. An immediate consequence is that W*-probability spaces are unitial, even though this was not explicitly required in the definition.
+
+\begin{corollary}\label{prob_cor5}
+If $(\mathcal A,p)$ is a W*-probability space, then $\mathcal A$ is unitial.
+\end{corollary}
+
+In these notes I refer to a pair $(\mathcal A,p)$ consisting of a *-algebra and a state, with no further restrictions, as a \href{\broot/2019/12/08/states-on-algebras/#state_def5}{*-probability space}. The state directly gives the $L^2$ and $L^\infty$ seminorms, and $a\in\mathcal A$ is said to be bounded if $\lVert a\rVert_\infty$ is finite. I say that $(\mathcal A,p)$ is bounded to mean that every $a\in\mathcal A$ is bounded. As noted above and in previous posts, being a *-probability space is too weak a property to provide a good generalisation of classical probability spaces, so definition \ref{prob_def1} above is used instead. However, \emph{bounded} *-probability spaces generate W*-probability spaces in an essentially unique way.
+
+\begin{theorem}\label{prob_thm6}
+Let $(\mathcal A,p)$ be a bounded *-probability space. Then, there exists a W*-probability space $(\bar{\mathcal A},\bar p)$ and \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/}{homomorphism}
+$$
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)
+$$
+such that $\pi(\mathcal A_1)$ is a weakly dense subset of $\bar{\mathcal A}_1$.
+
+This is unique up to isomorphism in the following sense. For any other homomorphism $\pi^\prime$ from $(\mathcal A,p)$ to a W*-probability space $(\mathcal A^\prime,p^\prime)$ with $\pi^\prime(\mathcal A_1)$ a weakly dense subset of $\mathcal A^\prime_1$, then there exists a unique isomorphism $\varphi\colon(\bar{\mathcal A},\bar p)\to(\mathcal A^\prime,p^\prime)$ such that $\pi^\prime=\varphi\circ\pi$.
+\end{theorem}
+
+I will refer to $(\bar{\mathcal A},\bar p)$ and the homomorphism $\pi$ as the \emph{W*-completion} of $(\mathcal A,p)$. \href{\broot/2020/01/12/normal-maps/#normal_sec3}{Normal homomorphisms} between bounded *-probability spaces lift uniquely to homomorphisms between their W*-completions.
+
+
+\begin{theorem}\label{prob_thm7}
+Let $\varphi$ be a normal homomorphism between bounded *-probability spaces $(\mathcal A,p)$ and $(\mathcal A^\prime,p^\prime)$. Let the W*-completions be
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p),\smallskip\\
+&\displaystyle
+\pi^\prime\colon(\mathcal A^\prime,p^\prime)\to(\bar{\mathcal A}^\prime,\bar p^\prime).
+\end{array}
+$$
+Then, there is a unique normal homomorphism $\bar\varphi\colon(\bar{\mathcal A},\bar p)\to(\bar{\mathcal A}^\prime,\bar p^\prime)$ such that $\bar\varphi\circ\pi=\pi^\prime\circ\varphi$.
+Furthermore, $\bar\varphi$ is an isomorphism iff $\varphi(\mathcal A_1)$ is weakly dense in $\mathcal A^\prime_1$
+\end{theorem}
+
+That is, W*-completion is \emph{functorial}, as it defines a \href{https://en.wikipedia.org/wiki/Functor}{functor} from the category of bounded *-probability spaces with normal homomorphisms to the category of W*-probability spaces. With the notation of theorem \ref{prob_thm7}, $\bar\varphi$ is the unique normal homomorphism making the following \href{https://en.wikipedia.org/wiki/Commutative_diagram}{diagram commute}.
+
+\begin{tabular}{ccc}
+$(\mathcal A,p)$ &\ifblog\enspace<sup><sup>\fi$\stackrel{\xrightarrow{\displaystyle\ \ \ \varphi\ \ \ }}{\ }$\ifblog</sup></sup>\fi&\enspace$(\mathcal A^\prime,p^\prime)$\\
+$\pi\bigg\downarrow$ & & $\pi^\prime\bigg\downarrow$\\
+$(\bar{\mathcal A},\bar p)$ &\ifblog\enspace<sup><sup>\fi$\xrightarrow{\displaystyle\ \ \ \bar\varphi\ \ \ }$\ifblog</sup></sup>\fi&\enspace$(\bar{\mathcal A}^\prime,\bar p^\prime)$
+\end{tabular}
+
+
+W*-probability spaces and W*-completions are described conveniently by the \href{\broot/2020/01/14/the-gns-representation/}{GNS representation}. In the following, $\bar{\mathcal A}$ is the von Neumann algebra on $\mathcal H$ generated by $\pi(\mathcal A)$, which is equivalently defined as its closure under any of the weak, strong, ultraweak, or ultrastrong topologies.
+ 
+\begin{theorem}\label{prob_thm8}
+Let $(\mathcal A,p)$ be a bounded *-probability space, and $(\mathcal H,\pi,\xi)$ be its GNS representation. Let $\bar{\mathcal A}\subseteq B(\mathcal H)$ be the weak closure of $\pi(\mathcal A)$ and define $\bar p\colon\bar{\mathcal A}\to\C$ by
+$$
+\bar p(a)=\langle\xi,a\xi\rangle.
+$$
+Then,
+\begin{itemize}
+\item $(\bar{\mathcal A},\bar p)$ is a W*-probability space.
+\item $\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)$ is the W*-completion of $(\mathcal A,p)$.
+\item $(\mathcal A,p)$ is a W*-probability space if and only if $\pi$ is an isomorphism between $\mathcal A$ and $\bar{\mathcal A}$.
+\end{itemize}
+\end{theorem}
+
+\subsection*{C*-Probability Spaces}
+\label{prob_sec2}
+
+An alternative type of noncommutative probability space to those described above can be arrived at by using $L^\infty$ convergence in place of the weak topology. In this case, we do not necessarily have a von Neumann algebra, and $\mathcal A$ is not really a noncommutative generalisation of classical measurable random variables. Instead, we end up with a \href{https://en.wikipedia.org/wiki/C*-algebra}{C*-algebra} being a noncommutative extension of the concept of continuous complex-valued functions on a topological space. As such, these C*-probability spaces have topological content and give a generalisation of locally compact spaces. The definition and first properties are very similar to the W*-probability spaces considered above.
+
+\begin{definition}\label{prob_def9}
+A C*-probability space is a pair $(\mathcal A,p)$, where $\mathcal A$ is a *-algebra and $p\colon\mathcal A\to\C$ is a nondegenerate state, with respect to which $\mathcal A$ is $L^\infty$-complete and every $a\in\mathcal A$ is bounded.
+\end{definition}
+
+Unlike definition \ref{prob_def1} above, I am not specifically applying the completeness requirement to the unit ball $\mathcal A_1$. However, for normed spaces, completeness of the unit ball is equivalent to completeness of the space, so the distinction is irrelevant here.
+It should be noted that every W*-probability space is also a C*-probability space, although the converse is not true. In fact, C*-probability spaces need not even be unitial.
+
+For a Hausdorff \href{https://en.wikipedia.org/wiki/Locally_compact_space}{locally compact} space $X$, the collection $C_0(X)$ of continuous functions $X\to\C$ vanishing at infinity is a commutative *-algebra, which is unitial iff $X$ is compact. The algebra operations of addition and multiplication are defined pointwise, and involution is pointwise complex conjugation. A Borel probability measure $\mu$ on $X$ defines a state (also denoted by $\mu$) by the integral, or expectation,
+$$
+\mu(f)=\int f(x)d\mu(x)
+$$
+on $C_0(X)$. It is usual to consider \href{https://en.wikipedia.org/wiki/Regular_measure}{regular} measures, so that $\mu(S)$ equals the supremum of $\mu(K)$ taken over compact $K\subseteq S$, for all measurable $S\subseteq X$. When $X$ is \href{https://en.wikipedia.org/wiki/Second-countable_space}{second countable}, all Borel probability measures are regular, so this is a minor technical constraint. For any such regular measure, its \href{https://en.wikipedia.org/wiki/Support_(measure_theory)}{support} is the smallest closed subset of $X$ whose complement has zero measure. It can be seen that the state defined by $\mu$ is nondegenerate if and only if its support is the whole of $X$ --- i.e., if $\mu$ has full support. In that case, $(C_0(X),\mu)$ defines a C*-probability space.
+The converse statement holds. Every commutative C*-probability space is, up to isomorphism, given by a regular probability measure with full support on a locally compact space. 
+This is the C*-algebra version of theorem \ref{prob_thm2} stated above for W*-probability spaces.
+
+\begin{theorem}\label{prob_thm10}
+Every commutative C*-probability space $(\mathcal A,p)$ is isomorphic to $(C_0(X),\mu)$ for some regular probability measure $\mu$ with full support on a locally compact space $X$.
+\end{theorem}
+
+The locally compact space $X$ is uniquely defined up to homeomorphism and, by the \href{https://en.wikipedia.org/wiki/Gelfand_representation}{Gelfand representation}, can be constructed explicitly as the spectrum of $\mathcal A$. Then, the regular measure $\mu$ is uniquely defined by the \href{https://en.wikipedia.org/wiki/Riesz\%E2\%80\%93Markov\%E2\%80\%93Kakutani_representation_theorem}{Riesz-Markov representation theorem}.
+
+%The locally compact space can be constructed explicitly as the \emph{spectrum} of the algebra $\mathcal A$. A \emph{character} of $\mathcal A$ is a nontrivial *-homomorphism $\chi\colon\mathcal A\to\C$ (i.e., $\chi$ is not everywhere zero). The spectrum of $\mathcal A$, denoted $\hat{\mathcal A}$, is the collection of all characters under the topology of pointwise convergence, or weak topology. This is the weakest topology making $\chi\mapsto\chi(a)$ continuous for each fixed $a\in\mathcal A$, and makes $\hat{\mathcal A}$ into a locally compact space.
+
+Theorem \ref{prob_thm3} also has a C* version. As \href{\broot/2019/12/08/algebras/#alg_cor6}{previously explained}, the $L^\infty$ seminorm on a bounded *-probability space $(\mathcal A,p)$ satisfies the C*-identity $\lVert a^*a\rVert=\lVert a\rVert^2$. The seminorm is positive definite if $p$ is nondegenerate so, if $\mathcal A$ is also $L^\infty$-complete, then it is a C*-algebra.
+
+\begin{theorem}\label{prob_thm11}
+The pair $(\mathcal A,p)$ is a C*-probability space if and only if $\mathcal A$ is a C*-algebra and $p$ is a nondegenerate state.
+\end{theorem}
+
+As for W*-probability spaces, it is not required that the state is nondegenerate upfront, so long as we factor through the quotient $\mathcal A/\mathcal N$, where $\mathcal N$ is the *-ideal of elements $a\in\mathcal A$ for which $\lVert a\rVert_\infty=0$.
+
+\begin{theorem}\label{prob_thm12}
+Let $\mathcal A$ be a C*-algebra and $p\colon\mathcal A\to\C$ be a state. Then, $(\mathcal A/\mathcal N,p^\prime)$ is a C*-probability space.
+\end{theorem}
+
+The previous two theorems reduce C*-probability to the study of states on C*-algebras.
+
+The C*-completion of *-probability spaces can be constructed along the same lines as for W*-probability spaces, as stated above by theorem \ref{prob_thm6}. The situation here is simpler, as seminormed spaces always have a completion, and the state $p$ has a unique continuous linear extension.
+
+\begin{theorem}\label{prob_thm13}
+Let $(\mathcal A,p)$ be a bounded *-probability space. Then, there exists a C*-probability space $(\bar{\mathcal A},\bar p)$ and homomorphism
+$$
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)
+$$
+such that $\pi(\mathcal A)$ is a uniformly dense subset of $\bar{\mathcal A}$.
+
+This is unique up to isomorphism in the following sense. For any other homomorphism $\pi^\prime$ from $(\mathcal A,p)$ to a C*-probability space $(\mathcal A^\prime,p^\prime)$ with $\pi^\prime(\mathcal A)$ a uniformly dense subset of $\mathcal A^\prime$, then there exists a unique isomorphism $\varphi\colon(\bar{\mathcal A},\bar p)\to(\mathcal A^\prime,p^\prime)$ such that $\pi^\prime=\varphi\circ\pi$.
+\end{theorem}
+
+As we should expect, C*-completions are functorial.
+
+\begin{theorem}\label{prob_thm14}
+Let $\varphi$ be an $L^\infty$-continuous homomorphism between bounded *-probability spaces $(\mathcal A,p)$ and $(\mathcal A^\prime,p^\prime)$. Let the C*-completions be
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p),\smallskip\\
+&\displaystyle
+\pi^\prime\colon(\mathcal A^\prime,p^\prime)\to(\bar{\mathcal A}^\prime,\bar p^\prime).
+\end{array}
+$$
+Then, there is a unique homomorphism $\bar\varphi\colon(\bar{\mathcal A},\bar p)\to(\bar{\mathcal A}^\prime,\bar p^\prime)$ such that $\bar\varphi\circ\pi=\pi^\prime\circ\varphi$.
+Furthermore, $\bar\varphi$ is an isomorphism iff $\varphi(\mathcal A)$ is $L^\infty$-dense in $\mathcal A$.
+\end{theorem}
+
+This compares with theorem \ref{prob_thm7} above stating the analogous functorial property of W*-completions. Rather than normality of the homomorphisms, the weaker property of $L^\infty$-continuity is sufficient here. Furthermore, homomorphisms of C*-probability spaces are \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem5}{automatically} $L^\infty$-continuous, so this requirement need not be stated explicitly.
+
+C*-completions can be constructed via the GNS representation in precisely the same way as in theorem \ref{prob_thm8} for W*-completions. The only change is that $\bar{\mathcal A}$ is now the norm-closure of $\pi(\mathcal A)$ rather than its weak closure.
+
+\begin{theorem}\label{prob_thm15}
+Let $(\mathcal A,p)$ be a bounded *-probability space, and $(\mathcal H,\pi,\xi)$ be its GNS representation. Let $\bar{\mathcal A}\subseteq B(\mathcal H)$ be the norm-closure of $\pi(\mathcal A)$ and define $\bar p\colon\bar{\mathcal A}\to\C$ by
+$$
+\bar p(a)=\langle\xi,a\xi\rangle.
+$$
+Then,
+\begin{itemize}
+\item $(\bar{\mathcal A},\bar p)$ is a C*-probability space.
+\item $\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)$ is the C*-completion of $(\mathcal A,p)$.
+\item $(\mathcal A,p)$ is a C*-probability space if and only if $\pi$ is an isomorphism between $\mathcal A$ and $\bar{\mathcal A}$.
+\end{itemize}
+\end{theorem}
+
+I conclude this post by noting that the C*-completion of a bounded *-probability space $(\mathcal A,p)$ is always contained in the W*-completion. We have the following commutative diagram.
+ 
+\begin{tabular}{ccc}
+$(\mathcal A,p)$ &\ifblog\enspace<sup><sup>\fi$\stackrel{\xrightarrow{\displaystyle\ \ \ \pi_C\ \ \ }}{\ }$\ifblog</sup></sup>\fi&\enspace$(\mathcal A_C,p_C)$\\
+& $\stackrel{\displaystyle\ \ \ \pi_W}{\displaystyle\searrow}$ & $\pi_W^\prime\bigg\downarrow$\\
+&&\enspace$(\mathcal A_W,p_W)$
+\end{tabular}
+
+Here, $\pi_C$ denotes the C*-completion and $\pi_W,\pi^\prime_W$ denote the W*-completions. This follows directly from theorem \ref{prob_thm7}, as $\pi_C(\mathcal A_1)$ is dense in $(\mathcal A_C)_1$, the W*-completions of $(\mathcal A,p)$ and $(\mathcal A_C,p_C)$ are isomorphic.
+
+\end{document}

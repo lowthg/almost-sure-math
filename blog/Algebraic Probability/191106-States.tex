@@ -1,0 +1,181 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Algebraic Probability}\fi
+
+The aim of this post is to motivate the idea of representing probability spaces as states on a commutative algebra. We will consider how this abstract construction relates directly to classical probabilities.
+
+In the standard axiomatization of probability theory, due to Kolmogorov, the central construct is a \emph{probability space} $(\Omega,\mathcal F,\P)$. This consists of a state space $\Omega$, an event space $\mathcal F$, which is a sigma-algebra of subsets of $\Omega$, and a probability measure $\P$. The measure $\P$ is defined as a map $\P\colon\mathcal F\to\R^+$ satisfying countable additivity and normalised as $\P(\Omega)=1$.
+
+A measure space allows us to define integrals of real-valued measurable functions or, in the language of probability, expectations of random variables. We construct the set $L^\infty(\Omega,\mathcal F)$ of all bounded measurable functions $X\colon\Omega\to\R$. This is a real vector space and, as it is closed under multiplication, is an algebra. Expectation, by definition, is the unique linear map $L^\infty\to\R$, $X\mapsto\E[X]$ satisfying $\E[1_A]=\P(A)$ for $A\in\mathcal F$ and monotone convergence: if $X_n\in L^\infty$ is a nonnegative sequence increasing to a bounded limit $X$, then $\E[X_n]$ tends to $\E[X]$.
+
+In the opposite direction, any nonnegative linear map $p\colon L^\infty(\Omega,\mathcal F)\to\R$ satisfying monotone convergence and $p(1)=1$ defines a probability measure by $\P(A)=p(1_A)$. This is the unique measure with respect to which expectation agrees with the linear map, $\E=p$. So, probability measures are in one-to-one correspondence with such linear maps, and they can be viewed as one and the same thing. The Kolmogorov definition of a probability space can be thought of as representing the expectation on the subset of $L^\infty$ consisting of indicator functions $1_A$. In practice, it is often more convenient to start with a different subset of $L^\infty$. For example, probability measures on $\R^+$ can be defined via their Laplace transform, $\mathcal L_{\P}(a)=\int e^{-ax}d\P(x)$, which represents the expectation on exponential functions $x\mapsto e^{-ax}$. Generalising to complex-valued random variables, probability measures on $\R$ are often represented by their characteristic function $\varphi(a)=\int e^{iax}d\P(x)$, which is just the expectation of the complex exponentials $x\mapsto e^{iax}$. In fact, by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{monotone class theorem}, we can uniquely represent probability measures on $(\Omega,\mathcal F)$ by the expectations on any subset $\mathcal K\subseteq L^\infty$ which is closed under taking products and generates the sigma-algebra $\mathcal F$.\more
+
+A \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_lem3}{simple corollary} of the monotone class theorem states that there is a one-to-one correspondence between sigma-algebras on a set $\Omega$ and algebras $\mathcal A$ of bounded functions $\Omega\to\R$ closed under monotone convergence, with the correspondence given by $\mathcal A=L^\infty(\Omega,\mathcal F)$.
+
+On the other hand, in quantum mechanics, we start with a Hilbert space $\mathcal H$, and observables are represented as self-adjoint operators. Restricting our consideration to bounded observables, these generate a subalgebra of $B(\mathcal H)$, the space of bounded linear maps on $\mathcal H$. A \emph{pure state} is represented by an element $\psi\in\mathcal H$ normalised so that $\langle\psi,\psi\rangle=1$, and the expectation of an observable $X$ is $\langle X\rangle=\langle\psi,X\psi\rangle$. This is a nonnegative linear map from a sub-algebra of $B(\mathcal H)$ to $\C$.
+
+All of this suggests that it would be useful to consider an alternative approach to probability. Instead of a measurable space $(\Omega,\mathcal F)$, we have an algebra $\mathcal A$. Instead of a probability measure $\P$, we have a positive linear map $p$ from $\mathcal A$ to $\R$ or $\C$. The underlying state space $\Omega$ is not required at all -- it is a \emph{pointless} approach to probability, as we no longer include the points $\omega\in\Omega$ in the representation of the probability space. As multiplication of real (and complex) numbers is commutative, $xy=yx$, algebras of the form $L^\infty(\Omega,\mathcal F)$ are commutative. Hence, classical probability spaces will correspond to commutative algebras, with the generalisation to non-commutative algebras incorporating quantum probability.
+
+As this post is primarily intended to motivate the algebraic approach to probability, rather than go into technical details, I will not give proofs of all theorems quoted here and, instead, will refer to the literature. We start with the definition of an algebra.
+
+\begin{definition}\label{ap_def1}
+Let $K$ be a field. Then, a $K$-algebra, or algebra over $K$, is a $K$-vector space $\mathcal A$ equipped with a binary product, $(a,b)\mapsto ab$, and identity element $I\in\mathcal A$ satisfying the following for all $a,b,c\in\mathcal A$.
+\begin{enumerate}
+\item Associativity: $a(bc)=(ab)c$.
+\item Compatability with scalars: $\lambda(ab)=(\lambda a)b=a(\lambda b)$ for all $\lambda\in K$.
+\item Left-distributivity: $a(b+c)=ab+ac$.
+\item Right-distributivity: $(a+b)c=ac+bc$
+\item Identity: $Ia=aI=a$.
+\end{enumerate}
+If, furthermore, $ab=ba$ for all $a,b\in\mathcal A$ then the algebra is said to be commutative.
+\end{definition}
+
+Strictly speaking, this defines a \emph{unitial associative algebra}. Sometimes, the axiom of associativity is dropped, although I do not look at such non-associative algebras here. Similarly, the existence of the identity $I$ is sometimes dropped along with its corresponding axiom. In this post, whenever the unqualified term `algebra' is used, then it refers to a structure $\mathcal A$ satisfying definition \ref{ap_def1}, so is unitial.
+%I will occasionally want to drop the requirement for the identity, and will refer to such structures as `non-unitial algebras'. Note that by calling $\mathcal A$ a non-unitial algebra, we are not asserting that it doesn't contain any element satisfying the properties of an identity. Rather, we are merely dropping the requirement that such an element exists.
+Also, I will use the symbol $1$ to denote the identity element. This creates some ambiguity as to whether an expression of the form $1a$ refers to multiplication by the identity element $1$ or by the scalar $1\in K$. However, as they both evaluate to $a$, it should not cause any confusion.
+
+A subset $S\subseteq\mathcal A$ is called \emph{commutative} if $ab=ba$ for all $a,b\in S$. In particular, the algebra itself is commutative if and only if $\mathcal A$ is commutative as a set of elements. It is also easy to show that the sub-algebra of $\mathcal A$ generated by a commutative set $S$ (i.e., the smallest subalgebra containing $S$) is itself commutative. Note that this means that the subalgebra generated by a single element is commutative.
+
+Examples of algebras abound in mathematics. A small set of examples is:
+\begin{itemize}
+\item Polynomial rings $K[X_1,X_2,\ldots,X_n]$ are commutative $K$-algebras.
+\item For a set $E$, the collection of functions $f\colon E\to K$ is a commutative $K$-algebra, where the operations of addition, scalar multiplication, and multiplication are defined point-wise.
+\item For a measurable space $(E,\mathcal E)$, the collection of $\mathcal E$-measurable functions $f\colon E\to\R$ is an $\R$-algebra.
+\item For a normed real vector space $V$, the collection of bounded linear maps $V\to V$ is an $\R$-algebra.
+\end{itemize}
+
+We define the notion of a \emph{state} on a commutative real algebra.
+
+\begin{definition}\label{ap_def2}
+Let $\mathcal A$ be a commutative real algebra. Then, a linear map $p\colon\mathcal A\to\R$ is
+\begin{itemize}
+\item \emph{positive} if $p(a^2)\ge0$ for all $a\in\mathcal A$.
+\item a \emph{state} if it is positive and $p(1)=1$.
+\end{itemize}
+\end{definition}
+
+%Before going any further, there are a few things that can immediately be deduced for a state $p$ on a commutative real algebra $\mathcal A$.
+%By positivity, $\langle a,b\rangle=p(ab)$ defines a semi-inner product on $\mathcal A$ as a real vector space. It only fails to be a true inner product due to being positive semi-definite rather than positive definite. The Cauchy-Schwartz and triangle inequalities are,
+%$$
+%\setlength\arraycolsep{2pt}
+%\begin{array}{rl}
+%&\displaystyle p(ab)\le\sqrt{p(a^2)p(b^2)},\smallskip\\
+%&\displaystyle p((a+b)^2)^{\frac12}\le p(a^2)^{\frac12}+p(b^2)^{\frac12}.
+%\end{array}
+%$$
+
+\subsection*{Correspondence with classical probabilities}
+
+As discussed above, a classical probability space determines a commutative real algebra, consisting of the bounded random variables, and a state on this algebra given by expectation. The question is, can this process be inverted? When can a state $p$ on a commutative real algebra $\mathcal A$ be represented as an expectation on a set of random variables on some probability space? We start by considering a single element $a\in\mathcal A$. This defines a map $\R[X]\to\mathcal A$ taking any polynomial $f$ to its evaluation $f(a)$, and the image is the sub-algebra generated by $a$. For $a$ to be considered as a random variable on a probability space, then its distribution $\mu$ is a probability measure on $\R$ satisfying
+\begin{equation}\label{ap_eq1}
+p(f(a))=\int f(x)d\mu(x)
+\end{equation}
+for all polynomials $f\in\R[X]$. By linearity, (\ref{ap_eq1}) holds whenever it holds on monomials $f=X^n$. That is, we require
+$$
+\int x^nd\mu(x)=p(a^n)
+$$
+for all positive integers $n$ and, for this to make sense, $\mu$ must have finite moments. This is the classical \href{https://en.wikipedia.org/wiki/Moment_problem}{moment problem}, to construct a probability measure from its moments. In the one factor case, it is known that the positivity of $p$ ensures existence of a solution.
+
+
+\begin{theorem}\label{ap_thm3}
+Let $p$ be a state on commutative real algebra $\mathcal A$. Then, for any $a\in\mathcal A$, there exists a probability measure $\mu$ on $\R$ satisfying (\ref{ap_eq1}).
+\end{theorem}
+
+The existence of a measure with specified moments is known as the \href{https://en.wikipedia.org/wiki/Hamburger_moment_problem}{Hamburger problem}.
+Unfortunately, uniqueness need not hold, as there do exist distinct probability measures on $\R$ with the same moments. As an example, consider the log-normal distribution on the nonnegative reals, and a perturbation of this,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle d\mu(x)=(2\pi)^{-\frac12}x^{-1}e^{-\frac12(\log x)^2}dx,\smallskip\\
+&\displaystyle d\nu(x)=(1+\sin(2\pi\log x))d\mu(x).
+\end{array}
+$$
+These measures have all the same moments,
+$$
+\int x^nd\mu(x)=\int x^nd\nu(x)=e^{\frac12n^2},
+$$
+and therefore generate the same state on the algebra $\mathcal A=\R[X]$. On the other hand, it is not difficult to show that the distribution of a bounded random variable is uniquely determined by its moments. This follows from the \href{https://en.wikipedia.org/wiki/Stone\%E2\%80\%93Weierstrass_theorem}{Stone--Weierstrass theorem}, which states that the polynomials are dense in the space of continuous functions on any closed bounded interval. Furthermore, the distribution $\mu$ will be supported by an interval $[-K,K]$ if $p(a^{2n})^{\frac1{2n}}\le K$ for all positive $n$. It is possible to relax this condition to bounds on the growth of the moments, such as \href{https://en.wikipedia.org/wiki/Carleman\%27s_condition}{Carleman's condition} (\ref{ap_eq2}).
+
+\begin{theorem}\label{ap_thm4}
+Let $p$ be a state on commutative real algebra $\mathcal A$. If $a\in\mathcal A$ satisfies
+\begin{equation}\label{ap_eq2}
+\sum_{n=1}^\infty p(a^{2n})^{-\frac{1}{2n}}=\infty,
+\end{equation}
+then there exists a \emph{unique} probability measure $\mu$ on $\R$ satisfying (\ref{ap_eq1}).
+\end{theorem}
+
+This result goes back to T. Carleman, \emph{Les fonctions quasi analytiques}, Gauthier--Villars, Paris, 1926.
+A proof of this result, and also of the Hamburger problem, is given in the lecture notes, \href{http://www.maths.qmul.ac.uk/~s_sodin/teaching/moment/clmp.pdf}{The classical moment problem}, by Sasha Sodin, 2019. See Theorem 3.1 and Corollary 2.12.
+
+Moving to the mutifactor situation, where we have a sequence $a_1,a_2,\ldots,a_m\in\mathcal A$, the aim is to find a probability measure $\mu$ on $\R^m$ satisfying
+\begin{equation}\label{ap_eq3}
+p(f(a_1,\ldots,a_m))=\int f(x_1,\ldots,x_m)d\mu(x_1,\ldots,x_m)
+\end{equation}
+for all polynomials $f\in\R[X_1,\ldots,X_m]$ and, as in the single factor case, $\mu$ must have finite moments for this to make sense. Unlike the single factor case, this is not always possible, so theorem \ref{ap_thm3} does not generalise to $m > 1$. The reason for this is that there exists multifactor polynomials which are positive on all of $\R^m$, yet cannot be expressed as a sum of squares. Consider
+$$
+f=1+X^4Y^2+X^2Y^4-3X^2Y^2\in\R[X,Y].
+$$
+The \href{https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means}{AM-GM inequality} shows that $f\ge0$ everywhere on $\R^2$. However, it is not possible to express $f$ as $\sum_if_i^2$ for a finite sequence of polynomials $f_i\in\R[X,Y]$. This means that the definition of positivity for a state $p$ on $\R[X,Y]$ is insufficient to ensure that $p(f)\ge0$, and the \href{https://en.wikipedia.org/wiki/Hyperplane_separation_theorem}{hyperplane separation theorem} implies the existence of states with $p(f) < 0$. No such state can arise from the expectation under a probability measure.
+
+Fortunately, if sufficient bounds are imposed on the growth of the moments $p(a_k^n)$, then it is possible to show that a \emph{unique} measure $\mu$ exists satisfying (\ref{ap_eq3}). Again, in the case that $\rho(a_k^{2n})^{\frac1{2n}}\le K$ for all $k,n$ and some real $K$, then the \href{https://en.wikipedia.org/wiki/Stone\%E2\%80\%93Weierstrass_theorem}{Stone--Weierstrass theorem} can be used to show uniqueness of $\mu$, which must be supported on $[-K,K]^m$, with the \href{https://en.wikipedia.org/wiki/Riesz\%E2\%80\%93Markov\%E2\%80\%93Kakutani_representation_theorem}{Riesz representation theorem} providing existence. These conditions can be weakened considerably and, in fact, it is known that Carleman's condition for each of the individual elements $a_k$ is sufficient to guarantee existence and uniqueness.
+
+\begin{theorem}\label{ap_thm5}
+Let $p$ be a state on commutative real algebra $\mathcal A$. If $a_1,\ldots,a_m\in\mathcal A$ each satisfy Carleman's condition (\ref{ap_eq2}) then there is a unique probability measure $\mu$ on $\R^m$ satisfying (\ref{ap_eq3}).
+\end{theorem}
+
+This result originates from Nussbaum, A. E., \href{https://doi.org/10.1007/BF02591357}{Quasi-analytic vectors}, Arkiv f\"or Matematik. 6 (1965), no. 2, 179--191.
+
+Taking the idea a step further, we can consider infinite subsets $\{a_i\colon i\in I\}$ of $\mathcal A$. Let $\R^I$ be the space of functions $\omega\colon I\to \R$ and $X_i\colon\R^I\to\R$ denote the coordinate map $X_i(\omega)=\omega(i)$. Let $\mathcal F$ be the sigma-algebra on $\R^I$ generated by $\{X_i\colon i\in I\}$. That is, $\mathcal F$ is the smallest sigma-algebra on $\R^I$ with respect to which each $X_i$ is measurable. In particular, it is generated by the sets $X_i^{-1}(S)$ for Borel $S\subseteq\R$. The collection $\{X_i\}$ generates an algebra $\mathcal X$ of random variables, which can be expressed as real polynomials in $\{X_i\}$. Evaluating the polynomials at the values $a_i$ gives an algebra homomorphism $\varphi\colon\mathcal X\to\mathcal A$. The aim is to find a probability measure $\P$ on $R^I$ satisfying
+\begin{equation}\label{ap_eq4}
+\E[X]=p(\varphi(X))
+\end{equation}
+for all $X\in\mathcal X$ which, to make sense, requires $X$ to be integrable.
+
+If we choose $\{a_i\colon i\in I\}$ to be a generating set for $\mathcal A$, so that the smallest subalgebra of $\mathcal A$ containing every $a_i$ is all of $\mathcal A$, then we obtain a representation of $(\mathcal A,p)$ as an algebra of random variables on a probability space together with the expectation operator.
+
+\begin{theorem}\label{ap_thm6}
+Let $p$ be a state on commutative real algebra $\mathcal A$. If $\{a_i\colon i\in I\}\subseteq\mathcal A$ each satisfy Carleman's condition (\ref{ap_eq2}) then, there exists a unique probability measure $\P$ on $\R^I$ satisfying (\ref{ap_eq4}).
+\end{theorem}
+\begin{proof}
+For each finite subset $J=\{j_1,\ldots,j_m\}\subseteq I$, theorem \ref{ap_thm5} uniquely determines a probability measure $\mu_J$ on $\R^J$ satisfying
+$$
+\int f(\omega(j_1),\ldots,\omega(j_m))d\mu_J(\omega)=p(f(a_{j_1},\ldots,a_{j_m}))
+$$
+for all polynomials $f\in\R[X_1,\ldots,X_m]$.
+
+Define the projection map $\pi^J\colon R^I\to\R^J$ by $\pi^J(\omega)(j)=\omega(j)$ for all $\omega\in\R^I$ and $j\in J$. For a probability measure $\P$ on $\R^I$, the pushforward measure $\pi^J_*\P$ on $\R^J$ is defined by $\pi^J_*\P(S)=\P((\pi^J)^{-1}(S))$. Condition (\ref{ap_eq4}) is then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle p(f(a_{j_1},\ldots,a_{j_m}))&\displaystyle=\E[f(X_{j_1},\ldots,X_{j_m})]\smallskip\\
+&\displaystyle=\int f(\omega(j_1),\ldots,\omega(j_m))d\P(\omega)\smallskip\\
+&\displaystyle=\int f(\omega(j_1),\ldots,\omega(j_m))d\pi^J_*\P(\omega)
+\end{array}
+$$
+or, equivalently, $\pi^J_*\P=\mu_J$.
+Existence and uniqueness of $\P$ follows from \href{https://en.wikipedia.org/wiki/Kolmogorov_extension_theorem}{Kolmogorov's extension theorem}.
+\end{proof}
+
+
+\href{\broot/2019/11/17/algebraic-probability-continued}{Continued...}
+
+\end{document}

@@ -1,0 +1,575 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{States on *-Algebras}\fi
+
+\href{\broot/2019/12/08/algebras/}{So far}, we have been considering positive linear maps on a *-algebra. Taking things a step further, we want to consider positive maps which are normalized so as to correspond to expectations under a probability measure. That is, we require $p(1)=1$, although this is only defined for unitial algebras. I use the definitions and notation of the \href{\broot/2019/12/08/algebras/}{previous post} on *-algebras.
+
+\begin{definition}\label{state_def1}
+A \emph{state} on a unitial *-algebra $\mathcal A$ is a \href{\broot/2019/12/08/algebras/#alg_def2}{positive linear map} $p\colon\mathcal A\to\C$ satisfying $p(1)=1$.
+\end{definition}
+
+Examples \href{\broot/2019/12/08/algebras/#alg_ex3}{3} and \href{\broot/2019/12/08/algebras/#alg_ex4}{4} of the previous post can be extended to give states.
+
+\begin{example}\label{sate_ex1}
+Let $(X,\mathcal E,\mu)$ be a probability space, and $\mathcal A$ be the bounded measurable maps $X\to\C$. Then, integration w.r.t. $\mu$ defines a state on $\mathcal A$,
+$$
+p(f)=\int f d\mu.
+$$
+\end{example}
+
+\begin{example}\label{sate_ex2}
+Let $V$ be an inner product space, and $\mathcal A$ be a *-algebra of the space of linear maps $a\colon V\to V$ as in example \href{\broot/2019/12/08/algebras/#alg_ex2}{2} of the previous post, and including the identity map $I$. Then, any $\xi\in V$ with $\lVert\xi\rVert=1$ defines a state on $\mathcal A$,
+$$
+p(a)=\langle\xi,a\xi\rangle.
+$$
+\end{example}\more
+
+As I am not considering algebras to be unitial by default, it is desirable to generalise definition \ref{state_def1} to include the non-unitial case. It is always possible to extend a *-algebra $\mathcal A$ to a unitial *-algebra, by taking the direct sum $\C\oplus\mathcal A$. This consists of pairs $\lambda\oplus a$ for $\lambda\in\C$ and $a\in\mathcal A$, which I will denote more simply as $\lambda+a$. The algebra operations are defined as
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle(\lambda+a)+(\mu+b)=(\lambda+\mu)+(a+b),\smallskip\\
+&\displaystyle\lambda(\mu+a)=(\lambda\mu)+(\lambda a),\smallskip\\
+&\displaystyle(\lambda+a)(\mu+b)=(\lambda\mu)+(\lambda b+\mu a+ab),\smallskip\\
+&\displaystyle(\lambda +a)^*=\bar\lambda+a^*,
+\end{array}
+$$
+for $a,b\in\mathcal A$ and $\lambda,\mu\in\C$. It can be seen that this makes $\C\oplus\mathcal A$ into a unitial *-algebra, with unit $1+0$, and $\mathcal A$ can be identified with the sub-*-algebra of elements $0+a$ for $a\in\mathcal A$.
+
+In order to define a state $p\colon\mathcal A\to\C$, we will require $p$ to be a positive linear map. We then ask whether $p$ can be extended to a state on the unitial *-algebra $\C\oplus\mathcal A$, satisfying definition \ref{state_def1}. Any such extension is uniquely determined by the normalisation condition $p(1+0)=1$, so that
+\begin{equation}\label{state_eq1}
+p(\lambda+a)=\lambda+p(a).
+\end{equation}
+For this to be a state, we just need to show that it is positive.
+
+\begin{lemma}\label{state_lem2}
+Let $\mathcal A$ be a *-algebra and $p\colon\mathcal A\to\C$ be a positive linear map. Defining
+\begin{equation}\label{state_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lVert p\rVert&\displaystyle=\inf\left\{K\in\R^+\colon\lvert p(a)\rvert ^2\le Kp(a^*a){\rm\ for\ all\ }a\in\mathcal A\right\},\smallskip\\
+&\displaystyle=\sup\left\{\lvert p(a)\rvert^2\colon a\in\mathcal A, p(a^*a)\le1\right\},
+\end{array}
+\end{equation}
+then $p$ extends to a state on $\C\oplus\mathcal A$ if and only if $\lVert p\rVert\le1$.
+\end{lemma}
+\begin{proof}
+We extend $p$ to $\C\oplus\mathcal A$ by (\ref{state_eq1}), and just need to verify when this is positive. For $\lambda+a\in\C\oplus\mathcal A$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle p\left((\lambda+a)^*(\lambda+a)\right)&\displaystyle=p\left(\bar\lambda\lambda+(\bar\lambda a+\lambda a^*+a^*a)\right)\smallskip\\
+&\displaystyle=\lvert\lambda\rvert^2+2\Re[\bar\lambda p(a)]+p(a^*a).
+\end{array}
+$$
+By standard properties of quadratics, this is nonnegative for all $\lambda$ iff
+$$
+\lvert p(a)\rvert^2\le p(a^*a).
+$$
+By the definition of $\Vert p\rVert$, this holds for all $a\in\mathcal A$ iff $\lVert p\rVert\le1$.
+\end{proof}
+
+In the case where the algebra is unitial, then the norm $\lVert p\rVert$ defined by (\ref{state_eq2}) is given simply by $p(1)$.
+
+\begin{lemma}\label{state_lem3}
+If $p\colon\mathcal A\to\C$ is a positive linear map on unitial *-algebra $\mathcal A$ then $\lVert p\rVert=p(1)$.
+\end{lemma}
+\begin{proof}
+By Cauchy--Schwarz,
+$$
+\lvert p(a)\rvert^2=\lvert p(1^*a)\rvert^2\le p(1^*1)p(a^*a)=p(1)p(a^*a),
+$$
+with equality when $a=1$, giving $\lVert p\rVert=p(1)$.
+\end{proof}
+
+This suggests the following definition of state on a *-algebra, which is both consistent with the unitial case and ensures that the state can be extended to $\C\oplus\mathcal A$.
+
+\begin{definition}\label{state_def4}
+A \emph{state} on a *-algebra $\mathcal A$ is a positive linear map $p\colon\mathcal A\to\C$ with $\lVert p\rVert=1$.
+\end{definition}
+
+A *-algebra $\mathcal A$ together with a state $p\colon\mathcal A\to\C$ reflects the concept of a classical probability space, with $\mathcal A$ representing the algebra of random variables and $p$ being the expectation. It also incorporates the extension to quantum probability, by allowing the algebra to be noncommutative. However, it is much too simplistic to serve as a definition of a probability space in keeping with the classical, commutative, theory. In the Kolmogorov axiomatisation, random variables are given by \emph{measurable} functions, which are closed under various operations, such as taking limits of increasing sequences of variables. We do not simply allow any algebra of functions, such as the polynomials $\C[X]$, to represent the space of all random variables. To simplify the statements in this post, however, I adopt some terminology for a pair $(\mathcal A,p)$ consisting of a *-algebra $\mathcal A$ and a state $p\colon\mathcal A\to\C$. I use `NC' as an abbreviation for `noncommutative', although the algebras in question are not actually required to be noncommutative. We are simply incorporating the noncommutative case in addition to the commutative algebras of classical probability theory.
+
+
+\begin{definition}\label{state_def5}
+A *-probability space (or NC preprobability space)\ifblog\href{#state_note1}{<sup>[1]</sup>}\fi\ is a pair $(\mathcal A,p)$, where $\mathcal A$ is a *-algebra and $p\colon\mathcal A\to\C$ is a state.
+\end{definition}
+
+If $\mathcal A$ is a unitial *-algebra and $p\colon\mathcal A\to\C$ is a (nontrivial) positive linear map, then $\lVert p\rVert=p(1)$ will be a positive real number. Multiplying by $\lVert p\rVert^{-1}$ will give a state. This shows that positive linear maps defined on a unitial *-algebra can be uniquely expressed as a scalar multiple of a state. The situation for non-unitial *-algebras is a bit different. Similar to infinite classical measures, it is possible for $\lVert p\rVert$ to be infinite, in which case $p$ cannot be scaled to give a state.
+
+\begin{example}\label{state_ex3}
+Let $\mathcal A$ be the commutative non-unitial *-algebra of complex polynomials $f\in\C[X]$ with zero constant term, $f(0)=0$.
+
+Define $p\colon\mathcal A\to\C$ so that $p(f)=f^\prime(0)$ is the coefficient of $X$ in $f$.
+Then, $p(f^*f)=0$ for all $f\in\mathcal A$, so that $p$ is positive and $\lVert p\rVert=\infty$. Hence, $p$ is not a multiple of a state on $\mathcal A$.
+\end{example}
+
+The expectation, $L^2$ semi-norm, and $L^\infty$ semi-norms, as defined in the \href{\broot/2019/12/08/algebras/#alg_ex3}{previous post}, are ordered in the same way as for classical probability spaces.
+
+\begin{lemma}\label{state_lem6}
+If $(\mathcal A,p)$ is a *-probability space and $a\in\mathcal A$ then,
+$$
+\lvert p(a)\rvert\le\lVert a\rVert_2\le\lVert a\rVert_\infty.
+$$
+\end{lemma}
+\begin{proof}
+First, by the condition that $\lVert p\rVert=1$,
+$$
+\lvert p(a)\rvert^2\le p(a^*a)=\lVert a\rVert_2^2
+$$
+giving the left hand inequality. Applying the same inequality with $a^*a$ in place of $a$,
+$$
+p(a^*a)\le \lVert a^*a\rVert_2\le\lVert a^*\rVert\lVert a\rVert_2=\lVert a\rVert\lVert a\rVert_2.
+$$
+Cancelling $\lVert a\rVert_2$ from both sides gives the right hand inequality.
+\end{proof}
+
+In classical probability spaces, it is common to define the $L^n$-norm of a random variable $X$ by $\lVert X\rVert_n=\E[\lvert X\rvert^n]^{\frac1n}$, where $n$ can be any real number in the range $[1,\infty)$. A useful and well-known feature of the $L^n$ norms is that they are increasing in $n$. Looking, now, at *-probability spaces, the random variables are replaced by elements of an algebra $a$. We would like to look at the equivalent norms in this setting, so would be something like $p(\lvert a\rvert^n)^{\frac1n}$ with the notation of this post. In a general *-algebra, the absolute value $\lvert a\rvert$ is not defined. However, for integer $n$, then $\lvert a\rvert^{2n}$ can be written as $(a^*a)^n$, which is a well-defined element of the algebra.
+
+\begin{lemma}\label{state_lem7}
+Let $(\mathcal A,p)$ be a *-probability space. Then, for any $a\in\mathcal A$, the sequence $p((a^*a)^n)^{\frac1{2n}}$ is increasing in positive integer $n$.
+\end{lemma}
+
+In fact, as was \href{\broot/2019/11/17/algebraic-probability-continued/#ap2_thm3}{previously noted}, for a self-adjoint element $a$ of a *-algebra $\mathcal A$, and state $p\colon\mathcal A\to\C$, there exists a probability measure $\mu$ on the real line $\R$ such that
+$$
+p(f(a))=\int fd\mu
+$$
+for all polynomials $f\in\C[X]$. In particular, for any $a\in\mathcal A$, then $a^*a$ is self-adoint, so we can let $\mu$ be its distribution, which will be supported on $[0,\infty)$. Then,
+$$
+p((a^*a)^n)^{\frac1{2n}}=\left(\int_0^\infty\lvert x\rvert^{2n} d\mu(x)\right)^{\frac1{2n}}.
+$$
+Hence, lemma \ref{state_lem7} can be implied from the classical case. It is good, however, to have a direct proof using *-algebras. In fact, the proof of lemma \ref{state_lem7} is a consequence of lemma \ref{state_lem8} below.
+
+A sequence $s_n$ of nonnegative reals, over nonnegative integer $n$, is \emph{log-convex} if it satisfies
+$$
+s_n\le s_i^\alpha s_j^\beta
+$$
+for all $i < n < j$ and reals $\alpha+\beta=1$ with $\alpha i+\beta j=n$. Equivalently, $\alpha=(j-n)/(j-i)$ and $\beta=(n-i)/(j-i)$. In particular, choosing $i=n-1$ and $j=n+1$,
+\begin{equation}\label{state_eq3}
+s_n\le\sqrt{s_{n-1}s_{n+1}}.
+\end{equation}
+It can be seen that (\ref{state_eq3}) over the range $n\ge1$ is equivalent to log-convexity.
+
+\begin{lemma}\label{state_lem8}
+Let $(\mathcal A,p)$ be a *-probability space. For any $a\in\mathcal A$, define  the sequence
+$$
+s_n=p((a^*a)^n)
+$$
+for positive integer $n$, and $s_0=1$.  Then, $s_n$ is log-convex in $n\ge0$.
+\end{lemma}
+\begin{proof}
+By passing to $\C\oplus\mathcal A$ if necessary, we may suppose that $\mathcal A$ is unitial. Then define a sequence $a_n\in\mathcal A$ by $a_0=1$ and
+$$
+a_{n+1}=\begin{cases}
+aa_n,&{\rm if\ }n{\rm\ is\ even},\\
+a^*a_n,&{\rm if\ }n{\rm\ is\ odd}.
+\end{cases}
+$$
+Using $a_{n+2}=a^*aa_n$ for even $n$, we see that $a_{n}=(a^*a)^{n/2}$, so is self-adjoint. Hence, if m and n are even then $a_m^*a_n=(a^*a)^{(m+n)/2}$. Similarly, if m and n are both odd then,
+$$
+a_m^*a_n=a_{m-1}^*a^*a_n=a_{m-1}^*a_{n+1}=(a^*a)^{(m+n)/2}.
+$$
+Hence, by Cauchy--Schwarz, for all $n\ge1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle s_n &\displaystyle=p(a_{2n})=p(a_{n-1}^*a_{n+1})\smallskip\\
+&\displaystyle\le\sqrt{p(a_{n-1}^*a_{n-1})p(a_{n+1}^*a_{n+1})}\smallskip\\
+&\displaystyle=\sqrt{s_{n-1}s_{n+1}}.
+\end{array}
+$$
+This is equivalent to log-convexity of $s_n$, and implies that $s_n^{1/2n}$ is increasing in $n\ge1$ (exercise!).
+\end{proof}
+
+As lemma \ref{state_lem7} shows that $p((a^*a)^n)^{\frac1{2n}}$ is increasing in $n$, the limit as $n$ goes to infinity will converge to a nonnegative limit (although it could be infinite). This gives an alternative approach to defining an $L^\infty$ norm on the algebra. In fact, in many cases, it will give the same result as the $L^\infty(p)$ semi-norm defined above. Interestingly, Terry Tao uses exactly this definition of the norm in \href{https://terrytao.wordpress.com/2010/02/10/245a-notes-5-free-probability}{his posts} on NC probability, although he does concentrate on tracial states.
+
+A state $p\colon\mathcal A\to\C$ is called \emph{tracial} if it satisfies $p(ab)=p(ba)$ for all $a,b\in\mathcal A$. In particular, if the algebra is commutative, then every state is tracial. Note, however, that the property of being tracial is much weaker than commutativity of the underlying algebra. For example, if $p$ is tracial then,
+$$
+p(abc)=p(bca)=p(cab)
+$$
+for all $a,b,c\in\mathcal A$. That is, we can take cyclic permutations without affecting the state. This does not apply for non-cyclic permutations so, $p(abc)$ will generally differ from $p(acb)$. Straightforward examples of tracial states are given by (multiples of) the trace of an nxn complex matrix.
+
+\begin{lemma}\label{state_lem9}
+Let $(\mathcal A,p)$ be a *-probability space and $a\in\mathcal A$. Then,
+$$
+\lVert a\rVert_\infty\ge\lim_{n\to\infty}p((a^*a)^n)^{\frac1{2n}}.
+$$
+Furthermore, if $\mathcal A$ is commutative or, more generally, if $p$ is tracial, then we have equality,
+$$
+\lVert a\rVert_\infty=\lim_{n\to\infty}p((a^*a)^n)^{\frac1{2n}}.
+$$
+\end{lemma}
+\begin{proof}
+For brevity, I will use $a_2$ to denote $a^*a$ in the proof. Using \href{\broot/2019/12/08/algebras/#alg_cor6}{corollary 6} of the previous post, we have
+$$
+\lVert a\rVert=\lVert a_2\rVert^{\frac12}=\lVert a_2^n\rVert^{\frac1{2n}}\ge p(a_2^n)^{\frac1{2n}},
+$$
+giving the first inequality. We now assume that the state is tracial, and show that equality is obtained. Choosing any $x\in\mathcal A$ with $\lVert x\rVert_2=1$, we show that
+\begin{equation}\label{state_eq4}
+\lVert ax\rVert_2\le p(x^*a_2^{2^n}x)^{2^{-n-1}}
+\end{equation}
+for all nonnegative integer $n$. This follows from induction. The case with $n=0$ is immediate, from the definition of the $L^2$ norm. Next, suppose that (\ref{state_eq4}) holds for some $n$. Using Cauchy--Schwarz,
+$$
+p(x^*a_2^{2^n}x)\le p(x^*a_2^{2^n}a_2^{2^n}x)^{\frac12}=p(x^*a_2^{2^{n+1}}x)^{\frac12}
+$$
+we see that (\ref{state_eq4}) also holds for $n+1$. So, by induction, (\ref{state_eq4}) holds for all nonnegative integer $n$ as claimed. Now, using the fact that $p$ is tracial, and applying Cauchy--Schwarz,
+$$
+p(x^*a_2^{2^n}x)=p(a_2^{2^n}xx^*)\le p(a_2^{2^{n+1}})^{\frac12}\lVert xx^*\rVert_2.
+$$
+Substituting this into (\ref{state_eq4}) gives
+$$
+\lVert ax\rVert_2\le p(a_2^{2^{n+1}})^{2^{-n-2}}\lVert xx^*\rVert_2^{2^{-n}}.
+$$
+Now let $n$ go to infinity,
+$$
+\lVert ax\rVert_2\le\lim_{n\to\infty}p(a_2^{2^n})^{2^{-n-1}}=\lim_{n\to\infty}p(a_2^n)^{\frac1{2n}}.
+$$
+\end{proof}
+
+The previous lemma shows that for tracial states, at least, the $L^\infty(p)$ semi-norm coincides with $\lim_np((a^*a)^n)^{\frac1{2n}}$. For non-tracial states, however, this can fail, and can fail quite dramatically.
+
+\begin{example}\label{state_ex4}
+A *-probability space $(\mathcal A,p)$ and $a\in\mathcal A$ such that, for all $n$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle p((a^*a)^n)=0,\smallskip\\
+&\displaystyle\lVert a\rVert_\infty=\infty.
+\end{array}
+$$
+\end{example}
+
+Let $V$ be the vector space of measurable and square integrable functions $\psi\colon\R\to\C$ with compact support (up to almost-everywhere equivalence), and use the inner product
+$$
+\langle \phi,\psi\rangle=\int\overline{\phi(x)}\psi(x)dx.
+$$
+Let $\xi=1_{[0,1]}\in V$, so that $\lVert\xi\rVert=1$. Fixing a measurable and locally bounded $f\colon\R\to\R$, we define the `multiplication by $f$' operator $M_f$, and for all $t\in\R$, define translation by $t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle (M_f\psi)(x)=f(x)\psi(x),\smallskip\\
+&\displaystyle (U_t\psi)(x)=\psi(x-t).
+\end{array}
+$$
+It can be seen that these have adjoints $M_f^*=M_f$ and $U_t^*=U_{-t}$. So, $M_f$ and $\{U_t\colon t\in\R\}$ generate a (unitial) *-algebra $\mathcal A$ of linear operators on $V$. Define the state
+$$
+p(a)=\langle\xi,a\xi\rangle.
+$$
+We now choose $f$ to be identically zero on the interval $[0,1]$, so that $p((M_f^*M_f)^n)=0$ for all $n$. If, in addition, $f$ is not essentially bounded on $\R$, then $\lVert M_f\rVert=\lVert f\rVert_\infty=\infty$. We can take $f(x)=\max(x-1,0)$, and $a=M_f$ gives the required example.
+
+It could be argued that the previous example involves unbounded elements of the algebra so, maybe, equivalence of the two norms may hold if the elements are bounded. I will say that a *-probability space $(\mathcal A,p)$ is bounded if every $a\in\mathcal A$ is $L^\infty(p)$ bounded. Even in this case, the equivalence of the two norms can fail in as bad a way as possible.
+
+\begin{example}\label{state_ex5}
+A \emph{bounded} *-probability space $(\mathcal A,p)$ and $a\in\mathcal A$ such that, for all $n$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle p((a^*a)^n)=0,\smallskip\\
+&\displaystyle\lVert a\rVert_\infty=1.
+\end{array}
+$$
+\end{example}
+
+This example follows in the same way as in the previous one except that, here, we choose $f$ with essential supremum $\lVert f\rVert_\infty=1$. For example, $f=1_{[1,\infty)}$.  Then, $M_f$ and $\{U_t\colon t\in\R\}$ are bounded operators, so $\mathcal A$ is bounded. As before, $p((M_f^*M_f)^n)=0$ and, now, $\lVert M_f\rVert_\infty=1$.
+
+Although I am not requiring algebras to be unitial, *-probability spaces do always contain a sequence approximating a unit in the $L^2$ sense.
+
+\begin{lemma}\label{state_lem10}
+Let $(\mathcal A,p)$ be a *-probability space. Then, there exists a sequence $u_n\in\mathcal A$ such that $\lVert u_n\rVert_2=1$ and $p(u_n)\to1$.
+
+For any such sequence,
+\begin{enumerate}
+\item $u_n$ is $L^2$-Cauchy
+\item $p(au_n)\to p(a)$ for all $a\in\mathcal A$.
+\item $p(u_n^*au_n)\to p(a)$ for all bounded $a\in\mathcal A$.
+\item $au_n\to a$ in $L^2(p)$ for all bounded $a\in\mathcal A$.
+\item if $\mathcal A$ is unitial then $u_n\to1$, wrt $L^2(p)$.
+\item $u_n\to1$ in $\C\oplus\mathcal A$, wrt $L^2(p)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By definition (\ref{state_eq2}) of the norm $\lVert p\rVert$, there exists a sequence $u_n\in\mathcal A$ with $\lVert u_n\rVert_2\le1$ and $\lvert p(u_n)\rvert^2\to\lVert p\rVert=1$. By scaling, we can choose $\lVert u_n\rVert_2=1$. Then, we can multiply $u_n$ by $\omega\in\C$ with $\lvert\omega\rvert=1$ and $\omega p(u_n) > 0$, to ensure that $p(u_n) > 0$. So, $p(u_n)\to1$ as required.
+
+Extending the state to $\C\oplus\mathcal A$, as given by lemma \ref{state_lem2},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lVert u_n-1\rVert_2^2&\displaystyle=p(u_n^*u_n+1-u_n-u_n^*)\smallskip\\
+&\displaystyle=2-p(u_n)-\overline{p(u_n)}\to0.
+\end{array}
+$$
+This shows several things: that $u_n\to1+0$ in $\C\oplus\mathcal A$ wrt $L^2(p)$ and, hence, $u_n$ is $L^2$-Cauchy. If $\mathcal A$ is itself unitial, then it shows that $u_n\to1$ in $\mathcal A$.
+Now, for any $a\in\mathcal A$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lvert p(au_n-a)\rvert&\displaystyle=\lvert p(a(u_n-1))\rvert\smallskip\\
+&\displaystyle\le\lVert a^*\rVert_2\lVert u_n-1\rVert_2\to0.
+\end{array}
+$$
+giving the second point.
+
+Next, suppose that $a\in\mathcal A$ is bounded. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lvert p(u_n^*au_n)-p(u_n^*au_m)\rvert &\displaystyle=
+\lvert p(u_n^*a(u_n-u_m))\rvert\smallskip\\
+&\displaystyle\le\lVert u_n\rVert_2\lVert a\rVert_\infty\lVert u_n-u_m\rVert_2\smallskip\\
+&\displaystyle=\lVert a\rVert_\infty\lVert u_n-u_m\rVert_2
+\end{array}
+$$
+Letting $m$ go to infinity,
+$$
+\lvert p(u_n^*au_n)-p(u_n^*a)\rvert\le\lVert a\rVert_\infty\lVert u_n-1\rVert_2
+$$
+Then, let $n$ go to infinity to obtain,
+$$
+\lvert \lim_np(u_n^*au_n)-p(a)\rvert=0,
+$$
+giving the third point. Finally, we compute
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert au_n-a\rVert_2^2
+&\displaystyle=p(u_n^*a^*au_n)-p(u_n^*a^*a)-p(a^*au_n)+p(a^*a)\smallskip\\
+&\displaystyle\to p(a^*a)-p(a^*a)-p(a^*a)+p(a^*a)=0,
+\end{array}
+$$
+so that $au_n\to a$ in $L^2(p)$.
+\end{proof}
+
+Suppose that $\mathcal A$ is contained in a larger *-algebra $\mathcal A^\prime$, and that a state $p$ extends to state $p^\prime$ on $\mathcal A^\prime$. We consider how the $L^2$ and $L^\infty$ semi-norms of these two NC probability spaces compare. I use prime a superscript (${}^\prime$) to denote constructions in the larger *-algebra. It is straightforward to show that the $L^2$ semi-norm and inner product agree. For $x,y\in\mathcal A$,
+$$
+\langle x,y\rangle=p(x^*y)=p^\prime(x^*y)=\langle x,y\rangle^\prime,
+$$
+so that $\lVert x\rVert_2=\lVert x\rVert_2^\prime$. On the other hand, the fact that the $L^\infty$ seminorm involves taking a supremum (equation \href{\broot/2019/12/08/algebras/#alg_eq3}{3} of the previous post) over the elements of the algebra, means that it can increase when we pass to the larger algebra.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert a\rVert_\infty &\displaystyle=\sup\left\{\lVert ax\rVert_2\colon x\in\mathcal A,\ \lVert x\rVert_2\le1\right\}\smallskip\\
+&\displaystyle
+\le\sup\left\{\lVert ax\rVert_2^\prime\colon x\in\mathcal A^\prime,\ \lVert x\rVert_2^\prime\le1\right\}\smallskip\\
+&\displaystyle
+=\lVert a\rVert_\infty^\prime.
+\end{array}
+$$
+The extreme case is given by example \ref{state_ex4}, where $\lVert a\rVert_\infty=0$ in the sub-*-algebra generated by $a$, but $\lVert a\rVert^\prime_\infty=\infty$ in the larger *-algebra.
+When dealing with non-unitial *-algebras, a useful trick is to embed it in the larger, unitial, *-algebra $\C\oplus\mathcal A$. It is important, then, to know that the $L^\infty$ norm remains unchanged.
+
+\begin{lemma}
+Let $(\mathcal A,p)$ be a *-probability space. Then, for any $a\in\mathcal A$, its $L^\infty(p)$ semi-norm is the same computed in $\C\oplus\mathcal A$ as in $\mathcal A$.
+\end{lemma}
+\begin{proof}
+Let us denote the $L^\infty$ semi-norm of $a$ computed in $\C\oplus\mathcal A$ by $\theta(a)$. As $\mathcal A$ is a subalgebra of $\C\oplus\mathcal A$, we have $\lVert a\rVert_\infty\le\theta(a)$ for all $a\in\mathcal A$, so only the reverse inequality needs to be shown. As it is immediate when $\lVert a\rVert_\infty$ is infinite, we assume that $a\in\mathcal A$ is bounded. Then, for $\lambda+x\in\C\oplus\mathcal A$, let $u_n\in\mathcal A$ be as in lemma \ref{state_lem10}.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert a(\lambda+x)\rVert_2
+&\displaystyle
+=\lim_n\lVert a(\lambda u_n+x)\rVert_2\smallskip\\
+&\displaystyle
+\le\lVert a\rVert_\infty\lim_n\lVert\lambda u_n+x\rVert_2\smallskip\\
+&\displaystyle
+=\lVert a\rVert_\infty\lVert\lambda+x\rVert_2,
+\end{array}
+$$
+so that $\theta(a)\le\lVert a\rVert_\infty$ as required.
+\end{proof}
+
+In general, if $a$ is an element of a *-probability space with zero operator norm, $\lVert a\rVert_\infty=0$, then we can effectively treat $a$ as if it is zero. The collection of all such elements can be characterised in various ways.
+
+\begin{lemma}\label{state_lem12}
+Let $(\mathcal A,p)$ be a *-probability space. For $a\in\mathcal A$, the following are equivalent.
+\begin{enumerate}
+\item $\lVert a\rVert_\infty=0$.
+\item $p(xay)=0$ for all $x,y\in\mathcal A$.
+\item $p(x^*ax)=0$ for all $x\in\mathcal A$.
+\end{enumerate}
+If $\mathcal A$ is commutative or, more generally, $p$ is tracial, then these are also equivalent to the following,
+\iftex\begin{enumerate}\setcounter{enumi}{3}\fi\ifblog<ol start=4>\fi
+\item $\lVert a\rVert_2=0$.
+\item $p(ax)=0$ for all $x\in\mathcal A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\iftex{\it 1 $\Rightarrow$ 2:}\fi\ifblog <i>1&nbsp;&rArr;&nbsp;2:</i>\fi\
+The second statement follows from the inequality,
+$$
+\lvert p(xay)\rvert=\langle x^*,ay\rangle\le\lVert x^*\rVert_2\lVert a\rVert_\infty\lVert y\rVert_2=0.
+$$
+
+\iftex{\it 2 $\Rightarrow$ 3:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;3:</i>\fi\
+The third statement is just a special case of the second.
+
+\iftex{\it 3 $\Rightarrow$ 2:}\fi\ifblog <i>3&nbsp;&rArr;&nbsp;2:</i>\fi\
+Writing $F(x)$ for $\langle x^*,ax\rangle$, the \href{https://en.wikipedia.org/wiki/Polarization_identity}{polarization identity} gives,
+$$
+p(xay)=\left(F(x^*+y)-F(x^*-y)-iF(x^*+iy)+iF(x^*-iy)\right)/4.
+$$
+As the third statement says that $F=0$, the second statement follows.
+
+\iftex{\it 2 $\Rightarrow$ 1:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;1:</i>\fi\
+The first statement follows from
+$$
+\lVert ax\rVert_2^2=p((x^*a^*)ax)=0.
+$$
+
+We have shown that the first three statements are equivalent.
+Now, consider the case where $p$ is tracial.
+
+\iftex{\it 4 $\Rightarrow$ 5:}\fi\ifblog <i>4&nbsp;&rArr;&nbsp;5:</i>\fi\
+If $p$ is tracial, the fifth statement follows from,
+$$
+\lvert p(ax)\rvert=\lvert p(xa)\rvert\le\lVert x^*\rVert_2\lVert a\rVert_2.
+$$
+
+\iftex{\it 5 $\Rightarrow$ 4:}\fi\ifblog <i>5&nbsp;&rArr;&nbsp;4:</i>\fi\
+If $p$ is tracial, the fourth statement follows from,
+$$
+\lVert a\rVert_2^2=p(a^*a)=p(ax)
+$$
+with $x=a^*$.
+
+\iftex{\it 5 $\Rightarrow$ 2:}\fi\ifblog <i>5&nbsp;&rArr;&nbsp;2:</i>\fi\
+If $p$ is tracial then the second statement follows from,
+$$
+p(xay)=p(a(yx))=0.
+$$
+
+Note that, so far, we have made no use of the fact that $p$ is a state. In the case where $\mathcal A$ is unitial, then this is not required at all and, if $\mathcal A$ is non-unitial, it is only needed to show that the last two statements follow from the first three.
+
+\iftex{\it 2 $\Rightarrow$ 5:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;5:</i>\fi\
+If $p$ is a state then the fifth statement follows from,
+$$
+\lvert p(ax)\rvert^2\le p((x^*a^*)ax)=0.
+$$
+\end{proof}
+
+\ifblog<a id="state_label1"></a>\fi
+It would be useful to have a term to describe a state on a *-algebra for which $a=0$ whenever $\lVert a\rVert_\infty=0$. The word \emph{faithful} would seem to fit, but this is already taken to describe the property that $a=0$ whenever $\lVert a\rVert_2=0$. Except in certain cases, such as for tracial states, this is a much stronger condition than we want. So, instead, I will say that a state $p\colon\mathcal A\to\C$ for which $a=0$ whenever $\lVert a\rVert_\infty=0$ is \emph{nondegenerate} or \emph{separating}, and similarly say that the *-probability space $(\mathcal A,p)$ is nondegenerate or separated. This captures the idea that it is equivalent to the $L^\infty(p)$ topology being \href{https://en.wikipedia.org/wiki/Separation_axiom}{separated} (i.e., it is \iftex $T_0$\fi\ifblog T<sub>0</sub>\fi, \iftex $T_1$\fi\ifblog T<sub>1</sub>\fi, or Hausdorff, which are equivalent conditions for a topological vector space).
+
+It is always possible to turn a *-probability space into a nondegenerate one, by quotienting out by the *-ideal of elements satisfying $\lVert a\rVert_\infty=0$. A subset $\mathcal I$ of a *-algebra $\mathcal A$ is called a *-ideal if it is a subspace as a complex vector space, and is closed under involution and by multiplication by elements of the algebra. Then, the quotient $\mathcal A/\mathcal I$ is the collection of equivalence classes $[a]=\mathcal I+a$, for $a\in\mathcal A$. It is made into a *-algebra by,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+[a]+[b]=[a+b],\smallskip\\
+&\displaystyle
+\lambda[a]=[\lambda a],\smallskip\\
+&\displaystyle
+[a][b]=[ab],\smallskip\\
+&\displaystyle
+[a]^*=[a^*],
+\end{array}
+$$
+and we have the canonical *-homomorphism $a\mapsto[a]$.
+
+\begin{lemma}\label{state_lem13}
+Let $(\mathcal A,p)$ be a *-probability space, and $\mathcal N$ denote the set of $a\in\mathcal A$ with $\lVert a\rVert_\infty=0$.
+Then, $\mathcal N$ is a *-ideal, so that the quotient $\mathcal A/\mathcal N$ is a *-algebra, and $p(a)=0$ for all $a\in\mathcal N$.
+
+Furthermore, $p$ factors uniquely through a nondegenerate state on $\mathcal A/\mathcal N$ given by,
+$$
+p^\prime([a])=p(a)
+$$
+for all $a\in\mathcal A$.
+\end{lemma}
+\begin{proof}
+If $a,b\in\mathcal N$, $c\in\mathcal A$, and $\lambda\in\C$ then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\lVert\lambda a\rVert=\lvert\lambda\rvert\lVert a\rVert=0,\smallskip\\
+&\displaystyle
+\lVert a+b\rVert\le\lVert a\rVert+\lVert b\rVert=0,\smallskip\\
+&\displaystyle
+\lVert a^*\rVert=\lVert a\rVert=0,\smallskip\\
+&\displaystyle
+\lVert ac\rVert\le\lVert a\rVert\lVert c\rVert=0,
+\end{array}
+$$
+showing that $\lambda a$, $a+b$, $a^*$ and $ac$ are all in $\mathcal N$. Hence, $\mathcal N$ is a *-ideal. Next, if $a\in\mathcal N$ and $u_n\in\mathcal A$ is the sequence given by lemma \ref{state_lem10} then,
+$$
+p(a)=\lim_{n\to\infty}p(u_n^*au_n)=0.
+$$
+
+We just need to show that the extension of $p$ to $\mathcal A/\mathcal N$ is nondegenerate. However, if $\lVert [a]\rVert_\infty^\prime=0$ then $\lVert a\rVert_\infty=0$, so that $a\in\mathcal N$ and $[a]=0$ as required.
+\end{proof}
+
+\ifblog<br><i><a id="state_note1"><sup>1</sup></a>\fi Note: In the initial version of this post, I exclusively used the term `NC preprobability space'. This was updated to use the term `*-probability space', which is a bit cleaner and more consistent with the terminology of C*-probability  and W*-probability spaces to be introduced in a later post, and mirrors the definitions of *-algebras, C*-algebras and W*-algebras.\ifblog</i>\fi
+
+\end{document}
+\subsection*{Positive Elements}
+
+\begin{definition}
+Let $(\mathcal A,p)$ be a *-probability space. Then, we say that $a\in\mathcal A_{\rm sa}$ is \emph{positive} iff $p(x^*ax)\ge0$ for all $x\in\mathcal A$.
+\end{definition}
+
+\begin{definition}
+Let $(\mathcal A,V)$ be a *-algebra representation. Then, we say that $a\in\mathcal A_{\rm sa}$ is \emph{positive} iff $\langle x,ax\rangle\ge0$ for all $x\in V$.
+\end{definition}
+
+\begin{theorem}
+Let $(\mathcal A,V)$ be a *-algebra representation. If $a\in\mathcal A_{\rm sa}$ is bounded then, the following are equivalent,
+\begin{enumerate}
+\item $a$ is positive.
+\item $\lVert K-a\rVert_\infty\le K$ for all $K\ge\frac12\lVert a\rVert$.
+\item $\lVert K-a\rVert_\infty\le K$ for some real $K$.
+\item There exists a sequence $b_n\in\mathcal A$ such that $b_n^*b_n\to a$ in $L^\infty$.
+\item There exists an $L^\infty$-Cauchy sequence $b_n\in\mathcal A_{\rm sa}$ such that $b_n^2\to a$ in $L^\infty$.
+\item For all real $\lambda > 0$, there exists an $L^\infty$-Cauchy sequence $b_n\in\mathcal A$ such that $(1+\lambda a)(1+b_n)\to1$ in $L^\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\iftex{\it 1 $\Rightarrow$ 2:}\fi\ifblog <i>1&nbsp;&rArr;&nbsp;2:</i>\fi\
+For any $K\ge\lVert a\rVert/2$, positivity of $a$ gives,
+$$
+0\le\langle x,ax\rangle\le\lVert a\rVert\lVert x\rVert^2\le 2K\lVert x\rVert^2
+$$
+for all $x\in V$. Hence, 
+$$
+\langle x,(K-a)x\rangle=K\lVert x\rVert^2-\langle x,ax\rangle
+$$
+is bounded in absolute value by $K\lVert x\rVert^2$. Hence, if $\lVert x\rVert=1$,
+$$
+\lVert (K-a)x\rVert^2=\langle(K-a)x,(K-a)x\rangle\le\langle (K-a)x,x\rangle\langle x,(K-a)x\rangle\le K^2.
+$$
+So, $\lVert K-a\rVert\le K$.
+
+\iftex{\it 2 $\Rightarrow$ 3:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;3:</i>\fi\ This is immediate.
+
+\iftex{\it 3 $\Rightarrow$ 1:}\fi\ifblog <i>3&nbsp;&rArr;&nbsp;1:</i>\fi\ We have
+
+$$
+\langle x,(K-a)x\rangle\le K\lVert x\rVert^2
+$$
+and, rearranging, $\langle x,ax\rangle\ge0$.
+
+\end{proof}
+
+\end{document}

@@ -1,0 +1,586 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Completions of *-Probability Spaces}\fi
+
+We previously defined \href{\broot/2020/02/05/noncommutative-probability-spaces}{noncommutative probability spaces} as a *-algebra together with a nondegenerate \href{\broot/2019/12/08/states-on-algebras}{state} satisfying a completeness property. Justification for the stated definition was twofold. First, an argument similar to the construction of \emph{measurable} random variables on classical probability spaces was used, by taking all possible limits for which an expectation can reasonably be defined. Second, I stated various natural mathematical properties of this construction, including the existence of completions and their functorial property, which allows us to pass from \emph{pre}probability spaces, and homomorphisms between these, to the NC probability spaces which they generate. However, the statements were given without proof, so the purpose of the current post is to establish these results. Specifically, I will give proofs of each of the theorems stated in the post on \href{\broot/2020/02/05/noncommutative-probability-spaces}{noncommutative probability spaces}, with the exception of the two theorems relating commutative *-probability spaces to their classical counterpart (theorems \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm2}{2} and \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm10}{10}), which will be looked at in a later post.\more
+
+Recall that a \href{\broot/2019/12/08/states-on-algebras/#state_def4}{state} $p$ on a *-algebra was defined as a positive linear map satisfying a normalisation condition. This can be expressed as $p(1)=1$ for unitial algebras or, more generally, as $\lVert p\rVert=1$ using the following norm,
+\begin{equation}\label{comp_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert p\rVert
+&\displaystyle
+= \sup\left\{\lvert p(a)\rvert^2\colon a\in\mathcal A, p(a^*a)\le1\right\}\smallskip\\
+&\displaystyle
+= \inf\left\{K\in\R^+\colon\lvert p(a)\rvert^2\le Kp(a^*a)\ \forall a\in\mathcal A\right\}.
+\end{array}
+\end{equation}
+We actually described three kinds of spaces. First, *-probability spaces, or \emph{pre}probability spaces, which are nothing more than a pair $(\mathcal A,p)$ consisting of a state $p$ on *-algebra $\mathcal A$. Next, W*-probability spaces are intended as a generalisation of classical probability spaces, and require the algebra to satisfy a weak completeness property. Finally, C*-algebras lie somewhere between the two definitions, requiring the weaker norm-completeness property. The idea is that if we start with a *-algebra, then this can be completed to give either a C* or a W*-probability space in an essentially unique way.
+
+The method used to construct NC probability spaces here will be as algebras of operators on a Hilbert space together with a pure state. The *-algebra of bounded linear operators on a Hilbert space $\mathcal H$ will be denoted by $B(\mathcal H)$, and a *-subalgebra of $B(\mathcal H)$ will be referred to as a *-algebra on $\mathcal H$. An element $\xi\in\mathcal H$ will be called \emph{cyclic} for the *-algebra $\mathcal A\subseteq B(\mathcal H)$ if $\mathcal A\xi=\{a\xi\colon a\in\mathcal A\}$ is a dense subspace of $\mathcal H$. The operator norm of $a\in\mathcal A$ will be denoted as $\lVert a\rVert$, and the $L^2$ and $L^\infty$ \href{\broot/2019/12/08/algebras/}{seminorms} with respect to a state $p$ are denoted by $\lVert a\rVert_2$ and $\lVert a\rVert_\infty$ respectively.
+
+\begin{lemma}\label{comp_lem1}
+Let $\mathcal A$ be a *-algebra on Hilbert space $\mathcal H$ and $\xi\in\mathcal H$ have norm 1 and be cyclic for $\mathcal A$. Then,
+\begin{equation}\label{comp_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+p\colon\mathcal A\to\C,\smallskip\\
+&\displaystyle
+p(a)=\langle \xi,a\xi\rangle,
+\end{array}
+\end{equation}
+is a nondegenerate state. Furthermore, the $L^\infty(p)$ norm on $\mathcal A$ coincides with the operator norm and the $L^2(p)$ norm is given by
+$\lVert a\rVert_2=\lVert a\xi\rVert$.
+\end{lemma}
+\begin{proof}
+Linearity of $p$ is immediate. For $a\in\mathcal A$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+p(a^*)=\langle\xi,a^*\xi\rangle=\langle a\xi,\xi\rangle=\overline{p(a)},\smallskip\\
+&\displaystyle
+p(a^*a)=\langle\xi,a^*a\xi\rangle=\langle a\xi,a\xi\rangle\ge0.
+\end{array}
+$$
+This shows that $p$ is positive and that the $L^2(p)$-norm is
+$$
+\lVert a\rVert_2=\sqrt{p(a^*a)}=\sqrt{\langle a\xi,a\xi\rangle}=\lVert a\xi\rVert.
+$$
+Also, if $\lVert a\rVert_2\le1$ then,
+$$
+\lvert p(a)\rvert^2=\lvert\langle\xi,a\xi\rangle\rvert^2\le\lVert a\xi\rVert^2\le1
+$$
+shows that $\lVert p\rVert\le1$.
+Next, as $\xi$ is cyclic, there exists $a_n\in\mathcal A$ such that $a_n\xi\to\xi$. In particular, $\lVert a_n\rVert_2\to1$ so, dividing by $\lVert a_n\rVert_2$ if necessary, we suppose without loss of generality that $\lVert a_n\rVert_2=1$. Then,
+$$
+p(a_n)=\langle\xi,a_n\xi\rangle\to\langle\xi,\xi\rangle=1
+$$
+shows that $\lVert p\rVert\ge1$, so that $p$ is a state.
+
+Now, for $a,b\in\mathcal A$,
+$$
+\lVert ab\rVert_2=\lVert ab\xi\rVert\le\lVert a\rVert \lVert b\xi\rVert=\lVert a\rVert\lVert b\rVert_2
+$$
+shows that $\lVert a\rVert_\infty\le\lVert a\rVert$. For the opposite inequality, for any $x\in\mathcal H$, the fact that $\xi$ is cyclic means that there exists $b_n\in\mathcal A$ with $b_n\xi\to x$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert ax\rVert
+&\displaystyle
+=\lim_n\lVert ab_n\xi\rVert=\lim_n\lVert ab_n\rVert_2\smallskip\\
+&\displaystyle
+\le\lim_n\lVert a\rVert_\infty\lVert b_n\rVert_2\smallskip\\
+&\displaystyle
+=\lim_n\lVert a\rVert_\infty\lVert b_n\xi\rVert=\lVert a\rVert_\infty\lVert x\rVert
+\end{array}
+$$
+and, hence, $\lVert a\rVert\le\lVert a\rVert_\infty$ as required.
+
+Finally if $a\in\mathcal A$ satisfies $\lVert a\rVert_\infty=0$ then $\lVert a\rVert=0$ and, hence, $a=0$, showing that $p$ is nondegenerate.
+\end{proof}
+
+\subsection*{C*-completions}
+
+Each of the results in the post on noncommutative probability spaces was stated firstly for W*-probability spaces and, then, a C* version was also given. Here, I do the same, and give separate proofs for the results corresponding to W* and to C* spaces. I start by looking at C*-probability spaces, as this is simpler. The proofs of the W* versions of the results will be provided after that and will follow along very similar lines, but with some additional complications.
+
+C*-probability spaces can be constructed by taking a pure state on the operator norm closure of a *-algebra on a Hilbert space.
+
+\begin{lemma}\label{comp_lem2}
+Let $\mathcal A$ be a *-algebra on Hilbert space $\mathcal H$. Then, its operator norm closure $\bar{\mathcal A}$ is a *-algebra. Furthermore, if $\xi\in\mathcal H$ has norm 1 and is cyclic for $\mathcal A$, then $(\bar{\mathcal A},\bar p)$ is a C*-probability space, where
+\begin{equation}\label{comp_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\bar p\colon\bar{\mathcal A}\to\C,\smallskip\\
+&\displaystyle
+\bar p(a)=\langle \xi,a\xi\rangle.
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+That $\bar{\mathcal A}$ is a *-algebra follows from the fact that the *-algebra operations are norm-continuous. Explicitly, elements $a,b\in\bar{\mathcal A}$ can be expressed as norm-limits of sequences $a_n,b_n\in\bar{\mathcal A}$. Then, $ab$ and $a^*$ are, respectively, limits of the sequences $a_nb_n$ and $a_n^*$, so are in $\bar{\mathcal A}$. Similarly, for $\lambda,\mu\in\C$, $\lambda a+\mu b$ is the limit of $\lambda a_n+\mu b_n$, so is in $\bar{\mathcal A}$ which, therefore, is a *-algebra.
+
+Lemma \ref{comp_lem1} says that $(\bar{\mathcal A},\bar p)$ is a bounded nondegenerate *-probability space, so it only remains to show that $\bar{\mathcal A}$ is $L^\infty(p)$-complete. By construction, it is a closed subspace of the complete space $B(\mathcal H)$, so is complete under the operator norm. By lemma \ref{comp_lem1}, this coincides with the $L^\infty(\bar p)$ norm.
+\end{proof}
+
+Recall that the C*-completion of a bounded *-probability space $(\mathcal A,p)$ consists of a C*-probability space $(\bar{\mathcal A},\bar p)$ together with a (state preserving) \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/}{homomorphism} $\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)$ with $L^\infty$-dense image. C*-completions can be constructed with the aid of the \href{\broot/2020/01/14/the-gns-representation/}{GNS representation} $(\mathcal H,\pi,\xi)$ which, by definition, is a Hilbert space $\mathcal H$ together with a *-homomorphism $\pi\colon\mathcal A\to B(\mathcal H)$ and an element $\xi\in\mathcal H$ which is cyclic for $\pi(\mathcal A)$ and satisfies $p(a)=\langle\xi,\pi(a)\xi\rangle$.
+
+\begin{lemma}\label{comp_lem3}
+Suppose that $(\mathcal A,p)$ is a bounded *-probability space with GNS representation $(\mathcal H,\pi,\xi)$. Let $\bar{\mathcal A}\subseteq B(\mathcal H)$ be the operator norm closure of $\pi(\mathcal A)$ and define the state $\bar p\colon\bar{\mathcal A}\to\C$ by (\ref{comp_eq3}).
+
+Then, $(\bar{\mathcal A},\bar p)$ is a C*-probability space and $\pi$ defines a homomorphism from $(\mathcal A,p)$ to $(\bar{\mathcal A},\bar p)$ which, furthermore, is a C*-completion.
+\end{lemma}
+\begin{proof}
+Lemma (\ref{comp_lem2}) says that $(\bar{\mathcal A},\bar p)$ is a C*-probability space. Furthermore $\pi$ is, by definition, a *-homomorphism from $\mathcal A$ to $\bar{\mathcal A}$. To show that it also defines a homomorphism of *-probability spaces, we just need to show that it is state preserving. However, by the definition of the GNS representation,
+$$
+\bar p(\pi(a))=\langle\xi,\pi(a)\xi\rangle=p(a)
+$$
+as required. Finally, lemma \ref{comp_lem1} says that the $L^\infty(\bar p)$ norm coincides with the operator norm on $\bar{\mathcal A}$ with respect to which $\pi(\mathcal A)$ is dense, by construction. So, $\pi$ defines a C*-completion.
+\end{proof}
+
+A homomorphism $\varphi$ between *-probability spaces $(\mathcal A,p)$ and $(\mathcal A^\prime,p^\prime)$ gives an isomorphism on the underlying *-algebras if and only if it is one-to-one and onto. A sufficient condition to be one-to-one is that $p$ is nondegenerate and, for C* spaces, a sufficient condition to be onto is that $\varphi(\mathcal A)$ is dense. So, a homomorphism between C*-probability spaces with dense image is necessarily an isomorphism.
+
+\begin{lemma}\label{comp_lem4}
+A homomorphism $\varphi\colon(\mathcal A,p)\to(\mathcal A,p^\prime)$ of C*-probability spaces is an isomorphism if and only if $\varphi(\mathcal A)$ is $L^\infty$-dense in $\mathcal A^\prime$.
+\end{lemma}
+\begin{proof}
+First, if $\varphi$ is an isomorphism then $\varphi(\mathcal A)=\mathcal A^\prime$ is certainly dense. Conversely, suppose that $\varphi(\mathcal A)$ is dense. The $L^\infty$-seminorms on C*-algebras are complete norms and, by lemma \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem5}{5} of the post on homomorphisms of *-probability spaces, $\varphi$ is an $L^\infty$ isometry. Hence, $\varphi$ is one-to-one and $\varphi(\mathcal A)$ is a complete and dense subset of $\mathcal A^\prime$, so $\varphi(\mathcal A)=\mathcal A^\prime$ as required.
+\end{proof}
+
+We now prove theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm14}{14} of the post on NC probability spaces, stating the functorial property of C*-completions. We first note, by lemma \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem4}{4} of the post on homomorphisms of *-probability spaces, that C*-completions are always $L^\infty$ isometries.
+
+\begin{theorem}\label{comp_thm5}
+Let $\varphi$ be an $L^\infty$-continuous homomorphism between bounded *-probability spaces $(\mathcal A,p)$ and $(\mathcal A^\prime,p^\prime)$. Let
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p),\smallskip\\
+&\displaystyle
+\pi^\prime\colon(\mathcal A^\prime,p^\prime)\to(\bar{\mathcal A}^\prime,\bar p^\prime).
+\end{array}
+$$
+be C*-completions. Then, there is a unique homomorphism $\bar\varphi\colon(\bar{\mathcal A},\bar p)\to(\bar{\mathcal A}^\prime,\bar p^\prime)$ such that $\bar\varphi\circ\pi=\pi^\prime\circ\varphi$.
+Furthermore, $\bar\varphi$ is an isomorphism iff $\varphi(\mathcal A)$ is $L^\infty$-dense in $\mathcal A^\prime$.
+\end{theorem}
+\begin{proof}
+Lemma \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem5}{5} of the post on homomorphisms of *-probability spaces states that any homomorphism of *-probability spaces where the domain is a C*-probability space is automatically $L^\infty$-isometric. In particular, by uniqueness of continuous extensions, $\bar\varphi$ is uniquely defined by its restriction to $\pi(\mathcal A)$ on which it is uniquely defined by $\bar\varphi(\pi(a))=\pi^\prime(\varphi(a))$. Hence, $\bar\varphi$ is unique.
+
+We still need to show existence of $\bar\varphi$ satisfying the requirements of the theorem. As $\varphi,\pi,\pi^\prime$ are all $L^\infty$-isometries, for $a\in\mathcal A$,
+\begin{equation}\label{comp_eq4}
+\lVert \pi^\prime(\varphi(a))\rVert_\infty=\lVert a\rVert_\infty=\lVert\pi(a)\rVert_\infty.
+\end{equation}
+In particular, if $\pi(a)=0$ then $\lVert \pi^\prime(\varphi(a))\rVert_\infty=0$ and, by nondegeneracy of $\bar p^\prime$, $\pi^\prime(\varphi(a))=0$. So, we can define a *-homomorphism $\varphi_0\colon\pi(\mathcal A)\to\bar{\mathcal A}^\prime$ by
+\begin{equation}\label{comp_eq5}
+\varphi_0(\pi(a))=\pi^\prime(\varphi(a)).
+\end{equation}
+As $\pi,\pi^\prime,\varphi$ are state-preserving, the same is true of $\varphi_0$ and, by (\ref{comp_eq4}), is an $L^\infty$-isomtery. As $\bar{\mathcal A}^\prime$ is $L^\infty$-complete, by continuous linear extensions $\varphi_0$ uniquely extends to a continuous linear map $\bar\varphi\colon\bar{\mathcal A}\to\bar{\mathcal A}^\prime$. By $L^\infty$-continuity of the *-algebra operations and of the state, it follows that $\bar\varphi$ is a *-homomorphism preserving the state as required.
+
+Finally, $\pi$ and $\pi^\prime$ are $L^\infty$-isometries with dense image, so that $\varphi$ has dense image if and only if $\bar\varphi$ has dense image which, by lemma \ref{comp_lem4}, is equivalent to $\bar\varphi$ being an isomorphism.
+\end{proof}
+
+Theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm13}{13} of the NC probability post, stating the existence and uniqueness of C*-completions, follows easily.
+
+\begin{theorem}\label{comp_thm6}
+Let $(\mathcal A,p)$ be a bounded *-probability space. Then, it has a C*-completion, which is unique up to isomorphism.
+That is, for any two C*-completions
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p),\smallskip\\
+&\displaystyle
+\pi^\prime\colon(\mathcal A,p)\to(\mathcal A^\prime,p^\prime)
+\end{array}
+$$
+there exists a unique isomorphism $\varphi\colon(\bar{\mathcal A},\bar p)\to(\mathcal A^\prime,p^\prime)$ such that $\pi^\prime=\varphi\circ\pi$.
+\end{theorem}
+\begin{proof}
+Lemma \ref{comp_lem3} gives existence of the C*-completion, so only uniqueness remains. Let $\pi,\pi^\prime$ be as in the statement of the theorem, and $\iota$ be the identity automorphism on $(\mathcal A,p)$. Theorem \ref{comp_thm5} states the existence of a unique isomorphism $\varphi$ from $(\bar{\mathcal A},\bar p)$ to $(\mathcal A^\prime,p^\prime)$ satisfying
+$$
+\pi^\prime=\pi^\prime\circ\iota=\varphi\circ\pi
+$$
+as required.
+\end{proof}
+
+Theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm15}{15} of the NC probability post relating the C*-completion to the GNS construction also follows quickly.
+
+\begin{theorem}\label{comp_thm7}
+Let $(\mathcal A,p)$ be a bounded *-probability space, and $(\mathcal H,\pi,\xi)$ be its GNS representation. Let $\bar{\mathcal A}\subseteq B(\mathcal H)$ be the operator norm closure of $\pi(\mathcal A)$ and define $\bar p\colon\bar{\mathcal A}\to\C$ by
+$$
+\bar p(a)=\langle\xi,a\xi\rangle.
+$$
+Then,
+\begin{itemize}
+\item $(\bar{\mathcal A},\bar p)$ is a C*-probability space.
+\item $\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)$ is the C*-completion of $(\mathcal A,p)$.
+\item $(\mathcal A,p)$ is a C*-probability space if and only if $\pi$ is an isomorphism between $\mathcal A$ and $\bar{\mathcal A}$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The first two statements are already shown in lemma \ref{comp_lem3} above. Also, if $\pi$ is an isomorphism from $\mathcal A$ to $\bar{\mathcal A}$ then $(\mathcal A,p)$ is isomorphic to $(\bar{\mathcal A},\bar p)$, so is a C*-probability space. It only remains to show that, if $(\mathcal A,p)$ is a C*-probability space then $\pi$ is an isomorphism.
+However, $\pi(\mathcal A)$ is $L^\infty$-dense in $\bar{\mathcal A}$ by definition of the C*-completion, so $\pi$ is an isomorphism by lemma \ref{comp_lem4}.
+\end{proof}
+
+It remains to establish theorems \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm11}{11} and \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm12}{12} of the NC probability post, which relate C*-probability spaces to states on C*-algebras. When we have a state specified on a C*-algebra, then there are two (semi)norms that can be applied. Firstly, there is the C*-algebra norm and, secondly, there is the $L^\infty$ seminorm defined by the state. It can be shown that, when the state is nondegenerate, they are the same and, more generally, the C*-algebra norm will be the stronger of the two. Using $\lVert a\rVert_*$ to denote the C*-algebra norm, this means that $\lVert a\rVert_\infty\le\lVert a\rVert_*$.
+
+\begin{lemma}\label{comp_lem8}
+Let $p\colon\mathcal A\to\C$ be a positive functional on C*-algebra $\mathcal A$. Then, the $L^\infty(p)$ seminorm is weaker than the C*-norm and, if $p$ is nondegenerate, the $L^\infty$ and C*-norms coincide.
+\end{lemma}
+\begin{proof}
+If $K=\lVert a\rVert_*$ then, $K^2-a^*a=b^2$ for some self-adjoint $b\in\C\oplus\mathcal A$ (see lemma \href{\broot/2019/12/08/algebras/#alg_lem5}{5} of the *-algebra post). Multiplying on the right by $x\in\mathcal A$ and on the left by $x^*$, and applying $p$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+K^2\lVert x\rVert_2^2-\lVert ax\rVert_2^2
+&\displaystyle
+=p(x^*(K^2-a^*a)x)\smallskip\\
+&\displaystyle
+=p((bx)^*(bx))\ge0
+\end{array}
+$$
+for all $x\in\mathcal A$, giving $\lVert a\rVert_\infty\le K$.
+
+Now suppose that $p$ is nondegenerate, so that the $L^\infty$-seminorm is positive definite. As we have shown that $\lVert a\rVert_\infty\le\lVert a\rVert_* < \infty$, it follows that $\lVert\cdot\rVert_\infty$ is finite. Hence, we can let $\bar{\mathcal A}$ be its $L^\infty$-completion, which is a C*-algebra. Then, the natural embedding $\mathcal A\hookrightarrow\bar{\mathcal A}$ is a one-to-one *-homomorphism, so is an isometry (see, eg, \href{https://www.springer.com/gp/book/9783540284864}{Blackadar} II.2.2.9) under the respective C*-norms. That is, $\lVert a\rVert_*=\lVert a\rVert_\infty$ as required.
+\end{proof}
+
+The previous result can be applied to prove theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm11}{11} of the NC probability post.
+
+\begin{theorem}\label{comp_thm9}
+The pair $(\mathcal A,p)$ is a C*-probability space if and only if $\mathcal A$ is a C*-algebra and $p$ is a nondegenerate state.
+\end{theorem}
+\begin{proof}
+First, suppose that $(\mathcal A,p)$ is a C*-probability space. As the $L^\infty(p)$-seminorm \href{\broot/2019/12/08/algebras/#alg_cor6}{satisfies the C*-properties} and, by definition, is a complete norm, then $\mathcal A$ is a C*-algebra. Conversely, suppose that $\mathcal A$ is a C*-algebra and $p$ is a nondegenerate state. Lemma \ref{comp_lem8} says that the $L^\infty$ and C*-norms coincide, so $\mathcal A$ is $L^\infty$-complete.
+\end{proof}
+
+Similarly, theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm12}{12} of the NC probability post can now be established, that even degenerate states on C*-algebras give rise to C*-probability spaces, so long as we \href{\broot/2019/12/08/states-on-algebras/#state_lem13}{quotient out} by the *-ideal $\mathcal N=\{a\in\mathcal A\colon\lVert a\rVert_\infty=0\}$. The state $p^\prime$ on the quotient algebra $\mathcal A/\mathcal N$ is that given by the state $p$ under the quotient map $\mathcal A\to\mathcal A/\mathcal N$.
+
+\begin{theorem}\label{comp_thm10}
+Let $\mathcal A$ be a C*-algebra and $p\colon\mathcal A\to\C$ be a state. Then, $(\mathcal A/\mathcal N,p^\prime)$ is a C*-probability space.
+\end{theorem}
+\begin{proof}
+As $\mathcal N$ is, by definition, $L^\infty(p)$-closed and lemma \ref{comp_lem8} says that the C*-norm is stronger than $L^\infty$, we see that $\mathcal N$ is closed under the C*-norm. It is then standard (\href{https://www.springer.com/gp/book/9783540284864}{Blackadar} II.5.1.1) that $\mathcal A/\mathcal N$ is a C*-algebra with respect to the norm
+$$
+\lVert a+\mathcal N\rVert_*=\inf\left\{\lVert a+b\rVert_*\colon b\in\mathcal N\right\}.
+$$
+Furthermore, as $p^\prime$ is a nondegenerate state on $\mathcal A/\mathcal N$ (lemma \href{\broot/2019/12/08/states-on-algebras/#state_lem13}{13} of the post on states), theorem \ref{comp_thm9} says that $(\mathcal A/\mathcal N,p^\prime)$ is a C*-probability space.
+\end{proof}
+
+Finally, I show a basic result which is especially important for the definition of states used in these notes. For a *-algebra $\mathcal A$, a state $p\colon\mathcal A\to\C$ is required to satisfy the positivity condition $p(a^*a)\ge0$ together with a normalisation criterion to ensure that the `total probability' of the space is one. In the case where $\mathcal A$ is unitial then the normalisation is simply $p(1)=1$. For C*-algebra $\mathcal A$ with norm $\lVert\cdot\rVert$, the operator norm of the linear functional $p$ is defined by
+\begin{equation}\label{comp_eq6}
+\lVert p\rVert_{\rm op}=\sup\left\{\vert p(a)\rvert\colon a\in\mathcal A,\lVert a\rVert\le1\right\}.
+\end{equation}
+For nonunitial C*-algebras, the normalisation condition $\lVert p\rVert_{\rm op}=1$ is commonly used in the definition of states and, for unitial C*-algebras, it is standard that positive linear functionals satisfy $\lVert p\rVert_{\rm op}=p(1)$ and, so, the normalisation condition given in terms of the operator norm is consistent with the condition for unitial algebras. In these notes, however, I did not want to assume that the algebra is unitial. Nor did I want to restrict up-front to C*-algebras. So, instead, I made use of of the norm (\ref{comp_eq1}) and applied the normalisation condition $\lVert p\rVert=1$. For unitial C*-algebras, $\lVert p\rVert_{\rm op}=p(1)=\lVert p\rVert$, and all three normalisation conditions are equivalent. To be sure that we are being consistent with the standard definition of states on nonunitial C*-algebras, we should show that the norms (\ref{comp_eq1}) and (\ref{comp_eq6}) coincide. This is a rather subtle point, and was not explicitly stated stated previously in these notes, so I give a proof here. The statement $\lVert p\rVert\le\lVert p\rVert_{\rm op}$ is known as Kadison's inequality (\href{https://www.springer.com/gp/book/9783540284864}{Blackadar} II.6.9.14).
+
+\begin{lemma}\label{comp_lem11}
+Let $\mathcal A$ be a C*-algebra and $p\colon\mathcal A\to\C$ be a positive linear map. Then, $\lVert p\rVert=\lVert p\rVert_{\rm op}$.
+\end{lemma}
+\begin{proof}
+We first show that $\lVert p\rVert_{\rm op}\le\lVert p\rVert$.
+Choose $a\in\mathcal A$ with $\lVert a\rVert_*\le1$. Then, as $\lVert aa^*\rVert_*=\lVert a\rVert_*^2\le 1$, \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem6}{there exists} a self-adjoint $b\in\C\oplus\mathcal A$ with $1-aa^*=b^2$. Using
+$$
+a^*a-(a^*a)^2=a^*(1-aa^*)a=(ba)^*(ba)
+$$
+gives $p(a^*a-(a^*a)^2)\ge0$, from which we obtain,
+$$
+p(a^*a)^2\le\lVert p\rVert p((a^*a)^2)\le\lVert p\rVert p(a^*a).
+$$
+Hence, $p(a^*a)\le\lVert p\rVert$, giving
+$$
+\lvert p(a)\rvert^2\le\lVert p\rVert p(a^*a)\le\lVert p\rVert^2.
+$$
+As this holds for all $\lVert a\rVert_*\le1$, we obtain $\lVert p\rVert_{\rm op}\le\lVert p\rVert$.
+
+We now show the reverse inequality, $\lVert p\rVert\le\lVert p\rVert_{\rm op}$. Without loss of generality, suppose that $\lVert p\rVert_{\rm op}$ is finite. I make use of the standard fact that every C*-algebra has an \href{https://en.wikipedia.org/wiki/Approximate_identity}{approximate identity} $u_\alpha$ (\href{https://www.springer.com/gp/book/9783540284864}{Blackadar} II.4.1.3). That is $u_\alpha\in\mathcal A$ is a net of self-adjoint elements with $\lVert u_\alpha\rVert_*\le1$ and $\lVert u_\alpha a-a\rVert_*\to0$ for all $a\in\mathcal A$. Applying Cauchy--Schwarz,
+$$
+\lvert p(u_\alpha a)\rvert^2 \le p(u_\alpha^2)p(a^*a)\le\lVert p\rVert_{\rm op}p(a^*a).
+$$
+The second inequality here is using $\lVert u_\alpha^2\rVert_*\le1$. Now, as $\lVert u_\alpha a-a\rVert_*\to0$ and $p$ is bounded in the operator norm, we can take limits on the left hand side to obtain
+$$
+\lvert p(a)\rvert^2\le\lVert p\rVert_{\rm op}p(a^*a),
+$$
+and $\lVert p\rVert\le\lVert p\rVert_{\rm op}$ as required.
+\end{proof}
+
+If $\lVert a\rVert_*\le1$ and
+$$
+\lvert p(a)\rvert^2\le\lVert p\rVert p(a^*a)\le\lVert p\rVert \lVert p\rVert_{\rm op}
+$$
+
+\subsection*{W*-completions}
+
+Having established all of the required results for C*-probability spaces above, I now move on to W*-probability spaces. This very closely mirrors the C* case, and we will prove each of the W* versions on those results in the same order. However, there are additional complications here. Rather than just the $L^\infty$ norm, we now have to deal with the weak, strong, ultraweak and ultrastrong \href{\broot/2020/01/04/operator-topologies/}{operator topologies}, which can be used interchangeably in many situations. For this reason, we will require some additional helper lemmas, starting with the following.
+
+A *-algebra $\mathcal A$ on a Hilbert space $\mathcal H$ will be said to act \emph{nondegenerately} if $ax=0$ for all $a\in\mathcal A$ implies that $x=0$. Equivalently, the linear span of $\{ax\colon a\in\mathcal A,x\in\mathcal H\}$ is dense in $\mathcal H$.
+We use $\mathcal S^{\rm w},\mathcal S^{\rm s},\mathcal S^{\rm uw},\mathcal S^{\rm us}$ to denote the closures of $S\subseteq\mathcal A$ in the weak, strong, ultraweak and ultrastrong topologies respectively. The unit ball of $\mathcal A$ is denoted by
+$$
+\mathcal A_1=\left\{a\in\mathcal A\colon a\in\mathcal A,\ \lVert a\rVert\le1\right\}
+$$
+where $\lVert\cdot\rVert$ denotes the operator norm. The unit ball of the closure of $\mathcal A$ below is denoted by $\bar{\mathcal A}_1=(\bar{\mathcal A})_1$.
+
+\begin{lemma}\label{comp_lem12}
+Let $\mathcal A$ be a *-algebra on Hilbert space $\mathcal H$. Then,
+\begin{equation}\label{comp_eq7}
+\mathcal A^{\rm w}=\mathcal A^{\rm s}=\mathcal A^{\rm uw}=\mathcal A^{\rm us}.
+\end{equation}
+Furthermore, if we let $\bar{\mathcal A}$ denote the closure of $\mathcal A$ under the topologies above, then
+\begin{itemize}
+\item $\bar{\mathcal A}$ is a *-algebra.
+%\item the unit ball of $\bar{\mathcal A}$, which we denote by $\bar{\mathcal A}_1$, is the closure of $\mathcal A_1$ under each of the weak, strong, ultraweak and ultrastrong topologies.
+\item if $\mathcal A$ acts nondegenerately on $\mathcal H$, then $\bar{\mathcal A}$ contains the identity operator, so is unitial.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Identities (\ref{comp_eq7}) are often stated as part of the bicommutant theorem (\href{https://www.springer.com/gp/book/9783540284864}{Blackadar} I.9.1.2), although I will not make use of bicommutants here.
+Corollaries \href{\broot/2020/01/12/normal-maps/#normal_cor16}{16} and \href{\broot/2020/01/12/normal-maps/#normal_cor20}{20}  of the post on normal maps say that $\mathcal A^{\rm w}=\mathcal A^{\rm s}$ and $\mathcal A^{\rm uw}=\mathcal A^{\rm us}$. As the ultraweak topology is stronger than the weak,
+$$
+\mathcal A^{\rm uw}=\mathcal A^{\rm us}\subseteq\mathcal A^{\rm w}=\mathcal A^{\rm s}.
+$$
+We make use of the \href{\broot/2020/01/12/normal-maps/#normal_thm22}{Kaplansky density theorem}, so that
+$$
+\mathcal A^{\rm s}\cap B(\mathcal H)_1\subseteq(\mathcal A\cap B(\mathcal H)_1)^{\rm s}=(\mathcal A\cap B(\mathcal H)_1)^{\rm us}\subseteq\mathcal A^{\rm us}.
+$$
+The equality here is because the \href{\broot/2020/01/04/operator-topologies/#op_lem9}{strong and ultrastrong topologies coincide} on the unit ball of $B(\mathcal H)$. By scaling, this gives $\mathcal A^{\rm s}\subseteq\mathcal A^{\rm us}$, so (\ref{comp_eq7}) follows.
+
+We now show that $\bar{\mathcal A}$ is a *-algebra. The fact that it is a linear subspace of $B(\mathcal H)$ closed under involution follows from the fact that the linear combination $(a,b)\mapsto\lambda a+\mu b$ is jointly \href{\broot/2020/01/04/operator-topologies/#op_lem6}{weakly continuous} and the adjoint map $a\mapsto a^*$ is weakly continuous. It remains to show that $\bar{\mathcal A}$ is closed under products. Although the map $(a,b)\mapsto ab$ is not jointly continuous, it is weakly continuous individually in each of $a$ and $b$. By continuity in $b$, for each fixed $a\in\mathcal A$, $ab\in\bar{\mathcal A}$ for all $b\in\bar{\mathcal A}$. Then, by continuity in $a$, $ab\in\bar{\mathcal A}$ for all $a,b\in\bar{\mathcal A}$.
+
+Finally, suppose that $\mathcal A$ acts nondegenerately. As $\bar{\mathcal A}$ is a C*-algebra, it has an approximate identity $u_\alpha\in\bar{\mathcal A}_1$. This is a net with $\lVert u_\alpha b-b\rVert\to0$ for all $b\in\bar{\mathcal A}$. Let $V$ be the set of $x\in\mathcal H$ such that $u_\alpha x\to x$. As $u_\alpha$ is uniformly bounded, $V$ is a closed linear subspace of $\mathcal H$. Furthermore,
+$$
+\lVert u_\alpha bx-bx\rVert\le\lVert u_\alpha b-b\rVert\lVert x\rVert\to0
+$$
+for all $b\in\mathcal A$ and $x\in\mathcal H$, so $bx\in V$. Hence, if $\mathcal A$ acts nondegenerately then $V=\mathcal H$, so $u_\alpha\to I$ strongly showing that $I\in\bar{\mathcal A}$.
+\end{proof}
+
+Recall that in the definition of a W*-probability space $(\mathcal A,p)$, we required the unit ball $\mathcal A_1$ to be weakly complete. Actually, there are various equivalent requirements which could alternatively have been used, such as strongly complete, or weakly compact. We list these in the lemma below. For the third statement, I use $\iota\colon V\to\mathcal H$ for the Hilbert space completion, and $\pi\colon\mathcal A\to B(\mathcal H)$ for the continuous linear extension of the action of $a\in\mathcal A$ on $\mathcal H$, so that $\pi(a)\iota x=\iota(ax)$. This is a *-homomorphism, so that the image $\pi(\mathcal A)$ is a *-subalgebra of $B(\mathcal H)$. In particular, when $\mathcal A$ is a *-algebra on a Hilbert space, then we can take $\mathcal H=V$ and $\pi(\mathcal A)=\mathcal A$, so that the third statement below is equivalent to $\mathcal A$ being closed under any of the stated topologies.
+Where I list a sequence of words separated by a forwards slash `/', this is intended to mean that the statement holds equivalently if either of these words are used. So, the lemma actually consists of ten equivalent statements. Recall that by a *-algebra representation, I am refering to a *-algebra $\mathcal A$ acting on semi-inner product space $V$ in a manner consistent with the *-algebra operations so, in particular, includes the cases of a *-algebra on a Hilbert space and also bounded *-probability spaces considered as *-algebras acting on themselves by left multiplication.
+
+\begin{lemma}\label{comp_lem13}
+Let $(\mathcal A,V)$ be a bounded *-algebra representation. The following are equivalent.
+\begin{enumerate}
+\item $\mathcal A_1$ is weakly/ultraweakly compact.
+\item $\mathcal A_1$ is weakly/strongly/ultraweakly/ultrastrongly complete.
+\item $\pi(\mathcal A)$ is weakly/strongly/ultraweakly/ultrastrongly closed in $B(\mathcal H)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first statement is equivalent under the weak and ultraweak topologies, since they \href{\broot/2020/01/04/operator-topologies/#op_lem9}{coincide on the unit ball}. Furthermore, as any compact subset of a vector space is automatically complete, this implies the second statement for the weak and ultraweak topologies.
+
+Next, suppose that the second statement holds for the weak or, equivalently, the ultraweak topology. We show that it is strongly or, \href{\broot/2020/01/04/operator-topologies/#op_lem9}{equivalently}, ultrastrongly complete.
+Consider a strongly Cauchy net $a_\alpha\in\mathcal A_1$. As the weak topology is weaker than the strong, it is also weakly Cauchy and, by the assumption, has a weak limit $a\in\mathcal A_1$. Then, for $x\in V$, weak convergence gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert (a_\alpha-a)x\rVert^2&\displaystyle=\lim_\beta\langle(a_\alpha-a)x,(a_\alpha-a_\beta)x\rangle\smallskip\\
+&\displaystyle\le\lVert(a_\alpha-a)x\rVert\lim_\beta\lVert(a_\alpha-a_\beta)x\rVert\smallskip\\
+&\displaystyle\le 2\lVert x\rVert\lim_\beta\lVert(a_\alpha-a_\beta)x\rVert\to0
+\end{array}
+$$
+and, so, $a_\alpha\to a$ strongly as required.
+
+Now, supposing that $\mathcal A_1$ is strongly complete, we prove the third statement. By (\ref{comp_eq7}) this is an equivalent statement under each of the mentioned topologies. Setting $\mathcal B=\pi(\mathcal A)$ then,
+$$
+\mathcal B^{\rm s}\cap B(\mathcal H)_1=\left(\mathcal B\cap B(\mathcal H)_1\right)^{\rm s}=\pi(\mathcal A_1)^{\rm s}.
+$$
+The first equality here is using the \href{\broot/2020/01/12/normal-maps/#normal_thm22}{Kaplansky density theorem}, and the second uses the fact that $\pi$ is an $L^\infty$ isometry. So, to show that $\mathcal B$ is strongly closed, it is sufficient to show that $\pi(\mathcal A_1)^{\rm s}=\pi(\mathcal A_1)$. Given $a\in\pi(\mathcal A_1)^{\rm s}$, choose a net $a_\alpha\in\mathcal A_1$ such that $\pi(a_\alpha)\to a$ strongly. Then, $\pi(a_\alpha-a_\beta)\to0$ and hence, $a_\alpha-a_\beta\to0$ strongly. So, by assumption, there exists a strong limit $a_\alpha\to b\in\mathcal A_1$. Then, $\pi(b)=\lim\pi(a_\alpha)=a$ shows that $a\in\pi(\mathcal A_1)$ as required.
+
+Finally, assuming the third statement, we show that $\mathcal A_1$ is ultraweakly compact.
+Theorem \href{\broot/2020/01/12/normal-maps/#normal_thm21}{21} of the post on normal maps expresses $\pi(\mathcal A)$ as the dual of a Banach space $\mathcal A_*$, with the weak-* topology corresponding to ultraweak convergence. Hence, $\pi(\mathcal A_1)$ is ultraweakly compact by the \href{https://en.wikipedia.org/wiki/Banach\%E2\%80\%93Alaoglu_theorem}{Banach--Alaoglu} theorem. Then, as the ultraweak topology on $\mathcal A_1$ given by its action on $V$ is the \href{\broot/2020/01/12/normal-maps/#normal_lem18}{same as that given by the action} on $\mathcal H$, this shows that $\mathcal A_1$ is ultraweakly compact.
+\end{proof}
+
+Lemma \ref{comp_lem1} above showed that the $L^\infty$ norm coincides with the operator norm for an algebra acting nondegenerately on a Hilbert space. We extend this to cover the remaining operator topologies.
+
+\begin{lemma}\label{comp_lem14}
+Assume the hypotheses of lemma \ref{comp_lem1}. Then,
+\begin{enumerate}
+\item the ultraweak and ultrastrong topologies on $\mathcal A$ defined with respect to the action on $\mathcal H$ coincide with the respective topologies defined with respect to $p$.
+\item the weak, strong, ultraweak and ultrastrong topologies on $\mathcal A_1$ defined with respect to the action on $\mathcal H$ coincide with the respective topologies defined with respect to $p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The \href{\broot/2020/01/04/operator-topologies/#op_lem9}{weak and ultraweak topologies coincide} on $\mathcal A_1$, as do the strong and ultrastrong, so the second statement follows from the first. To prove the first statement, let $V$ be the semi-inner product space with set of elements equal to $\mathcal A$ and inner product $\langle x,y\rangle=p(x^*y)$. By definition, the ultraweak and ultrastrong topologies defined by $p$ are equal to the respective topologies given by the left-multiplication action of $\mathcal A$ on $V$. By lemma  \ref{comp_lem1}, the linear map $V\to\mathcal H$ taking $x\in V$ to $x\xi$ is an isometry and, by assumption, has dense image in $\mathcal H$. So, $V\to\mathcal H$ is a Hilbert space completion. The result now follows from lemma \href{\broot/2020/01/12/normal-maps/#normal_lem18}{18} of the post on normal maps.
+\end{proof}
+
+W*-probability spaces will be constructed by taking a pure state on the closure of a *-algebra on a Hilbert space, using a W* version of lemma \ref{comp_lem2}.
+
+\begin{lemma}\label{comp_lem15}
+Let $\mathcal A$ be a *-algebra on Hilbert space $\mathcal H$ and $\xi\in\mathcal H$ have norm 1 and be cyclic for $\mathcal A$. Then, $(\bar{\mathcal A},\bar p)$ is a W*-probability space, where $\bar{\mathcal A}$ is the weak closure of $\mathcal A$ and $\bar p$ is defined by (\ref{comp_eq3}).
+\end{lemma}
+\begin{proof}
+Lemma \ref{comp_lem12} says that $\bar{\mathcal A}$ is a *-algebra, and lemma \ref{comp_lem1} says that $\bar p$ is a nondegenerate state. As, by lemma \ref{comp_lem1}, the $L^\infty(\bar p)$ norm coincides with the operator norm, the unit ball $\bar{\mathcal A}_1$ is the same whether defined with respect to $L^\infty$ or the operator norm. By lemma \ref{comp_lem13}, $\bar{\mathcal A}_1$ is weakly complete under the weak topology on $B(\mathcal H)$ and, by lemma \ref{comp_lem14}, the weak topology coincides with the one defined by $p$. So, $(\bar{\mathcal A},\bar p)$ is a W*-probability space.
+\end{proof}
+
+Whereas the C*-completion was defined via an $L^\infty$ dense homomorphism, for W*-completions we require the image of the unit ball to be a weakly dense subset of the unit ball in the codomain. However, there are several equivalent conditions which could equally be used. As above, the forwards slash `/' means that either of the words are equivalent, so the lemma below actually consists of ten equivalent statements.
+
+\begin{lemma}\label{comp_lem16}
+Let $\varphi\colon(\mathcal A,p)\to(\mathcal A^\prime,p^\prime)$ be a homomorphism of bounded *-probability spaces. The following are equivalent,
+\begin{enumerate}
+\item $\varphi(\mathcal A)$ is ultraweakly/ultrastrongly dense in $\mathcal A^\prime$.
+\item $\varphi(\mathcal A)\cap\mathcal A^\prime_1$ is weakly/strongly/ultraweakly/ultrastrongly dense in $\mathcal A^\prime_1$.
+\item $\varphi(\mathcal A_1)$ is a weakly/strongly/ultraweakly/ultrastrongly dense subset of $\mathcal A^\prime_1$.
+\end{enumerate}
+In case that the above equivalent conditions hold, then $\varphi$ is normal.
+\end{lemma}
+\begin{proof}
+Using $\mathcal B=\varphi(\mathcal A)$, lemma \href{\broot/2020/01/12/normal-maps/#normal_lem22}{22} of the post on normal maps says that
+\begin{equation}\label{comp_eq8}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\mathcal B^{\rm uw}\cap\mathcal A^\prime_1
+=\mathcal B^{\rm us}\cap\mathcal A^\prime_1
+=\left(\mathcal B\cap\mathcal A^\prime_1\right)^{\rm w}\smallskip\\
+&\displaystyle
+=\left(\mathcal B\cap\mathcal A^\prime_1\right)^{\rm s}
+=\left(\mathcal B\cap\mathcal A^\prime_1\right)^{\rm uw}
+=\left(\mathcal B\cap\mathcal A^\prime_1\right)^{\rm us}.
+\end{array}
+\end{equation}
+By scaling, a linear subspace $S\subseteq\mathcal A^\prime$ is all of $\mathcal A^\prime$ if and only if $S\cap\mathcal A^\prime_1=\mathcal A^\prime_1$. Each of the the first two statements, using each of the stated topologies, are equivalent to the identical expressions in (\ref{comp_eq8}) being equal to $\mathcal A^\prime_1$, so these are all equivalent statements.
+ 
+Next, suppose that the first statement holds. Then, by lemma \href{\broot/2020/01/12/normal-maps/#normal_lem10}{10} of the post on normal maps, $\varphi$ is normal. In particular, by lemma \href{\broot/2020/01/12/normal-maps/#normal_lem2}{2} of the same post, $\varphi$ is an $L^\infty$-isometry, so
+\begin{equation}\label{comp_eq9}
+\varphi(\mathcal A_1)=\varphi(\mathcal A)\cap \mathcal A^\prime_1
+\end{equation}
+which, by the second statement, is a dense subset of $\mathcal A^\prime_1$ under each of the operator topologies.
+
+Finally, suppose that the third statement holds for any of the operator topologies mentioned. As $\varphi(\mathcal A_1)\subseteq\mathcal A_1^\prime$, $\varphi$ is $L^\infty$-bounded and, by lemma \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem2}{2} of the post on homomorphisms, is an $L^\infty$-isometry. Hence, (\ref{comp_eq9}) holds, and the second statement follows.
+\end{proof}
+
+Recall that the W*-completion of a bounded *-probability space $(\mathcal A,p)$ is a homomorphism $\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)$ to a W*-probability space, such that $\pi(\mathcal A_1)$ is a weakly dense subset of $\bar{\mathcal A}_1$. Alternatively, any of the equivalent statements of lemma \ref{comp_lem16} can be used for $\pi$.
+We extend lemma \ref{comp_lem3} above to generate W*-completions. 
+
+\begin{lemma}\label{comp_lem17}
+Suppose that $(\mathcal A,p)$ is a bounded *-probability space with GNS representation $(\mathcal H,\pi,\xi)$. Let $\bar{\mathcal A}\subseteq B(\mathcal H)$ be the weak closure of $\pi(\mathcal A)$ and define the state $\bar p\colon\bar{\mathcal A}\to\C$ by (\ref{comp_eq3}).
+
+Then, $(\bar{\mathcal A},\bar p)$ is a W*-probability space and $\pi$ defines a homomorphism from $(\mathcal A,p)$ to $(\bar{\mathcal A},\bar p)$ which, furthermore, is a W*-completion.
+\end{lemma}
+\begin{proof}
+Lemma (\ref{comp_lem15}) says that $(\bar{\mathcal A},\bar p)$ is a W*-probability space. Furthermore $\pi$ is, by definition, a state preserving *-homomorphism from $\mathcal A$ to $\bar{\mathcal A}$. Finally, lemma \ref{comp_lem14} says that the ultraweak topology on $\bar{\mathcal A}$ defined by $\bar p$ coincides with the ultraweak topology defined by the action on $\mathcal H$, with respect to which $\pi(\mathcal A)$ is dense by lemma \ref{comp_lem12}. So, $\pi$ defines a W*-completion.
+\end{proof}
+
+In lemma \ref{comp_lem4} above, we showed that a homomorphism of C*-probability spaces is an isomorphism if and only if it has $L^\infty$-dense image. I now give a W* version of this, where any of the equivalent statements of lemma \ref{comp_lem16} can be used.
+
+\begin{lemma}\label{comp_lem18}
+A normal homomorphism $\varphi\colon(\mathcal A,p)\to(\mathcal A,p^\prime)$ of W*-probability spaces is an isomorphism if and only if $\varphi(\mathcal A_1)$ is a weakly dense subset of $\mathcal A^\prime_1$.
+\end{lemma}
+\begin{proof}
+First, if $\varphi$ is an isomorphism then $\varphi(\mathcal A_1)=\mathcal A^\prime_1$ is certainly dense. Conversely, suppose that $\varphi(\mathcal A_1)$ is dense. As $\varphi$ is weakly continuous, and $\mathcal A_1$ is weakly complete, it follows that $\varphi(\mathcal A_1)$ is a complete and dense subset of $\mathcal A^\prime_1$ and, hence, is all of $\mathcal A^\prime_1$. So, by scaling, $\varphi(\mathcal A)=\mathcal A^\prime$. Finally, $\varphi$ is one-to-one as $p$ is nondegenerate (by lemma \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/#hom_lem1}{1} of the homomorphism post, if $\varphi(a)=0$ then $\lVert a\rVert_\infty=0$ and, by nondegeneracy, $a=0$).
+\end{proof}
+
+I now prove theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm7}{7} from the NC probability post, showing the functorial property of W*-completions. This mirrors the proof of theorem \ref{comp_thm5} above.
+
+\begin{theorem}\label{comp_thm19}
+Let $\varphi$ be a normal homomorphism between bounded *-probability spaces $(\mathcal A,p)$ and $(\mathcal A^\prime,p^\prime)$. Let
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p),\smallskip\\
+&\displaystyle
+\pi^\prime\colon(\mathcal A^\prime,p^\prime)\to(\bar{\mathcal A}^\prime,\bar p^\prime).
+\end{array}
+$$
+be W*-completions. Then, there is a unique normal homomorphism $\bar\varphi\colon(\bar{\mathcal A},\bar p)\to(\bar{\mathcal A}^\prime,\bar p^\prime)$ such that $\bar\varphi\circ\pi=\pi^\prime\circ\varphi$.
+Furthermore, $\bar\varphi$ is an isomorphism iff $\varphi(\mathcal A_1)$ is weakly dense in $\mathcal A^\prime_1$.
+\end{theorem}
+\begin{proof}
+As $\bar\varphi$ is ultraweakly continuous, it is uniquely determined by its values on the  ultraweakly dense $\pi(\mathcal A)\subseteq\bar{\mathcal A}$ (lemma \ref{comp_lem16}). In turn, it is uniquely detemined on $\pi(\mathcal A)$ by $\bar\varphi(\pi(a))=\pi^\prime(\varphi(a))$. So, $\bar\varphi$ is uniquely determined.
+
+We need to show existence of $\bar\varphi$. As $\pi$ and $\pi^\prime$ are isometries, (\ref{comp_eq4}) holds. So, $\pi^\prime(\varphi(a))=0$ whenever $\pi(a)=0$ and, as in the proof of theorem \ref{comp_thm5}, we can define the *-homomorphism $\varphi_0\colon\pi(\mathcal A)\to\bar{\mathcal A}^\prime$ by (\ref{comp_eq5}), which will be al $L^\infty$-isometry. 
+
+As $\pi$ and $\varphi$ are normal, they are weakly continuous on $L^\infty$-bounded sets and, hence, so is $\varphi_0$. For any $r > 0$, $\varphi_0$ maps $\pi(\mathcal A)\cap\bar{\mathcal A}_r$ into $\bar{\mathcal A}_r$, which is weakly complete. As $\pi(\mathcal A_r)$ is weakly dense in $\bar{\mathcal A}_r$ by assumption, $\varphi_0$ extends uniquely to a weakly continuous map from $\bar{\mathcal A}_r$ into $\bar{\mathcal A}^\prime$.  As $\bar{\mathcal A}=\bigcup_{r > 0}\bar{\mathcal A}_r$, this uniquely defines a map
+$$
+\bar\varphi\colon\bar{\mathcal A}\to\bar{\mathcal A}^\prime
+$$
+satisfying $\bar\varphi\circ\pi=\pi^\prime\circ\varphi$, and which is weakly continuous on $\bar{\mathcal A}_r$. By \href{\broot/2020/01/04/operator-topologies/#op_lem3}{weak continuity of the algebra operations}, this is a normal *-homomorphism. Then, as $\varphi_0$ preserves the state, and the states $\bar p,\bar p^\prime$ are \href{\broot/2020/01/04/operator-topologies/#op_lem10}{ultraweakly continuous}, it follows that $\bar\varphi$ preserves the state and is a normal homomorphism of *-probability spaces.
+
+Finally, we show that $\bar\varphi$ is an isomorphism if and only if $\varphi(\mathcal A_1)$ is weakly dense in $\mathcal A^\prime_1$. If it is an isomorphism, then $\bar\varphi(\bar{\mathcal A}_1)=\bar{\mathcal A}^\prime_1$ and, as $\pi(\mathcal A_1)$ is weakly dense in $\bar{\mathcal A}_1$, it follows that $\pi^\prime(\varphi(\mathcal A_1))=\bar\varphi(\pi(\mathcal A_1))$ is weakly dense in $\bar{\mathcal A}^\prime_1$. Hence, $\varphi(\mathcal A_1)$ is weakly dense in $\mathcal A^\prime_1$.
+
+Conversely, suppose that $\varphi(\mathcal A_1)$ is weakly dense in $\mathcal A^\prime$. Then, $\bar\varphi(\pi(\mathcal A_1))=\pi^\prime(\varphi(\mathcal A_1))$ is weakly dense in $\bar{\mathcal A}^\prime_1$ and, hence, so is $\bar\varphi(\bar{\mathcal A}_1)$. By lemma \ref{comp_lem18}, $\bar\varphi$ is an isomorphism.
+\end{proof}
+
+Theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm6}{6} of the NC probability post, stating the existence and uniqueness of W*-completions, can now be proven quite easily. This follows along similar lines to theorem \ref{comp_thm6} above for the C*-probability case.
+
+\begin{theorem}\label{comp_thm20}
+Let $(\mathcal A,p)$ be a bounded *-probability space. Then, it has a W*-completion, which is unique up to isomorphism.
+That is, for any two W*-completions
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p),\smallskip\\
+&\displaystyle
+\pi^\prime\colon(\mathcal A,p)\to(\mathcal A^\prime,p^\prime)
+\end{array}
+$$
+there exists a unique isomorphism $\varphi\colon(\bar{\mathcal A},\bar p)\to(\mathcal A^\prime,p^\prime)$ such that $\pi^\prime=\varphi\circ\pi$.
+\end{theorem}
+\begin{proof}
+Lemma \ref{comp_lem17} gives existence of the W*-completion, so only uniqueness remains. Let $\pi,\pi^\prime$ be as in the statement of the theorem, and $\iota$ be the identity automorphism on $(\mathcal A,p)$. Theorem \ref{comp_thm19} states the existence of a unique normal isomorphism $\varphi$ from $(\bar{\mathcal A},\bar p)$ to $(\mathcal A^\prime,p^\prime)$ satisfying
+$$
+\pi^\prime=\pi^\prime\circ\iota=\varphi\circ\pi
+$$
+as required. Noting that an isomorphism of bounded *-probability spaces is necessarily normal, this is the unique isomorphism satisfying the required property.
+\end{proof}
+
+Next, theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm8}{8} of the NC probability post follow quickly from the results above. This expresses W*-completions and W*-probability spaces in terms of the \href{\broot/2020/01/14/the-gns-representation/}{GNS representation}, and mirrors the proof of the C* case, given in theorem \ref{comp_thm7} above.
+
+\begin{theorem}\label{comp_thm21}
+Let $(\mathcal A,p)$ be a bounded *-probability space, and $(\mathcal H,\pi,\xi)$ be its GNS representation. Let $\bar{\mathcal A}\subseteq B(\mathcal H)$ be the weak closure of $\pi(\mathcal A)$ and define $\bar p\colon\bar{\mathcal A}\to\C$ by
+$$
+\bar p(a)=\langle\xi,a\xi\rangle.
+$$
+Then,
+\begin{itemize}
+\item $(\bar{\mathcal A},\bar p)$ is a W*-probability space.
+\item $\pi\colon(\mathcal A,p)\to(\bar{\mathcal A},\bar p)$ is the W*-completion of $(\mathcal A,p)$.
+\item $(\mathcal A,p)$ is a W*-probability space if and only if $\pi$ is an isomorphism between $\mathcal A$ and $\bar{\mathcal A}$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The first two statements are already shown in lemma \ref{comp_lem17} above. Also, if $\pi$ is an isomorphism from $\mathcal A$ to $\bar{\mathcal A}$ then $(\mathcal A,p)$ is isomorphic to $(\bar{\mathcal A},\bar p)$, so is a W*-probability space. It only remains to show that, if $(\mathcal A,p)$ is a W*-probability space then $\pi$ is an isomorphism. However, $\pi(\mathcal A_1)$ is ultraweakly dense in $\bar{\mathcal A}_1$ by definition of the W*-completion, so $\pi$ is an isomorphism by lemma \ref{comp_lem18}.
+\end{proof}
+
+We move on to establish theorems \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm3}{3} and \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm4}{4} of the NC probability post, which express W*-probability spaces in terms of normal states on von Neumann algebras. 
+I start with a W* version of lemma \ref{comp_lem8}.
+Recall that a von Neumann algebra on a Hilbert space is a weakly closed and unitial *-subalgebra of the bounded linear operators on the space. Hence, the operator topologies can be defined with respect to the action on this space. In addition, a state on the algebra, also defines operator topologies, so we need to relate these two sets of topologies. For a *-algebra acting on a semi-inner product space $V$, I will use $V$-weak ($V$-strong, etc) to denote the weak (strong, etc) topology defined by this action. Similarly for a state $p$, I use $p$-weak ($p$-strong, etc) to denote the topologies defined by the state or, equivalently, by the action of the algebra on itself by left multiplication with the $L^2(p)$ semi-inner product.
+
+
+\begin{lemma}\label{comp_lem22}
+Let $\mathcal A$ be a von Neumann algebra on Hilbert space $\mathcal H$ and $p\colon\mathcal A\to\C$ be a normal state. Then, the $p$-ultraweak (resp., $p$-ultrastrong) topology is weaker than the $\mathcal H$-ultraweak (resp., $\mathcal H$-ultrastrong). If the state is nondegenerate, the ultraweak and ultrastrong topologies defined by $p$ coincide with those defined by the action on $\mathcal H$.
+\end{lemma}
+\begin{proof}
+Let $V=\mathcal A$ have the inner product $\langle x,y\rangle=p(x^*y)$, and $\mathcal A$ acts on this by left-multiplication. Define the homomorphism of *-algebra representations $\varphi\colon(\mathcal A,\mathcal H)\to(\mathcal A,V)$ to be the identity on $\mathcal A$. By assumption, $p$ is normal, so is weakly continuous on the unit ball (defined by the operator norm of the action of $\mathcal H$). Consider $x,y\in\mathcal A$ and a net $a_\alpha\in\mathcal A_1$ tending weakly to zero (w.r.t. the action on $\mathcal H$). Then, $x^*a_\alpha y$ is a norm-bounded net tending weakly to zero and, hence, $\langle x,a_\alpha y\rangle=p(x^*a_\alpha y)\to0$, showing that $\varphi$ is normal and, hence, \href{\broot/2020/01/12/normal-maps/#normal_thm8}{is ultraweakly and ultrastrongly continuous}. This implies that the ultraweak (resp., ultrastrong) topology defined w.r.t. the action on $\mathcal H$ is stronger than with the action on $V$.
+
+Now suppose that $p$ is nondegenerate. By lemma \ref{comp_lem8}, $\varphi$ is an isometry, so gives a continuous bijective map from $\mathcal A_1$ under the $\mathcal H$-weak topology, which is compact by lemma \ref{comp_lem13}, onto $\mathcal A_1$ under the $V$-weak topology, which is Hausdorff by nondegeneracy. \href{https://proofwiki.org/wiki/Continuous_Bijection_from_Compact_to_Hausdorff_is_Homeomorphism}{Hence, it gives a homeomorphism} of the unit ball, so $\varphi^{-1}$ is normal and is ultraweakly and ultrastrongly continuous. This implies that the ultraweak (resp., ultrastrong) topology defined w.r.t. the action on $V$ is stronger than w.r.t. the action on $\mathcal H$.
+\end{proof}
+
+We can now prove theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm3}{3} of the post on NC probability spaces, stating that W*-probability spaces consist of nondegenerate normal states on a von Neumann algebra. Compare with the proof of theorem \ref{comp_thm9} above. By definition, a von Neumann algebra can be represented by an action on a Hilbert space, with respect to which it forms a weakly closed *-subalgebra of the collection of bounded operators. By saying that the state is normal, we mean that it is normal with respect to this action.
+
+\begin{theorem}\label{comp_thm23}
+The pair $(\mathcal A,p)$ is a W*-probability space if and only if $\mathcal A$ is a von Neumann algebra with respect to which $p$ is a nondegenerate normal state.
+\end{theorem}
+\begin{proof}
+First, suppose that $(\mathcal A,p)$ is a W*-probability space. By theorem \ref{comp_thm21}, $\pi$ is a *-isomorphism between $\mathcal A$ and the weakly closed $\bar{\mathcal A}\subseteq B(\mathcal H)$ which, by lemma \ref{comp_lem12}, is a unitial *-subalgebra. This represents $\mathcal A$ as a von Neumann algebra on $\mathcal H$, with respect to which $p(a)=\langle\xi,\pi(a)\xi\rangle$ is normal and nondegerate.
+
+Conversely, suppose that $\mathcal A$ is a von Neumann algebra on Hilbert space $\mathcal H$ and that $p\colon\mathcal A\to\C$ is a nondegenerate normal state. The $L^\infty$ norm and the ultraweak topology defined by $p$ coincides with that defined by the action on $\mathcal H$ (lemmas \ref{comp_lem8} and \ref{comp_lem22}). Hence, the unit ball is ultraweakly complete (lemma \ref{comp_lem13}), so $(\mathcal A,p)$ is a W*-probability space.
+\end{proof}
+
+I conclude with a proof of theorem \href{\broot/2020/02/05/noncommutative-probability-spaces/#prob_thm4}{4} of the post on NC probability spaces.
+Compare with theorem \ref{comp_thm10} above for the C* case.
+
+\begin{theorem}\label{comp_thm24}
+Let $\mathcal A$ be a von Neumann algebra and $p\colon\mathcal A\to\C$ be a normal state. Then, $(\mathcal A/\mathcal N,p^\prime)$ is a W*-probability space.
+\end{theorem}
+\begin{proof}
+As $\mathcal N$ is just the $p$-ultraweak closure of the point $\{0\}$, and the $\mathcal H$-ultraweak topology is stronger than the $p$-ultraweak (lemma \ref{comp_lem22}), it follows that $\mathcal N$ is $\mathcal H$-ultraweakly closed,
+
+Suppose that $\mathcal A$ is a von Neumann algebra on Hilbert space $\mathcal H$. It is standard that the quotient $\mathcal A/\mathcal N$ by an ultraweakly closed *-ideal is again a von Neumann algebra. Specifically, every such ideal is generated by a central projection $P$ (\href{https://www.springer.com/gp/book/9783540284864}{Blackadar} III.1.13). That is, $\mathcal N=\mathcal AP$, where $P=P^*P$ is a projection which commutes with all elements of the algebra. Then, $\mathcal A/\mathcal N$ is *-isomorphic to the ultraweakly closed complementary ideal $\mathcal N^\prime=\mathcal A(1-P)$ and, hence, is a von Neumann algebra acting on the closed subspace $(1-P)\mathcal H\subseteq\mathcal H$. The *-homomorphism $\mathcal A\to\mathcal N^\prime$ given by multiplication by $1-P$ has kernel $\mathcal N$, so generates the isomorphism $\mathcal A/\mathcal N\to\mathcal N^\prime$. The state $p^\prime$ is given by the restriction of $p$ to $\mathcal N^\prime$ and, hence, is also normal. So, $p^\prime$ is a normal state on $\mathcal A/\mathcal N$, and the result follows from theorem \ref{comp_thm23}.
+\end{proof}
+
+\end{document}

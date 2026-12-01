@@ -1,0 +1,254 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The GNS Representation}\fi
+
+As is well known, the space of bounded linear operators on any Hilbert space forms a \href{\broot/2019/12/08/algebras/}{*-algebra}, and (pure) \href{\broot/2019/12/08/states-on-algebras/}{states} on this algebra are defined by unit vectors. Considering a \href{https://en.wikipedia.org/wiki/Hilbert_space}{Hilbert space} $\mathcal H$, the space of bounded linear operators $\mathcal H\to\mathcal H$ is denoted as $B(\mathcal H)$. This forms an algebra under the usual pointwise addition and scalar multiplication operators, and involution of the algebra is given by the operator adjoint,
+$$
+\langle x,a^*y\rangle=\langle ax,y\rangle
+$$
+for any $a\in B(\mathcal H)$ and all $x,y\in\mathcal H$. A unit vector $\xi\in\mathcal H$ defines a state $p\colon B(\mathcal H)\to\C$ by $p(a)=\langle\xi,a\xi\rangle$.
+
+The \href{https://en.wikipedia.org/wiki/Gelfand\%E2\%80\%93Naimark\%E2\%80\%93Segal_construction}{Gelfand-Naimark--Segal (GNS) representation} allows us to go in the opposite direction and, starting from a state on an abstract *-algebra, realises this as a pure state on a *-subalgebra of $B(\mathcal H)$ for some Hilbert space $\mathcal H$.
+
+Consider a *-algebra $\mathcal A$ and \href{\broot/2019/12/08/algebras/#alg_def2}{positive} linear map $p\colon\mathcal A\to\C$. Recall that this defines a \href{\broot/2019/12/08/algebras/#alg_eq1a}{semi-inner product} on the *-algebra $\mathcal A$, given by $\langle x,y\rangle=p(x^*y)$. The associated seminorm is denoted by $\lVert x\rVert_2=\sqrt{p(x^*x)}$, which we refer to as the $L^2$-seminorm. Also, every $a\in\mathcal A$ defines a linear operator on $\mathcal A$ by left-multiplication, $x\mapsto ax$. We use $\lVert a\rVert_\infty$ to denote its \href{\broot/2019/12/08/algebras/#alg_eq3}{operator norm}, and refer to this as the $L^\infty$-seminorm. An element $a\in\mathcal A$ is bounded if $\lVert a\rVert_\infty$ is finite, and we say that $(\mathcal A,p)$ is bounded if every $a\in\mathcal A$ is bounded.
+
+
+\begin{theorem}\label{gns_thm1}
+Let $(\mathcal A,p)$ be a bounded \href{\broot/2019/12/08/states-on-algebras/#state_def5}{*-probability space.} Then, there exists a triple $(\mathcal H,\pi,\xi)$ where,
+\begin{itemize}
+\item $\mathcal H$ is a Hilbert space.
+\item $\pi\colon\mathcal A\to B(\mathcal H)$ is a *-homomorphism.
+\item $\xi\in\mathcal H$ satisfies $p(a)=\langle\xi,\pi(a)\xi\rangle$ for all $a\in\mathcal A$.
+\item $\xi$ is cyclic for $\mathcal A$, so that $\{\pi(a)\xi\colon a\in\mathcal A\}$ is dense in $\mathcal H$.
+\end{itemize}
+Furthermore, this representation is unique up to isomorphism: if $(\mathcal H^\prime,\pi^\prime,\xi^\prime)$ is any other such triple, then there exists a unique invertible linear isometry of Hilbert spaces $L\colon\mathcal H\to\mathcal H^\prime$ such that
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\pi^\prime(a)=L\pi(a)L^{-1},\smallskip\\
+&\displaystyle
+\xi^\prime=L\xi.
+\end{array}
+$$
+\end{theorem}\more
+
+The GNS representation is constructed by taking a Hilbert space completion of $\mathcal A$ under the $L^2$ semi-inner product. Rather than proving theorem \ref{gns_thm1} in one go, I will first show a few preliminary lemmas from which the full result will follow.
+Any triple $(\mathcal H,\pi,\xi)$ satisfying the conclusion of theorem \ref{gns_thm1} will be called a (or, the) \emph{GNS representation} of $(\mathcal A,p)$. First, assuming that the GNS representation exists, then it is called faithful if all $a\in\mathcal A$ satisfy $\pi(a)=0$ only when $a=0$. This occurs precisely when the the state $p$ is \href{\broot/2019/12/08/states-on-algebras/#state_label1}{nondegenerate} and, in this case, $\pi$ identifies $\mathcal A$ with a *-subalgebra of $B(\mathcal H)$.
+
+\begin{lemma}\label{gns_lem2}
+Let $(\mathcal A,p)$ be a bounded *-probability space with GNS representation $(\mathcal H,\pi,\xi)$. Then,
+\begin{enumerate}
+\item the map $x\mapsto\pi(x)\xi$ is an $L^2$-isometry from $\mathcal A$ to $\mathcal H$.
+\item $\pi$ is an $L^\infty$-isometry, so that $\lVert\pi(a)\rVert=\lVert a\rVert_\infty$.
+\item $\pi$ has kernel $\{a\in\mathcal A\colon\lVert a\rVert_\infty=0\}$.
+\item the representation is faithful if and only if $p$ is nondegenerate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+That $x\mapsto\pi(x)\xi$ is an $L^2$-isometry follows from,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\langle\pi(x)\xi,\pi(y)\xi\rangle&\displaystyle=\langle\xi,\pi(x)^*\pi(y)\xi\rangle\smallskip\\
+&\displaystyle=\langle\xi,\pi(x^*y)\xi\rangle\smallskip\\
+&\displaystyle=p(x^*y)=\langle x,y\rangle.
+\end{array}
+$$
+Next, as $\xi$ is cyclic for $\mathcal A$, the inequality
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert\pi(a)\pi(x)\xi\rVert&\displaystyle=\lVert ax\rVert_2\le\lVert a\rVert_\infty\lVert x\rVert_2\smallskip\\
+&\displaystyle=\lVert a\rVert_\infty\lVert\pi(x)\xi\rVert
+\end{array}
+$$
+gives $\lVert\pi(a)\rVert\le\lVert a\rVert_\infty$. Similarly,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert ax\rVert_2&\displaystyle=\lVert\pi(a)\pi(x)\xi\rVert\smallskip\\
+&\displaystyle\le\lVert\pi(a)\rVert\lVert\pi(x)\xi\rVert\smallskip\\
+&\displaystyle=\lVert\pi(a)\rVert\lVert x\rVert_2
+\end{array}
+$$
+gives $\lVert a\rVert_\infty\le\lVert\pi(a)\rVert$, so $\pi$ is an $L^\infty$-isometry. The second statement is immediate, as $\pi(a)=0$ iff $\lVert a\rVert_\infty=\lVert\pi(a)\rVert=0$. The third statement is also immediate, as $\pi$ is faithful iff its kernel is $\{0\}$ and $p$ is nondegenerate iff $a=0$ whenever $\lVert a\rVert_\infty=0$.
+\end{proof}
+
+Now, consider a nonnegative linear map $p\colon\mathcal A\to\C$. As this does not have to be a state, and elements of $\mathcal A$ might not be $L^\infty$-bounded, the full GNS representation as described by theorem \ref{gns_thm1} need not exist. However, it is still possible to define the Hilbert space $\mathcal H$ by taking the $L^2$-completion of $\mathcal A$. Note that, if the GNS representation does exist, then $\iota x\equiv\pi(x)\xi$ satisfies the properties of the isometry defined by the following result.
+
+\begin{lemma}\label{gns_lem3}
+Let $\mathcal A$ be a *-algebra and $p\colon\mathcal A\to\C$ be a positive linear map. Then, there exists a Hilbert space $\mathcal H$ and a linear isometry $\iota\colon\mathcal A\to\mathcal H$ with dense image.
+\end{lemma}
+\begin{proof}
+As previously explained, we make $\mathcal A$ into a semi-inner product space by $\langle x,y\rangle=p(x^*y)$. Then, we take $\iota\colon\mathcal A\to\mathcal H$ to be its completion.
+\end{proof}
+
+If we introduce the condition that every $a\in\mathcal A$ is $L^\infty$-bounded, then the *-homomorphism $\pi$ can be constructed.
+
+\begin{lemma}\label{gns_lem4}
+Let $\mathcal A$ be a *-algebra and $p\colon\mathcal A\to\C$ be a positive linear map such that every $a\in\mathcal A$ is $L^\infty(p)$-bounded. If $\iota\colon\mathcal A\to\mathcal H$ is as in lemma \ref{gns_lem3} then there is a unique *-homomorphism $\pi\colon\mathcal A\to B(\mathcal H)$ satisfying
+\begin{equation}\label{gns_eq1}
+\pi(a)\iota x=\iota ax
+\end{equation}
+for all $a\in\mathcal A$. Furthermore, $\lVert\pi(a)\rVert=\lVert a\rVert_\infty$.
+\end{lemma}
+\begin{proof}
+As $a\in\mathcal A$ is bounded, $x\mapsto ax$ is a bounded linear map on $\mathcal A$ with operator norm $\lVert a\rVert_\infty$. By \href{https://en.wikipedia.org/wiki/Continuous_linear_extension}{continuous linear extension}, there is a unique $\pi(a)\in B(\mathcal H)$ satisfying (\ref{gns_eq1}), and has operator norm $\lVert\pi(a)\rVert=\lVert a\rVert_\infty$. That $\pi$ is a *-homomorphism is immediate from the definitions. For example,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\langle\iota y,\pi(a^*)\iota x\rangle&\displaystyle=\langle\iota y,\iota a^*x\rangle=p(y^*a^*x)\smallskip\\
+&\displaystyle=\langle\iota ay,\iota x\rangle=\langle\pi(a)\iota y,\iota x\rangle
+\end{array}
+$$
+so that $\pi(a^*)=\pi(a)^*$
+\end{proof}
+
+Alternatively, if it is assumed that $p$ is a state or, equivalently, $(\mathcal A,p)$ is a *-probability space, then the distinguished element $\xi\in\mathcal H$ can be constructed. To simplify matters, to handle the case where $\mathcal A$ is not unitial, we use the fact that $p$ uniquely \href{\broot/2019/12/08/states-on-algebras/#state_lem2}{extends to a state} on the unitial algebra $\C\oplus\mathcal A$ by taking $p(\lambda+a)=\lambda+p(a)$ for $\lambda\in\C$. In fact, by lemma \href{\broot/2019/12/08/states-on-algebras/#state_lem10}{10} of the post on states, $\mathcal A$ is $L^2$-dense in $\C\oplus\mathcal A$.
+
+\begin{lemma}\label{gns_lem5}
+Let $(\mathcal A,p)$ be a *-probability space and let $\iota\colon\mathcal A\to\mathcal H$ be as in lemma \ref{gns_lem3}. Then, there exists a unique $\xi\in\mathcal H$ satisfying
+\begin{equation}\label{gns_eq2}
+p(x)=\langle\xi,\iota x\rangle
+\end{equation}
+for all $x\in\mathcal A$. Furthermore, $\lVert\xi\rVert=1$ and, if $\mathcal A$ is unitial, $\xi=\iota1$. More generally, $\iota$ uniquely extends to an $L^2$-isometry $\C\oplus\mathcal A\to\mathcal H$, in which case $\xi=\iota1$.
+\end{lemma}
+\begin{proof}
+Uniqueness of $\xi$ is immediate from (\ref{gns_eq2}) and the requirement that $\{\iota x\colon x\in\mathcal A\}$ is dense in $\mathcal H$. When $\mathcal A$ is unitial, then taking $\xi=\iota1$ gives
+$$
+\langle\xi,\iota x\rangle=\langle\iota 1,\iota x\rangle=p(1^*x)=p(x).
+$$
+In the non-unitial case, by existence and uniqueness of bounded linear extensions, $\iota$ uniquely extends to an isometry $\C\oplus\mathcal A\to\mathcal H$. Then, as above, $\xi=\iota1$ and, hence,
+$$
+\lVert\xi\rVert^2=\langle\xi,\iota1\rangle=p(1)=1.
+$$
+\end{proof}
+
+In particular, if we have a GNS representation $(\mathcal H,\mathcal A,\xi)$, then $\iota x=\pi(x)\xi$ satisfies the requirements of lemma \ref{gns_lem5}, and we see that $\xi$ is necessarily a unit vector.
+
+\begin{corollary}\label{gns_cor6}
+Let $(\mathcal A,p)$ be a bounded *-probability space with GNS representation $(\mathcal H,\pi,\xi)$. Then, $\lVert\xi\rVert=1$.
+\end{corollary}
+
+The existence of the GNS representation follows from what we have shown so far.
+
+\begin{lemma}\label{gns_lem7}
+Let $(\mathcal A,p)$ be a bounded *-probability space, and assume the notation of lemmas \ref{gns_lem4} and \ref{gns_lem5}. Then, $(\mathcal H,\pi,\xi)$ satisfies the requirements of the GNS representation of theorem \ref{gns_thm1}, and $\iota x=\pi(x)\xi$.
+\end{lemma}
+\begin{proof}
+By definition, $\mathcal H$ is a Hilbert space and $\pi\colon\mathcal A\to B(\mathcal H)$ is a *-homomorphism. Extend $\iota$ to an $L^2$-isometry $\C\oplus\mathcal A\to\mathcal H$. By lemma \ref{gns_lem4}, $\pi$ extends to a *-homomorphism $\C\oplus\mathcal A\to B(\mathcal H)$ satisfying (\ref{gns_eq1}). Then,
+\begin{equation}\label{gns_eq3}
+\pi(a)\xi=\pi(a)\iota1=\iota a.
+\end{equation}
+Hence
+$$
+\langle\xi,\pi(a)\xi\rangle=\langle\iota1,\iota a\rangle=p(1^*a)=p(a),
+$$
+as required. Finally, (\ref{gns_eq3}) shows that $\{\pi(a)\xi\colon a\in\mathcal A\}=\iota(\mathcal A)$, which is dense in $\mathcal H$.
+\end{proof}
+
+To easily handle non-unitial algebras, we note that GNS representations of $\mathcal A$ automatically extend to GNS representations of the unitial algebra $\C\oplus\mathcal A$.
+
+\begin{lemma}\label{gns_lem8}
+Let $(\mathcal A,p)$ be a bounded *-probability space with GNS representation $(\mathcal H,\pi,\xi)$. Then, $\pi$ uniquely extends to a *-homomorphism $\tilde\pi\colon\C\oplus\mathcal A\to B(\mathcal H)$, in which case $(\mathcal H,\tilde\pi,\xi)$ is a GNS representation for $(\C\oplus\mathcal A,p)$.
+\end{lemma}
+\begin{proof}
+Any extension $\tilde\pi$ satisfies
+$$
+\tilde\pi(1)\pi(a)\xi=\tilde\pi(1)\tilde\pi(a)\xi=\pi(a)\xi
+$$
+so, as $\xi$ is cyclic for $\mathcal A$, $\tilde\pi(1)=1$. Hence, $\tilde\pi(\lambda+a)=\lambda+\pi(a)$ is the unique extension of $\pi$ to a *-homomorphism from $\C\oplus\mathcal A$. As $\lVert\xi\rVert=1$ by corollary \ref{gns_cor6},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\langle\xi,\tilde\pi(\lambda+a)\xi\rangle&\displaystyle=\lambda\langle\xi,\xi\rangle+\langle\xi,\pi(a)\xi\rangle\smallskip\\
+&\displaystyle=\lambda+p(a)=p(\lambda+a)
+\end{array}
+$$
+as required.
+\end{proof}
+
+Next, the GNS representation is \emph{functorial}. A \href{\broot/2019/12/31/homomorphisms-of-preprobability-spaces/}{homomorphism} between *-probability spaces is a state preserving *-homomorphism of their *-algebras, and these canonically induce isometries of their GNS Hilbert spaces.
+
+\begin{lemma}\label{gns_lem9}
+Let $\varphi$ be a homomorphism of bounded *-probability spaces $(\mathcal A,p)$ and $(\mathcal A^\prime,p^\prime)$, which have GNS representations $(\mathcal H,\pi,\xi)$ and $(\mathcal H^\prime,\pi^\prime,\xi^\prime)$ respectively. Then, there exists a unique isometric linear map $L\colon\mathcal H\to\mathcal H^\prime$ satisfying
+\begin{equation}\label{gns_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+L\pi(a)=\pi^\prime(\varphi(a))L,\smallskip\\
+&\displaystyle
+L\xi=\xi^\prime,
+\end{array}
+\end{equation}
+for all $a\in\mathcal A$.
+\end{lemma}
+\begin{proof}
+Let $V=\{\pi(a)\xi\colon a\in\mathcal A\}$ which, by definition, is a dense subspace of $\mathcal H$. Combining equations (\ref{gns_eq4}),
+\begin{equation}\label{gns_eq5}
+L\pi(a)\xi=\pi^\prime(\varphi(a))\xi^\prime,
+\end{equation}
+which uniquely determines $L$ on $V$ and, by continuity, this uniquely determines $L$.
+Conversely, we can use (\ref{gns_eq5}) to construct $L$ on $V$. We need to show that this is an isometry and, to be well-defined, that the right-hand-side of (\ref{gns_eq5}) is zero whenever $\pi(a)\xi=0$. Using
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lVert\pi^\prime(\varphi(a))\xi^\prime\rVert^2
+&\displaystyle=\langle\xi^\prime,\pi^\prime(\varphi(a))^*\pi^\prime(\varphi(a))\xi^\prime\rangle\smallskip\\
+&\displaystyle=\langle\xi^\prime,\pi^\prime(\varphi(a^*a))\xi^\prime\rangle\smallskip\\
+&\displaystyle=p^\prime(\varphi(a^*a))
+=p(a^*a)\smallskip\\
+&\displaystyle=\langle\xi,\pi(a^*a)\xi\rangle\smallskip\\
+&\displaystyle=\lVert\pi(a)\xi\rVert^2,
+\end{array}
+$$
+we see that $L$ is well-defined and an isometry. Hence, by \href{https://en.wikipedia.org/wiki/Continuous_linear_extension}{continuous linear extension} it uniquely extends to an isometry $L\colon\mathcal H\to\mathcal H^\prime$. Next, we show that (\ref{gns_eq4}) is satisfied. Using
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+L\pi(a)\pi(b)\xi&\displaystyle=L\pi(ab)\xi=\pi^\prime(\varphi(ab))\xi^\prime\smallskip\\
+&\displaystyle=\pi^\prime(\varphi(a))\pi^\prime(\varphi(b))\xi^\prime\smallskip\\
+&\displaystyle=\pi^\prime(\varphi(a))L\pi(b)\xi,
+\end{array}
+$$
+we see that the first identity of (\ref{gns_eq4}) holds on $V$ and, by continuity, holds on all of $\mathcal H$. Finally, by extending the constructions above to $\C\oplus\mathcal A$ and $\C\oplus\mathcal A^\prime$, we can wlog assume that $\mathcal A$ and $\mathcal A^\prime$ are unitial. Then,
+$$
+L\xi=L\pi(1)\xi=\pi^\prime(\varphi(1))\xi^\prime=\xi^\prime
+$$
+as required.
+\end{proof}
+
+Finally, we put together the previous steps to complete the proof of theorem \ref{gns_thm1}.
+
+\iftex{\it Proof of Theorem \ref{gns_thm1}:}\fi\ifblog<i>Proof of Theorem \ref{gns_thm1}:</i>\fi\
+The existence of the GNS representation was proven in lemma \ref{gns_lem7}, so only uniqueness remains. Suppose that $(\mathcal H,\pi,\xi)$ and $(\mathcal H^\prime,\pi^\prime,\xi^\prime)$ are two GNS representations. Applying lemma \ref{gns_lem9} to the identity map $\varphi$ on $\mathcal A$ gives a unique isometry $L\colon\mathcal H\to\mathcal H^\prime$ satisfying $L\pi(a)=\pi^\prime(a)L$ and $L\xi=\xi^\prime$. Similarly, there is a unique isometry $L^\prime\colon\mathcal H^\prime\to\mathcal H$ satisfying $L^\prime\pi^\prime(a)=\pi(a)L^\prime$ and $L^\prime\xi^\prime=\xi$. Then, $\tilde L=L^\prime L$ satisfies $\tilde L\pi(a)\xi=\pi(a)\xi$ and, hence, is the identity map. Similarly, $LL^\prime$ is the identity, so $L$ is invertible.
+\ \ifblog\end{proof}\fi\iftex$\Box$\fi
+
+\end{document}
