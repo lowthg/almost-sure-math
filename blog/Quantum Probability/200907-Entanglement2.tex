@@ -1,0 +1,371 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Quantum Entanglement 2}\fi
+
+Note: this is an incomplete post not uploaded to the blog.
+
+\section*{Bell's Theorem}
+
+\begin{theorem}
+Let $A,A^\prime,B,B^\prime$ be random variables taking values in the real interval $[-1,1]$. Then,
+$$
+\E[AB]+\E[AB^\prime]+\E[A^\prime B]-\E[A^\prime B^\prime]\le2.
+$$
+\end{theorem}
+\begin{proof}
+As each of the random variables is bounded by 1 in absolute value,
+$$
+\begin{aligned}
+AB+AB^\prime+A^\prime B-A^\prime B^\prime
+&=A(B+B^\prime)+A^\prime(B-B^\prime)\\
+&\le\max(\lvert A\rvert,\lvert A^\prime\rvert)\left(\lvert B+B^\prime\rvert+\lvert B-B^\prime\rvert\right)\\
+&=2\max(\lvert A\rvert,\lvert A^\prime\rvert)\max(\lvert B\rvert,\lvert B^\prime\rvert)\\
+&\le2.
+\end{aligned}
+$$
+Taking expectations of this, the linearity of expectation gives the result.
+\end{proof}
+
+$$
+C=8p-4
+$$
+\begin{theorem}
+In the impossible boxes scenario above, suppose that Alice and Bob independently press the {\it L} or {\it R} button, each with probability half.
+If the boxes obey classical rules and there is no communication between them then, the probability that the result is consistent with the requirement is no more than 75\%.
+\end{theorem}
+
+
+
+
+
+\section*{Tsirelson's Theorem}
+
+\begin{lemma}
+$$
+C=A_0B_0+A_0B_1+A_1B_0-A_1B_1
+$$
+\end{lemma}
+
+$$
+\begin{aligned}
+C^2 &= (A_0^2+A_1^2)(B_0^2+B_1^2)+(A_0^2-A_1^2)(B_0B_1+B_1B_0)
++(A_0A_1+A_1A_0)(B_0^2-B_1^2)\\
+&-[A_0,A_1][B_0,B_1]
+\end{aligned}
+$$
+$$
+C^2=4-[A_0,A_1][B_0,B_1]
+$$
+
+$$
+C^2=A_0^2(B_0^2+B_0B_1+B_1B_0+B_1^2)+A_1^2(B_0^2-B_0B_1-B_1B_0+B_1^2)
+$$
+
+$$
+C=A_0(B_0+B_1)+A_1(B_0-B_1)
+$$
+
+$$
+C^*C=(B_0+B_1)^*A_0^*A_0(B_0+B_1)+(B_0-B_1)^*A_1^*A_1(B_0-B_1)+
+$$
+$$
+(B_0+B_1)^*
+$$
+
+\begin{theorem}
+Let $A,A^\prime,B,B^\prime$ be self-adjoint operators bounded by $1$ in the uniform norm. Then,
+$$
+\lVert AB+AB^\prime+A^\prime B-A^\prime B^\prime\rVert\le2\sqrt2.
+$$
+\end{theorem}
+\begin{proof}
+Writing $C=AB+AB^\prime+A^\prime B-A^\prime B^\prime$ , it needs to be shown that $\lVert C\rVert\le2\sqrt2$.
+
+So, choose a vector $\psi\in\mathcal H$. Setting $\phi=B\psi$ and $\phi^\prime=B^\prime\psi$,
+$$
+C\psi=A(\phi+\phi^\prime)+A^\prime(\phi-\phi^\prime).
+$$
+Using the condition that $A$ and $A^\prime$ have operator norm bounded by 1,
+$$
+\begin{aligned}
+\lVert C\psi\rVert
+&\le\lVert A(\phi+\phi)^\prime)\rVert+\lVert A^\prime(\phi-\phi^\prime)\rVert\\
+&\le\lVert\phi+\phi^\prime\rVert+\lVert\phi-\phi^\prime\rVert
+\end{aligned}
+$$
+Squaring and applying ??? inequality,
+$$
+\begin{aligned}
+\lVert C\psi\rVert^2
+&\le2\lVert\phi+\phi^\prime\rVert^2+2\lVert\phi-\phi^\prime\rVert^2\\
+&=4\lVert\phi\rVert^2+4\lVert\phi^\prime\rVert^2.
+\end{aligned}
+$$
+Here, the parallelogram law was used in the equality. As $B$ and $B^\prime$ have operator norm bounded by one, by assumption, $\phi$ and $\phi^\prime$ have norm bounded by that of $\psi$. Hence,
+$$
+\lVert C\psi\rVert^2\le8\lVert\psi\rVert^2.
+$$
+Taking the square root of both sides gives $\lVert C\psi\rVert\le2\sqrt2\lVert\psi\rVert$. By definition, this means that $\lVert C\rVert\le2\sqrt2$ as required.
+\end{proof}
+
+\begin{theorem}
+In the impossible boxes scenario above, suppose that Alice and Bob independently press the {\it L} or {\it R} button, each with probability half.
+If the boxes obey quantum rules and there is no communication between them then, the probability that the result is consistent with the requirement is no more than $(2+\sqrt2)/4\approx85\%$.
+\end{theorem}
+
+
+\subsection*{A Little History -- The EPR Thought Experiment}
+
+I start by describing the Einstein-Podolsky-Rosen paradox (1935).
+
+Suppose I take a pair of shoes, and put each in a separate parcel and shuffle so that it is not possible to tell which parcel contains which shoe. I then mail one parcel to Alice, who resides in Vladivostok, and the other to Bob in Timbuktu.
+When Alice receives her parcel, she has no idea whether it contains the left or right shoe. Similarly, the best she can say about Bob's parcel, is that it has 50\% probability of containing a left shoe and 50\% of containing the right.
+However, the instant she opens her parcel and sees the left shoe, she immediately knows that Bob's parcel, across the other side of the world, contains a right shoe.
+Did Alice opening her parcel cause a sudden influence to rush around the world to Timbuktu and collapse the probability distribution of Bob's parcel to be 100\% that it contains a right shoe?
+Of course not!
+Bob's parcel always contained the right shoe, all that happened is that Alice gained the knowledge of what Bob's parcel always contained.
+There is nothing interesting happening here (other than the oddness of mailing a single shoe to Timbuktu...).
+
+The situation with the EPR experiment is different, however. Uncertainty principle.
+
+
+
+\section*{The Quantum States}
+
+
+$$
+A_LA_R=-A_RA_L,\ B_LB_R=-B_RB_L,\ C_LC_R=-C_RC_L
+$$
+
+\subsection*{Pauli Matrices}
+
+$$
+S_x=\begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix},
+S_y=\begin{pmatrix}
+0 & -i \\
+i & 0
+\end{pmatrix},
+S_z=\begin{pmatrix}
+1 & 0 \\
+0 & -1
+\end{pmatrix}.
+$$
+These are Hermitian and unitary matrices satisfying the following algebraic identities,
+$$
+\begin{aligned}
+& S_x^2=S_y^2=S_z^2=I,\\
+& S_xS_y=-S_yS_x=iS_z,\\
+& S_yS_z=-S_zS_y=iS_x,\\
+& S_zS_x=-S_xS_z=iS_y.
+\end{aligned}
+$$
+Each of the Pauli matrices has one eigenvalue of 1 and one of -1. The corresponding normalized eigenvectors are,
+
+\begin{tabular}{lcl}
+$\lvert\rightarrow\rangle = \frac{1}{\sqrt2}\begin{pmatrix}1 \cr 1\end{pmatrix}$, &\enspace&
+$\lvert\leftarrow\rangle = \frac{1}{\sqrt2}\begin{pmatrix}1 \cr -1\end{pmatrix}$, \\
+$\lvert\uparrow\rangle = \frac1{\sqrt2}\begin{pmatrix} 1 \cr i\end{pmatrix}$, &&
+$\lvert\downarrow\rangle = \frac1{\sqrt2}\begin{pmatrix} 1 \cr -i\end{pmatrix}$, \\
+$\lvert+\rangle = \begin{pmatrix} 1 \cr 0\end{pmatrix}$, &&
+$\lvert-\rangle = \begin{pmatrix} 0 \cr 1\end{pmatrix}$, \\
+\end{tabular}
+
+The action of each of the Pauli matrices on the eigenvectors are given in the following table.
+
+\begin{tabular}{lll}
+$S_x\lvert\rightarrow\rangle=\lvert\rightarrow\rangle$, &
+$S_y\lvert\rightarrow\rangle=-i\lvert\leftarrow\rangle$, &
+$S_z\lvert\rightarrow\rangle=\lvert\leftarrow\rangle$, \\
+$S_x\lvert\leftarrow\rangle=-\lvert\leftarrow\rangle$, &
+$S_y\lvert\leftarrow\rangle=i\lvert\rightarrow\rangle$, &
+$S_z\lvert\leftarrow\rangle=\lvert\rightarrow\rangle$, \\
+$S_x\lvert\uparrow\rangle=i\lvert\downarrow\rangle$, &
+$S_y\lvert\uparrow\rangle=\lvert\uparrow\rangle$, &
+$S_z\lvert\uparrow\rangle=\lvert\downarrow\rangle$, \\
+$S_x\lvert\downarrow\rangle=-i\lvert\uparrow\rangle$, &
+$S_y\lvert\downarrow\rangle=-\lvert\downarrow\rangle$, &
+$S_z\lvert\downarrow\rangle=\lvert\uparrow\rangle$, \\
+$S_x\lvert +\rangle=\lvert-\rangle$, &
+$S_y\lvert +\rangle=i\lvert-\rangle$, &
+$S_z\lvert +\rangle = \lvert+\rangle$, \\
+$S_x\lvert -\rangle=\lvert+\rangle$, &
+$S_y\lvert -\rangle=-i\lvert+\rangle$, &
+$S_z\lvert -\rangle = -\lvert-\rangle$. \\
+\end{tabular}
+
+
+\subsection*{The GHZ State}
+
+$$
+\Psi=\frac1{\sqrt2}\left(\lvert\uparrow\uparrow\uparrow\rangle+\lvert\downarrow\downarrow\downarrow\rangle\right).
+$$
+
+$$
+\begin{aligned}
+S_z\otimes S_z\otimes S_z \Psi &= \Psi \\
+S_x\otimes S_z\otimes S_z \Psi
+&= S_z\otimes S_x\otimes S_z \Psi \\
+&= S_z\otimes S_z\otimes S_x \Psi \\
+&= -\Psi
+\end{aligned}
+$$
+
+As $S_y$ anticommutes with each of the other two Pauli matrices, the effect of applying it to any any state is to flip the measured values of $S_x$ and $S_z$. However,
+$$
+\begin{aligned}
+I\otimes S_y\otimes S_y \Psi
+&= S_y\otimes I\otimes S_y \Psi \\
+&= S_y\otimes S_y\otimes I \Psi \\
+&= \Psi.
+\end{aligned}
+$$
+So, the distribution of measured results of the three observers is unchanged under flipping the result for any pair of observers.
+Similarly, $S_z$ anticommutes with $S_x$ and commutes with itself. So, the effect of applying $S_z\otimes S_z\otimes S_z$ to the state is to flip the result for each of the three observers who measure $S_x$. However, we have already shown that this operator keeps $\Psi$ fixed.
+
+So, whatever measurements each of the three observers makes, we know the distribution of outcomes is unchanged under the following operations.
+\begin{itemize}
+\item Flipping the result of any fixed pair of observers.
+\item Flipping the result of each observer that measures $S_x$.
+\end{itemize}
+
+
+\subsection*{The Bell State}
+
+$$
+\Psi = \frac1{\sqrt2}\left(\lvert\uparrow\uparrow\rangle+\lvert\downarrow\downarrow\rangle\right)
+$$
+
+$$
+\begin{aligned}
+&\E[S_z\otimes S_z]=-\E[S_x\otimes S_x]=1\\
+&\E[S_z\otimes S_x]=\E[S_x\otimes S_z]=0.
+\end{aligned}
+$$
+
+Setting $\tilde S_z=(S_z+S_x)/\sqrt2$ and $\tilde S_x=(S_z-S_x)/\sqrt2$.
+$$
+\begin{aligned}
+&\E[S_z\otimes\tilde S_z]=-\E[S_x\otimes\tilde S_x]\\
+&=\E[S_z\otimes\tilde S_x]=\E[S_x\otimes\tilde S_z]=1/\sqrt2.
+\end{aligned}
+$$
+
+
+$$
+\begin{aligned}
+& A= S_z\otimes I,\ A^\prime = S_x\otimes I \\
+& B = I\otimes\tilde S_z,\ B^\prime = I\otimes\tilde S_x
+\end{aligned}
+$$
+
+$$
+\E[AB]=\E[A^\prime B]=\E[AB^\prime]=-\E[A^\prime B^\prime]=\frac1{\sqrt2}.
+$$
+
+
+we obtain $C=2\sqrt2$.
+
+Alternatively,
+$$
+\Psi=\frac1{\sqrt2}\left(\lvert\uparrow\uparrow\rangle+\omega\lvert\downarrow\downarrow\rangle\right)
+$$
+where $\omega=\sqrt i=(1+i)/\sqrt2$.
+$$
+\begin{aligned}
+& A= S_z\otimes I,\ A^\prime = S_x\otimes I \\
+& B = I\otimes S_z,\ B^\prime = I\otimes S_x
+\end{aligned}
+$$
+
+
+
+\subsection*{The Hardy-Peres State}
+
+
+$$
+\Psi=\frac1{\sqrt3}\left(\lvert+-\rangle+\lvert-+\rangle+\lvert--\rangle\right)
+$$
+
+$$
+(1+A)(1+B)\Psi=(I+S_z)\otimes(I+S_z)\Psi=0
+$$
+$$
+(1-A)(1-B^\prime)\Psi=(I-S_z)\otimes(I-S_x)\Psi=0
+$$
+$$
+(1-A^\prime)(1-B)\Psi=(I-S_x)\otimes(I-S_z)\Psi=0
+$$
+
+\subsection*{Mermin-Peres Magic square}
+
+The magic square 
+
+\begin{tabular}{|c|c|c|}
+\hline
+$I\otimes S_z$ & $S_z\otimes I$ & $S_z\otimes S_z$
+\\ \hline
+$S_x\otimes I$ & $I\otimes S_x$ & $S_x\otimes S_x$
+\\ \hline
+$-S_x\otimes S_z$ & $-S_z\otimes S_x$ & $S_y\otimes S_y$
+\\ \hline
+\end{tabular}
+
+$M_{ij}^2=1$
+
+$$
+A_{ij}=M_{ij}\otimes I,\ B_{ij}=I\otimes M_{ij}
+$$
+
+$$
+\Psi = \frac12\left(\lvert++++\rangle+\lvert+-+-\rangle+\lvert-+-+\rangle+\lvert----\rangle\right).
+$$
+
+$$
+A_{ii}B_{ii}\Psi=M_{ii}\otimes M_{ii}\Psi=\Psi
+$$
+
+If $\varphi=(\lvert++\rangle+\lvert--\rangle)/\sqrt2$ then
+$$
+\varphi\otimes\varphi=\frac12\left(\lvert++++\rangle+\lvert++--\rangle+\lvert--++\rangle+\lvert----\rangle\right).
+$$
+
+\subsection*{Links}
+
+
+
+\href{https://www.physicsforums.com/threads/generalized-quantum-mechanics.210625/}{Physics Forums}
+
+\href{https://arxiv.org/abs/quant-ph/0501159v1}{Implausible Consequences of Superstrong Nonlocality}
+\href{https://arxiv.org/abs/0905.2292}{Information Causality as a Physical Principle}
+\href{https://www.nature.com/articles/nature08400}{Nature magazine}
+%\href{https://cds.cern.ch/record/1322750}{Bound on genuine multipartite correlations from the principle of information causality}
+\href{https://doi.org/10.1016/j.shpsb.2018.05.001}{Information Causality, the Tsirelson Bound, and the 'Being-Thus' of Things}.
+\href{https://arxiv.org/abs/1402.6562}{Generalized Probability Theories: What determines the structure of quantum theory?}
+\href{https://arxiv.org/pdf/quant-ph/0508211.pdf}{Information processing in generalized probabilistic theories}
+
+3 switches: 1981 paper \emph{\href{https://doi.org/10.1119/1.12594}{Bringing home the atomic world: Quantum mysteries for anybody}} by David Mermin.
+
+
+\end{document}
