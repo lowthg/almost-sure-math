@@ -1,0 +1,132 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{drawdown_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Drawdowns}\fi
+
+
+The \emph{drawdown} of a stochastic process is the amount that it has dropped since it last hit its maximum value so far.
+For process $X$ with running maximum $X^*_t=\sup_{s\le t}X_s$, the drawdown is thus $X^*_t-X_t$, which is a nonnegative process.
+This is as in figure \iftex\ref{fig1}\fi\ifblog<a href="#drawdown_fig1">1</a>\fi\ below.
+
+\ifblog
+<p>
+[caption id="drawdown_fig1" align="aligncenter" width="800" caption="Figure 1: Brownian motion and its drawdown process"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/04/bmdrawdown.png" alt="Brownian motion drawdown" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../images/2304_bmdrawdown.png}
+\caption{Brownian motion and its drawdown process}\label{fig1}
+\end{figure}
+\fi
+
+The previous post used the reflection principle to show that \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_lem1}{the maximum of a Brownian motion has the same distribution as its terminal absolute value}. That is, $X^*_t$ and $\lvert X_t\rvert$ are identically distributed.
+
+For a process $X$ started from zero, its maximum and drawdown can be written as $X^*_t-X_0$ and $X^*_t-X_t$. Reversing the process in time across the interval $[0,t]$ will exchange these values. So, reversing in time and translating so that it still starts from zero will exchange the maximum value and the drawdown.
+Specifically, write
+$$
+Y_s = X_{t-s} - X_t
+$$
+for time index $0\le s\le t$.
+The maximum of $Y$ is equal to the drawdown of $X$,
+$$
+Y^*_t = X^*_t-X_t.
+$$
+If $X$ is standard Brownian motion then so is $Y$, since the independent normal increments property for $Y$ follows from that of $X$.
+As already stated, the maximum $Y^*_t=X^*_t-X_t$ has the same distribution as the absolute value $\lvert Y_t\rvert=\lvert X_t\rvert$.
+So, the drawdown has the same distribution as the absolute value at each time.
+
+\begin{lemma}\label{lem1}
+If $X$ is standard Brownian motion, then $X^*_t-X_t$ has the same distribution as $\lvert X_t\rvert$ at each time $t\ge0$.
+\end{lemma}\more
+
+This equivalence of distributions can be taken much further. Whereas the \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle}{post on the reflection principle} only compared distributions at fixed times, it turns out that the joint distributions of the entire drawdown \emph{process} are equivalent to those of the reflecting Brownian motion $\lvert X\rvert$.
+Certainly, this is far from true for the running maximum $X^*$ which is increasing and never hits zero after time 0, in contrast to $\lvert X\rvert$ which is never increasing over any nontrivial time intervals, and hits 0 every time that $X$ changes sign.
+On the other hand, the drawdown $X^*-X$ moves along with the Brownian motion $-X$ except for the times at which $X$ hits a maximum, in which case the drawdown hits 0. This is qualitatively similar to the paths of a reflecting Brownian motion, and we can show that they are identically distributed.
+
+The idea is to show that both the absolute value and drawdown of a Brownian motion are \href{\broot/2010/07/12/markov-processes/}{Markov} with the same transition probabilities, from which it follows that they have the same joint distribution.
+This requires looking at the distribution of the drawdown of $X$ started at each positive time $s > 0$. However, the maximum value of the forward started paths $Y_t = X_{s+t}$ are not the same as the forward started paths of $X^*$, since the latter also maximizes over the values of $X_u$ for $u < s$.
+Instead, we have $X^*_{s+t}=X^*_s\vee Y^*_t$.
+For this reason, we need a generalization of lemma \ref{lem1} where the running maximum of the process is itself maxed with an independent value.
+
+Consider fixing a value $M \ge 0$, which could represent the maximum value of $X$ at time zero (e.g., if there was some history of the process before time 0 with this value). So, the running maximum of $X$ will be replaced by $M\vee X^*$ and the drawdown is replaced by $M\vee X^*-X$. Lemma \ref{lem1} continues across to this case.
+
+
+\begin{lemma}\label{lem2}
+If $X$ is standard Brownian motion and $M\ge0$ is a fixed value, then $M\vee X^*_t-X_t$ has the same distribution as $\lvert M-X_t\rvert$ at each time $t\ge0$.
+\end{lemma}
+
+This can be proved as an extension of lemma \ref{lem1}, noting first that processes $Y_s=M\vee X^*_s-X_s$ and $Z_s=\lvert M-X_s\rvert$ are equivalent up until the first time at which $X$ hits level $M$. Denoting this time by $\tau=\inf\{s\ge0\colon X_s\ge M\}$, then $Y_t=Z_t$ on the event that $\tau\ge t$.
+On the other hand, conditioning on any value of $\tau < t$, the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def1}{strong Markov property} says that $\tilde X_s=X_{\tau+s}-X_\tau$ is a Brownian motion and, hence, lemma \ref{lem1} says that $Y_t=\tilde X^*_{t-\tau}-\tilde X_{t-\tau}$ and $Z_t=\lvert\tilde X_{t-\tau}\rvert$ have the same distribution, proving lemma \ref{lem2}.
+
+
+In the post on the reflection principle we spent some time constructing the joint distribution of $X^*_t$ and $X_t$. Now, when looking at the distributions of $X^*_t-X_t$ and $M\vee X^*_t-X_t$, we did not use that result and, instead, employed a time reversal trick.
+We could, of course, have used the joint distribution as expressed by theorems \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_thm2}{2} or \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_thm3}{3} of that post instead. It was just illuminating to see how a simple time reversal converts the maximum process $X^*$ into the drawdown $X^*-X$, so that lemma \ref{lem1} is clearly equivalent to the result that $X^*_t$ and $\lvert X_t\rvert$ have the same distribution.
+
+As it is good to have multiple methods of approaching a problem, let us also look at how the drawdown distribution also follows from the known joint distribution of $X^*_t$ and $X_t$. Setting $Y_t=M\vee X^*_t-X_t$, theorem \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_thm3}{3} of the previous post gives
+$$
+\begin{aligned}
+\P(Y_t >a\vert\; X_t)
+&=\P(X^*_t >a+X_t\vert\; X_t)\\
+&=e^{-2(a+X_t)t^{-1}a}.
+\end{aligned}
+$$
+This holds on the event $M-X_t \le a$ otherwise, when $M - X_t > a$, we automatically have $Y_t > a$. So, setting $Z_t=M-X_t$ and taking expectations,
+$$
+\P(Y_t > a)=\P(Z_t > a) + \E[1_{\{Z_t\le a\}}e^{-2(a+M-Z_t)t^{-1}a}].
+$$
+By either writing out the integral with respect the the normal density in the second term on the right hand side, or by applying a \href{\broot/2021/02/03/manipulating-the-normal-distribution/#normal_thm7}{change of measure} which shifts the mean of $Z_t$ by $2a$, this gives
+$$
+\begin{aligned}
+\P(Y_t > a)
+&=\P(Z_t > a) + \P(Z_t\le -a)\\
+&=\P(\lvert Z_t\rvert > a).
+\end{aligned}
+$$
+Hence, $Y_t$ and $\lvert Z_t\rvert$ have the same distribution, giving a second proof of lemma \ref{lem2}.
+
+
+Finally, we can make use of the drawdown distribution as expressed in lemma \ref{lem2} to find its joint distribution.
+
+\begin{theorem}\label{thm3}
+If $X$ is standard Brownian motion, then $X^*_t-X_t$ and $\lvert X_t\rvert$ have identical joint distributions over $0\le t < \infty$.
+\end{theorem}
+
+To prove this, it is sufficient to show that both processes are \href{\broot/2010/07/12/markov-processes/}{Markov} with respect to the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{natural filtration} $\mathcal F_\cdot$ of $X$, with the same transition probabilities and initial state. So, for times $s < t$, we need to show that the distribution of $Y_t=X^*_t-X_t$ conditioned on $\mathcal F_s$ depends only on $Y_s$ in the same way that the conditional distribution of $Z_t=\lvert X_t\rvert$ depends on $Z_s$.
+
+Considering the standard Brownian motion $\tilde X_u = X_{s+u}-X_s$, which is independent of $\mathcal F_s$, we have
+$$
+Y_t=(X^*_s-X_s)\vee \tilde X^*_{t-s} - \tilde X_{t-s}
+$$
+so, by lemma \ref{lem2} with $X^*_s-X_s$ in place of $M$, $\tilde X$ in place of $X$, and $t-s$ in place of $t$, this has the same distribution as $\lvert(X^*_s-X_s)-\tilde X_{t-s}\rvert=\lvert X^*_s-X_t\rvert$ when conditioned on $\mathcal F_s$. This is the absolute value of a normal with mean $Y_s$ and variance $t-s$.
+
+From the definition of Brownian motion, $Z_t$ conditioned on $\mathcal F_s$ is the absolute value of a normal with mean $Z_s$ and variance $t-s$. This shows that $Y$ and $Z$ are both Markov with the same transition probabilities and with starting state $Y_0=Z_0=0$, proving theorem \ref{thm3}. In fact, we did not make any use of the initial states of $Y,Z$ other than that they are equal, so the exact same argument holds if we set $Y_t=M\vee X^*_t-X_t$ and $Z_t=\lvert X_t-M\rvert$ giving the following generalization.
+
+
+\begin{theorem}\label{thm4}
+If $X$ is standard Brownian motion and $M\ge0$ is a constant, then $M\vee X^*_t-X_t$ and $\lvert M-X_t\rvert$ have identical joint distributions over $0\le t < \infty$.
+\end{theorem}
+
+
+\end{document}

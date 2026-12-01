@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{intdw_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{On The Integral $\int I(W\ge0)dW$}\fi
+
+In this post I look at the integral $X_t=\int_0^t\,1_{\{W\ge0\}}\,dW$ for standard Brownian motion $W$.
+This is a particularly interesting example of \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} with connections to \href{\broot/2020/05/03/semimartingale-local-times/}{local times}, option pricing and hedging, and demonstrates behaviour not seen for deterministic integrals that can seem counter-intuitive.
+For a start, $X$ \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_lem4}{is a martingale} so has zero expectation.
+To some it might, at first, seem that $X$ is nonnegative and -- furthermore -- equals $W\vee0$. However, this has positive expectation contradicting the first property. In fact, $X$ can go negative and we can compute its distribution.
+In a Twitter post, Oswin So asked about this very point, showing some plots demonstrating the behaviour of the integral.
+
+\ifblog
+</p><figure id="intdw_fig1" class="wp-block-image aligncenter size-large is-resized"><img class="wp-image-4044" style="width:571;height:auto;" src="https://almostsure.files.wordpress.com/2023/11/intdw1.png" alt="simulation of X" width="571"/>
+<figcaption class="wp-element-caption">Figure 1: Numerically evaluating </i>&int;<sup style="display:inline-block;width:0px;white-space:nowrap;">1</sup><sub>0</sub>&thinsp;1<sub>&lcub;<i>W</i>&ge;0&rcub;</sub>&thinsp;<i>dW</figcaption></figure><p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../images/2311_intdw1.png}
+\caption{Numerical simulations of $X$}\label{fig1}
+\end{figure}
+\fi
+
+We can \href{\broot/2020/05/03/semimartingale-local-times/#lt_eq5}{evaluate the integral} as $X_t=W_t\vee0-\frac12L_t^0$ where $L_t^0$ is the local time of $W$ at 0. The local time is a continuous increasing process starting from 0, and only increases at times where $W=0$. That is, it is constant over intervals on which $W$ is nonzero.
+The first term, $W_t\vee0$ has probability density $p(x)$ equal to that of a normal density over $x > 0$ and has a delta function at zero. Subtracting the nonnegative value $L^0_t$ spreads out the density of this delta function to the left, leading to the odd looking density computed numerically in So's Twitter post, with a peak just to the left of the origin and dropping instantly to a smaller value on the right. We will compute an exact form for this probability density but, first, let's look at an intuitive interpretation in the language of option pricing.
+
+Consider a financial asset such as a stock, whose spot price at time $t$ is $S_t$. We suppose that the price is defined at all times $t\ge0$ and has continuous sample paths. Furthermore, suppose that we can buy and sell at spot any time with no transaction costs.
+A \emph{call option} of strike price $K$ and maturity $T$ pays out the cash value $(S_T-K)_+$ at time $T$. For simplicity, assume that this is 'out of the money' at the initial time, meaning that $S_0\le K$.
+
+The idea of option hedging is, starting with an initial investment,  to trade in the stock in such a way that at maturity $T$, the value of our trading portfolio is equal to $(S_T-K)_+$. This synthetically replicates the option. A naive suggestion which is sometimes considered is to hold one unit of stock at all times $t$ for which $S_t\ge K$ and zero units at all other times.The profit from such a strategy is given by the integral $X_T=\int_0^T\,1_{\{S\ge K\}}\,dS$. 
+If the stock only equals the strike price at finitely many times then this works. If it first hits $K$ at time $s$ and does not drop back below it on interval $(s,t)$ then the profit at $t$ is equal to the amount $S_t-K$ that it has gone up since we purchased it. If it drops back below the strike then we sell at $K$ for zero profit or loss, and this repeats for subsequent times that it exceeds $K$. So, at time $T$, we hold one unit of stock if its value is above $K$ for a profit of $S_T-K$ and zero units for zero profit otherwise. This replicates the option payoff.
+
+The idea described works if $S_T$ hits the strike $K$ at a finite set of times,and also if the path of $S_t$ has finite variation, in which case \href{https://en.wikipedia.org/wiki/Lebesgue–Stieltjes_integration}{Lebesgue-Stieltjes integration} gives $X_T=(S_T-K)_+$.
+It cannot work for stock prices though! If it did, then we have a trading strategy which is guaranteed to never lose money but generates profits on the positive probability event that $S_T > K$. This is \emph{arbitrage}, generating money with zero risk, which should be impossible. 
+
+What goes wrong? First, Brownian motion does \emph{not} have sample paths with finite variation and will not hit a level finitely often. Instead, if it reaches $K$ then it hits the level uncountably often. As our simple trading strategy would involve buying and selling infinitely often, it is not so easy.
+Instead, we can approximate by a discrete-time strategy and take the limit. Choosing a finite sequence of times $0=t_0 < t_1 < \cdots < t_n=T$, the discrete approximation is to hold one unit of the asset over the interval $(t_i,t_{i+1}]$ if $S_{t_i}\ge K$ and zero units otherwise.
+
+The discrete strategy involves buying one unit of the asset whenever its price reaches $K$ at one of the discrete times and selling whenever it drops back below. This replicates the option payoff, except for the fact then when we buy above $K$ we effectively overpay by amount $S_{t_i}-K$ and, when we sell below $K$, we lose $K-S_{t_i}$. This results in some \emph{slippage} from not being able to execute at the exact level,
+$$
+A_T=\sum_{i=1}^{n}1_{\{S_{t_{i-1}} < K\le S_{t_i}{\rm\ or\ }S_{t_{i-1}}\ge K > S_{t_i}\}}\lvert S_{t_i}-K\rvert.
+$$
+So, our simple trading strategy generates profit $(S_T-K)_+-A_T$, missing the option value by amount $A_T$. In the limit as $n$ goes to infinity with time step size going to zero, the slippage $A_T$ does not go to zero.
+For equally spaced times, It can be shown that the number of times that spot crosses $K$ is of order $\sqrt{n}$, and each of these times generates slippage of order $1/\sqrt{n}$ on average. So, in the limit, $A_T$ does not vanish and, instead, converges on a positive value equal to half the local time $L_T^K$.
+
+\ifblog
+</p><figure id="intdw_fig2" class="wp-block-image aligncenter size-large is-resized"><img class="wp-image-4044" style="width:644;height:auto;" src="https://almostsure.files.wordpress.com/2023/11/intdw3-1.png" alt="option hedge" width="644"/>
+<figcaption class="wp-element-caption">Figure 2: Naive option hedge with slippage</figcaption></figure><p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../images/2311_intdw3.png}
+\caption{Naive option hedge with slippage}\label{fig2}
+\end{figure}
+\fi
+
+Figure \iftex\ref{fig2}\fi\ifblog\href{#intdw_fig2}{2}\fi\  shows the situation, with the slippage $A$ shown on the same plot (using $K$ as the zero axis, so they are on the same scale). We can just take $K=0$ for an asset whose spot price can be positive or negative. Then, with $S=W$, our integral $X_T=\int_0^T\,1_{\{W\ge0\}}\,dW$ is the same as the payoff from the naive option hedge, or $(S_T)_+$ minus slippage $L^0_T/2$.
+
+Now lets turn to a computation of the probability density of $X_T=W_T\vee0-L_T^0/2$. By the scaling property of Brownian motion, the distribution of $X_T/\sqrt{T}$ does not depend on $T$, so we take $T=1$ without loss of generality.
+The first trick to this is to make use of the fact that, if $M_t=\sup_{s\le t}W_s$ is the running maximum then $(\lvert W_t\rvert,L_t^0)$ \href{\broot/2020/05/03/semimartingale-local-times/#lt_thm12}{has the same joint distribution} as $(M_t-W_t,M_t)$.
+This immediately tells us that $L_1^0$ has the same distribution as $M_1$ which, \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_lem1}{by the reflection principle}, has the same distribution as $\lvert W_1\rvert$. Using
+$$
+\varphi(x)=\frac1{\sqrt{2\pi}}e^{-\frac12x^2}
+$$
+for the standard normal density, this shows that the local time $L_1^0$ has probability density $2\varphi(x)$ over $x > 0$.
+
+Next, as flipping the sign $W$ does not impact either $\lvert W_1\rvert$ or $L_1^0$, ${\rm sgn}(W_1)$ is independent of these. On the event $W_1 < 0$ we have $X_1=-L_1^0/2$ which has density $4\varphi(2x)$ over $x < 0$. On the event $W_1 > 0$, we have $X_1=\lvert W_1\rvert-L_1^0/2$, which has the same distribution as $M_1/2-W_1$.
+
+To complete the computation of the probability density of $X_1$, we need to know the joint distribution of $M_1$ and $W_1$, which can be done as described in the post on the \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_sec2}{reflection principle}. The probability that $W_1$ is in an interval of width $\delta x$ about a point $x$ and that $M_1 > y$, for some $y > x$ is, by reflection, equal to the probability that $W_1$ is in an interval of width $\delta x$ about the point $2y-x$. This has probability $\varphi(2y-x)\delta x$ and, by differentiating in $y$, gives a joint probability density of $2\varphi'(x-2y)$ for $(W_1,M_1)$.
+
+The expectation of $f(X_1)$ for bounded measurable function $f$ can be computed by integrating over this joint probability density.
+$$
+\begin{aligned}
+\E[f(X_1)\vert\;W_1 > 0] &=\E[f(M_1/2-W_1)]\\
+&=2\int_{-\infty}^\infty\int_{x_+}^\infty f(y/2-x)\varphi'(x-2y)\,dydx\\
+&=4\int_{-\infty}^\infty\int_{(-x)\vee(-x/2)}^\infty f(z)\varphi'(-3x-4z)\,dzdx\\
+&=4\int_{-\infty}^\infty\int_{(-z)\vee(-2z)}^\infty f(z)\varphi'(-3x-4z)\,dxdz\\
+&=\frac43\int_{-\infty}^\infty f(z)\varphi(2z)\,dz+\frac43\int_0^\infty f(z)\varphi(z)\,dz.
+\end{aligned}
+$$
+The substitution $z=y/2-x$ was applied in the inner integral, and the order of integration switched. The probability density of $X_1$ conditioned on $W_1 > 0$ is therefore,
+$$
+p_{X_1}(x\vert\; W_1 > 0)=\begin{cases}
+\frac43\varphi(x),&{\rm for\ }x > 0,\\
+\frac43\varphi(2x),&{\rm for\ }x < 0.
+\end{cases}
+$$
+Conditioned on $W_1 < 0$, we have already shown that the density is $4\varphi(2x)$ over $x < 0$ so, taking the average of these, we obtain
+$$
+p_{X_1}(x)=\begin{cases}
+\frac23\varphi(x),&{\rm for\ }x > 0,\\
+\frac83\varphi(2x),&{\rm for\ }x < 0.
+\end{cases}
+$$
+
+This is plotted in figure \iftex\ref{fig3}\fi\ifblog\href{#intdw_fig3}{3}\fi\ below, agreeing with So's numerical estimation from the Twitter post shown in figure \iftex\ref{fig1}\fi\ifblog\href{#intdw_fig1}{1}\fi\ above.
+
+\ifblog
+</p><figure id="intdw_fig3" class="wp-block-image aligncenter size-large is-resized"><img class="wp-image-4044" style="width:640;height:auto;" src="https://almostsure.files.wordpress.com/2023/11/intdw2.png" alt="density of X" width="640"/>
+<figcaption class="wp-element-caption">Figure 3: Probability density of X</i><sub>1</sub><i></figcaption></figure><p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../images/2311_intdw2.png}
+\caption{Probability density of $X_1$}\label{fig3}
+\end{figure}
+\fi
+
+\end{document}

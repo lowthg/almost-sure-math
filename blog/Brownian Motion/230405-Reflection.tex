@@ -1,0 +1,296 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{reflection_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{The Maximum of Brownian Motion and the Reflection Principle}\fi
+
+
+The distribution of a standard Brownian motion $X$ at a positive time $t$ is, by definition, centered normal with variance $t$. What can we say about its maximum value up until the time? This is $X^*_t=\sup_{s\le t}X_s$, and is clearly nonnegative and at least as big as $X_t$. To be more precise, consider the probability that the maximum is greater than a fixed positive value $a$.
+Such problems will be familiar to anyone who has looked at pricing of financial derivatives such as barrier options, where the payoff of a trade depends on whether the maximum or minimum of an asset price has crossed a specified barrier level.
+
+This can be computed with the aid of a symmetry argument commonly referred to as the \emph{reflection principle}. The idea is that, if we reflect the Brownian motion when it first hits a level, then the resulting process is also a Brownian motion.
+The first time at which $X$ hits level $a$ is $\tau=\inf\{t\ge0\colon X_t \ge a\}$, which is a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time}.
+Reflecting the process about this level at all times after $\tau$ gives a new process
+
+\ifblog
+<p>
+[caption id="reflection_fig1" align="aligncenter" width="800" caption="Figure 1: Reflecting Brownian motion when it hits level <i>a</i>."]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/04/reflectedbm.png" alt="Reflected Brownian motion" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../images/2304_reflectedBM.png}
+\caption{Reflecting Brownian motion when it hits level $a$.}\label{fig1}
+\end{figure}
+\fi\more
+
+\begin{equation}\label{eq1}
+X^r_t = \begin{cases}
+X_t, &{\rm if\ }t\le\tau,\\
+2X_\tau - X_t,&{\rm if\ }t\ge\tau.
+\end{cases}
+\end{equation}
+
+Before time $\tau$, both processes are the same and, after this, $X$ and $X^r$ are reflections of each other, as shown in figure \iftex\ref{fig1}\fi\ifblog<a href="#reflection_fig1">1</a>\fi.
+The fact which enables us to easily prove many useful results about the maximum values of Brownian motion is that \emph{the reflected process is also a standard Brownian motion}.
+This important result is a consequence of the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def1}{strong Markov property}, which states that the process started from time $\tau$ given by $Y_s=X_{\tau+s}-X_\tau$ is a standard Brownian motion independently of $\mathcal F_\tau$.
+If we are to replace $X$ by $X^r$, this replaces $Y$ by $-Y$ which, by symmetry, remains a standard Brownian motion.
+As our original process $X$ can be reconstructed by joining together the path of $X_t=X^r_t$ over $t\le\tau$ and $Y_{t-\tau}+X_\tau$ over $t\ge\tau$, its distribution remains unchanged by the reflection.
+
+In the case under consideration, where $\tau$ is the first time at which $X$ hits $a$, we have $X_\tau=a$ so that equation (\ref{eq1}) says that the reflected process is $X^r_t=2a-X_t$ at times $t\ge\tau$.
+
+Now for the trick --- whether or not the pathwise maximum $X^*_t$ reaches level $a$ can be read off from the terminal values of the processes $X_t$ and $X^r_t$.
+The event $X^*_t \ge a > X_t$ is identical to $X^r_t > a$ giving,
+$$
+\begin{aligned}
+\P(X^*_t \ge a > X_t) &= \P(X^r_t > a)\\
+&= \P(X_t > a).
+\end{aligned}
+$$
+The second equality here is using the reflection principle, so that $X^r_t$ and $X_t$ have the same distribution.
+On the other hand, on the event $X_t \ge a$ we necessarily have $X^*_t \ge a$,
+$$
+\P(X^*_t \ge a, X_t \ge a) = \P(X_t \ge a).
+$$
+Using addition of probabilities,
+$$
+\begin{aligned}
+\P(X^*_t \ge a)&= \P(X^*_t \ge a > X_t) + P(X^*_t \ge a,X_t \ge a)\\
+&= 2\P(X_t \ge a).
+\end{aligned}
+$$
+This answers our original question of the distribution of $X^*_t$. Its probability density will be twice that of $X_t$ over $x > 0$ which, being normal with variance $t$, is
+$$
+\sqrt{\frac{2}{\pi t}}e^{-\frac{x^2}{2t}}.
+$$
+Conveniently, by symmetry of the normal distribution, the same holds for the absolute value $\lvert X_t\rvert$ giving the simple result that it has the same distribution as $X^*_t$.
+
+\begin{lemma}\label{lem1}
+If $X$ is standard Brownian motion, then $X^*_t$ has the same distribution as $\vert X_t\rvert$ for each time $t\ge0$. 
+\end{lemma}
+
+In fact, we do not have to use the reflection principle in the form described above. While it is a powerful technique, it is useful to know of different (but very similar) approaches.
+
+\begin{itemize}
+\item Use the reflection principle, so that $X^*_t > a$ if either $X_t > a$ or $X^r_t > a$.
+\item Condition on the first time $\tau$ at which $X$ hits $a.$ If this is before time $t$ then, by symmetry of the normal distribution, there will be a 50\% chance of ending up above $a$ at time $t$. So, $\P(X_t > a) = \P(X^*_t > a)/2$.
+\item Define a function $f\colon\R\to\R$ such that $f(x)=1$ for $x < a$ and which is antisymmetric about $a$. That is, $f(x)=-1$ for $x > a$.
+Conditioning on the first time $\tau$ at which $X$ hits $a,$ this antisymmetry ensures that
+$$
+\E[1_{\{X^*_t\ge a\}}f(X_t)]=\E[1_{\{\tau < t\}}f(X_t)]=0.
+$$
+so,
+\begin{equation}\label{eq2}
+\E[1_{\{X^*_t < a\}}f(X_t)]=\E[f(X_t)].
+\end{equation}
+As $f(X_t)=1$ when $X_t < a$ we obtain
+$$
+\begin{aligned}
+\P(X^*_t < a)&=\E[1_{\{X^*_t < a\}}f(X_t)]=\E[f(X_t)]\\
+&=\P(X_t < a) - \P(X_t > a).
+\end{aligned}
+$$
+This is easily rearranged to obtain the same result as above for the distribution of $X^*_t.$
+\end{itemize}
+While the third approach looks a little more involved at first glance, it can be very useful when we want to do something more complicated such as simultaneously consider the maximum and minimum of the process, where we would otherwise have to consider all the different ways in which the process can hit upper and lower barrier in different orders.
+
+\subsection*{Joint distribution of the maximum and terminal value}
+\label{sec2}
+
+The reflection principle can be taken further to compute the joint distribution of the maximum $X^*_t$ and terminal values $X_t$ of a Brownian motion.
+Consider the possibility that $X$ increases to level $a$ before dropping back below level $b < a$ at time $t$.
+Using the notation introduced above, this is exactly the same as the reflected process $X^r$ being above $2a-b$ at time $t$,
+$$
+\begin{aligned}
+\P(X^*_t \ge a,X_t < b) &= \P(X^r_t > 2a - b)\\
+&= \P(X_t > 2a - b).
+\end{aligned}
+$$
+Combined with the fact that $X^*_t\ge X_t$, this is sufficient to completely determine their joint distribution. However, let us generalize this a bit to look at the expectation of an arbitrary function of the terminal value of $X$.
+
+If $f\colon\R\to\R$ is any measurable function such that $f(X_t)$ has finite expectation, we can use the equivalence between $X^*_t > a$ and $X_t > a$ or $X^r_t > a$ to obtain,
+$$
+\E[1_{\{X^*_t > a\}}f(X_t)]=\E[1_{\{X_t > a\}}f(X_t)+1_{\{X^r_t > a\}}f(X_t))]
+$$
+Using the fact that $X_t=2a-X^r_t$ whenever $X^r_t > a$, and that $X$ and $X^r$ have the same distribution, we have proven the following result.
+
+\begin{theorem}\label{thm2}
+If $X$ is a standard Brownian motion and $f\colon\R\to\R$ is measurable such that $f(X_t)$ has finite expectation, then
+\begin{equation}\label{eq3}
+\E[1_{\{X^*_t > a\}}f(X_t)]=\E[1_{\{X_t > a\}}(f(X_t)+f(2a-X_t))].
+\end{equation}
+\end{theorem}
+
+As explained above, there are alternative approaches which do not involve the reflected process $X^r$. Instead, we can reflect the function $f$ to obtain a new function $g\colon\R\to\R$ which is antisymmetric about $a$.
+$$
+g(x)=\begin{cases}
+f(x),&{\rm if\ }x < a,\\
+0,&{\rm if\ }x=a,\\
+-f(2a-x),&{\rm if\ }x > a.
+\end{cases}
+$$
+Since $g(X_t)=f(X_t)$ whenever $X^*_t < a$, and antisymmetry about $a$ ensures that identity (\ref{eq2}) holds with $g$ in place of $f$,
+$$
+\begin{aligned}
+\E[1_{\{X^*_t < a\}}f(X_t)]&=\E[1_{\{X^*_t < a\}}g(X_t)]\\
+&=\E[g(X_t)]\\
+&=\E[1_{\{X_t < a\}}f(X_t) - 1_{\{X_t > a\}}f(2a-X_t)]
+\end{aligned}
+$$
+It is straightforward to rearrange this to obtain (\ref{eq3}).
+
+As $X^*\ge X$, it is sufficient to apply (\ref{eq3}) for the special case where $f(x)=0$ on $x > a$, in which case it reduces to
+$$
+\begin{aligned}
+\E[1_{\{X^*_t > a\}}f(X_t)]
+&=\E[f(2a-X_t)]\\
+&=\E[f(2a+X_t)].
+\end{aligned}
+$$
+The final equality here is just using symmetry of the normal distribution.
+So, restricting to the event $X^*_t > a$ has the same effect on the distribution of $X_t$ as shifting it by $2a$. At least, it does on the event $\{X_t\le a\}$.
+However, taking the expectation with respect to a shifted normal is the same as multiplying the integrand by an exponential term,
+$$
+\E[f(2a+X_t)]=\E[e^{2at^{-1}(X_t-a)}f(X_t)].
+$$
+This can be determined by writing out the integrals with respect to the normal density and checking that they agree. Up to the constant normalizing factor, this is
+$$
+\int e^{-\frac1{2t}(x-2a)^2}f(x)dx=\int e^{-\frac1{2t}x^2}e^{2at^{-1}(x-a)}f(x)dx.
+$$
+Alternatively, a standard \href{\broot/2021/02/03/manipulating-the-normal-distribution/#normal_thm7}{change of measure formula} for the normal distribution can be used.
+
+We have evaluated the probability that $X^*_t > a$ \emph{conditional} on the value of $X_t$.
+
+\begin{theorem}\label{thm3}
+Let $X$ be a standard Brownian motion and $t > 0$ be a positive time.
+Then, for $a > 0$,
+$$
+\P(X^*_t > a\;\vert X_t) = e^{2at^{-1}(X_t-a)}
+$$
+whenever $X_t\le a$.
+\end{theorem}
+
+As a special case, this directly gives the distribution of the maximum of a \href{\broot/2021/03/29/brownian-bridges/}{Brownian bridge} simply by conditioning on $X_1=0$.
+
+\begin{corollary}
+If $X_t$ is a Brownian bridge over $0\le t\le1$ then,
+$$
+\P(X^*_1 > a)=e^{-2a^2}
+$$
+over $a\ge0$.
+\end{corollary}
+
+The result stated for the Brownian bridge maximum is known as the \href{https://en.wikipedia.org/wiki/Rayleigh_distribution}{Rayleigh} distribution with scale parameter $1/2$, and is the square root of an exponential distribution.
+
+We can also ask about the maximum of a Brownian motion with drift $\mu$, so that $X_t=B_t+\mu t$ where $B$ is standard Brownian motion. Interestingly, the drift has no effect whatsoever on the joint distribution of $\{X_s\}_{s\le t}$ conditioned on $X_t$ and, in particular, it has no effect on the distribution of $X^*_t$ conditioned on $X_t$. Hence, theorem \ref{thm3} still holds.
+We saw in the \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem1}{post on Brownian bridges}
+$$
+\begin{aligned}
+X_s &= \frac stX_t+(X_s-\frac stX_t)\\
+&=\frac stX_t+(B_s-\frac stB_t)
+\end{aligned}
+$$
+where the second term on the right hand side is a Brownian bridge independently of the first term so that, conditioned on $X_t$, does not depend on the drift $\mu$.
+
+So, if $X$ is a Brownian motion with drift $\mu$, and $f\colon\R\to\R$ is a measurable function with $f(x)=0$ over $x > a$, applying theorem \ref{thm3} gives
+$$
+\begin{aligned}
+\E[1_{\{X^*_t > a\}}f(X_t)]
+&=\E[e^{2at^{-1}(X_t-a)}f(X_t)]\\
+&=e^{2a\mu}\E[f(2a+X_t)].
+\end{aligned}
+$$
+The second equality here can be verified, as above, by integrating with respect to the normal density with mean $\mu t$ for $X_t$, or by using standard \href{\broot/2021/02/03/manipulating-the-normal-distribution/#normal_thm7}{change of measure formulas} for the normal distribution.
+Adding on the nonzero values of $f(X_t)$ over $X_t > a$, we obtain the generalization of theorem \ref{thm2} to Brownian motion with drift.
+
+\begin{theorem}\label{thm4}
+Let $X$ be Brownian motion with drift $\mu$ and $f\colon\R\to\R$ be measurable such that $f(X_t)$ is integrable.
+Then,
+$$
+\begin{aligned}
+\E[1_{\{X^*_t > a\}}f(X_t)]
+&=\E[1_{\{X_t > a\}}f(X_t)+1_{\{X_t < -a\}}e^{2a\mu}f(2a+X_t)]\\
+&=\E[1_{\{X_t > a\}}f(X_t)+1_{\{X_t > a + 2\mu t\}}e^{2a\mu}f(2a+2\mu t-X_t)]\\
+\end{aligned}
+$$
+for all $a > 0$.
+\end{theorem}
+
+The final equality here is just using the fact that $X_t$ has mean $\mu t$ and, by symmetry, has the same distribution as $2\mu t-X_t$.
+
+
+\subsection*{Applications to non-Brownian motions}
+\label{sec3}
+
+It is interesting to apply the ideas discussed above to processes which are \emph{not} Brownian motion. While this does not exactly work, it does sometimes lead to inequalities which can be useful.
+
+Consider a (cadlag) symmetric \href{\broot/2010/11/23/levy-processes/}{L\'evy process} $X$ started from zero. For example, it could be a Cauchy process. This has independent and symmetric increments just as with Brownian motion, which is enough to conclude by the \href{\broot//2010/07/19/properties-of-feller-processes/#scn_fpp_thm3}{strong Markov property} that the reflected process has the same distribution as $X$. However, it is not continuous. As a result, if $\tau$ is the first time at which it hits level $a$, we have $X_\tau\ge a$ but equality need not hold. It is possible for the process to jump straight past the level, so that $X_\tau$ is strictly greater than $a$. So, it is possible for both $X$ and the reflected process $X^r$ to end up above $a$ giving an inequality,
+$$
+\P(X^*_t\ge a > X_t) \le \P(X^r_t\ge a)=\P(X_t\ge a).
+$$
+Applying the argument above results in
+$$
+\P(X^*_t\ge a)\le 2\P(X_t\ge a)=\P(\lvert X_t\rvert\ge a)
+$$
+showing that, although $X^*_t$ need not have the same distribution as $\lvert X_t\rvert$, it is \emph{stochastically dominated} by it.
+
+For another example, suppose that $X$ is an \href{https://en.wikipedia.org/wiki/Ornstein\%E2\%80\%93Uhlenbeck_process}{Ornstein-Uhlenbeck process}, which is a solution to the stochastic differential equation (SDE)
+$$
+dX_t=\sigma\,dW_t-\lambda X_t\,dt
+$$
+for positive constants $\sigma,\lambda$ and driving Brownian motion $W$.
+Such processes are strong Markov such that for times $s < t$ then, conditioned on $\mathcal F_s$, $X_t$ is normal with mean $e^{-\lambda(t-s)}X_s$ and variance $\sigma^2(1-e^{-2\lambda(t-s)})/(2\lambda)$. I will suppose that $X$ starts from zero so that its distribution is a zero mean Gaussian at positive times.
+
+If $\tau$ is the first time at which $X$ reaches positive level $a$ then, by continuity, we do have $X_\tau=a$. However, its reflection at this time will not have the same distribution as $X$. For one thing, according to the SDE, $X$ has negative drift $-\lambda a$ just after this time whereas $X^r$ will have positive drift $\lambda a$. So, the reflection principle does not work in the same way.
+
+While it is possible to use a comparison between SDEs with different drifts to show that $X^r$ stochastically dominates $X$, and continue in this way, a simpler argument can be used. As with the second bullet point further up in this post, we instead condition on $\mathcal F_\tau$ restricted to the event $\tau \le t$. The strong Markov property says that $X_t$ is normal with mean $e^{-\lambda(t-\tau)}a \le a$, so we obtain
+$$
+\P(X_t \ge a\vert\;\tau\le t)\le\frac12.
+$$
+Multiplying through by twice the probability that $\tau\le t$ and, noting that this event is the same as $X^*_t\ge a$ gives
+$$
+\P(X^*_t\ge a)\ge 2\P(X_t\ge a)=\P(\lvert X_t\rvert\ge a).
+$$
+So $X^*_t$ stochastically dominates $\lvert X_t\rvert$, in contrast to the L\'evy process example above.
+
+For a third example consider solutions to an SDE of the form
+$$
+dX_t=\sigma(t,X_t)\,dW_t
+$$
+for driving Brownian motion $W$. Such processes are familiar in finance where $X$ is the evolution of an asset price with \href{https://en.wikipedia.org/wiki/Local_volatility}{local volatility} surface $\sigma(t,x)$.
+Now suppose that $\sigma(t,x)$ is increasing in $x$ at each time. It can be shown that this skews the distribution so that, for any starting value of $X_0$ we have
+$$
+\P(X_t\ge X_0) \le\frac12.
+$$
+This can be explained intuitively. As the volatility is higher when $X > X_0$, this will make it more quickly move back below $X_0$ where the volatility is lower, so that it will stay below $X_0$ for longer. Hence, at a fixed positive time, it is more likely to be below $X_0$ than above it.
+
+If we condition on the first time $\tau$ at which it reaches level $a > X_0$, then the forward starting process $X_{\tau+s}$ starts from level $a$ and satisfies an SDE of the form above. So, conditioned on $\tau < t$, this gives
+$$
+\P(X_t > a\vert\;\tau \le t)\le\frac12.
+$$
+Multiplying through by twice the probability that $\tau\le t$ we again obtain the inequality
+$$
+\P(X^*_t\ge a)\ge2\P(X_t\ge a).
+$$
+As $X$ does not have a symmetric distribution, this cannot be expressed in terms of $X^*_t$ stochastically dominating $\lvert X_t\rvert$, but the inequality is just as useful in this form. In the local volatility model used in finance, this is saying that with upwards sloping volatilities, the price of a one-touch option (paying 1 unit if $X$ exceeds $a$ at any time before expiry $t$) is more than twice as expensive as a digital call option (paying 1 unit if $X$ exceeds $a$ at time $t$). If the local volatility surface is decreasing in $x$ instead, then the inequality goes the other way.
+\end{document}

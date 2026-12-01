@@ -1,0 +1,408 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{ncpbdg_}
+
+\begin{document}
+
+\iftex\subsection*{Non-continuous Pathwise BDG Inequalities}\fi
+
+As covered earlier in my notes, the \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/}{Burkholder-David-Gundy inequality} relates the moments of the maximum of a \href{\broot/2009/12/24/local-martingales/}{local martingale} {\it M} with its \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation},
+\begin{equation}\label{eq1}
+c_p^{-1}\E[[M]^{p/2}_\tau]\le\E[\bar M_\tau^p]\le C_p\E[[M]^{p/2}_\tau].
+\end{equation}
+Here, $\bar M_t\equiv\sup_{s\le t}\lvert M_s\rvert$ is the running maximum, $[M]$ is the quadratic variation, $\tau$ is a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time}, and the exponent $p$ is a real number greater than or equal to 1.
+Then, $c_p$ and $C_p$ are positive constants depending on {\it p}, but independent of the choice of local martingale and stopping time.
+Furthermore, for continuous local martingales, which are the focus of this post, the inequality holds for all $p > 0$.
+
+Since the quadratic variation used in my notes, by definition, starts at zero, the BDG inequality also required the local martingale to start at zero.
+This is not an important restriction, but it can be removed by requiring the quadratic variation to start at $[M]_0=M_0^2$.
+Henceforth, I will assume that this is the case, which means that if we are working with the definition in my notes then we should add $M_0^2$ everywhere to the quadratic variation $[M]$.
+
+
+In keeping with the theme of the previous post on \href{\broot/2020/06/16/pathwise-martingale-inequalities/}{Doob's inequalities}, such martingale inequalities should have \emph{pathwise} versions of the form
+\begin{equation}\label{eq2}
+c_p^{-1}[M]^{p/2}+\int\alpha dM\le\bar M^p\le C_p[M]^{p/2}+\int\beta dM
+\end{equation}
+for \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scnotes_def1}{predictable} processes $\alpha,\beta$.
+Inequalities in this form are considerably stronger than (\ref{eq1}), since they apply on all sample paths, not just on average.
+Also, we do not require {\it M} to be a local martingale -- it is sufficient to be a (continuous) \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale}.
+However, in the case where {\it M} is a local martingale, the pathwise version (\ref{eq2}) does imply the BDG inequality (\ref{eq1}), using the fact that stochastic integration \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preserves the local martingale property}.
+
+\begin{lemma}\label{lem1}
+Let {\it X} and {\it Y} be nonnegative increasing measurable processes satisfying $X\le Y-N$ for a local (sub)martingale {\it N} starting from zero. Then, $\E[X_\tau]\le\E[Y_\tau]$ for all stopping times $\tau$.
+\end{lemma}
+\begin{proof}
+Let $\tau_n$ be an increasing sequence of bounded stopping times increasing to infinity such that the stopped processes $N^{\tau_n}$ are submartingales. Then,
+$$
+\E[1_{\{\tau_n\ge\tau\}}X_\tau]\le\E[X_{\tau_n\wedge\tau}]=\E[Y_{\tau_n\wedge\tau}]-\E[N_{\tau_n\wedge\tau}]\le\E[Y_{\tau_n\wedge\tau}]\le\E[Y_\tau].
+$$
+Letting {\it n} increase to infinity and using monotone convergence on the left hand side gives the result.
+\end{proof}
+
+Moving on to the main statements of this post, I will mention that there are actually many different pathwise versions of the BDG inequalities.
+I opt for the especially simple statements given in Theorem \ref{thm2} below.
+See the papers \href{https://arxiv.org/abs/1305.6188}{Pathwise Versions of the Burkholder-Davis Gundy Inequality} by  Bieglb\"ock and Siorpaes, and \href{https://arxiv.org/abs/1507.01302}{Applications of Pathwise Burkholder-Davis-Gundy inequalities} by Soirpaes, for slightly different approaches, although these papers do also effectively contain proofs of (\ref{eq3},\ref{eq4}) for the special case of $r=1/2$.
+As usual, I am using $x\vee y$ to represent the maximum of two numbers.
+
+\begin{theorem}\label{thm2}
+Let {\it X} and {\it Y} be nonnegative continuous processes with $X_0=Y_0$. For any $0 < r\le1$ we have,
+\begin{equation}\label{eq3}
+(1-r)\bar X^r\le (3-2r)\bar Y^r+r\int(\bar X\vee\bar Y)^{r-1}d(X-Y)
+\end{equation}
+and, if {\it X} is increasing, this can be improved to,
+\begin{equation}\label{eq4}
+\bar X^r\le (2-r)\bar Y^r+r\int(\bar X\vee\bar Y)^{r-1}d(X-Y).
+\end{equation}
+If $r\ge1$ and {\it X} is increasing then,
+\begin{equation}\label{eq5}
+\bar X^r\le r^{r\vee 2}\,\bar Y^r+r^2\int(\bar X\vee\bar Y)^{r-1}d(X-Y).
+\end{equation}
+\end{theorem}\more
+
+Proofs of these inequalities are given \href{#sec2}{below} but, for now, some technical points are in order.
+To interpret the integrals on the right hand side of (\ref{eq3},\ref{eq4},\ref{eq5}) using \href{\broot/2010/01/04/extending-the-stochastic-integral/}{stochastic integration}, we should require that {\it X} and {\it Y} are semimartingales, and that $(\bar X\vee\bar Y)^{r-1}$ is $(X-Y)$ integrable.
+When $r < 1$ this is not immediate, since the integrand need not be locally bounded.
+Alternatively, \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor4}{integration by parts} can be used to express the integral as
+\begin{equation}\label{eq6}
+\int VdZ=VZ-V_0Z_0-\int ZdV,
+\end{equation}
+with $Z=X-Y$ and $V=(\bar X\vee\bar Y)^{r-1}$.
+As $\lvert Z\rvert\le \bar X\vee\bar Y$, it can be seen that {\it Z} is {\it V}-integrable in the pathwise \href{https://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue--Stieltjes} sense.
+So, (\ref{eq6}) can be used as the \emph{definition} of the integral, in which case (\ref{eq3},\ref{eq4},\ref{eq5}) are valid inequalities for all nonnegative continuous processes with a common initial value.
+For this reason, it was not required for {\it X} and {\it Y} to be semimartingales in the statement of theorem \ref{thm2}.
+In the situation we are interested in, $(X-Y)$ will be a continuous local martingale, in which case \href{#pbdg_cor10}{I show below} $(\bar X\vee\bar Y)^{r-1}$ is $(X-Y)$-integrable so that the integrals on the right hand side of (\ref{eq3},\ref{eq4},\ref{eq5}) are local martingales.
+If preferred, it can simply be assumed that {\it X} and {\it Y} start at a strictly positive value, by adding a constant $\epsilon > 0$ if necessary, so that the integrands are bounded.
+
+
+
+
+Now consider a continuous semimartingale {\it M} starting from zero and $0 < p <\infty$. We can substitute $X=[M]$, $Y=M^2$ and $r=p/2$ into inequalities (\ref{eq4},\ref{eq5}) to obtain,
+\begin{equation}\label{eq7}
+[M]^{p/2}\le c_p\bar M^p+a_p\int(\bar M\vee[M]^{1/2})^{p-2}d([M]-M^2).
+\end{equation}
+for positive constants $c_p,a_p$.
+As $M^2-[M]$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{is a local martingale}, lemma \ref{lem1} implies the left hand side of the BDG inequality (\ref{eq1}).
+Similarly, we can substitute $X=M^2$, $Y=[M]$ and $r=p/2$ into (\ref{eq3}) to get,
+\begin{equation}\label{eq8}
+\bar M^p\le C_p[M]^{p/2}+b_p\int(\bar M\vee[M]^{1/2})^{p-2}d(M^2-[M])
+\end{equation}
+for positive constants $C_p,b_p$. Lemma \ref{lem1} then implies the right hand side of the BDG inequality. However, as (\ref{eq3}) only applies for $r < 1$, this argument holds for $p < 2$. Unfortunately, when {\it X} is not increasing, the results of theorem \ref{thm2} do not extend to $r\ge1$.
+In that case, we can make use of the following alternative pathwise inequality which, incidentally, does not require continuity of the process.
+
+\begin{theorem}\label{thm3}
+Let {\it X} be a semimartingale starting from zero. Then, for any $p\ge2$,
+\begin{equation}\label{eq9}
+\bar X^p\le C_p[X]^{p/2}+\frac12p^2q\int\left(\lvert qX_-\rvert^{p-1}-\bar X_-^{p-1}\right){\rm sgn}(X_-)dX
+\end{equation}
+with $p^{-1}+q^{-1}=1$ and $C_p=\left(\tfrac12p(p-1)q^p\right)^{p/2}$.
+\end{theorem}
+
+The proof of this, given further below, is a relatively straightforward application of \href{\broot/2010/01/25/the-generalized-ito-formula/}{Ito's lemma} and the \href{\broot/2020/06/16/pathwise-martingale-inequalities/#pmi_thm3}{pathwise Doob inequality}.
+For the non-pathwise approach see, for example, \href{https://doi.org/10.1007/978-3-662-10061-5}{Protter}, Chapter IV, theorem 73.
+We note that applying lemma \ref{lem1} to the pathwise inequalities (\ref{eq7},\ref{eq8},\ref{eq9}) proves the BDG inequality for all values of the exponent.
+
+\begin{corollary}\label{cor4}
+For each $p > 0$ there exists positive constants $c_p,C_p$ satisfying
+$$
+c^{-1}_p\E[[M]^{p/2}_\tau]\le\E[\bar M^p_\tau]\le C_p\E[[M]^{p/2}_\tau]
+$$
+for all continuous local martingales {\it M} and stopping times $\tau$.
+\end{corollary}
+
+The exposition above is not intended to derive the best constants in the BDG inequality.
+Instead, the aim is to give very simple pathwise versions.
+However, it is still interesting to note the constants obtained.
+Starting with the left hand side,
+$$
+c_p=\begin{cases}
+2-p/2,&{\rm for\ }p\le2,\\
+p^2/4,&{\rm for\ }2\le p\le4,\\
+(p/2)^{p/2},&{\rm for\ }p\ge4.
+\end{cases}
+$$
+In particular, for the important case of $p=1$ we obtain $c_1=3/2$.
+The optimal constant was derived by \href{https://arxiv.org/abs/1507.07699}{Schachermayer and Stebegg} to be $c_1\approx1.27267\ldots$, although no simple expression was given for this value.
+For the right hand BDG inequality, the argument above gives,
+$$
+C_p=\begin{cases}
+(3-p)/(1-p/2),&{\rm for\ }p < 2,\\
+(\tfrac12p(p-1)q^p)^{p/2},&{\rm for\ }p\ge 2.
+\end{cases}
+$$
+As {\it p} goes to infinity, we have $C^{1/p}_p=O(p)$.
+This is an optimal growth rate for general cadlag local martingales, although \href{https://mathoverflow.net/questions/98515/what-is-the-optimal-growth-of-the-constant-in-bdg}{it is possible to improve this} to $O(\sqrt p)$ for continuous local martingales.
+These values of $C_p$ diverge to infinity as $p$ tends to 2 from below, which is a bit unsatisfactory, as we would expect the optimal value of $C_p$ to tend to $C_2=4$.
+This behaviour is a consequence of using inequality (\ref{eq3}) for $p < 2$, and switching to a different approach (\ref{eq9}) for $p\ge2$.
+Sharper pathwise inequalities can be obtained, at the expense of having more complicated expressions.
+For example, for nonnegative continuous processes {\it X} and {\it Y} with $X_0=Y_0$, combining the approach above with the pathwise Doob inequality gives the following alternative to (\ref{eq8}) over $1 < p \le2$,
+\begin{equation}\label{eq10}
+\begin{aligned}
+\bar X^p\le(3-p)q^p\bar Y^p&+\frac {pq^p}2\int(\bar X\vee\bar Y)^{p-2}d(X^2-Y^2)\\
+&-pq\int\bar X^{p-1}dX,
+\end{aligned}
+\end{equation}
+where $p^{-1}+q^{-1}=1$.
+See lemma \ref{lem8} below.
+Substituting $X=\lvert M\rvert$ and $Y=[M]^{1/2}$ in this gives a pathwise BDG inequality with constant
+$$
+C_p=(3-p)q^p
+$$
+over $1 < p\le 2$, which is continuous with $C_2=4$.
+
+\subsection*{Proofs of Inequalities}
+\label{sec2}
+
+\begin{lemma}
+Let {\it X} and {\it Y} be nonnegative cadlag processes with {\it X} increasing, $X_0=Y_0$, and $\Delta X\le K\bar Y$ for some $K\ge0$. Then, for $r\ge1$,
+$$
+X^r\le r^{r\vee2}(1+K)^r\bar Y^r+r^2\int(X\vee\bar Y)_-^{r-1}d(X-Y)
+$$
+\end{lemma}
+\begin{proof}
+Setting $Z=r(X\vee\bar Y)^{r-1}$ for $r\ge1$, using $Z\ge rX^{r-1}$ and integration by parts,
+$$
+\begin{aligned}
+\int Z_-\,d(X-Y)
+&\ge \int Z\,dX-\int Z_-\,dY-\sum\Delta Z\Delta X\\
+&\ge r\int X^{r-1}dX-ZY+Z_0Y_0+\int YdZ-\sum\Delta Z\Delta X\\
+&\ge X^r-ZY +Z_0Y_0 - X_0^r-K\bar Y\sum\Delta Z\\
+&\ge X^r-(1+K)Z\bar Y
+\end{aligned}
+$$
+When $X\ge\bar Y$, we can use the \href{https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means}{AM-GM inequality},
+$$
+(1+K)Z\bar Y=r\bar X^{r-1}\bar Y\le (1-1/r)X^r+r^{r-1}(1+K)^r\bar Y^r.
+$$
+When $X\le\bar Y$ then,
+$$
+(1+K)Z\bar Y=(1+K)r\bar Y^r\le(1-1/r)X^r+r(1+K)^r\,\bar Y^r
+$$
+In either case, this gives
+$$
+\int Z_-\,d(\bar X-Y)\ge r^{-1}X^r-r^{(r-1)\vee1}(1+K)^r\,\bar Y^r
+$$
+as required.
+\end{proof}
+
+If {\it X} and {\it Y} are increasing, and $\Delta Y\le K\sqrt{XY}$,
+$$
+\begin{aligned}
+\int Z_-d(X-Y)
+&=\int Z_- dX-\int Z_-dY\\
+&= \int Z_- dX - \int Z dY +\sum\Delta Z\Delta Y\\
+&\ge \int Z_- dX - \int Z dY +K\sum\sqrt{XY}\Delta Z
+\end{aligned}
+$$
+
+For inequalities (\ref{eq3},\ref{eq4}), we start with the following.
+
+\begin{lemma}\label{lem5}
+Let {\it X} and {\it Y} be nonnegative cadlag processes. Then, for any $0 < r \le 1$,
+\begin{equation}\label{eq11}
+0\le r\int (\bar X\vee\bar Y)_-^{r-1}d(\bar X-X)\le r\bar X^r+(1-r)\bar Y^r-r\bar X^{r-1}X.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Setting $F(x)=x^r$ and $f(x)=F^\prime(x)=rx^{r-1}$, apply integration by parts.
+\begin{equation}\label{eq12}
+\int Z_-\,d(\bar X-X)=Z(\bar X-X)-\int(\bar X-X)dZ.
+\end{equation}
+As {\it Z} is decreasing and $\bar X-X$ is nonnegative, both terms on the right are positive, giving the left hand inequality of (\ref{eq11}).
+
+The integral on the right hand side of (\ref{eq12}) can be split up as
+$$
+\int1_{\{\bar Y >\bar X\}}(\bar X-X)df(\bar X\vee\bar Y)+\int1_{\{\bar X\ge\bar Y\}}(\bar X-X)df(\bar X\vee\bar Y).
+$$
+The process $f(\bar X)$ only increases when $\bar X=X$ so, the second integral above vanishes.
+For more rigour, see the proof of lemma \href{\broot/2020/06/16/pathwise-martingale-inequalities/#pmi_lem5}{5} of the previous post.
+Hence,
+$$
+\begin{aligned}
+\int(\bar X-X)df(\bar X\vee\bar Y)
+&\ge\int1_{\{\bar Y > \bar X\}}(\bar X-X)df(\bar Y)\\
+&\ge\int\bar Ydf(\bar Y)\\
+&=\bar Yf(\bar Y)-Y_0f(Y_0)-\int f(\bar Y_-) d\bar Y\\
+&\ge\bar Yf(\bar Y)-F(\bar Y)
+\end{aligned}
+$$
+Putting this back into (\ref{eq12}) and using $f(\bar X\vee\bar Y)\le r\bar X^{r-1}$ gives (\ref{eq11}).
+\end{proof}
+
+Inequalities (\ref{eq3},\ref{eq4}) will be obtained by combining the previous result with the following.
+
+\begin{lemma}\label{lem6}
+Let {\it X} and {\it Y} be nonnegative continuous processes.
+For any $0 < r\le 1$,
+\begin{equation}\label{eq13}
+\bar X^r-X_0^r\ge r\int(\bar X\vee\bar Y)^{r-1}\,d\bar X\ge\bar X^r-(1-r)\bar Y^r-r\bar Y^{r-1}X_0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Setting $F(x)=x^r$ and $f(x)=F^\prime(x)=rx^{r-1}$ then, as $f$ is decreasing,
+$$
+\int f(\bar X\vee\bar Y)d\bar X \le \int f(\bar X) d\bar X = F(\bar X)-F(X_0).
+$$
+Next, fixing time $t$, consider the integral
+$$
+I\equiv\int_0^t f(\bar X\vee\bar Y)d\bar X \ge \int_0^t f(\bar X\vee\bar Y_t) d\bar X.
+$$
+If $\bar X_t \ge \bar Y_t$ then, by continuity, there is a time $s < t$ with $\bar X_s=\bar Y_t$, and the integral can be written as,
+$$
+\begin{aligned}
+I &\ge f(\bar Y_t)(\bar X_s-X_0) + F(\bar X_t)-F(\bar X_s)\\
+&=f(\bar Y_t)(\bar Y_t-X_0)+F(\bar X_t)-F(\bar Y_t)
+\end{aligned}
+$$
+If $\bar X_t\le\bar Y_t$ then,
+$$
+\begin{aligned}
+I &\ge f(\bar Y_t)(\bar X_t-X_0)\\
+&\ge f(\bar Y_t)(\bar Y_t-X_0)+F(\bar X_t)-F(\bar Y_t),
+\end{aligned}
+$$
+using concavity of $F$, giving (\ref{eq13}).
+\end{proof}
+
+Inequality (\ref{eq4}) is now a simple application of the previous two lemmas.
+
+\begin{proof}[of inequality (\ref{eq4})]
+Applying the right hand inequality of (\ref{eq13}) and the left hand of (\ref{eq13}) with {\it X} and {\it Y} exchanged,
+$$
+\begin{aligned}
+r\int(\bar X\vee\bar Y)^{r-1}d(\bar X-\bar Y)
+&\ge \bar X^r-(2-r)\bar Y^r+X_0(r\bar Y^{r-1}-X_0^{r-1})\\
+&\ge \bar X^r-(2-r)\bar Y^r.
+\end{aligned}
+$$
+The second inequality here is using $\bar Y\ge Y_0=X_0$. Hence, using the left hand inequality of (\ref{eq11}) with {\it X} and {\it Y} exchanged,
+$$
+\begin{aligned}
+r\int(\bar X\vee\bar Y)^{r-1}d(\bar X-Y)
+&\ge\bar X^r-(2-r)\bar Y^r+\int(\bar X\vee\bar Y)^{r-1}d(\bar Y-Y)\\
+&\ge\bar X^r-(2-r)\bar Y^r
+\end{aligned}
+$$
+as required.
+\end{proof}
+
+As {\it X} is nonnegative, inequality (\ref{eq14}) below implies (\ref{eq3}), completing the proof of theorem \ref{thm2}.
+
+\begin{lemma}\label{lem7}
+Let {\it X} and {\it Y} be nonnegative continuous processes with $X_0=Y_0$. Then, for $0 < r\le1$,
+\begin{equation}\label{eq14}
+(1-r)\bar X^r+r\bar X^{r-1}X\le(3-2r)\bar Y^r+r\int(\bar X\vee\bar Y)^{r-1}d(X-Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using $Z=r(\bar X\vee\bar Y)^{r-1}$, substitute in inequalities (\ref{eq4}) and (\ref{eq11}),
+$$
+\begin{aligned}
+\int Z\,d(X-Y)
+&=\int Z\,d(\bar X-Y)
+-\int Z\,d(\bar X-X)\\
+&\ge \bar X^r-(2-r)\bar Y^r-r\bar X^r-(1-r)\bar Y^r+r\bar X^{r-1}X.
+\end{aligned}
+$$
+as required.
+\end{proof}
+
+We finally give the proof of inequality (\ref{eq10}).
+
+\begin{lemma}\label{lem8}
+Let {\it X} and {\it Y} be nonnegative continuous processes with $X_0=Y_0$. Then, for $1 < p \le 2$,
+$$
+\begin{aligned}
+\bar X^p\le(3-p)q^p\bar Y^p&+\frac {pq^p}2\int(\bar X\vee\bar Y)^{p-2}d(X^2-Y^2)\\
+&-pq\int\bar X^{p-1}dX,
+\end{aligned}
+$$
+where $p^{-1}+q^{-1}=1$.
+\end{lemma}
+\begin{proof}
+Substitute $X^2,Y^2,p/2$ for $X,Y,r$ in (\ref{eq14}),
+$$
+(1-p/2)\bar X^p+\frac p2\bar X^{p-2}X^2\le(3-p)\bar Y^p+\frac p2\int(\bar X\vee\bar Y)^{p-2}d(X^2-Y^2).
+$$
+Combining with the \href{https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means}{AM-GM inequality},
+$$
+X^p\le(1-p/2)\bar X^p+\frac p2\bar X^{p-2}X^2
+$$
+gives,
+$$
+X^p\le(3-p)\bar Y^p+\frac p2\int(\bar X\vee\bar Y)^{p-2}d(X^2-Y^2).
+$$
+Finally, the result is obtained by combining this with the \href{\broot/2020/06/16/pathwise-martingale-inequalities/#pmi_eq6}{pathwise Doob inequality},
+$$
+\bar X^p\le q^pX^p-pq\int\bar X^{p-1}dX.
+$$
+\end{proof}
+
+\subsection*{Integrability}
+\label{sec3}
+
+Finally for this post, I show that the integrals on the right hand side of (\ref{eq3},\ref{eq4},\ref{eq5}) are well-defined as stochastic integrals, in the case where $X-Y$ is a local martingale.
+
+\begin{lemma}\label{lem9}
+Let {\it M} be a continuous local martingale and $r > 0$. Then, $\bar M^{r-1}$ is {\it M}-integrable.
+\end{lemma}
+\begin{proof}
+Since the result is immediate for $r\ge1$, we consider $0 < r < 1$. As $\lvert M\rvert\le\bar M$ and,
+$$
+\int\bar Md\bar M^{r-1}=(r-1)\int\bar M^{r-1}d\bar M=(1-1/r)(\bar M^r-\bar M_0^r),
+$$
+we see that {\it M} is $\bar M^{r-1}$-integrable in the Lebesgue-Stieltjes sense. So, we can define
+$$
+X=\bar M^{r-1}M-\int M d\bar M^{r-1}.
+$$
+For any $K > 0$, let $\tau=\inf\{t\ge0\colon\lvert M_t\rvert\ge K\}$.
+Using \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor4}{integration by parts},
+$$
+\begin{aligned}
+\int1_{(\tau,\infty)} \bar M^{r-1} dM
+&=1_{[\tau,\infty)}\bar M^{r-1}M-1_{\{\tau=0\}}M_0^r-\int Md(1_{[\tau,\infty)}\bar M^{r-1})\\
+&=1_{[\tau,\infty)}(\bar M^{r-1}M-M_\tau\bar M^{r-1}_\tau)-\int1_{[\tau,\infty)}Md\bar M^{r-1}\\
+&=X-X^\tau
+\end{aligned}
+$$
+So, $X-X^\tau$ is a local martingale.
+Letting {\it K} decrease to zero, then $X^\tau$ converges uniformly to the constant process $X_0$, so that {\it X} \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm6}{is a local martingale}.
+Let $\xi \not= 0$ be a bounded predictable process such that $\xi\bar M^{r-1}$ is bounded. Then, integrating the identity above,
+$$
+\int1_{(\tau,\infty)}\xi\bar M^{r-1}dM
+=
+\int1_{(\tau,\infty)}\xi dX
+$$
+We can now let {\it K} decrease to zero and use bounded convergence to obtain,
+$$
+\int\xi\bar M^{r-1}dM=\int1_{\{\bar M > 0\}}\xi dX.
+$$
+Integrating $\xi^{-1}$ with respect to both sides \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{shows that} $\bar M^{r-1}$ is {\it M}-integrable with,
+$$
+\int\bar M^{r-1}dM = \int1_{\{\bar M > 0\}}dX=X-X_0.
+$$
+\end{proof}
+
+\begin{corollary}\label{cor10}
+Let {\it X} and {\it Y} be adapted nonnegative continuous processes such that $X-Y$ is a local martingale. Then, for any $r > 0$, $(\bar X\vee\bar Y)^{r-1}$ is $(X-Y)$-integrable.
+\end{corollary}
+\begin{proof}
+As the result is immediate for $r\ge1$, consider $0 < r < 1$. Setting $M=X-Y$, then, $(\bar X\vee\bar Y)^{r-1}\le\bar M^{r-1}$, so the result follows from lemma \ref{lem9}.
+\end{proof}
+
+\end{document}

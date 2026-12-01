@@ -1,0 +1,238 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{pmi_}
+
+\begin{document}
+
+\iftex\subsection*{Pathwise Martingale Inequalities}\fi
+
+
+Recall \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequalities}, covered earlier in these notes, which bound expectations of functions of the maximum of a martingale in terms of its terminal distribution.
+Although these are often applied to \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingales}, they hold true more generally for \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} submartingales.
+Here, I use $\bar X_t\equiv\sup_{s\le t}X_s$ to denote the running maximum of a process.
+
+\begin{theorem}\label{thm1}
+Let {\it X} be a nonnegative cadlag submartingale. Then,
+\begin{itemize}
+\item $\P\left(\bar X_t \ge K\right)\le K^{-1}\E[X_t]$ for all $K > 0$.
+\item $\lVert\bar X_t\rVert_p\le (p/(p-1))\lVert X_t\rVert_p$ for all $p > 1$.
+\item $\E[\bar X_t]\le(e/(e-1))\E[X_t\log X_t+1]$.
+\end{itemize}
+\end{theorem}
+
+In particular, for a cadlag martingale {\it X}, then $\lvert X\rvert$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{is a submartingale}, so theorem \ref{thm1} applies with $\lvert X\rvert$ in place of {\it X}.
+
+We also saw the following much stronger (sub)martingale inequality in the post on the \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/}{maximum maximum of martingales with known terminal distribution}.
+
+\begin{theorem}\label{thm2}
+Let {\it X} be a cadlag submartingale.
+Then, for any real {\it K} and nonnegative real {\it t},
+\begin{equation}\label{eq1}
+\P(\bar X_t\ge K)\le\inf_{x < K}\frac{\E[(X_t-x)_+]}{K-x}.
+\end{equation}
+\end{theorem}
+
+This is particularly sharp, in the sense that for \emph{any} distribution for $X_t$, there exists a martingale with this terminal distribution for which (\ref{eq1}) \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/#sc_mmm_thm2}{becomes an equality} simultaneously for all values of {\it K}.
+Furthermore, all of the inequalities stated in theorem \ref{thm1} follow from (\ref{eq1}).
+For example, the first one is obtained by taking $x=0$ in (\ref{eq1}).
+The remaining two can also be proved from (\ref{eq1}) by integrating over {\it K}.
+
+Note that all of the submartingale inequalities above are of the form
+\begin{equation}\label{eq2}
+\E[F(\bar X_t)]\le\E[G(X_t)]
+\end{equation}
+for certain choices of functions $F,G\colon\R\to\R^+$. The aim of this post is to show how they have a more general `pathwise' form,
+\begin{equation}\label{eq3}
+F(\bar X_t)\le G(X_t) - \int_0^t\xi\,dX
+\end{equation}
+for some nonnegative \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{predictable} process $\xi$. It is relatively straightforward to show that (\ref{eq2}) follows from (\ref{eq3}) by noting that the integral is a submartingale and, hence, has nonnegative expectation. To be rigorous, there are some integrability considerations to deal with, so a proof will be included later in this post.
+
+Inequality (\ref{eq3}) is required to hold almost everywhere, and not just in expectation, so is a considerably stronger statement than the standard martingale inequalities.
+Furthermore, it is not necessary for {\it X} to be a submartingale for (\ref{eq3}) to make sense, as it holds for all \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}.
+We can go further, and even drop the requirement that {\it X} is a semimartingale.
+As we will see, in the examples covered in this post, $\xi_t$ will be of the form $h(\bar X_{t-})$ for an increasing right-continuous function $h\colon\R\to\R$, so \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor4}{integration by parts} can be used,
+\begin{equation}\label{eq4}
+\int h(\bar X_-)\,dX = h(\bar X)X-h(\bar X_0)X_0 - \int X\,dh(\bar X).
+\end{equation}
+The right hand side of (\ref{eq4}) is well-defined for \emph{any} cadlag real-valued process, by using the pathwise \href{https://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue--Stieltjes} integral with respect to the increasing process $h(\bar X)$, so can be used as the definition of $\int h(\bar X_-)dX$.
+In the case where {\it X} is a semimartingale, integration by parts ensures that this agrees with the stochastic integral $\int\xi\,dX$.
+Since we now have an interpretation of (\ref{eq3}) in a pathwise sense for all cadlag processes {\it X}, it is no longer required to suppose that {\it X} is a submartingale, a semimartingale, or even require the existence of an underlying probability space.
+All that is necessary is for $t\mapsto X_t$ to be a cadlag real-valued function.
+Hence, we reduce the martingale inequalities to straightforward results of real-analysis not requiring any probability theory and, consequently, are much more general.
+I state the precise pathwise generalizations of Doob's inequalities now, leaving the proof until later in the post.
+As the first of inequality of theorem \ref{thm1} is just the special case of (\ref{eq1}) with $x=0$, we do not need to explicitly include this here.
+
+
+\begin{theorem}\label{thm3}
+Let {\it X} be a cadlag process and {\it t} be a nonnegative time.
+\begin{enumerate}
+\item For real $K > x$,
+\begin{equation}\label{eq5}
+1_{\{\bar X_t\ge K\}}\le\frac{(X_t-x)_+}{K-x}-\int_0^t\xi\,dX
+\end{equation}
+where $\xi=(K-x)^{-1}1_{\{\bar X_-\ge K\}}$.
+\item If {\it X} is nonnegative and {\it p,q} are positive reals with $p^{-1}+q^{-1}=1$ then,
+\begin{equation}\label{eq6}
+\bar X_t^p\le q^p X^p_t-\int_0^t\xi dX 
+\end{equation}
+where $\xi=pq\bar X_-^{p-1}$.
+\item If {\it X} is nonnegative then,
+\begin{equation}\label{eq7}
+\bar X_t\le\frac{e}{e-1}\left( X_t \log X_t +1\right)-\int_0^t\xi\,dX
+\end{equation}
+where $\xi=\frac{e}{e-1}\log(\bar X_-\vee1)$.
+\end{enumerate}
+\end{theorem}\more
+
+The pathwise inequalities can be stated quite succinctly in discrete time, in which case they become simple inequalities for finite sequences of real numbers. Given any such sequence $x_0,x_1,\ldots,x_n$, set $\bar x_k=\max(x_0,\ldots,x_k)$. By considering the cadlag process $X_t=x_n$ over $n\le t <  n+1$, the inequalities stated in theorem \ref{thm3} are of the form,
+\begin{equation}\label{eq8}
+F(\bar x_n)\le G(x_n) - \sum_{k=1}^nh(\bar x_{k-1})(x_k-x_{k-1}).
+\end{equation}
+
+The more general continuous-time inequalities can also be derived as a limit of the discrete-time case, so this is still quite general.
+Furthermore, if $x_k$ is a discrete-time submartingale, then taking expectations of (\ref{eq8}) gives the discrete version of Doob's inequalities, from which the continuous-time versions can be obtained by taking limits.
+Alternatively, we can show directly that Doob's inequalities follow from the pathwise versions by taking expectations in continuous time.
+
+\begin{lemma}\label{lem4}
+Let {\it X} be a cadlag submartingale taking values in an interval $I\subseteq\R$ and satisfying (\ref{eq3}) for some $F,G\colon I\to\R^+$, where {\it G} is convex and increasing, and for some nonnegative and \href{\broot/2009/12/23/localization/}{locally bounded} predictable process $\xi$.
+Then,
+$$
+\E[F(\bar X_\tau)]\le\E[G(X_\tau)]
+$$
+for all bounded stopping times $\tau$.
+\end{lemma}
+\begin{proof}
+As $\xi$ is locally bounded and nonnegative, $M\equiv\int\xi\,dX$ \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm0}{is locally a submartingale} and, hence, there exists a sequence of stopping times $\tau_n$ increasing to infinity such that $M^{\tau_n}$ are submartingales.
+Therefore, $\E[M_{\tau_n\wedge\tau}]\ge0$.
+Next, as {\it G} is convex and increasing, $G(X)$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem4}{is a submartingale}.
+So, taking expectations of (\ref{eq3}) at time $\tau\wedge\tau_n$,
+$$
+\E[1_{\{\tau_n\ge\tau\}}F(\bar X_\tau)]\le\E[F(\bar X_{\tau\wedge\tau_n})]\le\E[G(X_{\tau\wedge\tau_n})]\le\E[G(X_\tau)].
+$$
+Letting {\it n} increase to infinity and applying monotone convergence on the left hand side gives the result.
+\end{proof}
+
+See Gushchin, \href{https://arxiv.org/abs/1410.8264}{On pathwise counterparts of Doob's maximal inequalities}, and the references contained therein, for more information on the pathwise approach.
+
+To prove the pathwise inequalities, I start with the following simple, but very neat, identity. 
+This actually extends to all measurable and locally bounded functions {\it h} in the case where {\it X} is a semimartingale (applying the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{monotone class theorem}).
+However, I state it only for the required situation where $h$ is right-continuous and increasing, in which case the integral makes sense for all cadlag processes {\it X}.
+
+\begin{lemma}\label{lem5}
+Let {\it X} be a cadlag process and $h\colon\R\to\R$ be increasing and right-continuous. Then,
+\begin{equation}\label{eq9}
+\int h(\bar X_-)dX= \int h(\bar X_-)d\bar X - h(\bar X)(\bar X-X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Applying (\ref{eq4}),
+$$
+h(\bar X)(\bar X-X)=\int h(\bar X_-)\,d(\bar X-X)+\int(\bar X-X)dh(\bar X).
+$$
+So, to prove (\ref{eq9}) it only needs to be shown that
+$$
+\int(\bar X-X)dh(\bar X)=0
+$$
+and, as $h(\bar X)$ is an increasing process, this integral is understood in the pathwise Lebesgue-Stieltjes sense.
+
+For any $t\ge0$ let $\tau_t$ be the last time before {\it t} at which $X=\bar X_t$,
+$$
+\tau_t=\sup\left\{s\le t\colon X_s\ge\bar X_t\right\}.
+$$
+Then, $\bar X_s=\bar X_t$ is constant on $[\tau_t,t)$ and, hence,
+$$
+\int_0^\infty 1_{[\tau_t,t)}(\bar X-X)\,dh(\bar X)=(\bar X_{\tau_t}-X_{\tau_t})\Delta h(\bar X_{\tau_t}).
+$$
+As $\bar X_{\tau_t}=\bar X_{\tau_t-}\vee X_{\tau_t}$, we see that $\Delta h(\bar X_{\tau_t})=0$ whenever $X_{\tau_t} < \bar X_{\tau_t}$ and, hence, the above equality is identically zero.
+Next, if {\it s} is any time at which $X_s < \bar X_s$ then, by right-continuity, $X_t < \bar X_s=\bar X_t$ for all $t > s$ sufficiently close to {\it s}, giving $s\in[\tau_t,t)$.
+Hence, using the fact that the positive rationals $\Q_+$ are dense in $\R_+$, by countable additivity,
+$$
+\int(\bar X-X)dh(\bar X)\le\sum_{t\in\Q_+}\int_0^\infty 1_{[\tau_t,t)}(\bar X-X)\,dh(\bar X)=0
+$$
+as required.
+\end{proof}
+
+We obtain the following consequence of lemma \ref{eq9}. I am using $H^\prime$ to denote the right-hand derivative which, as $H$ is convex, is right-continuous and increasing.
+
+\begin{corollary}\label{cor6}
+Let {\it X} be a cadlag process and $H\colon\R\to\R^+$ be convex with $h=H^\prime$.
+Then,
+\begin{equation}\label{eq10}
+\begin{aligned}
+\int h(\bar X_-)\,dX & \le H(\bar X)-h(\bar X)(\bar X-X)\\
+&= h(\bar X)X -(h(\bar X)\bar X-H(\bar X)).
+\end{aligned}
+\end{equation}
+\end{corollary}
+\begin{proof}
+By (\ref{eq9}) it is sufficient to show that $H(\bar X)\ge\int h(\bar X_-)\,d\bar X$.
+See, for example, lemma \href{\broot/2020/05/03/semimartingale-local-times/#lt_lem1}{1} of the post on local times.
+Alternatively, by approximating $h$ by continuous functions, we can suppose that it is continuous (and increasing).
+So, by convexity,
+$$
+H(\bar X_t)-H(\bar X_s)\ge h(\bar X_s)(\bar X_t-\bar X_s).
+$$
+Hence, for any sequence of times $0=t_0\le t_1\le\cdots\le t_n=t$,
+$$
+H(\bar X_t)\ge\sum_{k=1}^n h(\bar X_{t_{k-1}})(\bar X_{t_k}-\bar X_{t_{k-1}}).
+$$
+Letting the mesh $\max_k\lvert t_k-t_{k-1}\rvert$ go to zero, bounded convergence shows that the right hand side of the above inequality tends to $\int_0^t h(\bar X_-)d\bar X$, giving the result.
+\end{proof}
+
+I did not include terms involving the starting value $X_0$ in the pathwise inequalities, just in order to have very simple statements.
+However, they can be included if desired, in which case we should subtract $H(X_0)$ from the right hand side of (\ref{eq10}) and, the proof given still holds.
+In fact, if we do this, then (\ref{eq10}) is very sharp, and is an equality whenever $\bar X$ is continuous.
+I finally give proofs of the pathwise inequalities, as an application of corollary \ref{cor6}.
+
+\begin{proof}[of Theorem \ref{thm3}]
+Applying (\ref{eq10}) with $h(x)=1_{\{x\ge K\}}$ and $H(x)=(x-K)_+$ gives,
+$$
+\begin{aligned}
+\int_0^t h(\bar X_-)\,dX &\le 1_{\{\bar X\ge K\}}X-1_{\{\bar X\ge K\}}(\bar X - (\bar X-K))\\
+&=1_{\{\bar X\ge K\}}(X-x)-1_{\{\bar X\ge K\}}(K-x)\\
+&\le(X-x)_+-1_{\{\bar X\ge K\}}(K-x).
+\end{aligned}
+$$
+Dividing through by $K-x$ gives (\ref{eq5}).
+
+Next, apply (\ref{eq10}) with $h(x)=pqx^{p-1}_+$ and $H(x)=qx^p_+$,
+$$
+\begin{aligned}
+\int h(\bar X_-)\,dX &\le pq\bar X^{p-1}X - (pq\bar X^p - q\bar X^p)\\
+&\le (p-1)\bar X^p+(qX)^p-(p-1)q\bar X^p\\
+&=q^p X^p-\bar X^p,
+\end{aligned}
+$$
+using the \href{https://en.wikipedia.org/wiki/Inequality_of_arithmetic_and_geometric_means}{AM-GM inequality}.
+This gives (\ref{eq6}) as required.
+
+Finally, apply (\ref{eq10}) with $h(x) = \log_+x\equiv\log(x\vee1)$ and $H(x)=x\log_+x-(1-x)_+$,
+$$
+\begin{aligned}
+\int h(\bar X_-)dX
+&\le X\log_+\bar X - (\bar X\log_+ X-\bar X\log_+\bar X+(1-\bar X)_+)\\
+&=X\log_+\bar X-(1-\bar X)_+\\
+&\le X\log X +1-(1-e^{-1})\bar X.
+\end{aligned}
+$$
+
+The last inequality is using (\href{\broot/2009/12/21/martingale-inequalities/#scn_mi_eq2}{2}) of the original post on martingale inequalities, and we obtain (\ref{eq7}).
+\end{proof}
+
+\end{document}

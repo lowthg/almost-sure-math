@@ -1,0 +1,162 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{minmax2_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{The Minimum and Maximum of Brownian Motion 2}\fi
+
+
+\subsection*{Hitting multiple levels}
+
+Looking again at equation ???, the probability that the absolute maximum exceeds a level $a$ was expressed in terms of the normally distributed variable $X_t$ and an additional term equal to the probability that $X$ hits \emph{both} $a$ and $-a$.
+While this final term is tricky to compute directly, it is straightforward to find the probability of the process hitting a sequence of levels in a specified order.
+
+\begin{lemma}\label{lem1}
+If $X$ is standard Brownian motion and $a_1,a_2,\ldots,a_n$ are fixed levels then,
+$$
+\begin{aligned}
+&\P\left((X_{t_1},\ldots,X_{t_n})=(a_1,\ldots,a_n){\rm\ for\ some\ }t_1\le\cdots\le t_n\le t\right)\\
+&=\P\left(\lvert X_t\rvert\ge\lvert a_1\rvert+\lvert a_2-a_1\rvert+\cdots+\lvert a_n-a_{n-1}\rvert\right)\\
+&=\P\left(\lvert X_t\rvert\ge\sum_{k=1}^n\lvert a_k-a_{k-1}\rvert\right)
+\end{aligned}
+$$
+where, in the final expression, we have set $a_0=0$.
+\end{lemma}
+
+There are two alternative methods of establishing this result.
+
+{\bf Method 1:} Consider the time when the process hits the first level, $\tau=\inf\{t\ge0\colon X_t=a_1\}$. Without loss of generality, we can suppose that this level is positive.
+
+If $n=1$ then the proof follows in the same way as the \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/}{previous post on the maximum of Brownian motion}. Conditioned on $\tau < t$, by the strong Markov property and symmetry of Brownian motion, there will be a 50\% chance of it ending up above $a_1$,
+$$
+\P(X_t \ge a_1\vert\tau < t)=1/2.
+$$
+Multiplying through by $2\P(\tau < t)$ gives the result in the special case of $n=1$,
+$$
+\P(X_s=a_1{\rm\ for\ some\ }s\le t)=2\P(X_t\ge\lvert a_1\rvert).
+$$
+For larger $n$, induction can be used. So, we assume the induction hypothesis that the result holds with $n$ replaced by $n-1$. Again, conditioning on $\tau < t$, the strong Markov property says that $\tilde X_s=X_{\tau+s}-a_1$ is standard Brownian motion independently of $\mathcal F_\tau$. Setting $\tilde a_k=a_k-a_1$,
+$$
+\begin{aligned}
+&\P\left((X_{t_1},\ldots,X_{t_n})=(a_1,\ldots,a_n){\rm\ for\ some\ }t_1\le\cdots\le t_n\le t\vert\mathcal F_\tau\right)\\
+&=\P\left((\tilde X_{t_2},\ldots,\tilde X_{t_n})=(\tilde a_2,\ldots,\tilde a_n){\rm\ for\ some\ }t_2\le\cdots\le t_n\le t-\tau\vert\mathcal F_\tau\right)\\
+&=2\P\left(\tilde X_{t-\tau}\ge\sum_{k=2}^n\lvert\tilde a_k-\tilde a_{k-1}\rvert\Bigg\vert\mathcal F_\tau\right)\\
+&=2\P\left(X_{t}\ge\sum_{k=1}^n\lvert\tilde a_k-\tilde a_{k-1}\rvert\Bigg\vert\mathcal F_\tau\right)
+\end{aligned}
+$$
+The first equality is just expressing the condition in terms of $\tilde X$, then the second one applies the induction hypothesis (i.e., the statement of the lemma for $n-1$). The final equality is just re-expressing the condition in terms of $X$.
+The equality above also trivially holds for $\tau > t$, since both sides have probability zero and, hence, taking the expectation gives the statement of lemma \ref{lem1}.
+
+{\bf Method 2:}
+%The reflection principle can be used to express the probability in lemma \ref{lem1} in terms of a separate reflected Brownian motion exceeding a single level.
+If $a_k$ were nonnegative and increasing in $k$ then the result would be straightforward. By the intermediate value theorem, hitting each of these levels would be the same as hitting $a_n$, which we \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_lem1}{already know is given by} $\P(\lvert X_t\rvert\ge a_n)$.
+The idea is that reflecting the process $X$ when it hits a level $a_k$ is equivalent to reflecting all subsequent levels about this level. That is, $a_j$ is replaced by $2a_k-a_j$ for $j > k$ and, by iteratively applying this procedure, we reduce to the case where the levels are increasing.
+
+Set $a_0=0$ and define random times $\tau_0=0$ and,
+$$
+\tau_k=\inf\left\{t\ge\tau_{k-1}\colon X_t=a_k\right\}
+$$
+for $k=1,\ldots,n$. These are the first times at which $X$ hits levels $a_k$ in order. The event that $(X_{t_1},\ldots,X_{t_n})=(a_1,\ldots,a_n)$ for times $ t_1\le\cdots\le t_n\le t$ is equivalent to $\tau_n\le t$. Expressing the process reflected at time $\tau_k$ as
+$$
+R_kX_t = \begin{cases}
+X_t,&{\rm\ if\ }t\le\tau_k,\\
+2X_{\tau_k}-X_t,&{\rm\ if\ }t\ge\tau_k
+\end{cases}
+$$
+then, as in the post on the reflection principle, this is itself standard Brownian motion. Also, the times $\tau_j$ correspond to the first times at which the reflected process hits levels $\tilde a_j$ in order, equal to $a_j$ for $j\le k$ and $2a_k-a_j$ for $j\ge k$.
+
+Continuing in this way,  we can reflect at the first time $\tau_k$ for which $a_{k+1} < a_k$ and repeat until the reflected levels are all increasing.
+We end up with a multiply reflected process
+$$
+X^r=R_{k_1}R_{k_2}\cdots R_{k_m}X
+$$
+where $k_i$ are chosen such that the reflected levels are increasing. If preferred, we can simplify by remove any levels which lie between their neighbouring ones, $a_{k-1}\le a_k\le a_{k+1}$ or $a_{k-1}\ge a_k\ge a_{k+1}$ since, by the intermediate value theorem, this does not change the statement of the lemma. Also, without loss of generality, the signs of $a_k$ can be flipped if necessary to ensure that $a_1 > 0$. In that case, we have $0 < a_1 > a_2 < a_3 >\cdots$, and
+$$
+X^r= R_1R_2\cdots R_{n-1}X.
+$$
+In any case, the reflected levels are increasing,
+$$
+\tilde a_k= \lvert a_1\rvert+\lvert a_2-a_1\rvert+\cdots+\lvert a_k-a_{k-1}\rvert
+$$
+and $X$ hits levels $a_k$ in order if and only if $X^r$ hits $\tilde a_k$ in order,
+$$
+\begin{aligned}
+&\left\{(X_{t_1},\ldots,X_{t_n})=(a_1,\ldots,a_n){\rm\ for\ some\ }t_1\le\cdots\le t_n\le t\right\}\\
+&\quad=\left\{(X^r)^*_t\ge\tilde a_n\right\}.
+\end{aligned}
+$$
+Taking probabilities gives $\P((X^r)^*_t\ge\tilde a_n)$ which, as we have \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/#reflection_lem1}{already established}, is equal to $\P(\lvert X^r_t\rvert\ge\tilde a_n)$ proving the lemma.
+
+\subsection*{Distribution of the Minimum and Maximum}
+
+The joint distribution of the maximum and minimum of Brownian motion can be computed as an infinite series.
+
+\begin{theorem}\label{thm2x}
+If $X$ is standard Brownian motion, $a > 0 > b$ are fixed levels, and $t > 0$ is a fixed time then
+\begin{equation}\label{eq4}
+\begin{aligned}
+&\P(X^M_t\ge a{\rm\ or\ } X^m_t\le b)\\
+&=2\sum_{n=0}^\infty(-1)^n\left(\P\left(X_t\ge n(a-b)+a\right)+\P\left(X_t\ge n(a-b)-b\right)\right).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+This is a kind of inclusion-exclusion formula. The $n=0$ term sums the probabilities that $X$ hits level $a$ and that it hits $b$, which double-counts the possibility that it hits them both. So, the second term subtracts this off, but double-counts the possibility that it hits both levels and then hits the first level again. So, this is added on by the third term, and so on.
+
+Write $S^a_n$ for the event that it hits these levels in turn $n+1$ times, starting with $a$, and similarly $S^b_n$ to start with level $b$.
+$$
+\begin{aligned}
+&S^a_n=\left\{(X_{t_0},\ldots,X_{t_n})=(a,b,a,\ldots){\rm\ for\ some\ }t_0\le\cdots\le t_n\le t\right\},\\
+&S^b_n=\left\{(X_{t_0},\ldots,X_{t_n})=(b,a,b,\ldots){\rm\ for\ some\ }t_0\le\cdots\le t_n\le t\right\}.
+\end{aligned}
+$$
+The probabilities of these events are described by lemma \ref{lem1},
+$$
+\begin{aligned}
+&\P(S^a_n)=2\P(X_t\ge n(b-a)+a),\\
+&\P(S^b_n)=2\P(X_t\ge n(b-a)-b).
+\end{aligned}
+$$
+Any sample path which hits $b$ first but lies in $S^a_n$ must also lie in $S^b_{n+1}$ and, similarly, with $a$ and $b$ exchanged. So, any sample path in $S^a_n\cap S^b_n$ must also be in $S^a_{n+1}$ or $S^b_{n+1}$ depending on whether it hits $a$ or $b$ first. Conversely, any path in $S^a_{n+1}$ or $S^b_{n+1}$ is also in both $S^a_n$ and $S^b_n$,
+$$
+S^a_n\cap S^b_n=S^a_{n+1}\cup S^b_{n+1}.
+$$
+So, by the inclusion-exclusion formula,
+$$
+1_{S^a_n\cup S^b_n}=1_{S^a_n}+1_{S^b_n}-1_{S^a_{n+1}\cup S^b_{n+1}}.
+$$
+The event that $X^M_t \ge a$ or $X^m_t\le b$ is just $S^a_0\cup S^b_0$ and, applying inclusion-exclusion for $n=0,1,\ldots,N$,
+$$
+1_{S^a_0\cup S^b_0}=\sum_{n=0}^N(-1)^n\left(1_{S^a_n}+1_{S^b_n}\right)+(-1)^{N+1}1_{S^a_{N+1}\cup S^b_{N+1}}
+$$
+for all positive $N$. Since, by continuity, $X$ cannot cross the range $[a,b]$ infinitely often ,the final term on the right hand side will be 0 for large $N$. So taking the limit $N\to\infty$,
+$$
+1_{S^a_0\cup S^b_0}=\sum_{n=0}^\infty(-1)^n\left(1_{S^a_n}+1_{S^b_n}\right).
+$$
+Taking expectations and using bounded convergence gives (\ref{eq4}), proving theorem \ref{thm2x}.
+
+As $X_t$ is normal with variance $t$, series (\ref{eq4}) will converge quickly with the $n$'th term being of the order $e^{-n^2(b-a)^2/(2t)}$. However, if $a$ and $b$ are very close to 0, it can still require a large number of terms to give a good approximation. So, (\ref{eq4}) may not be so useful in this case, and it does not furnish us with a good understanding of what it looks like in the limit as $a,b$ go to zero. This is a point which I will return to later.
+
+\subsection*{Joint Distribution of the Minimum, Maximum, and Terminal Value}
+
+
+\end{document}

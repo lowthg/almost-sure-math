@@ -1,0 +1,214 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{sampling_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Discrete Sampling of Brownian Motion and the Riemann Zeta function}\fi
+
+
+Consider sampling a standard Brownian motion $\{B_t\}_{t\ge0}$ at a discrete set of times with spacing $h > 0$. So, we sample the values $B_{nh}$ for $n=0,1,\ldots$. This is a common situation, such as with Monte Carlo simulation where the process is only simulated at times $t=0,nh$.
+The maximum of these discretely sampled times will be less than the true maximum of the continuous-time Brownian motion, but how much less? By scaling invariance, we expect it to be of the order of $\sqrt{h}$ and, in fact, dividing by this scaling factor it can be shown that it converges to a limiting distribution with known expectation.
+
+For fixed positive time $T$,
+$$
+\max_{t\le T}B_t=\max_{nh\le T}B_{nh}+\sqrt h S_h
+$$
+where $n$ is restricted to the nonnegative integers and $S_h$ is a random variable independent of $B$ in the limit of small $h$. Hence, this adjustment can be added to the discrete maximum to better approximate the continuously sampled value. To leading order, we can approximate this by its mean $\beta=\lim_{h\to0}\E[S_h]$. So, for example, if we wanted to simulate the condition that $B$ hits a positive barrier level $K$, we should add $\beta\sqrt h$ to the discrete maximum before checking if it exceeds the barrier. Equivalently, the barrier level is shifted downwards to $K-\beta\sqrt h$.
+This is sufficient to compensate for the error from discrete sampling to leading order,
+\begin{equation}\label{eq1b}
+\P\left(\max_{t\le T}B_t\ge K\right)=\P\left(\max_{nh\le T}B_{nh}\ge K+\beta\sqrt h\right)+o(\sqrt h).
+\end{equation}
+
+Such adjustments are used in financial derivative pricing, where we want to approximate a discrete barrier, which only depends on the underling asset values at a fixed finite set of times, by a continuously monitored barrier, for which exact solutions are known in the Black-Scholes model. This was introduced in the 1997 paper \href{https://doi.org/10.1111/1467-9965.00035}{A Continuity Correction for Discrete Barrier Options} by Broadie, Glasserman and Kou. In the other direction, we might want to price a derivative depending on a continuous barrier using Monte Carlo simulation at a discrete set of times, as explained in an \href{\broot/2023/07/01/discrete-barrier-approximations/}{earlier post}.
+
+The value of the adjustment factor $\beta$ is well-known,
+\begin{equation}\label{eq1c}
+\beta=-\frac{\zeta(1/2)}{\sqrt{2\pi}}\approx0.5826
+\end{equation}
+where $\zeta$ is the Riemann zeta function. For practical applications, knowing the value numerically to four decimal places is more than enough, and the exact expression is not so important. Mathematically, though, it is intriguing. Why does a zeta function value in the critical strip occur in this seemingly unrelated application? In fact, its appearance is a simple consequence of the error in discrete integral approximations.
+
+Suppose, for example, we have a continuously differentiable function $f\colon[0,T]\to R$. Its integral can be approximated by a discrete sum
+$$
+\int_0^T f(t)\,dt = \sum_{n=1}^{\lfloor T/h\rfloor}f(nh)h+O(h)
+$$
+in the limit of small $h$. However, consider a function which diverges like $t^{-r}$ for exponent $0 < r < 1$. This is integrable, and the discrete sum still converges to the correct value -- just more slowly. To obtain the same $O(h)$ convergence, we need to add a term involving the zeta function,
+\begin{equation}\label{eq2c}
+\int_0^T t^{-r}f(t)\,dt = \sum_{n=1}^{\lfloor T/h\rfloor}(nh)^{-r}f(nh)h-\zeta(r)h^{1-r}+O(h).
+\end{equation}
+This holds for all complex exponents $r$ in the critical strip -- i.e., with real part strictly between $0$ and $1$. Only the case with $r=1/2$ is needed for the application described here though.
+
+The expected maximum value of the discrete random walk $\tilde B_n=B_{nh}$ has a simple expression
+$$
+\E\left[\max_{nh\le T}\tilde B_n\right]=\sum_{nh\le T}\frac1n\E[\tilde B_n^+],
+$$
+which is a \href{\broot/2023/12/03/spitzers-formula/#spit_cor3}{corollary of Spitzer's formula}.
+As $\tilde B_n$ is normal with zero mean and variance $nh$, $\tilde B_n^+$ has expectation $\sqrt{nh/2\pi}$ giving
+$$
+\begin{aligned}
+\E\left[\max_{nh\le T}\tilde B_n\right]
+&=\sum_{nh\le T}\frac{h}{\sqrt{2\pi nh}}\\
+&=\int_0^T\frac{dt}{\sqrt{2\pi}}-\frac{\zeta(1/2)}{\sqrt{2\pi}}\sqrt{h}+O(h)\\
+&=\E\left[\max_{t\le T}B_t\right]-\frac{\zeta(1/2)}{\sqrt{2\pi}}\sqrt{h}+O(h).
+\end{aligned}
+$$
+Here, (\ref{eq2c}) was applied with $f$ being the constant function equal to $1/\sqrt{2\pi}$ and $r=1/2$, then the resulting integral was replaced by the expected continuous-time maximum of $B$, since we know from dominated convergence that this is the limit as $h$ goes to zero.
+The right hand side shows how the factor $\beta$ involving the Riemann zeta function appears.
+
+An alternative approach to deriving adjustment (\ref{eq1b}) is to look at the \emph{overshoot} at the barrier.
+The first sampling time that the level $K > 0$ is breached is,
+$$
+\tau_h=\min\left\{nh\colon B_{nh}\ge K, n=0,1,\cdots\right\}.
+$$
+As the barrier is discretely monitored, it is unlikely to be hit exactly at a sampling time, so there is a positive overshoot
+$$
+\sqrt h R_h=B_{\tau_h}-K.
+$$
+Once again, in the limit of small $h$, it can be shown that $R_h$ converges to a limiting distribution independent of $B$.
+As the process value is $K+R_h\sqrt h$ when the discrete barrier is hit, this has the effect of shifting the barrier level up. To leading order, the discrete barrier level $K$ has the same probability of hitting as the continuous barrier at level $K+\beta\sqrt h$, where $\beta=\lim_{h\to0}\E[R_h]$.
+
+The value of $\beta$ can be computed using the theory of \emph{ladder heights}, which are the successive new maximum values achieved by a random walk. However, for the barrier adjustment to be consistent with the previous approach above,we know that it must be the same as given by (\ref{eq1c}).
+
+So far, we have seen two different distributions on the positive reals, both of which describe the error from discrete sampling as the sampling width $h$ is small: the overshoot $R_h$ and 'excess maximum' $S_h$. I numerically computed their probability density functions, shown in figure \iftex\ref{fig1}\fi\ifblog\href{#sampling_fig1}{1}\fi\ below. As explained, they both have the same mean given by the expression (\ref{eq1c}) involving the zeta function, but we see that the distributions are quite different from each other.
+
+\ifblog
+</p><figure id="sampling_fig1" class="wp-block-image aligncenter size-large is-resized"><img class="wp-image-4044" style="width:800;height:auto;" src="https://almostsure.files.wordpress.com/2023/12/excess.png" alt="excess distributions" />
+<figcaption class="wp-element-caption">Figure 1: Excess maximum and overshoot distributions</figcaption></figure><p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{excess.png}
+\caption{Excess maximum and overshoot distributions}\label{fig1}
+\end{figure}
+\fi
+
+While I only look at sampling a Brownian motion here, this is just for the sake of simplicity. The ideas extend to more general Ito processes of the form
+$$
+dX_t=\sigma_t\,dB_t+\mu_t\,dt
+$$
+for volatility $\sigma$ and drift $\mu$. Adding in a locally bounded drift $\mu$ does not change anything, and a continuously varying volatility can be handled by scaling the adjustment terms $R_h$ and $S_h$ by $\sigma_t$.
+
+\subsection*{The Main Results}
+
+\begin{theorem}
+If $B$ is a standard Brownian motion and $T > 0$ is a fixed time, consider the difference between the maximum and discretely sampled maximum with time spacing $h > 0$,
+$$
+S_h\sqrt h =\max_{t\le T}B_t-\max_{nh\le T}B_{nh}.
+$$
+Here, the maxima are taken over nonnegative integers $n$ and real $t$.
+
+Then, in the limit as $h\to0$, $S_h/\sqrt h$ tends to a limiting distribution independently of $T$ in total variation distance as $h\to0$, which has mean
+$$
+\beta=-\frac{\zeta(1/2)}{\sqrt{2\pi}}\approx0.5826.
+$$
+\end{theorem}
+
+\begin{theorem}
+For standard Brownian motion $B$ sampled discretely with time spacing $h > 0$, consider the overshoot at the first time at which it exceeds a level $K > 0$,
+$$
+\begin{aligned}
+&R_h = B_\tau-K,\\
+&\tau=\inf\left\{nh\colon B_{nh}\ge K, n=0,1,2,\ldots\right\}.
+\end{aligned}
+$$
+Then, in the limit as $h\to0$, $R_h/\sqrt h$ tends to a limiting distribution as $h\to0$ in total variation distance, which has mean $\beta$.
+\end{theorem}
+
+
+
+\begin{equation}\label{eq1a}
+\begin{aligned}
+&\tau_{K,h}=\inf\left\{nh\colon n\in\N, B_{nh}\ge K\right\},\\
+&R_h=(B_{\tau_{K,h}}-K)/\sqrt h
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm1a}
+Let $B_t$ be standard Brownian motion with constant drift and, for fixed $K > 0$ and $h > 0$, let overshoot $R_h$ be defined by (\ref{eq1a}).
+
+As $h\to0$ the distribution of $R_h$ converges weakly to a limit $R$ independently of the probability space. This limit has mean
+$$
+\E[B_h]=\beta\equiv-\zeta(1/2)/\sqrt{2\pi}\approx0.5826.
+$$
+\end{theorem}
+
+
+\begin{equation}\label{eq2a}
+\begin{aligned}
+& B^*_t=\sup_{s\le t}B_s,\\
+& B^*_{h,t}=\sup_{nh\le t}B_{nh},\\
+& R_h =( B^*_t-B^*_{h,t})/\sqrt{h}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm2a}
+Let $B_t$ be standard Brownian motion with constant drift, for each $h > 0$ let $R_h$ be defined by (\ref{eq1a}).
+
+Then, the distribution of $R_h$ converges weakly to a limit $R$ independently of the probability space. This has the same distribution as in theorem \ref{thm1a} so has mean $\E[R]=\beta$.
+\end{theorem}
+
+
+\begin{lemma}
+If $f\colon[0,t]\to\C$ has finite variation then, for $t > 0$,
+$$
+\int_0^tf(s)\,ds=\sum_{k=1}^nf(kh)h+O(h)
+$$
+in the limit $h\to0$, where $n=\lfloor t/h\rfloor$.
+\end{lemma}
+
+\begin{lemma}
+For $r\in\C$ with real part strictly between $0$ and $1$ the, for $t > 0$,
+$$
+\int_0^tx^{-r}\,dx=\sum_{k=1}^n(kh)^{-r}h-h^{1-r}\zeta(1/2)+O(h)
+$$
+in the limit $h\to0$, where $n=\lfloor t/h\rfloor$.
+\end{lemma}
+
+Using $f(s)=s^{-r}$,
+
+$$
+\sum_{k=1}^n(kh)^{-r}h-\int_0^{nh}s^{-r}\,ds=h^{1-r}\sum_{k=1}^nk^{-r}-h^{1-r}\int_0^{nh}s^{-r}\,ds
+=h^{1-r}\zeta(1/2)+O(h)
+$$
+
+\subsection*{Poof of Theorem \ref{thm2a}}
+
+$$
+\E[R_n]=\sum_{k=1}^n\frac1k\E[S_k^+].
+$$
+
+$$
+\E[B_t^+]=\sqrt t\E[U^+]=\frac{\sqrt t}{\sqrt{2\pi}}
+$$
+if $B_t$ has drift $\mu$,
+$$
+\E[B_t^+]=\sqrt{t}\E[(U+\mu\sqrt{t})^+]
+=\sqrt{t}\E[U+\mu\sqrt{t};\;U\ge-\mu\sqrt{t}]
+=\sqrt{\frac{t}{2\pi}}e^{-\frac12\mu^2t}+\mu t\Phi(\mu t)
+$$
+$$
+\E[B_t^+]=\sqrt{\frac{t}{2\pi}}+tf(t)
+$$
+
+$$
+\E[B^*_{h,t}]=\sum_{k=1}^n\E[\frac1{\sqrt{2\pi kh}}+g(kh)]
+$$
+\end{document}

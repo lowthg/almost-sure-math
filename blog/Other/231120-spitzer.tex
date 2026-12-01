@@ -1,0 +1,667 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{spit_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Spitzer's Formula}\fi
+
+Spitzer's formula is a remarkable result giving the precise joint distribution of the maximum and terminal value of a random walk in terms of the marginal distributions of the process.
+I have already covered the use of the \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/}{reflection principle} to describe the maximum of Brownian motion, and the same technique can be used for \emph{simple} symmetric random walks which have a step size of $\pm1$. What is remarkable about Spitzer's formula is that it applies to random walks with \emph{any} step distribution.
+
+We consider partial sums
+$$
+S_n=\sum_{k=1}^n X_k
+$$
+for an independent identically distributed (IID) sequence of real-valued random variables $X_1,X_2,\ldots$. This ranges over index $n=0,1,\ldots$ starting at $S_0=0$ and has running maximum
+$$
+R_n=\max_{k=0,1,\ldots,n}S_k.
+$$
+Spitzer's theorem is typically stated in terms of characteristic functions, giving the distributions of $(R_n,S_n)$ in terms of the distributions of the positive and negative parts, $S_n^+$ and $S_n^-$, of the random walk.
+
+\begin{theorem}[Spitzer]\label{thm1}
+For $\alpha,\beta\in\R$,
+\begin{equation}\label{eq1}
+\sum_{n=0}^\infty \phi_n(\alpha,\beta)t^n=\exp\left(\sum_{n=1}^\infty w_n(\alpha,\beta)\frac{t^n}{n}\right)
+\end{equation}
+where $\phi_n,w_n$ are the characteristic functions
+$$
+\begin{aligned}
+\phi_n(\alpha,\beta)&=\E\left[e^{i\alpha R_n+i\beta(R_n-S_n)}\right],\\
+w_n(\alpha,\beta)&=\E\left[e^{i\alpha S_n^++i\beta S_n^-}\right]\\
+&=\E\left[e^{i\alpha S_n^+}\right]+\E\left[e^{i\beta S_n^-}\right]-1.
+\end{aligned}
+$$
+\end{theorem}
+
+As characteristic functions are bounded by 1, the infinite sums in (\ref{eq1}) converge for $\lvert t\rvert < 1$. However, convergence is not really necessary to interpret this formula, since both sides can be considered as formal power series in indeterminate $t$, with equality meaning that coefficients of powers of $t$ are equated.
+Comparing powers of $t$ gives
+\begin{equation}\label{eq2}
+\begin{aligned}
+\phi_1&=w_1,\\
+\phi_2&=\frac{w_1^2}2+\frac{w_2}2,\\
+\phi_3&=\frac{w_1^3}6+\frac{w_1w_2}2+\frac{w_3}3,
+\end{aligned}
+\end{equation}
+and so on.
+
+Spitzer's theorem in the form above describes the joint distribution of the nonnegative random variables $(R_n,R_n-S_n)$ in terms of the nonnegative variables $(S_n^+,S_n^-)$. While this does have a nice symmetry, it is often more convenient to look at the distribution of $(R_n,S_n)$ in terms of $(S_n^+,S_n)$, which is achieved by replacing $\alpha$ with $\alpha+\beta$ and $\beta$ with $-\beta$ in (\ref{eq1}). This gives a slightly different, but equivalent, version of the theorem.
+
+\begin{theorem}[Spitzer]\label{thm2}
+For $\alpha,\beta\in\R$,
+\begin{equation}\label{eq3}
+\sum_{n=0}^\infty \tilde\phi_n(\alpha,\beta)t^n=\exp\left(\sum_{n=1}^\infty \tilde w_n(\alpha,\beta)\frac{t^n}{n}\right)
+\end{equation}
+where $\tilde\phi_n,\tilde w_n$ are the characteristic functions
+$$
+\begin{aligned}
+\tilde\phi_n(\alpha,\beta)&=\E\left[e^{i\alpha R_n+i\beta S_n}\right],\\
+\tilde w_n(\alpha,\beta)&=\E\left[e^{i\alpha S_n^++i\beta S_n}\right].
+\end{aligned}
+$$
+\end{theorem}
+
+
+Taking $\beta=0$ in either (\ref{eq1}) or (\ref{eq3}) gives the distribution of $R_n$ in terms of $S_n^+$,
+\begin{equation}\label{eq4}
+\sum_{n=0}^\infty \E\left[e^{i\alpha R_n}\right]t^n=\exp\left(\sum_{n=1}^\infty \E\left[e^{i\alpha S_n^+}\right]\frac{t^n}n\right)
+\end{equation}
+I will give a proof of Spitzer's theorem \href{\broot/2023/12/03/spitzers-formula/#spit_sec3}{below}.  First, though, let's look at some consequences, starting with the following strikingly simple result for the expected maximum of a random walk.
+
+\begin{corollary}\label{cor3}
+For each $n\ge0$,
+\begin{equation}\label{eq5}
+\E[R_n]=\sum_{k=1}^n\frac1k\E[S_k^+].
+\end{equation}
+\end{corollary}
+\begin{proof}
+As $R_n\ge S_1^+=X_1^+$, if $X_k^+$ have infinite mean then both sides of (\ref{eq5}) are infinite. On the other hand, if $X_k^+$ have finite mean then so do $S_n^+$ and $R_n$. Using the fact that the derivative of the characteristic function of an integrable random variable at 0 is just $i$ times its expected value, compute the derivative of (\ref{eq4}) at $\alpha=0$,
+$$
+\begin{aligned}
+\sum_{n=0}^\infty i\E[R_n]t^n
+&=\exp\left(\sum_{n=1}^\infty \frac{t^n}n\right)\sum_{n=1}^\infty i\E[S_n^+]\frac{t^n}n\\
+&=\exp\left(-\log(1-t)\right)\sum_{n=1}^\infty i\E[S_n^+]\frac{t^n}n\\
+&=(1-t)^{-1}\sum_{n=1}^\infty i\E[S_n^+]\frac{t^n}n\\
+&=(1+t+t^2+\cdots)\sum_{n=1}^\infty i\E[S_n^+]\frac{t^n}n.
+\end{aligned}
+$$
+Equating powers of $t$ gives the result.
+\end{proof}
+
+
+The expression for the distribution of $R_n$ in terms of $S_n^+$ might not be entirely intuitive at first glance. Sure, it describes the characteristic functions and, hence, determines the distribution. However, we can describe it more explicitly.
+As suggested by the evaluation of the first few terms in (\ref{eq2}), each $\phi_n$ is a convex combination of products of the $w_n$.
+As is well known, the characteristic function of the sum of random variables is equal to the product of their characteristic functions. Also, if we select a random variable at random from a finite set, then its characteristic function is a convex combination of those of the individual variables with coefficients corresponding to the probabilities in the random choice.
+So, (\ref{eq3}) expresses the distribution of  $(R_n,S_n)$ as a random choice of sums of independent copies of $(S_k^+,S_k)$.
+
+
+In fact, expressions such as (\ref{eq1},\ref{eq3}) are common in many branches of maths, such as zeta functions associated with curves over finite fields. We have a power series which can be expressed in two different ways,
+$$
+\sum_{n=0}^\infty a_nt^n = \exp\left(\sum_{n=1}^\infty b_n\frac{t^n}n\right).
+$$
+The left hand side is the \emph{generating function} of the sequence $a_n$. The right hand side is a kind of zeta function associated with the sequence $b_n$, and is sometimes referred to as the \emph{combinatorial zeta function}. The logarithmic derivative gives $\sum_nb_nt^{n-1}$, which is the generating function of $b_{n+1}$.\more
+
+The \href{https://en.wikipedia.org/wiki/Exponential_formula}{exponential formula} explicitly describes coefficients $a_n$ in terms of the $b_n$,
+\begin{equation}\label{eq6}
+a_n=\frac1{n!}\sum_{\sigma\in {\rm Sym}(n)}b_1^{\sigma_1}b_2^{\sigma_2}\cdots b_n^{\sigma_n}.
+\end{equation}
+Here, $\sigma$ is a \href{https://en.wikipedia.org/wiki/Permutation}{permutation} of $n$ elements and $\sigma_k$ denotes the number of \href{https://en.wikipedia.org/w/index.php?title=Permutation&oldid=1186779239#Cycle_notation}{cycles} of length $k$. Applying to Spitzer's formula (\ref{eq1}), this gives
+\begin{equation}\label{eq7}
+\phi_n=\frac1{n!}\sum_{\sigma\in{\rm Sym}(n)}w_1^{\sigma_1}w_2^{\sigma_2}\cdots w_n^{\sigma_n}.
+\end{equation}
+As the characteristic function of a sum of independent random variables is the product of their characteristic functions, (\ref{eq7}) gives the following construction for the distribution of $(R_n,S_n)$. Let random permutation $\sigma$ be uniform on ${\rm Sym}(\sigma)$. If its cycle lengths are $l_1,l_2,\ldots,l_r$ then the term on the right of (\ref{eq7}) corresponding to the permutation is $w_{l_1}w_{l_2}\cdots w_{l_r}$. Hence, choosing an independent sequence of random variables $Z_1,\ldots,Z_r$ having the same distributions as $S_{l_1},\ldots,S_{l_r}$ then, $(R_n,R_n-S_n)$ has the same distribution as
+$$
+(Z_1^++\cdots+Z_r^+,Z_1^-+\cdots+Z_r^-)
+$$
+or, equivalently, $(R_n,S_n)$ has the same distribution as
+\begin{equation}\label{eq8}
+(Z_1^++\cdots+Z_r^+,Z_1+\cdots+Z_r).
+\end{equation}
+
+This formulation makes it clear that $\E[R_n]$ is the sum of $\E[S_k^+]$ weighted by the expected number of cycles of length $k$. Corollary \ref{cor3} follows from the fact that the expected number of length $k$ cycles of a random permutation in ${\rm Sym}(n)$ equals $1/k$.
+
+As an example application, consider the probability that the random walk is never positive for the first $n$ steps or, equivalently, $R_n=0$.
+
+\begin{lemma}\label{lem4}
+$$
+\sum_{n=0}^\infty\P(R_n=0)t^n=\exp\left(\sum_{n=1}^\infty\P(S_n\le0)\frac{t^n}{n}\right).
+$$
+\end{lemma}
+\begin{proof}
+Using the notation above,
+$$
+\begin{aligned}
+\P(R_n=0)
+&=\P(Z_1^++\cdots+Z_r^+=0)\\
+&=\E[\P(Z_1\le0\vert\;\sigma)\cdots\P(Z_r\le0\vert\;\sigma)].
+\end{aligned}
+$$
+This is using the fact that, conditioned on the random permutation $\sigma$, $Z_k$ are independent. As $Z_k$ is distributed as $S_{l_k}$ where $l_k$ is the length of the $k$'th cycle and recalling that $\sigma_k$ denotes the number of cycles of length $k$,
+$$
+\P(R_n=0)=\E\left[\P(S_1\le0)^{\sigma_1}\P(S_2\le0)^{\sigma_2}\cdots\P(S_n\le0)^{\sigma_n}\right].
+$$
+Comparing with the exponential formula (\ref{eq6}) gives the result.
+\end{proof}
+
+For symmetric distributions, we obtain a simple and surprising result which does not depend on the specific random walk distribution.
+
+\begin{corollary}\label{cor5}
+Suppose that the steps $X_k$ of the random walk have a continuous symmetric distribution.  Then,
+$$
+\P(R_n=0)=\frac{(2n)!}{(2^nn!)^2}
+$$
+for each $n\ge0$.
+\end{corollary}
+\begin{proof}
+As $S_k$ has a symmetric distribution and, by continuity, $\P(S_k=0)=0$, we obtain $\P(S_k\le0)=1/2$.
+Lemma \ref{lem4} gives
+$$
+\begin{aligned}
+\sum_{n=0}^\infty\P(R_n=0)t^n
+&=\exp\left(\sum_{n=1}^\infty\frac{t^n}{2n}\right)\\
+&=\exp\left(-\frac12\log(1-t)\right)\\
+&=(1-t)^{-1/2}\\
+&=\sum_{n=0}^\infty\binom{-1/2}{n}(-1)^nt^n\\
+&=\sum_{n=0}^\infty\frac{(2n)!}{(2^nn!)^2}t^n.
+\end{aligned}
+$$
+The final equality is just plugging in an explicit expression for the binomial coefficients and, equating powers of $t$, gives the result.
+\end{proof}
+
+This result is sometimes known as the Sparre Anderson theorem, and there is a more direct proof which does not go via Spitzer's formula. See section 2 of the 2012 paper \href{https://arxiv.org/abs/1205.5596}{Persistence of iterated partial sums} by Dembo, Ding and Gao. The approach given there, though, does not provide a proof of the more general statement of lemma \ref{lem4}.
+Yet another method of proof is given in a \href{https://arxiv.org/abs/0912.2586}{2010 paper} by Satya Majumdar.
+
+Returning to the discussion for the joint distribution, recall that the steps $X_k$ of the random walk are IID. So, the sum of any number $m$ of these has the same distribution as $S_m$, and sums over disjoint sets of indices are independent.
+This means that the terms $Z_j$ in (\ref{eq8}) can be expressed as a sum of $X_k$ as $k$ ranges over $l_j$ values.
+It is convenient to allow it to range over the elements of the corresponding length-$l_j$ cycle, which partition $\{1,\ldots,n\}$ and, hence, the resulting terms $Z_j$ have the required distribution and sum to $S_n$.
+\begin{lemma}\label{lem6}
+Using ${\rm cyc}(\sigma)$ to denote the set of cycles and writing
+\begin{equation}\label{eq9}
+\tilde R_n=\sum_{A\in{\rm cyc}(\sigma)}\left(\sum_{k\in A}X_k\right)^+,
+\end{equation}
+then $(\tilde R_n,S_n)$ has the same distribution as $(R_n,S_n)$.
+\end{lemma}
+
+In Spitzer's original proof,  lemma \ref{lem6} was proved directly. This implies theorem \ref{thm1} by applying the logic above in reverse. The proof is combinatorial and a bit tricky though. See the 1959 paper \href{https://doi.org/10.1090/S0002-9947-1956-0079851-X}{A combinatorial lemma and its application to probability theory} by Spitzer.
+By contrast, the proof I will give below is of a very different nature and drops out from some straightforward algebra.
+
+Instead of using (\ref{eq9}) directly, it can be convenient to reorder the random walk increments $X_k$ to be contiguous for each cycle.
+
+\begin{theorem}\label{thm7}
+For fixed positive integer $n$, let
+$$
+n=\tau_0 > \tau_1 > \cdots > \tau_m=0
+$$
+be a finite (random) length sequence of integer random variables such that $\tau_0-\tau_1,\ldots,\tau_{m-1}-\tau_m$ has the same distribution (up to order) as the cycle lengths of a uniformly random permutation of size $n$. If these are independent of the random walk $S_k$, set
+$$
+\tilde R_n=\sum_{k=1}^m(S_{\tau_{k-1}}-S_{\tau_k})^+.
+$$
+Then $(\tilde R_n,S_n)$ has the same distribution as $(R_n,S_n)$.
+\end{theorem}
+\begin{proof}
+The set of differences $l_k=\tau_{k-1}-\tau_k$ are distributed as the set of cycle lengths of a random permutation from ${\rm Sym}(n)$. By independence, conditioned on these, the increments $S_{\tau_{k-1}}-S_{\tau_k}$ are independent with the same distribution as $S_{l_k}$. So, the result follows from (\ref{eq8}).
+\end{proof}
+
+Constructing random times $\tau_k$ with the required property is not difficult. Starting with $\tau_0=n$, for each $k\ge0$ in order:
+\begin{enumerate}
+\item if $\tau_k > 0$ then choose $\tau_{k+1}$ uniformly over $0,1,\ldots,\tau_k-1$.
+\item if $\tau_k=0$ then set $m=k$ and terminate.
+\end{enumerate}
+It can be seen that these have the required distribution using the following simple fact: for a random permutation $\sigma\in{\rm Sym}(n)$, the length of the cycle containing element $1$ is uniform from $1$ to $n$. We can choose $n-\tau_1$ to be the length of this cycle. Then, deleting the elements of this cycle, we have a random permutation of length $\tau_1$ and the remaining cycle lengths are chosen in the same way for this shorter permutation.
+
+%Finally, for this section, I look at another special case of Spitzer's formula. If the random walk increments $X_k$ have negative mean, then $S_n$ tends to minus infinity. This is a consequence of the strong law of large numbers. Hence, $R_n$ is eventually constant at the value
+%$$
+%R_\infty=\sup_{n\ge0}S_n.
+$$
+%Its characteristic function can be computed.
+%
+%\begin{lemma}
+%If the increments $X_k$ have negative mean then
+%$$
+%\E\left[e^{i\alpha R_\infty}\right]=\exp\left(\sum_{n=1}^\infty\frac1n(u_n(\alpha)-1)\right)
+%$$
+%for all $\alpha\in\R$, where $u_n$ is the characteristic function
+%$$
+%u_n(\alpha)=\E\left[e^{i\alpha S_n^+}\right].
+$$
+%\end{lemma}
+%\begin{proof}
+%Letting $\psi_n(\alpha)$ be the characteristic function of $R_n$, equation (\ref{eq4}) is
+%$$
+%\sum_{n=0}^\infty\psi_nt^n=\exp\left(\sum_{n=1}^\infty u_n\frac{t^n}{n}\right).
+%$$
+%The coefficients $\psi_n$ tend to the characteristic function $\psi_\infty$ of $R_\infty$, meaning that the left hand side blows up at $t=1$. Multiplying by $1-t$ gives
+%$$
+%\sum_{n=0}^\infty\psi_n(t^n-t^{n+1}).
+$$
+%For $0 < t < 1$, the terms $t^n-t^{n+1}$ are positive and sum to $1$, so this is an average of the $\psi_n$. As the individual terms tend to $0$ as $t\to1$, weights become concentrated on arbitrarily large values of $n$, so the sum tends to $\psi_\infty$.
+%
+%Multiplying the right hand side of the identity above by $1-t$,
+%$$
+%\begin{aligned}
+%&(1-t)\exp\left(\sum_{n=1}^\infty u_n\frac{t^n}{n}\right)\\
+%&=\exp\left(\log(1-t)+\sum_{n=1}^\infty u_n\frac{t^n}{n}\right)\\
+%&=\exp\left(\sum_{n=1}^\infty (u_n-1)\frac{t^n}{n}\right).
+%\end{aligned}
+$$
+%\end{proof}
+
+\subsection*{L\'evy Processes}
+\label{sec2}
+
+The continuous-time counterpart of a random walks is a \href{\broot/2010/11/23/levy-processes/}{L\'evy process}.
+These are stochastic processes satisfying an IID increments property. Specifically, $\{S_t\}_{t\ge0}$ is a L\'evy process if it has right-continuous sample paths and, for times $s,t > 0$, the increment $S_{t+s}-S_t$ is independent of $\{S_u\colon u\le t\}$ and has distribution not depending on $t$. Choosing a time step $h > 0$, the discrete-time process $\tilde S_n=S_{nh}$ is a random walk with IID increments $X_n=S_{nh}-S_{(n-1)h}$ and the original L\'evy process is recovered by taking $h$ arbitrarily small. Examples include Poisson processes, Cauchy processes and, of course, Brownian motion.
+
+Spitzer's formula and its consequences follow across to the continuous-time situation, as I will explain now. Throughout this section, $S_t$ will be a real-valued L\'evy process starting from $S_0=0$ and its running maximum is denoted
+$$
+R_t=\sup_{0\le u\le t}S_u.
+$$
+This section will be a straightforward run through of the results already stated above, and converting them to the continuous-time setting. I start with the continuous-time version of corollary \ref{cor3}, giving the expected value of the maximum of a L\'evy process.
+
+\begin{lemma}\label{lem8}
+For all $t\ge0$,
+$$
+\E[R_t]=\int_0^t\E[S_u^+]\frac{du}{u}.
+$$
+\end{lemma}
+\begin{proof}
+By scaling time if necessary, without loss of generality we can take $t=1$.
+Fixing integer $n > 0$, consider the random walk $\tilde S_k= S_{k/n}$. Corollary \ref{cor3} gives,
+$$
+\E\left[\sup_{k\le n}S_{k/n}\right]=\sum_{k=1}^n\frac1k\E[S^+_{k/n}].
+$$
+As $n$ increases to infinity, the term inside the expectation on the left increases to $R_1$ so, by monotone convergence, the left hand side tends to $\E[R_1]$. For the right hand side, set $f(u)=\E[S_u^+]/u$ to write it as
+$$
+\sum_{k=1}^nf(k/n)\frac 1n
+=\int_0^1 f_n(u)\,du
+$$
+where $f_n(u)=f(k/n)$ for $(k-1)/n < u\le k/n$.
+Lemma \ref{lem11} below shows that $f(u)$ is continuous and bounded by a multiple of the decreasing integrable function $u^{-1/2}$, so long as $S_u^+$ is integrable for any $u$.
+Hence, by dominated convergence, the right hand side tends to $\int_0^1f(u)du$ as required. On the other hand, if $S_u^+$ has infinite expectation for all $u$, then both sides of the equality in the statement of the lemma would be infinite, so it still holds. 
+\end{proof}
+
+As an example, consider standard Brownian motion. From the post on the \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/}{reflection principle} we know that $R_t$ has the same distribution as $\lvert S_t\rvert$, so its expectation is $2\E[S_t^+]$. Applying lemma \ref{lem8} instead, scaling invariance of Brownian motion tells us that $\E[S_u^+]$ is equal to $\sqrt{u/t}\E[S_t^+]$ so we obtain
+$$
+\E[R_t]=\int_0^t \E[S_t^+]\frac{du}{\sqrt{ut}}=2\E[S_t^+]
+$$
+agreeing with the result using the reflection principle.
+
+The main statement of Spitzer's formula given by theorem \ref{thm1} also follows across to the continuous-time situation.
+The difference is that, rather than generating functions of a sequence, we obtain the \href{https://en.wikipedia.org/wiki/Laplace_transform}{Laplace transform} of the characteristic functions with respect to the time index.
+Note that, by continuity in probability of L\'evy processes, the characteristic functions used by the theorem are continuous in the time index.
+
+\begin{theorem}\label{thm9}
+For any $\lambda > 0$ and $\alpha,\beta\in\R$,
+\begin{equation}\label{eq10}
+\int_0^\infty\phi_t(\alpha,\beta)e^{-\lambda t}\,dt = \lambda^{-1}\exp\left(\int_0^\infty(w_t(\alpha,\beta)-1)e^{-\lambda t}\frac{dt}{t}\right)
+\end{equation}
+where $\phi_t,w_t$ are the characteristic functions
+$$
+\begin{aligned}
+\phi_t(\alpha,\beta)&=\E\left[e^{i\alpha R_t+i\beta(R_t-S_t)}\right],\\
+w_t(\alpha,\beta)&=\E\left[e^{i\alpha S_t^++i\beta S_t^-}\right].
+\end{aligned}
+$$
+\end{theorem}
+\begin{proof}
+Choose $h > 0$ and consider the random walk $\tilde S_n=S_{nh}$ with running maximum $\tilde R_n$. Defining the characteristic function
+$$
+\tilde\phi_{n,h}(\alpha,\beta)=\E\left[e^{i\alpha \tilde R_n+i\beta(\tilde R_n-\tilde S_n)}\right]
+$$
+and applying theorem \ref{thm1} (Spitzer's theorem) gives
+$$
+\sum_{n=0}^\infty\tilde\phi_{n,h}t^n=\exp\left(\sum_{n=1}^\infty w_{nh}\frac{t^n}{n}\right).
+$$
+Substituting in $t=e^{-\lambda h}$ and multiplying by $h$,
+\begin{equation}\label{eq11}
+\sum_{n=0}^\infty\tilde\phi_{n,h}e^{-\lambda nh}h=\exp\left(\log h+\sum_{n=1}^\infty w_{nh}\frac{e^{-\lambda nh}}{n}\right).
+\end{equation}
+The left hand side can be written as $\int_0^\infty f_n(t)\,dt$ where $f_n(t)=\tilde\phi_{n,h}e^{-\lambda nh}$ for $(n-1)h < t\le nh$. We note that this is bounded by the integrable function $e^{-\lambda t}$. By right-continuity of L\'evy process paths, bounded convergence shows that $f_n(t)\to \phi_te^{-\lambda t}$ as $h\to0$. So, by dominated convergence, the integral above tends to the left hand side of (\ref{eq10}).
+
+Next, look at the right hand side of (\ref{eq11}).
+Using the power series expansion
+$$
+-\log(1-t)=t+t^2/2+\cdots,
+$$
+the exponent is
+$$
+\log(h/(1-e^{-\lambda h})) + \sum_{n=1}^\infty\frac{w_{nh}-1}{n}e^{-\lambda nh}.
+$$
+The first term tends to $-\log\lambda$ as $h\to0$.  Using $g(t)=t^{-1}(w_t-1)e^{-\lambda t}$, the summation term can be written as
+$\int_0^\infty g_h(t)\,dt$ where $g_h(t)=g(nh)$ for $(n-1)h < t\le nh$. 
+We have $g_h(t)\to g(t)$ as $h\to0$, so the result follows from dominated convergence so long as it can be shown that $g_h$ are dominated by an integrable function.
+
+Using the fact that $\lvert e^{ix}-1\rvert$ is bounded by $\lvert x\rvert\wedge 2$, this bounds $g(t)$ by a multiple of $t^{-1}\E[\lvert S_t\rvert\wedge2]e^{-\lambda t}$.  In fact, $\E[\lvert S_t\rvert\wedge2]$ is bounded by a multiple of $\sqrt t$, but I leave this simple fact to lemma \ref{lem12} below. This bounds $g(t)$ by a multiple of $t^{-1/2}e^{-\lambda t}$, which is integrable and decreasing, so also bounds $g_h(t)$ as required.
+
+We have shown that the exponent on the right hand of (\ref{eq11}) side tends to $\int_0^\infty g(t)\,dt-\log\lambda$ as $h\to0$, and taking the exponential gives the  right hand side of (\ref{eq10}).
+\end{proof}
+
+Theorem \ref{thm7} also carries across to continuous-time, allowing us to directly construct a random variable which has the same joint distribution as the L\'evy process maximum has with the terminal value.
+Given an IID sequence $U_1,U_2,U_3,\ldots$ of random variables uniformly distributed on $[0,1]$, consider the partial products
+\begin{equation}\label{eq12}
+\tau_0=1,\ \tau_1=U_1,\ \tau_2=U_1U_2,\ \ldots.
+\end{equation}
+The collection of differences $\{\tau_{k-1}-\tau_k\}$ is a random set having what is known as the \href{https://en.wikipedia.org/wiki/Poisson-Dirichlet_distribution}{Poisson-Dirichlet distribution} (up to order).
+This is the relative length of the cycles of a random permutation in ${\rm Sym}(n)$ in the limit as $n$ goes to infinity.
+Scaling by the positive time $t$, these choices of random times can be used in the theorem below.
+
+\begin{theorem}\label{thm10}
+For fixed positive time $t$, let
+$$
+t=\tau_0 > \tau_1 > \tau_2 > \cdots > 0
+$$
+be a decreasing sequence of random times such that $t^{-1}(\tau_{k-1}-\tau_k)$ have the Poisson-Dirichlet distribution (up to ordering) independently of $S$.
+Set
+$$
+\tilde R_t=\sum_{k=1}^m(S_{\tau_{k-1}}-S_{\tau_k})^+.
+$$
+Then $(\tilde R_t,S_t)$ has the same distribution as $(R_t,S_t)$.
+\end{theorem}
+\begin{proof}
+Scaling the time index if necessary, without loss of generality we assume that $t=1$. Fixing positive integer $n$, consider the random walk $S'_k=S_{k/n}$ with maximum $R'_n=\max_{k\le n}\tilde S_k$.
+Consider an IID sequence of random variables $U_1,U_2,\ldots$ uniformly distributed over $[0,1]$ and define times $\tau_k$ by (\ref{eq12}).
+Also define random nonnegative integer times $\tilde\tau_0=n$ and, for each $k > 0$,
+$$
+\tilde\tau_k = \lfloor\tilde\tau_{k-1} U_k\rfloor
+$$
+As each floor $\lfloor\cdot\rfloor$ can only impact the value of $\tilde\tau_k/n$ by less than $1/n$, it is clear that these tend to $\tau_k$ in the limit as $n$ goes to infinity.
+
+By theorem \ref{thm7},
+$$
+\tilde R'_n=\sum_{k=1}^\infty \left(S_{\tilde\tau_{k-1}/n}-S_{\tilde\tau_k/n}\right)^+
+$$
+has the same joint distribution with $S_1$ as does $R'_n$. In the limit as $n$ goes to infinity, $R'_n$ converges to $R_1$ so, to complete the proof, it is sufficient to show that $\tilde R'_n$ converges in probability to
+$$
+\tilde R_1=\sum_{k=1}^\infty \left(S_{\tau_{k-1}}-S_{\tau_k}\right)^+.
+$$
+By continuity in probability of L\'evy processes, it will converge term-by-term. Selecting positive integer $N$, the sum of the first $N$ terms will converge, so it only needs to be shown that by taking $N$ sufficiently large, the sum of the remaining terms, can be made as small as we like.
+Taking expectations,
+$$
+\begin{aligned}
+&\E\left[1\wedge\sum_{k \ge N}(S_{\tilde\tau_{k-1}/n}-S_{\tilde\tau_k/n})^+\right]\\
+&\le\sum_{k \ge N}\E\left[1\wedge(S_{\tilde\tau_{k-1}/n}-S_{\tilde\tau_k/n})^+\right]\\
+&\le\sum_{k\ge N}c\E\left[\sqrt{\tilde\tau_{k-1}/n-\tilde\tau_{k}/n}\right]\\
+&\le\sum_{k\ge N}c\E\left[\sqrt{\tilde\tau_{k-1}/n}\right]
+\end{aligned}
+$$
+for some constant $c > 0$.
+This is using the fact that $\E[1\wedge\lvert S_t\rvert]$ is of order $\sqrt t$, shown in lemma \ref{lem11} below.
+As $\tilde\tau_{k-1}/n$ is bounded by the product of the independent random variables $U_j$ over $j < k$, the expectation is bounded by
+$$
+c\sum_{k \ge N}\E[\sqrt U_1]^{(k-1)}=c\sum_{k\ge N}(2/3)^{k-1}=2c(2/3)^N.
+$$
+Choosing $N$ large, this can be made as small as we like, as required.
+\end{proof}
+
+The proofs above made use of some technical lemmas to bound the terms. As they are a little boring, I relegated them to the end of this section, starting with the following which was required for the proof of lemma \ref{lem8} and theorem \ref{thm10}.
+
+\begin{lemma}\label{lem11}
+The positive part $S_t^+$ of L\'evy process $S$ has finite mean for some time $t > 0$ if and only if it has finite mean at all times, in which case $\E[S_t^+]$ is continuous in $t$ and 
+$$
+\E[S_t^+]\le\E[R_t]=O(\sqrt{t})
+$$
+in the limit $t\to0$.
+\end{lemma}
+\begin{proof}
+Fixing $K > 0$, decompose $S$ as,
+$$
+S_t=X_t+Y_t-Z_t
+$$
+where $Y,Z$ are pure jump processes consisting of the jumps larger than $K$ and less than $-K$ respectively.
+$$
+\begin{aligned}
+&Y_t=\sum_{u\le t}1_{\{\Delta S_u > K\}}\Delta S_u,\\
+&Z_t=-\sum_{u\le t}1_{\{\Delta S_u > K\}}\Delta S_u.
+\end{aligned}
+$$
+First, look at $X$. As it is a L\'evy process with bounded jumps (by $K$), \href{\broot/2011/02/25/properties-of-levy-processes/#scn_levyprop_lem8}{it is square integrable}, and by independent increments, both $\E[X_t]$ and the variance ${\rm Var}(X_t)$ are linear in time,
+$$
+\E[X_t]=at,\ {\rm Var}(X_t)=bt.
+$$
+Applying \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequality} to the martingale $X_t-at$,
+$$
+\E\left[\sup_{s\le t}X_s^2\right]\le \E[2\sup_{s\le t}(X_s-as)^2]+2a^2t^2\le 8bt+2a^2t^2
+$$
+and, hence,
+$$
+\E\left[\sup_{s\le t}X_s\right]\le \sqrt{8bt+2a^2t^2}
+$$
+which is bounded by a multiple of $\sqrt{t}$ over each finite time interval.
+
+Next, look at the nonnegative term $Y_t$. If we suppose that $S_t^+$ is integrable for a single $t > 0$ then, since $Y_t-Z_t=S_t^-X_t$ is integrable and $Y,Z$ are independent, it follows that $Y_t$ is integrable. By independent increments, $Y_t$ is integrable for all $t$ and $\E[Y_t]=ct$ for some nonnegative constant $c$. Hence,
+$$
+\E[R_t]\le\E\left[\sup_{s\le t}(Y_s+Z_s)\right]\le\sqrt{8bt+2a^2t^2}+ct
+$$
+which is bounded by a multiple of $\sqrt{t}$ over bounded time intervals.
+
+Finally, as L\'evy processes are continuous in probability, if $t_n\to t$ then $S_{t_n}\to S_t$ in probability.  As $S_t^+$ is bounded by the increasing integrable process $R_t$, dominated convergence says that $\E[S^+_{t_n}]\to\E[S_t^+]$ which, therefore, is continuous in $t$.
+\end{proof}
+
+The following bound was required for the proof of theorem \ref{thm9}.
+
+\begin{lemma}\label{lem12}
+For any fixed $K > 0$, $\E[\lvert S_t\rvert\wedge K]$ is bounded by a multiple of $\sqrt t$.
+\end{lemma}
+\begin{proof}
+First, $f(t)=\E[\lvert S_t\rvert\wedge K]$ is bounded by $K$ and, hence, is bounded by a multiple of $\sqrt t$ away from 0.
+So, it is sufficient to show that $f(t)=O(\sqrt t)$ as $t\to0$. Then, as in the proof of lemma \ref{lem11}, we strip out the jumps of $S$ which are larger than $K$ in absolute value,
+$$
+X_t=S_t-\sum_{u\le t}1_{\{\lvert\Delta S_u\rvert > K\}}\Delta S_u.
+$$
+As the jumps of $S_t$ greater than $K$ in absolute value arrive \href{\broot/2010/11/23/levy-processes/#scn_levy_eq7}{according to a Poisson process} of some finite rate $\lambda \ge 0$, the first time $\tau$ at which such a jump occurs has the exponential distribution with rate parameter $\lambda$. Taking expectations of the inequality
+$$
+\lvert S_t\rvert\wedge K\le \lvert X_t\rvert+K1_{\{\tau \le t\}}.
+$$
+we obtain
+$$
+f(t)\le\E[\lvert X_t\rvert]+K(1-e^{-\lambda t}).
+$$
+As in the proof of lemma \ref{lem11}, $\E[\lvert X_t\rvert]=O(\sqrt t)$, so the right hand side of the above inequality is bounded by a multiple of $\sqrt t$ as $t\to0$.
+\end{proof}
+
+\subsection*{Proof of Spitzer's Formula}
+\label{sec3}
+
+I give a proof of Spitzer's formula, based on the treatment in the 1958 paper \href{https://doi.org/10.1090/S0002-9939-1958-0103531-2}{Spitzer's formula: A short proof} by J.G. Wendell.
+It is actually rather surprising how such a seemingly complicated result drops almost effortlessly out of some very basic algebra.
+While this section might look quite long at first glance, most of it consists of simply defining the algebraic structures and elementary manipulations.
+After that, there is very little real work. The real meat that seems to contribute to the final result is the algebraic properties of the projection operator $P$ stated in lemma \ref{lem13} below. This lemma is still rather simple though.
+
+Use $\mathcal M$ to denote the finite complex Borel measures on $\R^2$, which is a vector space over $\C$.  The idea is that the distribution of $(R_n,S_n)$ is in $\mathcal M$ and needs to be constructed. Note that we construct $S_{n+1}$ by adding independent random variable $X_{n+1}$ to $S_n$ and then obtain $R_{n+1}$ by taking the maximum of this with $R_n$,
+$$
+\begin{aligned}
+&S_{n+1}=S_n + X_{n+1},\\
+&R_{n+1}=R_n\vee S_{n+1}.
+\end{aligned}
+$$
+This can be represented by a pair of linear operators on $\mathcal M$, which I denote by $F$ and $P$ respectively. If $(R,S)$ are random variables with probability distribution $\mu\in\mathcal M$ then $F\mu$ represents the distribution of $(R,S+X)$ where $X$ has the random walk increment distribution (i.e., same as $X_k$) and is independent of $(R,S)$. Also, $P\nu$ represents the distribution of $(R\vee S, S)$.
+That is, they are linear maps $\mathcal M\to\mathcal M$ satisfying
+$$
+\begin{aligned}
+&\int f(r,s)\,dF\mu(r,s)=\iint f(r,s+x)\,d\mu(r,s)d\lambda_X(x),\\
+&\int f(r,s)\,dP\mu(r,s)=\int f(r\vee s,s)\,d\mu(r,s).
+\end{aligned}
+$$
+for $\mu\in\mathcal M$ and bounded measurable $f\colon\R^2\to\C$, where $\lambda_X$ denotes the distribution of $X$.
+By construction, if $\mu$ is the distribution of $(R_n,S_n)$ then $F\mu$ is the distribution of $(R_n,S_{n+1})$ and $PF\mu$ is the distribution of $(R_{n+1},S_{n+1})$. That is,
+$$
+\gamma_{n+1}=PF\gamma_n
+$$
+where $\gamma_n\in\mathcal M$ is the distribution of $(R_n,S_n)$.
+
+Use $\delta\in\mathcal M$ to denote the 'Dirac delta' distribution on $\R^2$ under which $(R,S)$ satisfy $R=S=0$ almost surely. Then, $\gamma_0=\delta$ and, iteratively applying the equation above gives
+\begin{equation}\label{eq13}
+\gamma_n=(PF)^n\delta.
+\end{equation}
+
+Next we promote $\mathcal M$ to an algebra over $\C$ by using convolution as the multiplication operator. If $\mu,\nu\in\mathcal M$ are distributions of $(R_1,S_1)$ and $(R_2,S_2)$ respectively, and these are independent, then $\mu\nu$ is the distribution of $(R_1+R_2,S_1+S_2)$. Explicitly
+$$
+\int f(r,s)\,d(\mu\nu)(r,s)=\iint f(r_1+r_2,s_1+s_2)\,d\mu(r_1,s_1)d\nu(r_2,s_2).
+$$
+for bounded measurable $f\colon\R^2\to\C$. This is a commutative ring with identity $\delta$, $\delta\mu=\mu\delta=\mu$.
+
+It should be clear from the definition that $P$ is a projection, $P^2=P$. However, it also satisfies the following properties which will be instrumental in proving Spitzer's formula. These are equivalent saying that $P\mathcal M$ and $(1-P)\mathcal M$ are subalgebras.
+
+\begin{lemma}\label{lem13}
+The operator $P$ satisfies the following identities for any $\mu,\nu\in\mathcal M$,
+\begin{enumerate}
+\item if $P\mu=\mu$ and $P\nu = \nu$ then $P(\mu\nu)=\mu\nu$.
+\item if $P\mu=P\nu=0$ then $P(\mu\nu)=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The statements are equivalent to the identities
+$$
+\begin{aligned}
+&P((P\mu)P\nu)=(P\mu)P\nu,\\
+&P(((1-P)\mu)(1-P)\nu)=0.
+\end{aligned}
+$$
+By linearity it is sufficient to prove these for probability measures, so suppose that $(R_1,S_1)$ and $(R_2,S_2)$ are independent with distributions $\mu$ and $\nu$ respectively. From the definitions
+$$
+(R,S)\equiv(R_1\vee S_1+R_2\vee S_2, S_1+S_2)
+$$
+has distribution $(P\mu)P\nu$. As $R\ge S$, applying $P$ to this has no effect, proving the first identity. The second identity can be rearranged as
+\begin{equation}\label{eq14}
+P(\mu\nu)+(P\mu)P\nu=P((P\mu)\nu)+P(\mu P\nu).
+\end{equation}
+The terms on the left hand side are the distributions of $(R,S_1+S_2)$ with $R$ equal to
+$$
+(R_1+R_2)\vee(S_1+S_2){\rm\ or\ }R_1\vee S_1+R_2\vee S_2
+$$
+respectively. For the right hand side, $R$ is equal to
+$$
+(R_1\vee S_1+R_2)\vee(S_1+S_2){\rm\ or\ }(R_1+R_2\vee S_2)\vee(S_1+S_2).
+$$
+respectively. On $\{R_1\ge S_1\}$ these are the same pairs of values, so that $P(\mu\nu)=P((P\mu)\nu)$ and $(P\mu)P\nu=P(\mu P\nu)$. On $\{R_2\ge S_2\}$, they are the same pairs but in different order, so $P(\mu\nu)=P(\mu P\nu)$ and $(P\mu)P\nu=P((P\mu)\nu)$. On the remaining case with $R_1 < S_1$ and $R_2 < S_2$ they all reduce to $R=S_1+S_2$.
+So, in all cases, (\ref{eq14}) holds.
+\end{proof}
+
+Curiously, the paper by Wendell does not prove a version of lemma \ref{lem13}. Instead, it merely states that $P\mathcal M$ and $(1-P)\mathcal M$ are subalgebras as if it is an obvious fact. As these properties appear to be the central facts on which the proof is built, and are not obvious to me, I included the statement and proof.
+
+Now, consider the space $\mathcal M[[t]]$ of power series over $\mathcal M$ in indeterminate $t$. This consists of series
+$$
+\mu_0+\mu_1t+\mu_2t^2+\mu_3t^3+\cdots
+$$
+for coefficients $\mu_k$ lying in $\mathcal M$. Performing addition and multiplication term-by-term makes this into an algebra, to which the operators $F$ and $P$ can be extended by applying to the the coefficients. 
+
+Equation (\ref{eq13}) can be expressed by a simple formula for the generating function of the sequence $\gamma_n$.
+
+\begin{lemma}\label{lem14}
+The operator $1-tPF$ on $\mathcal M[[t]]$ is invertible and
+\begin{equation}\label{eq15}
+\sum_{n=0}^\infty \gamma_nt^n=(1-tPF)^{-1}\delta
+\end{equation}
+\end{lemma}
+\begin{proof}
+It is easily checked that the operator $1-tPF$ has inverse
+$$
+1+tPF+t^2(PF)^2+t^3(PF)^3+\cdots
+$$
+As for a standard geometric series, just multiply by $1-tPF$ and note that all powers of $t$ cancel leaving only $1$. Applying to $\delta$ directly gives the left hand side of (\ref{eq15}) by substituting in (\ref{eq13}).
+\end{proof}
+
+Any function $f(z)$ given by a power series with complex coefficients can be defined on $t\mathcal M[[t]]$. Here, we just need exponentials and logarithms,
+$$
+\begin{aligned}
+&\exp(\mu)=\sum_{n=0}^\infty\frac1{n!}\mu^n,\\
+&\log(\delta+\mu)=\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}\mu^n.
+\end{aligned}
+$$
+These are well-defined as long as $\mu\in\mathcal M[[t]]$ is a multiple of $t$, so that nonzero coefficients of any fixed power of $t$ only occur in finitely terms on the right.
+They satisfy the usual identities
+$$
+\begin{aligned}
+&\exp(\mu)\exp(\nu)=\exp(\mu+\nu),\\
+&\exp(\log(\delta+\mu))=\delta+\mu.
+\end{aligned}
+$$
+This can be checked by expanding and comparing powers of $\mu$ and $\nu$, which we know must verify the correct identities since they hold over the complex numbers.
+
+Now let $\chi\in\mathcal M$ be the distribution of $(0,X)$,
+$$
+\int f(r,s)\,d\chi(r,s)=\int f(0,x)\,d\lambda_X(x)=\E[f(0,X)].
+$$
+With this definition, the operator $F$ is the same as multiplying by $\chi$.
+
+Proving the following formula for the generating function of $\gamma_n$ is now just a matter of simple algebra combined with the properties of $P$ stated in lemma \ref{lem13}.
+This is essentially an alternative statement of Spitzer's theorem.
+In many ways, I actually prefer the formulation given below over the version of Spitzer's theorem stated in \ref{thm1} and \ref{thm2} above, since it directly works with distributions rather than characteristic functions.
+
+\begin{theorem}\label{thm15}
+\begin{equation}\label{eq17}
+\sum_{n=0}^\infty\gamma_n t^n=\exp\left(-P\log(\delta-\chi t)\right)
+\end{equation}
+\end{theorem}
+\begin{proof}
+Letting $\gamma^*$ denote the right hand side of (\ref{eq17}), this is of the form $\exp(\mu)$ where $P\mu=\mu$. Expanding it out gives a sum of multiples of powers of $\mu$ which, by lemma \ref{lem13}, are invariant under applying $P$. Hence, $P\gamma^*=\gamma^*$.
+
+Now,
+$$
+\begin{aligned}
+(\delta-\chi t)\gamma^*
+&=\exp\left(\log(\delta-\chi t)\right)\exp\left(-P\log(\delta-\chi t)\right)\\
+&=\exp\left((1-P)\log(\delta-\chi t)\right).
+\end{aligned}
+$$
+The right hand side is of the form $\exp(\mu)$ for $P\mu=0$. Expanding this out gives $\delta+\nu$ where $\nu$ is a sum of multiples of positive powers of $\mu$.  It follows from lemma \ref{lem13} that $P\nu=0$. Hence, 
+$$
+P((\delta-\chi t)\gamma^*)=P\delta=\delta.
+$$
+We obtain
+$$
+\begin{aligned}
+\delta&=P\gamma^* - tP(\chi\gamma^*)\\
+&=\gamma^*-tPF\gamma^*\\
+&=(1-tPF)\gamma^*
+\end{aligned}
+$$
+Lemma \ref{lem14} gives
+$$
+\gamma^*=\sum_{n=0}^\infty \gamma_n t^n
+$$
+as required.
+\end{proof}
+
+We finish off by expressing the result in terms of characteristic functions to obtain Spitzer's theorem as stated at the top of the post.
+
+\begin{proof}[of theorems \ref{thm1} and \ref{thm2}]
+As the two statements are equivalent under a change of variables, we just need to prove theorem \ref{thm2}.
+Fixing reals $\alpha,\beta$, define $f\colon\R^2\to\C$ by $f(r,s)=\exp(i\alpha r+i\beta s)$. Writing $\mu(f)$ for the integral of $f$ with respect to measure $\mu$,
+$$
+\begin{aligned}
+&\gamma_n(f)=\E\left[e^{i\alpha R_n+i\beta S_n}\right]\equiv\tilde\phi_n,\\
+&(P\chi^n)(f)=\E\left[e^{i\alpha S_n^++i\beta S_n}\right]\equiv\tilde w_n.
+\end{aligned}
+$$
+The fact that the characteristic function of the sum of independent random variables is the product of their characteristic functions means that $(\mu\nu)(f)=\mu(f)\nu(f)$ for $\mu,\nu\in\mathcal M$ or, equivalently, integration of $f$ is a homomorphism from $\mathcal M$ to $\C$. Applying termwise, this gives a homomorphism from $\mathcal M[[t]]$ to $\C[[t]]$.  Applying (\ref{eq17}) to $f$ gives the result.
+$$
+\begin{aligned}
+\sum_{n=0}^\infty\tilde\phi_nt^n
+&=\sum_{n=0}^\infty\tilde\gamma_n(f)t^n\\
+&=\exp\left(\sum_{n=1}^\infty P\chi^n\frac{t^n}{n}\right)(f)\\
+&=\exp\left(\sum_{n=1}^\infty(P\chi^n)(f)\frac{t^n}{n}\right)\\
+&=\exp\left(\sum_{n=1}^\infty \tilde w_n\frac{t^n}{n}\right)
+\end{aligned}.
+$$
+
+\end{proof}
+\end{document}

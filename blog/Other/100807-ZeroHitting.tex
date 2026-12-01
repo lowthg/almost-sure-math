@@ -1,0 +1,298 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Zero-Hitting and Failure of the Martingale Property}\fi
+
+For nonnegative \href{\broot/2009/12/24/local-martingales/}{local martingales}, there is an interesting symmetry between the failure of the martingale property and the possibility of hitting zero, which I will describe now. I will also give a necessary and sufficient condition for solutions to a certain class of stochastic differential equations to hit zero in finite time and, using the aforementioned symmetry, infer a necessary and sufficient condition for the processes to be proper martingales.
+It is often the case that solutions to SDEs are clearly local martingales, but is hard to tell whether they are proper martingales. So, the martingale condition, given in Theorem \ref{scal_zh_thm4} below, is a useful result to know.
+The method described here is relatively new to me, only coming up while preparing the \href{\broot/2010/08/16/failure-of-the-martingale-property/}{previous post}. Applying a hedging argument, it was noted that the failure of the martingale property for solutions to the SDE $dX=X^c\,dB$ for $c>1$ is related to the fact that, for $c<1$, the process hits zero. This idea extends to all continuous and nonnegative local martingales.
+The Girsanov transform method applied here is essentially the same as that used by Carlos A. Sin (\href{http://dx.doi.org/10.1239/aap/1035228003}{Complications with stochastic volatility models}, Adv. in Appl. Probab. Volume 30, Number 1, 1998, 256-268) and B. Jourdain (Loss of martingality in asset price models with lognormal stochastic volatility, Preprint CERMICS, 2004-267).
+
+
+Consider nonnegative solutions to the stochastic differential equation
+\begin{equation}\label{scal_zh_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle dX=a(X)X\,dB,\smallskip\\
+&\displaystyle X_0=x_0,
+\end{array}
+\end{equation}
+where $a\colon\R_+\to\R$, {\it B} is a Brownian motion and the fixed initial condition $x_0$ is strictly positive. The multiplier {\it X} in the coefficient of {\it dB} ensures that if {\it X} ever hits zero then it stays there. By \href{\broot/2010/05/17/sdes-under-changes-of-time-and-measure/#scn_sdetm_sec2}{time-change methods}, uniqueness in law is guaranteed as long as {\it a} is nonzero and $a^{-2}$ is locally integrable on $(0,\infty)$.
+Consider also the following SDE,
+\begin{equation}\label{scal_zh_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle dY=\tilde a(Y)Y\,dB,\smallskip\\
+&\displaystyle Y_0=y_0,\smallskip\\
+&\displaystyle \tilde a(y) = a(y^{-1}),\ y_0=x_0^{-1}
+\end{array}
+\end{equation}
+Being integrals with respect to Brownian motion, solutions to (\ref{scal_zh_eq1}) and (\ref{scal_zh_eq2}) \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{are local martingales}. It is possible for them to fail to be proper martingales though, and they may or may not hit zero at some time. These possibilities are related by the following result.
+
+\begin{theorem}\label{scal_zh_thm1}
+Suppose that (\ref{scal_zh_eq1}) and (\ref{scal_zh_eq2}) satisfy uniqueness in law. Then, {\it X} is a proper martingale if and only if {\it Y} never hits zero. Similarly, {\it Y} is a proper martingale if and only if {\it X} never hits zero.
+\end{theorem}\more
+
+As an example, consider $a(X)=X^{-\gamma}$ for some fixed exponent $\gamma$, so that $\tilde a(Y)=Y^{\gamma}$. In the previous post it was shown that {\it X} fails to be a proper martingale when $\gamma < 0$ and hits zero when $\gamma > 0$. Theorem \ref{scal_zh_thm1} shows that these two statements are equivalent.
+
+We can be a bit more precise than the statement in Theorem \ref{scal_zh_thm1}. Being nonnegative local martingales, the processes {\it X}, {\it Y} are automatically \href{\broot/2009/12/24/local-martingales/#scn_locmart_lem2}{supermartingales}. For times $s<t$, $X_s-\E[X_t\mid\mathcal{F}_s]$ is nonnegative and, hence, will be almost surely zero if and only if it has zero expectation. So, we see that the martingale condition $X_s=\E[X_t\mid\mathcal{F}_s]$ is satisfied whenever $\E[X_s]=\E[X_t]$. Furthermore, the supermartingale condition gives $x_0\ge\E[X_s]\ge\E[X_t]$. It follows that {\it X} is a martingale over a time interval $[0,t]$ if and only if $\E[X_t]=x_0$.
+The following theorem shows that this is equivalent to $Y_t$ being strictly positive with probability one, giving a more precise statement than Theorem \ref{scal_zh_thm1} above.
+
+\begin{theorem}\label{scal_zh_thm2}
+Suppose that (\ref{scal_zh_eq1}) and (\ref{scal_zh_eq2}) satisfy uniqueness in law. Then,
+\begin{equation}\label{scal_zh_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E[X_t]=x_0\P(Y_t>0),\smallskip\\
+&\displaystyle\E[Y_t]=y_0\P(X_t>0).
+\end{array}
+\end{equation}
+\end{theorem}
+
+To apply these results, the following necessary and sufficient condition for solutions to the SDE (\ref{scal_zh_eq1}) to hit zero after a finite time can be used. This is a special case of \emph{Feller's test for explosions}, and a proof is given further below.
+
+\begin{theorem}\label{scal_zh_thm3}
+Suppose that {\it a} is nonzero and $a^{-2}$ is locally integrable on $(0,\infty)$. Then, solutions {\it X} to (\ref{scal_zh_eq1}) hit zero with positive probability if and only if
+\begin{equation}\label{scal_zh_eq4}
+\int_0^Kx^{-1}a(x)^{-2}\,dx<\infty
+\end{equation}
+for $K>0$. In this case, {\it X} hits zero almost surely.
+\end{theorem}
+
+Using Theorem \ref{scal_zh_thm1}, this can be transformed into a condition for the process {\it X} to be a martingale. In particular, {\it X} satisfying (\ref{scal_zh_eq1}) will be a proper martingale if and only if the solution {\it Y} to (\ref{scal_zh_eq2}) has zero probability of hitting zero. By Theorem \ref{scal_zh_thm3} this is equivalent to
+$$
+\int_0^{1/K}x^{-1}\tilde a(x)^{-2}\,dx=\int_K^\infty x^{-1}a(x)^{-2}\,dx=\infty.
+$$
+So, we have arrived at a necessary and sufficient condition for {\it X} to be a martingale.
+
+\begin{theorem}\label{scal_zh_thm4}
+Suppose that {\it a} is nonzero and $a^{-2}$ is locally integrable on $(0,\infty)$. Then, solutions {\it X} to (\ref{scal_zh_eq1}) are proper martingales if and only if
+\begin{equation}\label{scal_zh_eq5}
+\int_K^\infty x^{-1}a(x)^{-2}\,dx=\infty
+\end{equation}
+for $K>0$.
+\end{theorem}
+
+Looking again at the SDE $dX=X^c\,dB$, we take $a(X)=X^{c-1}$,
+$$
+\int_K^\infty x^{-1}a(x)^{-2}\,dx=\int_K^\infty x^{1-2c}\,dx.
+$$
+This is infinite if and only if $c\le1$, in which case {\it X} is a martingale and, for $c>1$, Theorem \ref{scal_zh_thm4} shows that it fails to be a martingale.
+Consider, also, the following SDE, whose coefficient grows very slightly faster than linearly in {\it X},
+\begin{equation}\label{scal_zh_eq6}
+dX=X(\log(X+1))^c\,dB.
+\end{equation}
+Again, {\it c} is a fixed positive constant. In this case, we take $a(x)=(\log(x+1))^c$. Up to a finite scaling factor, the integral (\ref{scal_zh_eq4}) gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_K^\infty x^{-1}a(x)^{-2}\,dx&\displaystyle\sim\int_K^\infty x^{-1}(\log x)^{-2c}\,dx\smallskip\\
+&\displaystyle=\begin{cases}
+(1-2c)^{-1}\left[(\log x)^{1-2c}\right]_K^\infty,&\textrm{if }c\not=1/2,\\
+\left[\log\log x\right]_K^\infty,&\textrm{if }c=1/2.
+\end{cases}
+\end{array}
+$$
+This is finite if and only if $c>1/2$. So, solutions to (\ref{scal_zh_eq6}) are martingales whenever $c\le1/2$ and are local martingales, but not proper martingales, for all $c>1/2$.
+
+
+\ifblog<hr>{\bf Proof of Theorem \ref{scal_zh_thm2}}\fi
+\iftex\subsection*{Proof of Theorem \ref{scal_zh_thm2}}\fi
+\label{scal_zh_sec2}
+
+I will now give a proof of Theorem \ref{scal_zh_thm2} using local \href{\broot/2010/05/03/girsanov-transformations/}{Girsanov transforms}. As is standard, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}\}_{t\in\R_+},\P)$. However, in order for the Girsanov transform method to be successfully applied, we do \emph{not} assume that the filtration is complete. We will also work in the more general setting of continuous local martingales, not necessarily defined by an SDE.
+
+For the remainder of this section, let {\it X} be a continuous local martingale taking values in the extended nonnegative real numbers $\bar\R_+=[0,\infty]$, and with the fixed initial condition $X_0=x_0>0$. The local martingale property implies that {\it X} is a supermartingale and that it is almost surely finite. Let us also set $y_0=1/x_0$ and {\it Y}=1/{\it X}, which explodes when {\it X} hits zero and hits zero in the (zero probability) event that {\it X} explodes. Let also define $\tau_X$ to be the first time at which {\it X} hits zero and $\tau_Y$ to be the first time at which {\it Y} hits zero or, equivalently, {\it X} hits infinity. From this setup, $\tau_Y$ is almost-surely infinite.
+
+The idea is to use {\it X} to define a change of measure $\Q=x_0^{-1}X_\infty\cdot\P$. However, Girsanov transform theory would only be applicable when {\it X} is a uniformly integrable and positive martingale. To get around this restriction, we instead apply the change of measure locally. That is, if $\tau$ is a stopping time such that $X^\tau$ is a uniformly integrable martingale and $X_\tau>0$, then we define the restriction of the probability measure $\Q$ to $\mathcal{F}_\tau$ by
+\begin{equation}\label{scal_zh_eq7}
+\Q\vert_{\mathcal{F}_\tau}=x_0^{-1}X_\tau\cdot\P\vert_{\mathcal{F}_\tau}.
+\end{equation}
+That is, $\E_\Q[Z]=x_0^{-1}\E[X_\tau Z]$ for any bounded $\mathcal{F}_\tau$-measurable random variable {\it Z}.
+There is a subtle issue here though, as the measure $\Q$ need not exist at all. This is an issue which was encountered previously in my stochastic calculus notes, in the application of \href{\broot/2010/05/17/sdes-under-changes-of-time-and-measure/#scn_sdetm_sec3}{measure changes to stochastic differential equations}. This problem can arise because, although $\P$ and $\Q$ are defined to be equivalent on $\mathcal{F}_\tau$, they need not be equivalent on $\mathcal{F}$. For example, being a local martingale, {\it X} is almost surely bounded under $\P$. However, if it is not a proper martingale, then we will see that {\it Y}=1/{\it X} hits zero in a finite time, at which {\it X} explodes. If we did not include such events in the probability space to start with, then defining the transformed measure $\Q$ would be impossible. Similarly, problems would be caused by including such zero probability events in the initial sigma algebra $\mathcal{F}_0$. This is the reason for considering {\it X} to lie in the extended nonnegative real numbers in the setup above, and also for not assuming that the filtration satisfies the usual completeness properties.
+These are not real problems though, and just require a bit of care with the construction of the underlying filtered probability space. For now, we ignore these issues and assume that the measure $\Q$ exists, in which case it is essentially unique. We can prove the following much more general version of Theorem \ref{scal_zh_thm2}, applying to arbitrary continuous and nonnegative local martingales. Actually, Theorem \ref{scal_zh_thm2} will follow as a corollary of Lemma \ref{scal_zh_lem5} when applied to solutions of the SDE (\ref{scal_zh_eq1}).
+
+\begin{lemma}\label{scal_zh_lem5}
+If it exists, the measure $\Q$ defined by (\ref{scal_zh_eq7}) is uniquely defined on $\mathcal{F}_{\tau_Y-}$. Furthermore, $\Q(\tau_X\ge\tau_Y)=1$, $\tilde Y\equiv Y^{\tau_Y}$ is a $\Q$-local martingale with quadratic variation
+\begin{equation}\label{scal_zh_eq8}
+[\tilde Y]_t=\int_0^{t\wedge\tau_Y} X^{-4}\,d[X]
+\end{equation}
+(under $\Q$) and, for any time $t>0$,
+\begin{equation}\label{scal_zh_eq9}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E_\P[X_t]=x_0\Q(\tilde Y_t>0),\smallskip\\
+&\displaystyle\E_\Q[\tilde Y_t]=y_0\P(X_t>0).
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\tau_n$ be a sequence of stopping times increasing to $\tau_X\wedge\tau_Y$ and such that $X^{\tau_n}$ are uniformly integrable martingales with $X_{\tau_n}>0$ (almost surely). For example, we could take $\tau_n$ to be the first time that {\it X} hits either {\it n} or 1/{\it n}. Then, (\ref{scal_zh_eq7}) defines the restriction of $\Q$ to $\mathcal{F}_{\tau_n}$. Letting {\it n} go to infinity this uniquely defines $\Q$ on $\mathcal{F}_{\tau_X\wedge\tau_Y-}$. Once it is shown that $\tau_X\ge\tau_Y$ $\Q$-almost surely, then this will also uniquely determine $\Q$ on $\mathcal{F}_{\tau_Y-}$.
+
+By  \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma},
+\begin{equation}\label{scal_zh_eq10}
+dY=\frac{-1}{X^2}\,dX+\frac{1}{X^3}\,d[X],
+\end{equation}
+so that $d[Y]=X^{-4}\,d[X]$ and $d[X,Y]=-X^{-2}\,d[X]$.
+However, applying the \href{\broot/2010/05/03/girsanov-transformations/#scn_girsanov_thm4}{Girsanov theorem} to the local martingale {\it X} shows that
+$$
+M\equiv X-\int X^{-1}\,d[X]
+$$
+is a $\Q$-local martingale over the intervals $[0,\tau_n]$ and, therefore, so is $Y=y_0-\int X^{-2}\,dM$.
+Letting {\it n} go to infinity shows that $Y^{\tau_X\wedge\tau_Y}$ is a $\Q$-local martingale.
+In particular, by the supermartingale property, $\E_\Q[Y_{\tau_X\wedge\tau_Y}]\le y_0<\infty$ so that $Y_{\tau_X\wedge\tau_Y}$ is finite and $\tau_X\ge\tau_Y$ $\Q$-almost surely.
+
+So, we have shown that $\Q(\tau_X\ge\tau_Y)=1$, $\Q$ is uniquely defined on $\mathcal{F}_{\tau_Y-}$ and that $\tilde Y$ is a $\Q$-local martingale. Using (\ref{scal_zh_eq10}), the quadratic variation of {\it Y} is given by
+$$
+d[Y]=\frac{1}{X^4}\,d[X]
+$$
+on $[0,\tau_X\wedge\tau_Y]$, giving (\ref{scal_zh_eq8}).
+
+The first of the identities in (\ref{scal_zh_eq9}) comes from the following sequence of equalities.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\Q(\tilde Y_t>0)&\displaystyle=\lim_{n\to\infty}\Q(\tau_n>t)\smallskip\\
+&\displaystyle=\lim_{n\to\infty}x_0^{-1}\E[X_{\tau_n}1_{\{\tau_n>t\}}]\smallskip\\
+&\displaystyle=x_0^{-1}\E[X_t1_{\{\tau_X>t\}}]=x_0^{-1}\E[X_t].
+\end{array}
+$$
+The first equality is using the fact that, $\Q$-almost surely, {\it Y} hits zero at time $\tau_Y=\lim_n\tau_n$ whenever this is finite. The second equality is just using the change of measure definition (\ref{scal_zh_eq7}). The third equality is using the condition that $X^{\tau_n}$ are martingales and $\lim_n\tau_n=\tau_X$ $\P$-almost surely.
+In a similar way, the second of the identities in (\ref{scal_zh_eq9}) comes from the following,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E_\Q[\tilde Y_t]&\displaystyle=\lim_{n\to\infty}\E_\Q[Y_t 1_{\{\tau_n>t\}}]\smallskip\\
+&=\lim_{n\to\infty}x_0^{-1}\E[X_{\tau_n}Y_t1_{\{\tau_n>t\}}]\smallskip\\
+&\displaystyle=x_0^{-1}\E[X_tY_t1_{\{\tau_X>t\}}]=x_0^{-1}\P(X_t>0).
+\end{array}
+$$
+\end{proof}
+
+Now, let's move on to showing that with the underlying filtered probability space set up correctly, measures defined by local Girsanov transforms do indeed exist. The idea is to construct $\Q$ locally via equation (\ref{scal_zh_eq7}), and apply the \href{http://en.wikipedia.org/wiki/Kolmogorov_extension_theorem}{Kolmogorov extension theorem} to extend to a measure on $(\Omega,\mathcal{F})$. Kolmogorov's theorem states that if we have a consistent set of probability measures defined on the finite products of some underlying measurable spaces (in particular, Polish spaces), then they extend uniquely to a measure on the infinite product.
+
+\begin{lemma}\label{scal_zh_lem6}
+Let $\Omega$ be the set of continuous functions $\omega\colon\R_+\to\bar\R_+$, {\it X} be the coordinate process
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X_t\colon\Omega\to\bar\R_+,\smallskip\\
+\displaystyle X_t(\omega)=\omega(t),
+\end{array}
+$$
+$\{\mathcal{F}_t\}_{t\ge0}$ be the natural filtration
+$$
+\mathcal{F}_t=\sigma\left(X_s\colon s\le t\right).
+$$
+and set $\mathcal{F}=\mathcal{F}_\infty$.
+
+Then, for any probability measure $\P$ on $(\Omega,\mathcal{F})$ making {\it X} a local martingale with $X_0=x_0$ almost surely, a measure $\Q$ defined by (\ref{scal_zh_eq7}) exists.
+\end{lemma}
+\begin{proof}
+Let each {\it n}, let $\tau_n$ be the stopping time
+$$
+\tau_n=\inf\left\{t\ge0\colon X_t\ge n{\rm\ or\ }X_t\le1/n\right\}.
+$$
+These increase to a limit $\tau_\infty$, which is the first time that {\it X} hits either zero or infinity.
+Define the measure $\Q^n$ on $(\Omega,\mathcal{F}_{\tau_n})$ according to (\ref{scal_zh_eq7}),
+$$
+\Q^n\vert_{\mathcal{F}_{\tau_n}}=x_0^{-1}X_{\tau_n}\cdot\P\vert_{\mathcal{F}_{\tau_n}}.
+$$
+This can be extended to a measure on the sigma algebra $\mathcal{F}$ by supposing that {\it X} remains constant after time $\tau_n$. That is, the $\Q^n$-expectation of any $\mathcal{F}$-measurable and bounded function $F\colon\Omega\to\R$ is given by,
+$$
+\E_{\Q^n}[F(X)]=x_0^{-1}\E\left[X_{\tau_n}F(X^{\tau_n})\right].
+$$
+This defines a sequence of measures on $(\Omega,\mathcal{F})$ such that, for all $m\le n$, $\Q^m$ and $\Q^n$ agree when restricted to $\mathcal{F}_{\tau_m}$.
+Denote the infinite product space as $\Omega^\N=\prod_{n=1}^\infty\Omega$ with product sigma algebra $\mathcal{F}^\N$, and let $X^n$ be the projection onto the {\it n}'th component. Then, applying the Kolmogorov extension theorem, there exists a measure $\tilde\Q$ on $(\Omega^\N,\mathcal{F}^\N)$ with respect to which $X^n$ has distribution $\Q^n$ and, for any $m\le n$, $X^m$ and $X^n$ are equal up until the first time that they exceed the level {\it m} or drop below 1/{\it m}, $\tilde\Q$-almost surely. With respect to $\tilde\Q$, then, the limit
+$$
+X^\infty_t=\lim_{n\to\infty}X^n_t
+$$
+exists and, up until the first time at which it passes the upper level {\it n} or drops below 1/{\it n}, this agrees with the distrubution of {\it X} under the measure $\tilde\Q$. It can also be seen that $X^\infty$ is almost surely continuous. So, we can define $\Q$ to be the measure on $(\Omega,\mathcal{F})$ with respect to which {\it X} has the same distribution as $X^\infty$ does under $\tilde\Q$. Finally, for a stopping time $\tau$ for which $X^\tau$ is a $\P$-uniformly integrable martingale and $X_\tau>0$, it needs to be shown that (\ref{scal_zh_eq7}) holds. For any finite time {\it t} and bounded $\mathcal{F}_{\tau\wedge t}$-measurable random variable {\it Z}, $Z1_{\{\tau_n>\tau\wedge t\}}$ is $\mathcal{F}_{\tau_n}$-measurable. So, using the martingale property for {\it X},
+\begin{equation}\label{scal_zh_eq11}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E_{\Q}[Z1_{\{\tau_\infty>\tau\wedge t\}}]&\displaystyle=\lim_{n\to\infty}\E_\Q[Z1_{\{\tau_n>\tau\wedge t\}}]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}x_0^{-1}\E[X_{\tau_n}Z1_{\{\tau_n>\tau\wedge t\}}]\smallskip\\
+&\displaystyle=x_0^{-1}\E[X_{\tau}Z].
+\end{array}
+\end{equation}
+The last equality here uses the martingale property to replace $X_{\tau_n}$ by $X_\tau$, and the fact that $\tau_n>\tau\wedge t$ for large {\it n}, almost surely, which follows from the property that $X^\tau$ is almost surely bounded and nonzero. Using {\it Z}=1 in (\ref{scal_zh_eq11}) shows that $\tau_\infty>\tau\wedge t$ $\Q$-almost surely and, letting {\it t} increase to infinity,
+$$
+\E_\Q[Z]=x_0^{-1}\E[X_\tau Z]
+$$
+for all $\mathcal{F}_\tau$-measurable and bounded random variables {\it Z}.
+\end{proof}
+
+Now that it has been shown that the measure change is well-defined, assuming the setup of Lemma \ref{scal_zh_lem6}, we can finally move on to the proof of Theorem \ref{scal_zh_thm2}. Rather than defining the process {\it X} via the SDE (\ref{scal_zh_eq1}), however, it helps to rewrite it in a more intrinsic form without reference to a driving Brownian motion. Any such process is a local martingale with quadratic variation
+\begin{equation}\label{scal_zh_eq12}
+[X]_t=\int_0^t a(X_s)^2X_s^2\,ds.
+\end{equation}
+Conversely, by enlarging the probability space to add a Brownian motion if required, any local martingale satisfying (\ref{scal_zh_eq12}) and the initial condition $X_0=x_0$ \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm5}{solves the SDE (\ref{scal_zh_eq1}) for some Brownian motion {\it B}}. So, assuming uniqueness in law of (\ref{scal_zh_eq2}), Theorem \ref{scal_zh_thm2} is a consequence of equations (\ref{scal_zh_eq9}) and the following result.
+
+\begin{lemma}\label{scal_zh_lem7}
+Assume the setup of Lemma (\ref{scal_zh_lem6}) and let $\P$ be a probability measure on $(\Omega,\mathcal{F})$ with respect to which {\it X} is a local martingale satisfying $X_0=x_0$ almost surely, and with quadratic variation given by (\ref{scal_zh_eq12}).
+
+Then, letting $\Q$ be the measure defined by Lemma \ref{scal_zh_lem5}, the process $\tilde Y=Y^{\tau_X\wedge\tau_Y}$ is a $\Q$-local martingale with quadratic variation
+\begin{equation}\label{scal_zh_eq13}
+[\tilde Y]_t=\int_0^ta(\tilde Y^{-1}_s)^2\tilde Y_s^2\,ds.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma \ref{scal_zh_lem5} states that $\tilde Y$ is a $\Q$-local martingale with quadratic variation
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle[\tilde Y]_t&\displaystyle=\int_0^{t\wedge\tau_Y}X_s^{-4}\,d[X]_s\smallskip\\
+&\displaystyle=\int_0^{t\wedge\tau_Y}X_s^{-4}a(X_s)^2X_s^2\,ds\smallskip\\
+&\displaystyle=\int_0^{t\wedge\tau_Y}a(\tilde Y^{-1}_s)^2\tilde Y_s^2\,ds.
+\end{array}
+$$
+As $\tilde Y=0$ after time $\tau_Y$, this gives (\ref{scal_zh_eq13}).
+\end{proof}
+
+\subsection*{Proof of the zero-hitting condition}
+\label{scal_zh_sec3}
+
+Theorem \ref{scal_zh_thm3}, providing a necessary and sufficient condition for solutions to the SDE (\ref{scal_zh_eq1}) to hit zero, can be proven by applying a well-chosen transformation to the local martingale {\it X}. Then, \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm5}{martingale convergence} will be used -- with probability one, whenever a continuous local martingale is bounded above or below then it converges to a finite value as $t\to\infty$. The result also follows from Feller's test for explosions (see Karatzas and Shreve, \href{http://books.google.co.uk/books?id=ATNy_Zg3PSsC}{Brownian Motion and Stochastic Calculus}, Chapter 5).
+
+As $a^{-2}$ is assumed to be locally integrable, a convex function $F\colon\R_+\to\R$ can be defined by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle F(x)&\displaystyle=2\int_1^x\int_1^yz^{-2}a(z)^{-2}\,dz\,dy\smallskip\\
+&\displaystyle=2\int_1^x(x-y)y^{-2}a(y)^{-2}\,dy.
+\end{array}
+$$
+This is continuously differentiable with second order derivative $F^{\prime\prime}=2x^{-2}a^{-2}$ defined in the sense of distributions. \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} gives
+\begin{equation}\label{scal_zh_eq14}
+F(X)=F(x_0)+\int F^\prime(X)\,dX+\int X^{-2}a(X)^{-2}\,d[X].
+\end{equation}
+Although Ito's lemma only directly applies in the twice differentiable case, where {\it a} is continuous, (\ref{scal_zh_eq14}) extends to all {\it a} with $a^{-2}$ locally integrable by taking limits (using the dominated convergence theorem to take the limits, and the monotone class theorem to extend to $a^{-2}$ locally integrable). Then, as {\it X} satisfies the SDE (\ref{scal_zh_eq1}) and {\it a} is assumed to be nonzero, its quadratic variation is given by $d[X]=a(X)^2X^2\,dt$ for $a(X)X$ nonzero up until the time at which {\it X} hits zero. So
+$$
+F(X_t)= F(x_0)+\int_0^tF^\prime(X)\,dX+t\wedge\tau
+$$
+where $\tau$ is the first time at which {\it X} hits zero. In particular, $M_t\equiv F(X_t)-t\wedge\tau$ is a local martingale. The limiting value of {\it F} at zero is
+$$
+F(0)=2\int_0^1x^{-1}a(x)^{-2}\,dx,
+$$
+which is just the integral (\ref{scal_zh_eq4}). If this is infinite, {\it X} cannot hit zero in finite time, as it would imply that the local martingale {\it M} explodes. Alternatively, suppose that the integral (\ref{scal_zh_eq4}) is finite, so that $F(0)$ is finite. As {\it X} is a nonnegative local martingale, it converges almost surely to a finite value at infinity. So, $M\le F(X)$ is bounded above and, by martingale convergence, tends to a finite limit. This shows that $t\wedge\tau=F(X_t)-M_t$ converges as $t\to\infty$, which can only be the case if $\tau$ is finite and {\it X} hits zero.
+
+\end{document}

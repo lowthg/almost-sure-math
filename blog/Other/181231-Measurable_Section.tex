@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Proof of Measurable Section}\fi
+
+I will give a proof of the \href{\broot/2016/11/29/the-section-theorems/}{measurable section theorem}, also known as \emph{measurable selection}. Given a \href{https://en.wikipedia.org/wiki/Complete_measure}{complete} probability space $(\Omega,\mathcal F,\P)$, we denote the projection from $\Omega\times\R$ by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\pi_\Omega\colon \Omega\times\R\to\Omega,\smallskip\\
+&\displaystyle\pi_\Omega(\omega,t)=\omega.
+\end{array}
+$$
+By definition, if $S\subseteq\Omega\times\R$ then, for every $\omega\in\pi_\Omega(S)$, there exists a $t\in\R$ such that $(\omega,t)\in S$. The measurable section theorem says that this choice can be made in a measurable way. That is, using $\mathcal B(\R)$ to denote the \href{https://en.wikipedia.org/wiki/Borel_set}{Borel} sigma-algebra, if {\it S} is in the product sigma-algebra $\mathcal F\otimes\mathcal B(\R)$ then $\pi_\Omega(S)\in\mathcal F$ and there is a measurable map
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\tau\colon\pi_\Omega(S)\to\R,\smallskip\\
+&\displaystyle(\omega,\tau(\omega))\in S.
+\end{array}
+$$
+It is convenient to extend $\tau$ to the whole of $\Omega$ by setting $\tau=\infty$ outside of $\pi_\Omega(S)$.
+
+\ifblog
+<p>
+ [caption id="sectionpic" align="aligncenter" width="450" caption="Figure 1: A section of a measurable set"] <img class="" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2019/01/sectionpic-3.png" alt="measurable section" width="450" border="0" />[/caption] 
+\fi\iftex
+\begin{figure}
+\image{width=300}{}{sectionpic.pdf}
+\caption{A section of a measurable set}
+\end{figure}
+\fi
+
+We consider measurable functions $\tau\colon\Omega\to\R\cup\{\infty\}$. The \emph{graph} of $\tau$ is
+$$
+[\tau]=\left\{(\omega,\tau(\omega))\colon\tau(\omega)\in\R\right\}\subseteq\Omega\times\R.
+$$
+The condition that $(\omega,\tau(\omega))\in S$ whenever $\tau < \infty$ can then be expressed by stating that $[\tau]\subseteq S$. This also ensures that $\{\tau < \infty\}$ is a subset of $\pi_\Omega(S)$, and $\tau$ is a section of {\it S} on the whole of $\pi_\Omega(S)$ if and only if $\{\tau < \infty\}=\pi_\Omega(S)$.
+
+The proof of the measurable section theorem will make use of the properties of \href{\broot/2018/12/24/analytic-sets/}{analytic sets} and of the \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/}{Choquet capacitability theorem}, as described in the previous two posts. [Note: I have since posted a \href{\broot/2019/01/10/proof-of-the-measurable-projection-and-section-theorems/}{more direct proof} which does not involve such prerequisites.] Recall that a paving $\mathcal E$ on a set {\it X} denotes, simply, a collection of subsets of {\it X}. The pair $(X,\mathcal E)$ is then referred to as a \emph{paved space}. Given a pair of paved spaces $(X,\mathcal E)$ and $(Y,\mathcal F)$, the product paving $\mathcal E\times\mathcal F$ denotes the collection of cartesian products $A\times B$ for $A\in\mathcal E$ and $B\in\mathcal F$, which is a paving on $X\times Y$. The notation $\mathcal E_\delta$ is used for the collection of countable intersections of a paving $\mathcal E$.
+
+We start by showing that measurable section holds in a very simple case where, for the section of a set {\it S}, its debut will suffice. The debut is the map
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle D(S)\colon\Omega\to\R\cup\{\pm\infty\},\smallskip\\
+&\displaystyle \omega\mapsto\inf\left\{t\in\R\colon (\omega,t)\in S\right\}.
+\end{array}
+$$
+We use the convention that the infimum of the empty set is $\infty$. It is not clear that $D(S)$ is measurable, and we do not rely on this, although \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_thm8}{measurable projection} can be used to show that it is measurable whenever {\it S} is in $\mathcal F\otimes\mathcal B(\R)$.
+
+\begin{lemma}\label{scn_measurablesection_lem1}
+Let $(\Omega,\mathcal F)$ be a measurable space, $\mathcal K$ be the collection of compact intervals in $\R$, and $\mathcal E$ be the closure of the paving $\mathcal{F\times K}$ under finite unions.
+
+Then, the debut $D(S)$ of any $S\in\mathcal E_\delta$ is measurable and its graph $[D(S)]$ is contained in {\it S}.
+\end{lemma}\more
+\begin{proof}
+By construction, $D(S)(\omega)$ is in the closure of the slice
+\begin{equation}\label{scn_measurablesection_eq1}
+S(\omega)\equiv\left\{t\in\R\colon(\omega,t)\in S\right\}
+\end{equation}
+whenever this is nonempty, However, $S(\omega)$ is an intersection of finite unions of compact intervals so is compact, hence $D(S)(\omega)\in S(\omega)$ whenever $D(S) < \infty$. Equivalently, $[D(S)]\subseteq S$.
+
+As $\mathcal K$ is a compact paving, \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_lem4}{lemma 4} of the post on Choquet's capacitability theorem says that the projection $\pi_\Omega(S)$ is in $\mathcal F_\delta=\mathcal F$. To see that the debut of {\it S} is measurable, it needs to be shown that $\{D(S) \le t\}$ is in $\mathcal F$ for all $t\in\R$. However, as the slices $S(\omega)$ are closed,
+$$
+\{D(S) \le t\}=\pi_\Omega\left(S\cap\left(\Omega\times(-\infty,t]\right)\right).
+$$
+As $S\cap\left(\Omega\times(-\infty,t]\right)$ is in $\mathcal E_\delta$, this shows that $\{D(S)\le t\}$ is in $\mathcal F$ as required.
+
+\end{proof}
+
+The proof of the section theorem for arbitrary measurable sets {\it S} will proceed by approximation from below by sets in $\mathcal E_\delta$, and applying lemma \ref{scn_measurablesection_lem1}. Recall that $\P^*$ \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_eq1}{refers to the outer measure} on subsets of $\Omega$,
+$$
+\P^*(A)=\inf\left\{\P(B)\colon B\in\mathcal F,A\subseteq B\right\}.
+$$
+
+\begin{lemma}\label{scn_measurablesection_lem2}
+Let $(\Omega,\mathcal F,\P)$ be a probability space and assume the hypotheses of lemma \ref{scn_measurablesection_lem1}.
+For any $S\in\mathcal F\otimes\mathcal B(\R)$ and $\epsilon > 0$, there exists $S^\prime\subseteq S$ in $\mathcal E_\delta$ satisfying
+$$
+\P\left(\pi_\Omega(S^\prime)\right)\ge\P^*\left(\pi_\Omega(S)\right)-\epsilon.
+$$
+\end{lemma}
+\begin{proof}
+By lemmas \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_lem2}{2} and \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_lem4}{4} of the previous post, $\P^*\circ\pi_\Omega$ is an $\mathcal E$-capacity. The result follows by the \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_thm6}{Choquet capacitability theorem}.
+\end{proof}
+
+The section theorem is a straightforward consequence of the previous two lemmas. We first state it in a way which does not require completeness of the probability space. This constructs the section on $\pi_\Omega(S)$ up to a $\P$-null set.
+
+\begin{theorem}[Measurable Section]\label{scn_measurablesection_thm3}
+Let $(\Omega,\mathcal F,\P)$ be a probability space and $S\in\mathcal F\otimes\mathcal B(\R)$. Then, there exists a measurable $\tau\colon\Omega\to\R\cup\{\infty\}$, such that $[\tau]\subseteq S$  and $\pi_\Omega(S)\setminus\{\tau < \infty\}$ is $\P$-null.
+\end{theorem}
+\begin{proof}
+Let $\mathcal E$ be as in lemma \ref{scn_measurablesection_lem1}. By the previous lemma, there exists $S_n\subseteq S$ in $\mathcal E_\delta$ such that
+$$
+\P(\pi_\Omega(S_n))\ge\P^*(\pi_\Omega(S))-1/n.
+$$
+By convention, we also take $S_0=\emptyset$. Lemma \ref{scn_measurablesection_lem1} says that the debut of $S_n$, $\tau_n=D(S_n)$, is measurable and $[\tau_n]\subseteq S_n$. By construction, $\{\tau_n < \infty\}=\pi_\Omega(S_n)$. Define
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\tau\colon\Omega\to\R\cup\{\infty\},\smallskip\\
+&\displaystyle\tau(\omega)=\begin{cases}
+\tau_n(\omega),&{\rm\ for\ }\omega\in\pi_\Omega(S_n)\setminus\pi_\Omega(S_{n-1})\\
+\infty,&{\rm\ for\ }\omega\in\Omega\setminus\bigcup_n\pi_\Omega(S_n).
+\end{cases}
+\end{array}
+$$
+This is measurable with graph $[\tau]$ contained in {\it S} and,
+$$
+\P(\tau < \infty)=\P\left(\bigcup\nolimits_n\pi_\Omega(S_n)\right)\ge\P^*(\pi_\Omega(S)).
+$$
+By \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_lem2}{lemma 2} of the previous post, there exists $B\in\mathcal F$ containing $\pi_\Omega(S)$ with $\P(B)=\P^*(\pi_\Omega(S))$. So, $B\setminus\{\tau < \infty\}$ has zero probability and contains $\pi_\Omega(S)\setminus\{\tau < \infty\}$, which is $\P$-null as required.
+\end{proof}
+
+Finally, we state the theorem for complete probability spaces, in which case the section is defined on all of $\pi_\Omega(S)$, and not just up to a $\P$-null set.
+
+\begin{theorem}[Measurable Section]\label{scn_measurablesection_thm4}
+Let $(\Omega,\mathcal F,\P)$ be a complete probability space and $S\in\mathcal F\otimes\mathcal B(\R)$. Then, there exists a measurable $\tau\colon\Omega\to\R\cup\{\infty\}$, such that $[\tau]\subseteq S$ and $\{\tau < \infty\}=\pi_\Omega(S)$.
+\end{theorem}
+\begin{proof}
+By theorem \ref{scn_measurablesection_thm3} there exists a measurable map $\tau_0\colon\Omega\to\R\cup\{\infty\}$ such that $[\tau_0]\subseteq S$ and $\pi_\Omega(S)\setminus\{\tau_0 < \infty\}$ is $\P$-null.
+Define $\tau\colon\Omega\to\R\cup\{\infty\}$ by
+$$
+\displaystyle\tau(\omega)=\begin{cases}
+\tau_0(\omega),&{\rm\ if\ }\tau_0(\omega) < \infty,\\
+\infty,&{\rm\ if\ }\omega\not\in\pi_\Omega(S),\\
+t\in S(\omega),&{\rm\ if\ }\omega\in\pi_\Omega(S)\setminus\{\tau_0 < \infty\}.
+\end{cases}
+$$
+Here, $S(\omega)$ represents the slice of {\it S} as defined by (\ref{scn_measurablesection_eq1}). We do not care about which {\it t} is chosen in the third case but, as $S(\omega)$ is nonempty on $\pi_\Omega(S)$, a choice does exist. By construction, $[\tau]\subseteq S$, $\{\tau < \infty\}=\pi_\Omega(S)$, and $\tau=\tau_0$ almost surely. As $\tau_0$ is measurable, completeness of the probability space implies that $\tau$ is also measurable.
+\end{proof}
+
+
+\subsection*{Notes}
+\label{scn_measurablesection_sec2}
+
+As with the measurable projection theorem, measurable section can be generalised using the notional of \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_sec2}{universal measurability}. Recall that, for a measurable space $(\Omega,\mathcal F)$, a set $A\subseteq\Omega$ is universally $\mathcal F$-measurable if it is in every completion $\mathcal F_\P$ of $\mathcal F$ with respect to probability measures $\P$. The \href{\broot/2019/01/01/choquets-capacitability-theorem-and-measurable-projection/#scn_choquet_thm10}{universally measurable projection theorem} says that $\pi_\Omega(S)$ is universally measurable for all $S\in\mathcal F\otimes\mathcal B(\R)$.
+
+It is natural to ask if the section theorem can also be generalised in such a way. Using $\mathcal{\bar F}$ to denote the sigma-algebra of all universally $\mathcal F$-measurable sets, a map $\tau\colon\Omega\to\R\cup\{\infty\}$ is said to be universally measurable if $\tau^{-1}(A)\in\mathcal{\bar F}$ for all Borel sets {\it A}. The question is, can we remove the requirement that the probability space is complete in theorem \ref{scn_measurablesection_thm4}, and instead require that the section $\tau$ is only universally measurable? In fact, this is true, and removes any reference to the probability measure $\P$.
+
+\begin{theorem}[Universally Measurable Section]\label{scn_measurablesection_thm5}
+Let $(\Omega,\mathcal F)$ be a measurable space and $S\in\mathcal F\otimes\mathcal B(\R)$. Then, there exists a universally measurable $\tau\colon\Omega\to\R\cup\{\infty\}$, such that $[\tau]\subseteq S$ and $\{\tau < \infty\}=\pi_\Omega(S)$.
+\end{theorem}
+
+If $(\Omega,\mathcal F,\P)$ is a complete probability space, then $\mathcal F$ is universally complete and theorem \ref{scn_measurablesection_thm5} reduces to the statement of measurable section given in theorem \ref{scn_measurablesection_thm4} above. So, theorem \ref{scn_measurablesection_thm4} is an immediate consequence of universally measurable section. In the other direction, theorem \ref{scn_measurablesection_thm5} is a significant generalisation of theorem \ref{scn_measurablesection_thm4}, and does not follow directly. Proving universally measurable section requires going back to an explicit representation of the analytic set {\it S} in order to construct the map $\tau$. We cannot prove it by simply applying the Choquet capacitability theorem as was done for measurable section above. I will not prove theorem \ref{scn_measurablesection_thm5} here and, in any case, it is not required for the applications to stochastic calculus in these notes.
+
+\end{document}

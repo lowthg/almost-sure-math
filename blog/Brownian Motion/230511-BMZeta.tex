@@ -1,0 +1,250 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{bmzeta_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Motion and the Riemann Zeta Function}\fi
+
+Intriguingly, various constructions related to Brownian motion result in quantities with moments described by the Riemann zeta function. These distributions appear in integral representations used to extend the zeta function to the entire complex plane, as described in an \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/}{earlier post}. Now, I look at how they also arise from processes constructed from Brownian motion such as Brownian \href{\broot/2021/03/29/brownian-bridges/}{bridges}, \href{\broot/2023/03/07/brownian-excursions/}{excursions} and \href{\broot/2023/04/02/brownian-meanders/}{meanders}.
+
+Recall the definition of the \href{https://en.wikipedia.org/wiki/Riemann_zeta_function}{Riemann zeta function} as an infinite series
+$$
+\zeta(s)=1+2^{-s}+3^{-s}+4^{-s}+\cdots
+$$
+which converges for complex argument $s$ with real part greater than one. This has a unique extension to an analytic function on the complex plane outside of a simple pole at $s=1$.
+
+Often, it is more convenient to use the \href{https://en.wikipedia.org/wiki/Riemann_Xi_function}{Riemann xi function} which can be defined as zeta multiplied by a prefactor involving the gamma function,
+$$
+\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s).
+$$
+This is an entire function on the complex plane satisfying the functional equation $\xi(1-s)=\xi(s)$.
+
+It turns out that $\xi$ describes the moments of a probability distribution, according to which a random variable $X$ is positive with moments
+\begin{equation}\label{eq1}
+\E[X^s]=2\xi(s),
+\end{equation}
+which is well-defined for all complex $s$.
+In the post titled \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/}{The Riemann Zeta Function and Probability Distributions}, I denoted this distribution by $\Psi$, which is a little arbitrary but was the symbol used for its probability density. A related distribution on the positive reals, which we will denote by $\Phi$, is given by the moments
+\begin{equation}\label{eq2}
+\E[X^s]=\frac{1-2^{1-s}}{s-1}2\xi(s)
+\end{equation}
+which, again, is defined for all complex $s$.
+
+As standard, complex powers of a positive real $x$ are defined by $x^s=e^{s\log x}$, so  (\ref{eq1},\ref{eq2}) are equivalent to the moment generating functions of $\log X$, which uniquely determines the distributions.
+The probability densities and cumulative distribution functions can be given, although I will not do that here since they are already explicitly written out in the earlier post.
+I will write $X\sim\Phi$ or $X\sim\Psi$ to mean that random variable $X$ has the respective distribution.
+As we previously explained, these are closely connected:
+\begin{itemize}
+\item If $X\sim\Psi$ and, independently, $Y$ is uniform on $[1,2]$, then $X/Y\sim\Phi$.
+\item If $X,Y\sim\Phi$ are independent then $\sqrt{X^2+Y^2}\sim\Psi$.
+\end{itemize}
+
+
+The purpose of this post is to describe some constructions involving Brownian bridges, excursions and meanders which naturally involve the $\Phi$ and $\Psi$ distributions.
+
+\begin{theorem}\label{thm1}
+The following have distribution $\Phi$:
+\begin{enumerate}
+\item $\sqrt{2/\pi}Z$ where $Z=\sup_t\lvert B_t\rvert$ is the absolute maximum of a standard Brownian bridge $B$.
+\item $Z/\sqrt{2\pi}$ where $Z=\sup_tB_t$ is the maximum of a Brownian meander $B$.
+\item $\sqrt{2\pi}Z$ where $Z$ is the sample standard deviation of a Brownian bridge $B$,
+
+$$
+Z=\left(\int_0^1(B_t-\bar B)^2\,dt\right)^{\frac12}
+$$
+with sample mean $\bar B=\int_0^1 B_t\,dt$.
+\item $\sqrt{\pi/2}Z$ where $Z$ is the pathwise Euclidean norm of a 2-dimensional Brownian bridge $B=(B^1,B^2)$,
+
+$$
+Z=\left(\int_0^1\lVert B_t\rVert^2\,dt\right)^{\frac12}
+$$
+\item $\sqrt{\tau\pi/2}$ where $\tau=\inf\{t\ge0\colon\lVert B_t\rVert=1\}$ is the first time at which the norm of a 3-dimensional standard Brownian motion $B=(B^1,B^2,B^3)$ hits $1$.
+\end{enumerate}
+\end{theorem}
+
+The \href{https://en.wikipedia.org/w/index.php?title=Kolmogorov–Smirnov_test&oldid=1136951675#Kolmogorov_distribution}{Kolmogorov distribution} is, by definition, the absolute maximum of a Brownian bridge. So, the first statement of theorem \ref{thm1} is saying that $\Phi$ is just the Kolmogorov distribution scaled by the constant factor $\sqrt{2/\pi}$. Moving on to $\Psi$;
+
+\begin{theorem}\label{thm2}
+The following have distribution $\Psi$:
+\begin{enumerate}
+\item $\sqrt{2/\pi}Z$ where $Z=\sup_tB_t-\inf_tB_t$ is the range of a standard Brownian bridge $B$.
+\item $\sqrt{2/\pi}Z$ where $Z=\sup_tB_t$ is the maximum of a (normalized) Brownian excursion $B$.
+\item $\sqrt{\pi/2}Z$ where $Z$ is the pathwise Euclidean norm of a 4-dimensional Brownian bridge $B=(B^1,B^2,B^3,B^4)$,
+
+$$
+Z=\left(\int_0^1\lVert B_t\rVert^2\,dt\right)^{\frac12}.
+$$
+\end{enumerate}
+\end{theorem}\more
+
+See the 2001 paper \href{https://doi.org/10.1090/S0273-0979-01-00912-0}{Probability laws related to the Jacobi theta and Riemann zeta functions, and Brownian excursions by Biane, Pitman, and Yor} for more information on these and other constructions from stochastic processes resulting in such distributions.
+
+\subsection*{Brownian Bridges}
+\label{sec2}
+
+I will start by looking at the various constructions in theorems \ref{thm1} and \ref{thm2} involving Brownian bridges.
+The sample standard deviation described in point 3 of theorem \ref{thm1} was already proven in lemma \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/#zdist_lem12}{12} of the earlier post, and followed directly from the \href{\broot/2021/03/31/brownian-bridge-fourier-expansions/#bbfourier_thm2}{Fourier expansion of the Brownian bridge}.
+Likewise, statements 4 of theorem \ref{thm1} and 3 of theorem \ref{thm2} involving the pathwise Euclidean norms of multidimensional Brownian bridges were proved in theorem \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/#zdist_thm18}{18} of that post.
+
+Moving on to statement 1 of theorem \ref{thm1}, if $Z$ is the absolute maximum of a standard Brownian bridge, we computed its distribution in the post \href{\broot023/05/07/the-minimum-and-maximum-of-brownian-motion/}{The Minimum and Maximum of Brownian motion}. Using corollary \href{\broot/2023/05/07/the-minimum-and-maximum-of-brownian-motion/#minmax_cor11}{11} from there,
+$$
+\P(Z < x)=\frac{\sqrt{2\pi}}{x}\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty e^{-\frac 12\left(\frac{n\pi}{2x}\right)^2}
+$$
+and, if $X\sim\Phi$,  lemma \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/#zdist_lem6}{6} from the earlier post states its distribution function,
+$$
+\P(X < x)=2x^{-1}\sum_{n=0}^\infty e^{-\pi(n+1/2)^2x^{-2}}.
+$$
+Comparing these shows that $\sqrt{2\pi}Z$ and $X$ have the same distribution.
+
+This leaves statement 1 of theorem \ref{thm2} on the range of a Brownian bridge. If we let $B^m=\inf_tB_t$ and $B^M=\sup_tB_t$ be, respectively, the minimum and maximum, then their joint distribution was computed in theorems \href{\broot/2023/05/07/the-minimum-and-maximum-of-brownian-motion/#minmax_thm3}{3} and  \href{\broot/2023/05/07/the-minimum-and-maximum-of-brownian-motion/#minmax_thm9}{9} of the post on the minimum and maximum of Brownian motion. Conditioning on $X_1=0$ in those expressions gives the alternative representations,
+$$
+\begin{aligned}
+\P(a < B^m,B^M < b)
+&=\sum_{n=-\infty}^\infty(-1)^ne^{-\frac12(n(b-a)+1_{\{n{\rm\ odd}\}}(a+b))^2}\\
+&=\frac{2\sqrt{2\pi}}{b-a}\sum_{n=1}^\infty e^{-\frac 12\left(\frac{n\pi}{b-a}\right)^2}\sin^2\left(\frac{-n\pi a}{b-a}\right).
+\end{aligned}
+$$
+These can be transformed to compute the distribution of $Z=B^M-B^m$.
+
+However, there is a trick. We can use the \href{\broot/2023/03/07/brownian-excursions/#bex_sec3}{Vervaat transform} described in the post on Brownian excursions. Translating the Brownian bridge so that its minimum value is 0, and translating the time index to start from this minimum,  we obtain a Brownian excursion.  So, the range of a Brownian bridge is identically distributed to the range of an excursion and, as an excursion has minimum equal to 0, this is identical to the maximum of a Brownian excursion! Hence statement 1 of theorem \ref{thm2} follows immediately from statement 2, and we do not need to provide an additional proof here.
+
+It is intriguing, though, that if we use the equations above to compute the distribution of $Z=B^M-B^m$ then it gives exactly the same result as I will compute below for the maximum of an excursion. So, I will leave this as an interesting exercise.
+In fact, historically, the distributions of the range of Brownian bridges and of the maximum of excursions were separately computed and published, and it was noted that they give the result. Only after this, \href{https://doi.org/10.1214/aop/1176995155}{Vervaat published his paper} giving the transformation explaining this fact.
+
+
+\subsection*{Brownian Excursions}
+\label{sec3}
+
+I now look at statement 2 of theorem \ref{thm2} describing the maximum of a Brownian excursion.
+If we start with a standard Brownian motion $X$ then, using theorem  \href{\broot/2023/05/07/the-minimum-and-maximum-of-brownian-motion/#minmax_thm9}{9} of the post on the minimum and maximum of Brownian, the joint distribution of its minimum and maximum conditioned on its terminal value is given by,
+$$
+\begin{aligned}
+&\P(a < X_t^m,X_t^M < b\;\vert X_t)\\
+&=\frac{2\sqrt{2\pi t}}{b-a}\sum_{n=1}^\infty e^{\frac{X_t^2}{2t}-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right)\sin\left(\frac{n\pi(X_t-a)}{b-a}\right)
+\end{aligned}
+$$
+for any $a < 0 < b$ and time $t > 0$.  Only the dependence on $b$ is important so, simplifying,
+$$
+\begin{aligned}
+&\P(X_t^M < b\;\vert X_t=x,a < X_t^m)\\
+&=\frac{\kappa}{b-a}\sum_{n=1}^\infty e^{-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right)\sin\left(\frac{n\pi(X_t-a)}{b-a}\right)
+\end{aligned}
+$$
+where terms only involving $x,a,t$ have been extracted into the scaling factor $\kappa$. Using the approximation $\sin z\sim z$ for small $z$, we can take limits as $t\to1$ and $a,x\to0$ to obtain
+$$
+\P(X_t^M < b\;\vert X_t=x,a < X_t^m)
+\to\frac{\kappa'}{b^3}\sum_{n=1}^\infty n^2e^{-\frac12n^2\pi^2b^{-2}}
+$$
+for a constant $\kappa'$. Comparing with the distribution of a random variable $Y\sim\Psi$, computed in lemma \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/#zdist_lem6}{6} of the earlier post as,
+$$
+\P(Y < b)=\frac{4\pi}{b^3}\sum_{n=1}^\infty n^2e^{-\pi n^2b^{-2}}
+$$
+we obtain that $X_t^M$ converges in distribution to $\sqrt{\pi/2}Y$.
+
+It just needs to be shown that $X_t^M$ converges in distribution to the maximum of an excursion, and we will be done. In fact, over the range $[0,1]$, $X$ conditioned on $X_1^m > a$ and $X_1=x$ will converge weakly to an excursion in the limit as $a,x\to0$.
+
+This gives what we need, although here I show that it is sufficient to use a simpler result, proven in theorem \href{\broot/2023/03/07/brownian-excursions/#bex_thm9}{9} of the Brownian excursion post. A standard Brownian bridge $B$ conditioned to be positive on time interval $[\epsilon,1-\epsilon]$ tends weakly to an excursion as $\epsilon\to0$.
+If we set $\tilde X_t = B_{\epsilon+t}-B_\epsilon$, then this is a Brownian motion conditioned on its final value $\tilde X_{1-2\epsilon}=B_{1-\epsilon}-B_\epsilon$ and, conditioning on $B$ being nonnegative over this range is the same as conditioning on $\tilde X^m_{1-2\epsilon} > -B_\epsilon$. In the limit as $\epsilon\to0$ then $-B_\epsilon$ and $B_{1-\epsilon}-B_\epsilon$ tend to zero almost surely. Using what we have just shown above, the maximum of $\tilde X$ converges in distribution to $\sqrt{\pi/2}Y$ but, by theorem \href{\broot/2023/03/07/brownian-excursions/#bex_thm9}{9} of the excursion post, it also converges to the maximum of a Brownian excursion.
+
+This proves statement 2 of theorem \ref{thm2} and, as discussed above using the Vervaat transform, it also proves statement 1.
+
+\subsection*{Brownian Meanders}
+\label{sec4}
+
+Next, I look at point 2 of theorem \ref{thm1}, describing the maximum of a Brownian meander. I will do this now, closely paralleling the proof for the maximum of a Brownian excursion given above.
+
+For a standard Brownian motion $X$, theorem \href{\broot/2023/05/07/the-minimum-and-maximum-of-brownian-motion/#minmax_thm7}{7} of the post on the minimum and maximum of Brownian motion states that
+$$
+\P\left(a < X_t^m,X_t^M < b\right)=\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty\frac{4}{n\pi}e^{-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right).
+$$
+for $a < 0 < b$. Hence,
+$$
+\P\left(X_t^M < b\;\vert a < X_t^m\right)=\kappa\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty e^{-\frac t2\left(\frac{n\pi}{b-a}\right)^2} n^{-1}\sin\left(\frac{-n\pi a}{b-a}\right)
+$$
+for a term $\kappa$ depending only on $a$ and $t$.
+Using the approximation $\sin z\sim z$ as $z\to0$, we can take the limit as $a\to0$ and $t\to1$,
+$$
+\P\left(X_t^M < b\;\vert a < X_t^m\right)\to\kappa'b^{-1}\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty e^{-\frac 12n^2\pi^2b^{-2}}
+$$
+for a constant $\kappa'$. Comparing with the distribution of a random variable $Y\sim\Phi$, computed in lemma \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/#zdist_lem6}{6} of the earlier post as,
+$$
+\P(Y < b)=2b^{-1}\sum_{n=0}^\infty e^{-\pi(n+1/2)^2b^{-2}},
+$$
+we obtain that $X_t^M$ converges in distribution to $\sqrt{2\pi}Y$.
+
+It just needs to be shown that $X_t^M$ converges in distribution to the maximum of a meander, and we will be done. In fact, over the range $[0,1]$, $X$ conditioned on $X_1^m > a$ will converge weakly to a meander in the limit as $a\to0$.
+
+This gives what we need, although here I show that it is sufficient to use a simpler result, proven in theorem \href{\broot/2023/04/02/brownian-meanders/#meander_thm4}{4} of the Brownian meander post. The standard Brownian motion $X$ conditioned to be positive on time interval $[\epsilon,1]$ tends weakly to a meander as $\epsilon\to0$.
+If we set $\tilde X_t = X_{\epsilon+t}-X_\epsilon$, then this is a Brownian motion,  and conditioning on $X$ being nonnegative over this range is the same as conditioning on $\tilde X^m_{1-\epsilon} > -X_\epsilon$. In the limit as $\epsilon\to0$ then $-X_\epsilon$ tends to zero almost surely. Using what we have just shown above, the maximum of $\tilde X$ converges in distribution to $\sqrt{2\pi}Y$ but, by theorem \href{\broot/2023/04/02/brownian-meanders/#meander_thm4}{4} of the meander post, it also converges to the maximum of a Brownian meander.
+
+This proves statement 2 of theorem \ref{thm1} as required.
+
+\subsection*{Stopping Time Distribution}
+\label{sec5}
+
+Finally, I look at statement 5 of theorem \ref{thm1}.
+If $B=(B^1,B^2,B^3)$ is a 3-dimensional standard Brownian motion, then its squared Euclidean norm $X=\lVert B\rVert^2$ is a \href{\broot/2010/07/28/bessel-processes/#scn_bp_eq3}{squared Bessel process} satisfying the stochastic differential equation
+$$
+dX=2\sqrt{X_t}\,dW_t+3dt
+$$
+for a Brownian motion $W$. The moment generating function of the first time $\tau$ at which it hits 1 can be computed by a general technique for hitting times of diffusions. Choosing constant $\lambda > 0$, we will find a continuous function $f\colon\R_+\to\R$ such that $f(X_t)e^{-\lambda t}$ is a \href{\broot/2009/12/24/local-martingales/}{local martingale}. Once that is done, stopping this at a finite time $\tau$ will give a bounded martingale so, by \href{\broot2009/12/20/optional-sampling/}{optional sampling},
+$$
+\E[f(X_\tau)e^{-\lambda\tau}]=f(0).
+$$
+So, as $\tau$ is \href{\broot/2010/07/28/bessel-processes/#scn_bp_thm8}{almost surely finite} $X_\tau=1$ by continuity, the moment generating function is given by
+$$
+\E[e^{-\lambda\tau}]=f(0)/f(1).
+$$
+
+Let's compute the function $f$. Applying \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} and substituting in the SDE above for $dX$,
+$$
+\begin{aligned}
+d\left(f(X_t)e^{-\lambda X_t}\right) 
+=& \left(2X_tf''(X_t)+3f'(X_t)-\lambda f(X_t)\right)e^{-\lambda t}dt\\
+&+2f'(X_t)e^{-\lambda t}\sqrt{X_t}\,dW_t.
+\end{aligned}
+$$
+For this to be a local martingale, \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/}{it is sufficient} for the first integral on the right hand side to vanish so that it is an integral with respect to $W$,
+$$
+2xf''(x)+3f'(x)-\lambda f(x)=0.
+$$
+This can be solved by comparing terms in a power series expansion,
+$$
+f(x)
+=\sum_{n=0}^\infty \frac{(2\lambda)^n x^n}{(2n+1)!}=\frac{\sinh\sqrt{2\lambda x}}{\sqrt{2\lambda x}}.
+$$
+So, the moment generating function is,
+$$
+\E[e^{-\lambda\tau}]=\frac{\sqrt{2\lambda}}{\sinh\sqrt{2\lambda}}.
+$$
+Comparing this to the moment generating function of the square of a random variable $Z\sim\Phi$ computed in lemma \href{\broot/2021/02/09/the-riemann-zeta-function-and-probability-distributions/#zdist_lem8}{8} of the post on the Riemman zeta function and probability distributions,
+$$
+\E[e^{-\pi^{-1}\lambda^2Z^2}]=\frac\lambda{\sinh\lambda}
+$$
+immediately shows that $Z$ and $\sqrt{\tau\pi/2}$ are identically distributed.
+
+%Chernoff, H. 1965 Sequential tests for the mean of a normal distribution IV Ann.  Math. Statist. 36, 55-68
+
+%Siegmund, D. (1985) Sequential Analysis: Tests and confidence intervals. Springer-Verlag, NY
+
+%Woodroofe, M. (1982) Nonlinear renewal theory in sequential analysis. Society for industrial and applied mathematics, Philadelphia
+\end{document}

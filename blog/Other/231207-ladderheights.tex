@@ -1,0 +1,76 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{ladder_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Random Walk Ladder Heights}\fi
+
+
+
+\begin{lemma}
+The process $(\tau_n,H_n)$ satisfies the independent increments property.
+\end{lemma}
+
+\begin{corollary}
+For any $n\ge0$, $(\tau_n,H_n)$ has the same distribution as the sum of $n$ independent copies of $(\tau_1,H_1)$.
+\end{corollary}
+
+\begin{theorem}
+For any $0\le u < 1$ and $\lambda > 0$
+$$
+1-\E[u^\tau e^{-\lambda H}]=\exp\left(-\sum_{n=1}^\infty\frac{u^n}{n}E[e^{-\lambda S_n};S_n\ge0]\right).
+$$
+\end{theorem}
+
+
+\begin{lemma}
+Fixing $n > 0$, let $k$ be the number of $\ell\in\{0,1,\ldots,n-1\}$ such that $n$ is a ladder time of $S^{(\ell)}$. Then, on each sample path with $S_n > 0$,
+\begin{itemize}
+\item $k\ge1$.
+\item for each such value of $\ell$, $n$ is the $k$'th ladder time of $S^{(\ell)}$.
+\end{itemize}
+\end{lemma}
+
+$$
+f(S_n)=\sum_{k=1}^n\frac1k\sum_{\ell=0}^{n-1}1_{\{\tau_k(S^{(\ell)})=n\}}f(S_n)
+$$
+
+$$
+\E[f(S_n)]=\sum_{k=1}^n\frac nk\E[1_{\{\tau_k=n\}}f(H_n)]
+$$
+
+$$
+\sum_{n=1}^\infty\frac1n\E[f(S_n,n)]=\sum_{k=1}^\infty\sum_{n=1}^\infty\frac 1k\E[1_{\{\tau_k=n\}}f(H_k,\tau_k)]
+$$
+
+\begin{lemma}
+If $f\colon\R\times\N\to\R^+$ satisfies $f(s,n)=0$ over $s\le0$ then,
+$$
+\sum_{n=1}^\infty\frac1n\E[f(S_n,n)]=\sum_{n=1}^\infty\frac1n\E[f(H_n,\tau_n);\tau_n < \infty].
+$$
+\end{lemma}
+
+$$
+\sum_{n=1}^\infty\frac{u^n}{n}\E[e^{-\lambda S_n};S_n\ge0]=\sum_{n=1}^\infty\frac1n\E[u^{\tau}e^{-\lambda H}]^n
+=-\log(1-\E[u^{\tau}e^{-\lambda H}])
+$$
+\end{document}

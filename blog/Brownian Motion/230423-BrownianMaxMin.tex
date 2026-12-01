@@ -1,0 +1,266 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+\labelpre{minmax_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{The Minimum and Maximum of Brownian Motion}\fi
+
+If $X$ is standard Brownian motion, what is the distribution of its absolute maximum $\lvert X\rvert_t^*=\sup_{s\le t}\lvert X_s\rvert$ over a time interval $[0,t]$?
+\href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/}{Previously}, I looked at how the reflection principle can be used to determine that the maximum $X_t^*=\sup_{s\le t}X_s$ has the same distribution as $\lvert X_t\rvert$. This is not the same thing as the maximum of the absolute value though, which is a more difficult quantity to describe. 
+As a first step, $\lvert X\rvert_t^*$ is clearly at least as large as $X_t^*$ from which it follows that it \emph{stochastically dominates} $\lvert X_t\rvert$.
+
+I would like to go further and precisely describe the distribution of $\lvert X\rvert_t^*$. What is the probability that it exceeds a fixed positive level $a$?
+For this to occur, the suprema of both $X$ and $-X$ must exceed $a$. Denoting the minimum and maximum by
+$$
+\begin{aligned}
+&X_t^m=\inf_{s\le t}X_s,\\
+&X_t^M=\sup_{s\le t}X_s,
+\end{aligned}
+$$
+then $\lvert X\rvert_t^*$ is the maximum of $X_t^M$ and $-X_t^m$. I have switched notation a little here, and am using $X^M$ to denote what was previously written as $X^*$. This is just to use similar notation for both the minimum and maximum.
+Using inclusion-exclusion, the probability that the absolute maximum is greater than a level $a$ is,
+$$
+\begin{aligned}
+\P(\lvert X\rvert_t^* > a)={} & \P(X_t^M > a)+\P(X_t^m < -a)\\ & -\P(X_t^M > a{\rm\ and\ }X_t^m < -a).
+\end{aligned}
+$$
+As $X_t^M$ has the same distribution as $\lvert X_t\rvert$ and, by symmetry, so does $-X^m$, we obtain
+$$
+\P(\lvert X\rvert_t^* > a)=4\P(X_t > a)-\P(X_t^M > a{\rm\ and\ }X_t^m < -a).
+$$
+This hasn't really answered the question. All we have done is to re-express the probability in terms of \emph{both} the minimum and maximum being beyond a level. For large values of $a$ it does, however, give a good approximation. The probability of the Brownian motion reaching a large positive value $a$ and then dropping to the large negative value $-a$ will be vanishingly small, so the final term in the identity above can be neglected. This gives an asymptotic approximation as $a$ tends to infinity,
+\begin{equation}\label{eq1}
+\begin{aligned}
+\P(\lvert X\rvert_t^* > a)
+&\sim 4\P(X_t > a)\\
+&\sim\sqrt{\frac{8t}{\pi a^2}}e^{-\frac{a^2}{2t}}.
+\end{aligned}
+\end{equation}
+The last expression here is just using the fact that $X_t$ is centered Gaussian with variance $t$ and applying a standard approximation for the cumulative normal distribution function.
+
+For small values of $a$, approximation (\ref{eq1}) does not work well at all. We know that the left-hand-side should tend to 1, whereas $4\P(X_t > a)$ will tend to 2, and the final expression diverges. In fact, it can be shown that
+\begin{equation}\label{eq2}
+\P(\lvert X\rvert_t^* < a)\sim\frac{4}{\pi}e^{-\frac{t\pi^2}{8a^2}}
+\end{equation}
+as $a\to0$. I gave a direct proof in \href{https://math.stackexchange.com/questions/38642/showing-that-brownian-motion-is-bounded-with-non-zero-probability/38974#38974}{this math.stackexchange answer}.
+In this post, I will look at how we can compute joint distributions of the minimum, maximum and terminal value of Brownian motion, from which limits such as (\ref{eq2}) will follow.\more
+
+\subsection*{Distribution of the Minimum and Maximum}
+\label{sec1}
+
+For $a < 0 < b$, we look at the event that standard Brownian motion $X$ does not reach either of these levels before a fixed positive time $t$, and compute its probability.
+As explained in the post on the \href{\broot/2023/04/18/the-maximum-of-brownian-motion-and-the-reflection-principle/}{reflection principle}, there are different ways of approaching such problems. While it is possible to apply the reflection principle here, giving an intuitive 'pathwise' approach to the solution, it can get a bit messy to go through the details. It is necessary to reflect through both levels, which can occur arbitrarily many times, and use an infinite inclusion-exclusion sequence to avoid over-counting any possibilities. Instead, I will take a more mathematically straightforward approach using the 'square wave' function $g\colon\R\to\R$,
+$$
+g(x) = \sum_{n=-\infty}^\infty(-1)^n1_{\{a < x-n(b-a) < b\}}.
+$$
+This is equal to 1 on the interval $(a,b)$, and is antisymmetric about both $a$ and $b$,
+$$
+g(2a-x)=g(2b-x)=-g(x).
+$$
+If $\tau$ is the first time at which $X$ hits $a$ or $b$ then, by the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def1}{strong Markov property} $X_{\tau+s}-X_\tau$ is standard Brownian motion independently of $\mathcal F_\tau$. Consequently,conditioned on $\tau\le t$, $X_t-X_{\tau}$ has a symmetric distribution and, by antisymmetry of $g$ about the level $X_\tau$, $g(X_t)$ has zero expectation. On the other hand, if $\tau > t$ then $X_t$ is in the interval $(a,b)$, so $g(X_t)=1$ giving,
+$$
+\begin{aligned}
+\E[g(X_t)]&=\E[1_{\{\tau > t\}}g(X_t)]+\E[1_{\{\tau\le t\}}g(X_t)]\\
+&=\P(\tau > t)+0.
+\end{aligned}
+$$
+As $\tau > t$ is equivalent to $a < X_t^m$ and $X_t^M < b$, plugging in the definition of $g$ above in the expectation on the left hand side expresses the joint distribution of $X_t^m,X_t^M$ in terms of the normally distributed $X_t$.
+
+\begin{theorem}\label{thm1}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time and $a < 0 < b$ are fixed levels then,
+$$
+\P\left(a < X_t^m,X_t^M < b\right)=\sum_{n=-\infty}^\infty(-1)^n\P(a < X_t-n(b-a) < b).
+$$
+\end{theorem}
+
+This idea can be taken further to compute the joint distribution of $X_t^m,X_t^M,X_t$.
+For any integrable function $f\colon(a,b)\to\R$, there is a unique $g\colon\R\to\R$ equal to $f$ on the interval $(a,b)$ and antisymmetric about both $a$ and $b$.
+Note that reflecting about both these levels in turn is the same as translating by $2(b-a)$, so $g$ must be periodic with period $2(b-a)$. It can be explicitly constructed as
+\begin{equation}\label{eq3}
+g(x)=\sum_{n=-\infty}^\infty(-1)^n1_{\{a < (-1)^nx+u_n < b\}}f\left((-1)^nx+u_n)\right)
+\end{equation}
+where I am setting $u_n=n(b-a)$ for $n$ even and $u_n=n(b-a)+a+b$ for $n$ odd. Writing it in this way will be useful for our application, although it may not be immediately obvious that it satisfies the required conditions. To see that it is antisymmetric about $a$, it can be checked that reflecting $x$ through this level exchanges terms $n=2m$ and $n=2m-1$ in the sum whilst flipping their sign, and reflecting through $b$ exchanges $n=2m$ and $n=2m+1$ with opposite signs.
+
+If $\tau$ is the first time when $X$ hits either $a$ or $b$ then, using exactly the same argument as above, antisymmetry about both $a$ and $b$ implies that the expectation of $g(X_t)$ conditioned on $\tau\le t$ is zero, and $g(X_t)=f(X_t)$ on $\tau > t$,
+$$
+\E[g(X_t)]=\E[1_{\{\tau > t\}}f(X_t)]
+$$
+Plugging in the expression above for $g$ gives us the joint distribution of $X_t^m,X_t^M,X_t$.
+
+\begin{theorem}\label{thm2}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time, $a < 0 < b$ are fixed levels and $f\colon(a,b)\to\R$ is integrable then,
+\begin{equation}\label{eq4}
+\begin{aligned}
+&\E\left[1_{\{a < X_t^m,X_t^M < b\}}f(X_t)\right]\\
+&=\sum_{n=-\infty}^\infty(-1)^n\E\left[1_{\{a < X_t+u_n < b\}}f\left(X_t+u_n\right)\right]
+\end{aligned}
+\end{equation}
+where $u_n=n(b-a)$ for $n$ even and $u_n=n(b-a)+a+b$ for $n$ odd.
+\end{theorem}
+
+Here, the expectations on the right hand side are just the summand in (\ref{eq3}) with $X_t$ replacing $x$. By symmetry of the normal distribution, I also replaced $(-1)^nX_t$ by $X_t$ to simplify the expression.
+
+The expectations on the right hand side of (\ref{eq4}) can be rearranged. 
+For any integrable function $h$, using the fact that $X_t$ is normal with zero mean and variance $t$,
+$$
+\E[h(X_t+u)]
+=\E\left[e^{\frac{u}{t}X_t-\frac{u^2}{2t}}h(X_t)\right].
+$$
+This is just the \href{\broot/2021/02/03/manipulating-the-normal-distribution/#normal_thm7}{standard measure change} for translating a normal density.
+Applying this to the expectations in the summation on the right hand side of (\ref{eq4}) gives,
+$$
+\begin{aligned}
+&\E\left[1_{\{a < X_t^m,X_t^M < b\}}f(X_t)\right]\\
+&=\sum_{n=-\infty}^\infty(-1)^n\E\left[e^{\frac{u_n}{t}X_t-\frac{u_n^2}{2t}}1_{\{a < X_t < b\}}f\left(X_t)\right)\right].
+\end{aligned}
+$$
+This gives the joint distribution of $X_t^m,X_t^M$ conditioned on $X_t$.
+
+\begin{theorem}\label{thm3}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time, $a < 0 < b$ are fixed levels then,
+$$
+\P(a < X_t^m,X_t^M < b\;\vert X_t)
+=\sum_{n=-\infty}^\infty(-1)^ne^{\frac{u_n}{t}X_t-\frac{u_n^2}{2t}}
+$$
+for $a < X_t < b$, where $u_n=n(b-a)$ for $n$ even and $u_n=n(b-a)+a+b$ for $n$ odd.
+\end{theorem}
+
+
+In particular, taking $b=-a$ gives the distribution of the absolute maximum conditioned on the terminal value.
+
+\begin{corollary}\label{cor4}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time and $a > 0$ is a fixed level then,
+$$
+\P(\lvert X\rvert_t^* < a\;\vert X_t)=\sum_{n=-\infty}^\infty(-1)^ne^{\frac{u_n}{t}X_t-\frac{u_n^2}{2t}}
+$$
+for $\lvert X_t\rvert < a$, where $u_n=2na$.
+\end{corollary}
+
+Conditioning on $X_t=0$ also gives the distribution of the absolute maximum of a \href{\broot/2021/03/29/brownian-bridges/}{Brownian bridge}.
+
+\begin{corollary}\label{cor5}
+If $X$ is a standard Brownian bridge and $a > 0$ is a fixed level then,
+$$
+\P(\lvert X\rvert_1^* < a)=\sum_{n=-\infty}^\infty(-1)^ne^{-2n^2a^2}.
+$$
+\end{corollary}
+
+\subsection*{Transformed Sums}
+\label{sec3}
+
+The sums given in theorems \ref{thm1},\ref{thm2},\ref{thm3} and corollaries \ref{cor4},\ref{cor5} all converge quickly in $n$. This is especially true for large absolute values of $a$ and $b$ where very few terms are needed to get an accurate approximation.
+On the other hand, for small values of $a$ and $b$, a lot of terms may be needed before the convergence kicks in, so is not so useful in this case. I now look at how these can be transformed to give a sum where only a small number of terms will be needed for small absolute values of $a$ and $b$.
+This is essentially a \href{https://en.wikipedia.org/w/index.php?title=Theta_function&oldid=1147802238#Jacobi_identities}{Jacobi identity}, proved using Fourier series.
+
+As the function $g$ defined by (\ref{eq3}) is periodic, it can be written as a Fourier series which consists of terms of the form $\exp(i\pi nx/(b-a))$. Since expectations of $\exp(i\pi nX_t/(b-a))$ have a simple closed form expression, this removes the summation from (\ref{eq4}) replacing it, instead, with the Fourier expansion.
+Actually, antisymmetry says that $g$ can be written as a \href{https://en.wikipedia.org/w/index.php?title=Fourier_sine_and_cosine_series&oldid=1134050861#Sine_series}{sine series},
+$$
+g(x)=\sum_{n=1}^\infty c_n\sin\left(\frac{n\pi(x-a)}{b-a}\right)
+$$
+with coefficients,
+\begin{equation}\label{eq5}
+c_n=\frac{2}{b-a}\int_a^bf(x)\sin\left(\frac{n\pi(x-a)}{b-a}\right)\,dx.
+\end{equation}
+The expectation of the sine of a normal variable of mean $\mu$ and variance $\nu$ is
+$$
+\E[\sin(U)]=e^{-\frac\nu2}\sin(\mu),
+$$
+So, we can take expectations of the sine expansion of $g(X_t)$ to obtain a description of the joint distribution of the maximum, minimum and terminal value of a Brownian motion in the same way as for theorem \ref{thm2} above.
+
+\begin{theorem}\label{thm6}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time, $a < 0 < b$ are fixed levels and $f\colon(a,b)\to\R$ is integrable then,
+\begin{equation}\label{eq6}
+\E\left[1_{\{a < X_t^m,X_t^M < b\}}f(X_t)\right]=\sum_{n=1}^\infty c_n e^{-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right)
+\end{equation}
+where $c_n$ are given by (\ref{eq5}).
+\end{theorem}
+
+This is a fast converging sequence and, when $b-a$ is small very few terms will be required for an accurate approximation.
+
+Computing the coefficients for $f=1$,
+$$
+c_n=\frac{4}{n\pi}1_{\{n{\rm\ is\ odd}\}},
+$$
+gives an alternative expression for the distribution of the minimum and maximum from that in theorem \ref{thm1}.
+
+\begin{theorem}\label{thm7}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time and $a < 0 < b$ are fixed levels then,
+$$
+\P\left(a < X_t^m,X_t^M < b\right)=\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty\frac{4}{n\pi}e^{-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right).
+$$
+\end{theorem}
+
+Applying this with $a=-b$ gives an expression for the distribution of the absolute maximum.
+
+\begin{corollary}\label{cor8}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time and $a > 0$ is a fixed level then,
+$$
+\P(\lvert X\rvert_t^* < a)=\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty(-1)^{(n-1)/2}\frac{4}{n\pi}e^{-\frac t8\left(\frac{n\pi}{a}\right)^2}.
+$$
+\end{corollary}
+
+Looking again at expression (\ref{eq6}), substituting in the integral (\ref{eq5}) for the sine components and commuting summation with the integration,
+$$
+\E\left[1_{\{a < X_t^m,X_t^M < b\}}f(X_t)\right]=\int_a^b p(x)f(x)\,dx
+$$
+where
+$$
+p(x)=\frac{2}{b-a}\sum_{n=1}^\infty e^{-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right)\sin\left(\frac{n\pi(x-a)}{b-a}\right).
+$$
+To compute the probability conditioned on $X_t$, we just divide by its probability density, giving a transformed version of theorem \ref{thm3}.
+
+\begin{theorem}\label{thm9}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time, $a < 0 < b$ are fixed levels then,
+\begin{equation}\label{eq7}
+\begin{aligned}
+&\P(a < X_t^m,X_t^M < b\;\vert X_t)\\
+&=\frac{2\sqrt{2\pi t}}{b-a}\sum_{n=1}^\infty e^{\frac{X_t^2}{2t}-\frac t2\left(\frac{n\pi}{b-a}\right)^2}\sin\left(\frac{-n\pi a}{b-a}\right)\sin\left(\frac{n\pi(X_t-a)}{b-a}\right).
+\end{aligned}
+\end{equation}
+for $a < X_t < b$.
+\end{theorem}
+
+Taking $b=-a$ gives the distribution of the absolute maximum conditioned on the terminal value.  Doing this, the product of sines on the right hand side of (\ref{eq7}) is
+$$
+\sin\left(\frac{n\pi}{2}\right)\sin\left(\frac{n\pi(X_t+a)}{2a}\right)=1_{\{n{\rm\ odd}\}}\cos\left(\frac{n\pi X_t}{2a}\right).
+$$
+We obtain the transformed version of corollary \ref{cor4} for the distribution of the absolute maximum of $X$ conditioned on its terminal value.
+
+\begin{corollary}\label{cor10}
+If $X$ is standard Brownian motion, $t$ is a fixed positive time and $a > 0$ is a fixed level then,
+$$
+\P(\lvert X\rvert_t^* < a\;\vert X_t)
+=\frac{\sqrt{2\pi t}}{a}\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty e^{\frac{X_t^2}{2t}-\frac t2\left(\frac{n\pi}{2a}\right)^2}\cos\left(\frac{n\pi X_t}{2a}\right).
+$$
+for $\lvert X_t\rvert < a$.
+\end{corollary}
+
+Finally, conditioning on $X_t=0$ gives the transformed version of corollary \ref{cor5} for the absolute maximum of a Brownian bridge.
+
+\begin{corollary}\label{cor11}
+If $X$ is a standard Brownian bridge and $a > 0$ is a fixed level then,
+$$
+\P(\lvert X\rvert^*_1 < a)=\frac{\sqrt{2\pi}}{a}\sum_{\substack{n =1\\ n{\rm\ odd}}}^\infty e^{-\frac 12\left(\frac{n\pi}{2a}\right)^2}.
+$$
+\end{corollary}
+
+\end{document}
