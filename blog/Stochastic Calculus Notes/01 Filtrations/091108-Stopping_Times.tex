@@ -1,0 +1,190 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Stopping Times and the Debut Theorem}\fi
+
+In the previous two posts of the stochastic calculus notes, I began by introducing the basic concepts of a stochastic process and filtrations. As we often observe stochastic processes at a random time, a further definition is required. A \emph{stopping time} is a random time which is adapted to the underlying filtration.
+As discussed in the previous post, we are working with respect to a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$.
+\begin{definition}\label{scn_st_def1}
+A stopping time is a map $\tau\colon\Omega\to\R_+\cup\{\infty\}$ such that $\{\tau\le t\}\in\mathcal{F}_t$ for each $t\ge 0$.
+\end{definition}
+This definition is equivalent to stating that the process $1_{[\tau,\infty)}$ is adapted. Equivalently, at any time $t$, the event $\{\tau\le t\}$ that the stopping time has already occurred is observable.
+
+One common way in which stopping times appear is as the first time at which an adapted stochastic process hits some value. The \emph{debut theorem} states that this does indeed give a stopping time.
+\begin{theorem}[Debut theorem]\label{scn_st_thm2}
+Let $X$ be an adapted right-continuous stochastic process defined on a complete filtered probability space. If $K$ is any real number then $\tau\colon\Omega\to\R_+\cup\{\infty\}$ defined by
+\begin{equation}\label{scn_st_1}
+\tau(\omega)=\inf\left\{t\in\R_+\colon X_t(\omega)\ge K\right\}
+\end{equation}
+is a stopping time.
+\end{theorem}
+\more
+If $\tau$ is defined by equation (\ref{scn_st_1}) then it does seem intuitively obvious that it will be a stopping time. Clearly, $\tau$ will be less than or equal to $t$ precisely when $X_s\ge K$ for some $s\le t$,
+\begin{equation}\label{scn_st_2}
+\left\{\tau\le t\right\}=\bigcup_{s\le t}\left\{X_s\ge K\right\}.
+\end{equation}
+As $X$ is an adapted process, each of the sets inside the union on the right hand side is $\mathcal{F}_t$-measurable, and it seems reasonable to conclude that $\{\tau\le t\}$ should also be $\mathcal{F}_t$-measurable, so that $\tau$ is a stopping time. However, the right hand side of (\ref{scn_st_2}) is an \emph{uncountable} union, and sigma-algebras are only closed under countable unions and intersections in general.
+This result demonstrates the added difficulties in looking at continuous-time processes versus the discrete-time case. In discrete-time, the union in (\ref{scn_st_2}) is only over finitely many times and in that case the debut theorem follows easily.
+
+For continuous adapted processes (e.g. Brownian motion), the debut theorem is relatively easy to prove. Continuous processes always achieve their supremum value on any compact interval, and it is enough to look at the maximum process $X^*_t=\sup_{s\le t}X_s$. By continuity, this supremum can be restricted to the countable set of rational numbers. Equation (\ref{scn_st_2}) reduces to the following,
+$$
+\left\{\tau\le t\right\}=\bigcap_{n=1}^\infty\bigcup_{s\in[0,t]\cap\Q}\left\{X_s\ge K-1/n\right\},
+$$
+which expresses $\{\tau\le t\}$ in terms of countable intersections of countable unions of $\mathcal{F}_t$ and hence is in $\mathcal{F}_t$.
+
+For right-continuous processes it is still true that $X_t$ is fully determined by its values at rational times, so it might seem that the debut theorem can be proved in a similar way as for continuous processes. However, this is not the case, and it is not possible to express $\{\tau\le t\}$ using countable unions and intersections of sets in $\mathcal{F}_t$. In fact, $\tau$ need not be measurable in general, and the completeness of the filtered probability space is required. Still, it is not difficult to prove using only elementary techniques, and I give a proof of this below.
+
+The debut theorem for right-continuous processes is only a special case of a more general result for arbitrary progressively measurable processes. However, the more general case relies on properties of analytic sets, which is a subject going well outside of these notes (I added a proof of the general case to \href{http://planetmath.org/encyclopedia/DebutTheorem2.html}{PlanetMath}), and right-continuous processes are more than general enough for these notes.
+
+
+The value of a jointly measurable stochastic process at a random time is a measurable random variable, as mentioned in the \hrefnosnap{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{previous post}. As well as simply observing the value at this time, as the name suggests, stopping times are often used to stop the process. A process $X$ stopped at the random time $\tau$ is denoted by $X^\tau$,
+$$
+X^\tau_t(\omega)\equiv X_{t\wedge\tau(\omega)}(\omega).
+$$
+It is important that stopping an adapted process at a stopping time preserves the basic measurability properties.
+\begin{lemma}\label{scn_st_lem3}
+Let $\tau$ be a stopping time. If the stochastic process $X$ satisfies any of the following properties then so does the stopped process $X^\tau$.
+\begin{itemize}
+\item left-continuous and adapted.
+\item right-continuous and adapted.
+\item predictable.
+\item optional.
+\item progressively measurable.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+First, recall that if $X$ is jointly measurable and $\tau$ is any random time then $X_\tau$ is measurable (see \hrefnosnap{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications}{here}). It follows from the decomposition
+$$
+X^\tau_t=1_{\{t\le\tau\}}X_t+1_{\{t>\tau\}}X_\tau.
+$$
+that $X^\tau$ is also jointly measurable. Now suppose that $X$ is progressive and $T\ge 0$ is any fixed time. By definition, $X^T$ is $\mathcal{B}(\R_+)\otimes\mathcal{F}_T$-measurable and, if $\tau$ is a stopping time, then $\tau\wedge T$ is $\mathcal{F}_T$-measurable. Then, by what we have just shown above, the stopped process
+$$
+(X^\tau)^T=X^{\tau\wedge T}=(X^T)^{\tau\wedge T}
+$$
+is $\mathcal{B}(\R_+)\otimes\mathcal{F}_T$-measurable. This shows that $X^\tau$ is progressive.
+
+Now let $X$ be left (resp. right) continuous and adapted. Then it is progressively measurable and, as has just been shown, $X^\tau$ is progressive. So, $X^\tau$ is adapted and it is clearly also left (resp. right) continuous.
+
+Finally, we note that the collection of all processes $X$ such that $X^\tau$ is predictable (resp. optional) includes the left (resp. right) continuous adapted processes and is closed under the limit of a sequence of processes. So, by the \hrefnosnap{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm6}{functional monotone class theorem} it follows that $X^\tau$ is predictable (resp. optional) whenever $X$ is predictable (resp. optional).
+\end{proof}
+Other than the proof of the debut theorem given below, this covers the main results on stopping times for this post. All that remains are some very useful lemmas which are almost trivial to prove. First, it is often useful to replace the inequality $\tau\le t$ in the definition of a stopping time by a strict inequality. This can be done as long as the filtration is right-continuous.
+\begin{lemma}\label{scn_st_lem4}
+A map $\tau\colon\Omega\to\R_+\cup\{\infty\}$ is a stopping time with respect to the right-continuous filtration $\{\mathcal{F}_{t+}\}_{t\ge 0}$ if and only if $\{\tau<t\}\in\mathcal{F}_t$ for each $t>0$.
+\end{lemma}
+\begin{proof}
+For a stopping time $\tau$ using the fact that $\mathcal{F}_{s+}\subseteq\mathcal{F}_t$ for each $s<t$ gives
+$$
+\left\{\tau<t\right\}=\bigcup_{n=1}^\infty\left\{\tau\le t-1/n\right\}\in\mathcal{F}_t.
+$$
+Conversely, if $\{\tau<t\}\in\mathcal{F}_t$ for each time, then for any $s>t$,
+$$
+\left\{\tau\le t\right\}=\bigcap_{n=1}^\infty\left\{\tau< (t+1/n)\wedge s\right\}\in\mathcal{F}_s.
+$$
+As this is true for all $s>t$ it shows that $\{\tau\le t\}\in\mathcal{F}_{t+}$.
+\end{proof}
+
+Finally, the class of stopping times is closed under basic operations such as taking the maximum or minimum of two times or, for right-continuous filtrations, taking the limit of a sequence of times.
+
+\begin{lemma}\label{scn_st_lem5}\
+\begin{enumerate}
+\item If $\sigma,\tau$ are stopping times then so are $\sigma\vee\tau$ and $\sigma\wedge\tau$.
+\item Let $\tau_n$ be a sequence of stopping times converging to a limit $\tau$ and suppose that for each $\omega\in\Omega$, $\tau_n(\omega)\le\tau(\omega)$ for large enough $n$. Then $\tau$ is a stopping time. Note, in particular, that this includes the case where $\tau_n$ is increasing to the limit $\tau$.
+\item If $\tau_n$ is a sequence of stopping times then $\sup_n\tau_n$ is a stopping time.
+\item If $(\tau_n)_{n\in\N}$ is a sequence of stopping times and the filtration is right-continuous, then $\liminf_n\tau_n$ and $\limsup_n\tau_n$ are stopping times.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $\sigma,\tau$ are stopping times then
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \left\{\sigma\vee\tau\le t\right\}=\left\{\sigma\le t\right\}\cap\left\{\tau\le t\right\}\in\mathcal{F}_t,\smallskip\\
+&\displaystyle \left\{\sigma\wedge\tau\le t\right\}=\left\{\sigma\le t\right\}\cup\left\{\tau\le t\right\}\in\mathcal{F}_t.
+\end{array}$$
+So, $\sigma\vee\tau$ and $\sigma\wedge\tau$ are stopping times.
+
+Now let $\tau_n\to\tau$ be a sequence of stopping times such that, for each $\omega\in\Omega$, $\tau_n(\omega)\le\tau(\omega)$ for large $n$. Then,
+$$
+\left\{\tau\le t\right\} = \bigcup_{n=1}^\infty\bigcap_{m=n}^\infty\left\{\tau_m\le t\right\}\in\mathcal{F}_t
+$$
+so that $\tau$ is a stopping time.
+
+If $\tau_n$ is any sequence of stopping times then
+$$
+\left\{\sup{}_{\! n}\tau_n\le t\right\} = \bigcap_n\left\{\tau_n\le t\right\}\in\mathcal{F}_t,
+$$
+so $\sup_n\tau_n$ is a stopping time.
+
+Finally, suppose that the filtration is right-continuous and that $\tau_n$ is a sequence of stopping times. Note that $\liminf_n\tau_n<t$ whenever $\tau_n\le s$ infinitely often for some $s<t$, enabling us to write
+$$
+\left\{\liminf{}_{\! n}\tau_n<t\right\}=\bigcup_{k=1}^\infty\bigcap_{n=1}^\infty\bigcup_{m=n}^\infty\left\{\tau_m\le t-1/k\right\}\in\mathcal{F}_t.
+$$
+If the filtration is right-continuous, the lemma above shows that $\liminf_n\tau_n$ is a stopping time. Similarly, $\limsup_n\tau_n<t$ whenever $\tau_n\le s$ for all large $n$ and some $s<t$ giving
+$$
+\left\{\limsup{}_{\! n}\tau_n<t\right\}=\bigcup_{k=1}^\infty\bigcup_{n=1}^\infty\bigcap_{m=n}^\infty\left\{\tau_m\le t-1/k\right\}\in\mathcal{F}_t,
+$$
+so $\limsup_n\tau_n$ is also a stopping time.
+\end{proof}
+
+\begin{lemma}\label{scn_st_lem6}
+Let {\it X} be a cadlag adapted process. Then, there exists a sequence of stopping times $\{\tau_n\}_{n=1,2,\ldots}$ such that $\tau_m\not=\tau_n$ whenever $m\not=n$ and $\tau_n < \infty$, and
+$$
+\left\{(t,\omega)\in\R_+\times\Omega\colon\Delta X_t(\omega)\not=0\right\}=\bigcup_{n=1}^\infty[\tau_n]
+$$
+\end{lemma}
+\begin{proof}
+For any positive real numbers $s,\epsilon$ define the random time
+$$
+\tau_{s,\epsilon}=\inf\left\{t\ge s\colon\vert\Delta X_t\vert > \epsilon\right\}.
+$$
+It can be seen that the union of the graphs $[\tau_{s,\epsilon}]$ over positive rationals $s,\epsilon$ is equal to the set of times at which $\Delta X\not=0$ so, to complete the proof of the lemma, it is enough to show that $\tau_{s,\epsilon}$ is a stopping time. That is, the set $S=\{\tau_{s,\epsilon}\le t\}$ is $\mathcal{F}_t$-measurable. For $t\le s$ we have $S=\emptyset$, so it is trivially measurable. So, we can suppose that $t > s$. In that case, letting $T$ be any countable dense subset of $[s,t]$ with $t\in T$, set
+$$
+U_n=\sup\left\{\lvert X_v-X_u\rvert \colon u,v\in T,\lvert v-u\rvert < 1/n\right\}.
+$$
+As this is the supremum of a countable set of $\mathcal{F}_t$-measurable random variables, it is $\mathcal{F}_t$-measurable. Also, using the cadlag property of $X$,
+$$
+\sup_{u\in(s,t]}\lvert \Delta X_u\rvert=\lim_{n\to\infty}U_n,
+$$
+so this is $\mathcal{F}_t$-measurable. Then, $\{\tau_{s,\epsilon} \le t\}$ iff $\sup_{u\in(s,t]}\lvert\Delta X_u\rvert > \epsilon$, which is $\mathcal{F}_t$-measurable.
+\end{proof}
+
+\subsection*{Proof of the debut theorem}
+
+I now give a proof of the debut theorem for a right-continuous adapted process $X$. For a fixed real number $K$, let $\tau$ be the first time at which $X_\tau\ge K$. We need to show that this is a stopping time.
+
+Given any stopping time $\sigma\le\tau$, it is possible to define the larger time
+$$
+\sigma^+=\inf\left\{t\ge\sigma\colon\sup_{\sigma\le u\le t}X_u\ge K\right\}.
+$$
+Clearly, $\sigma\le\sigma^+\le\tau$ and it is easily seen that this is a stopping time. Indeed, $\sigma^+$ is less than or equal to a positive time $t$ precisely when, for each $\epsilon>0$, there is a time $s$ in the range $\sigma\le s\le t$ satisfying $X_s>K-\epsilon$. By right-continuity, it is enough to restrict to rational multiples of $t$ giving,
+$$
+\left\{\sigma^+\le t\right\}=\bigcap_{n=1}^\infty\bigcup_{a\in\Q\cap[0,1]}\left(\left\{\sigma\le at\right\}\cap\left\{X_{at}> K-1/n\right\}\right)\in\mathcal{F}_t.
+$$
+Also, using right continuity, $\sigma^+$ will be strictly greater than $\sigma$ whenever $\sigma<\tau$.
+
+The idea is to start with any stopping time bounded above by $\tau$, for example $\sigma=0$ will do. Then, by iteratively replacing $\sigma$ by $\sigma^+$, approach $\tau$ from below by successively closer approximations. Unfortunately, right-continuous processes can be badly behaved enough that this can fail, even after infinitely many steps, and transfinite induction would be required. A quicker approach, which I use here, is to make use of the idea of the \href{\broot/2019/01/06/essential-suprema/}{essential supremum} of a set of random variables.
+
+Let $\mathcal{T}$ consist of the set of all stopping times $\sigma$ satisfying $\sigma\le\tau$. 
+By properties of the essential supremum, there exists a sequence $\tau_n\in\mathcal{T}$ such that $\sigma=\sup_n\tau_n$ is an essential supremum of $\mathcal{T}$. As shown above, this is a stopping time and, therefore, $\sigma\in\mathcal{T}$. The stopping time $\sigma^+$ defined above satisfies $\sigma\le\sigma^+\le\tau$ and is therefore in $\mathcal{T}$. From the definition of the essential supremum, this implies that $\sigma^+\le\sigma$ and, therefore, $\sigma^+=\sigma$ with probability one.
+However, as mentioned above, $\sigma^+>\sigma$ whenever $\sigma<\tau$, which therefore has zero probability.
+
+We have shown that the stopping time $\sigma$ satisfies $\sigma=\tau$ almost surely. Finally, completeness of the filtered probability space implies that $\tau$ is a stopping time.
+\end{document}

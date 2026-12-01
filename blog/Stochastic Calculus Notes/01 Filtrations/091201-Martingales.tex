@@ -1,0 +1,185 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Martingales and Elementary Integrals}\fi
+
+A \emph{martingale} is a stochastic process which stays the same, on average. That is, the expected future value conditional on the present is equal to the current value. Examples include the wealth of a gambler as a function of time, assuming that he is playing a fair game. The canonical example of a continuous time martingale is \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion} and, in discrete time, a symmetric \href{http://en.wikipedia.org/wiki/Random_walk}{random walk} is a martingale.
+As always, we work with respect to a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$. A process $X$ is said to be \emph{integrable} if the random variables $X_t$ are integrable, so that $\E[\vert X_t\vert]<\infty$.
+\begin{definition}\label{scn_mart_def1}
+A martingale, $X$, is an integrable process satisfying
+$$
+X_s=\E[X_t\mid\mathcal{F}_s]
+$$
+for all $s<t\in\R_+$.
+\end{definition}
+\more
+A closely related concept is that of a \emph{submartingale}, which is a process which increases on average. This could represent the wealth of a gambler who is involved in games where the odds are in his favour. Similarly, a \emph{supermartingale} decreases on average.
+
+\begin{definition}\label{scn_mart_def2}
+A process $X$ is a
+\begin{itemize}
+\item submartingale if it is integrable and
+$$
+X_s\le\E[X_t\mid\mathcal{F}_s]
+$$
+for all $s<t\in\R_+$.
+\item supermartingale if it is integrable and
+$$
+X_s\ge\E[X_t\mid\mathcal{F}_s]
+$$
+for all $s<t\in\R_+$.
+\end{itemize}
+\end{definition}
+
+This terminology can perhaps be a bit confusing, but it is related to the result that if $B$ is an n-dimensional Brownian motion and $f\colon\R^n\to\R$ then $f(B)$ is a submartingale or supermartingale when $f$ is a subharmonic or, respectively, a superharmonic function.
+
+Clearly, $X$ is a submartingale if and only if $-X$ is a supermartingale, and is a martingale if and only if it is both a submartingale and a supermartingale.
+
+\begin{lemma}\label{scn_mart_lem3}
+If $X$ is a martingale and $f\colon\R\to\R$ is a convex function such that $f(X)$ is integrable, then, $f(X)$ is a submartingale.
+\end{lemma}
+\begin{proof}
+This is a direct consequence of \href{http://en.wikipedia.org/wiki/Jensen's_inequality#Measure-theoretic_and_probabilistic_form}{Jensen's inequality},
+$$
+\E[f(X_t)\mid\mathcal{F}_s]\ge f(\E[X_t\mid\mathcal{F}_s])=f(X_s).
+$$
+\end{proof}
+
+In particular, if $X$ is any $L^p$-integrable martingale for $p\ge 1$ then $\vert X\vert^p$ is a submartingale. A similar result holds for submartingales, although the additional hypothesis that the function is increasing is required.
+
+\begin{lemma}\label{scn_mart_lem4}
+Suppose that $X$ is a submartingale and $f\colon\R\to\R$ is an increasing convex function such that $f(X)$ is integrable. Then, $f(X)$ is a submartingale.
+\end{lemma}
+\begin{proof}
+Again, Jensen's inequality gives the result,
+$$
+\E[f(X_t)\mid\mathcal{F}_s]\ge f(\E[X_t\mid\mathcal{F}_s])\ge f(X_s),
+$$
+where the final inequality follows from the monotonicity of $X$.
+\end{proof}
+
+So, the positive part $X^+$ of a submartingale $X$ is itself a submartingale.
+
+
+\subsection*{Elementary integrals}
+\label{scn_mart_sec2}
+
+Martingales and submartingales are especially well behaved under stochastic integration.
+An \emph{elementary} or \emph{elementary predictable} process is of the form
+\begin{equation}\label{scn_mart_eq1}
+\xi_t = Z_01_{\{t=0\}}+\sum_{k=1}^n Z_k1_{\{s_k<t\le t_k\}}
+\end{equation}
+for $n\ge 0$, times $s_k<t_k$, $\mathcal{F}_0$-measurable random variable $Z_0$ and $\mathcal{F}_{s_k}$-measurable random variables $Z_k$. Alternatively, $\xi$ is elementary if it is left-continuous and adapted, and there are times $0=t_0<t_n<\cdots<t_n$ such that $\xi$ is constant on each of the intervals $(t_{k-1},t_k)$ and zero on $(t_n,\infty)$.
+In particular, these are predictable processes and, in fact, \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{generate the predictable sigma-algebra}. It is also clear that the set of elementary processes is closed under linear combinations and products, and $f(\xi)$ is elementary for any elementary $\xi$ and measurable function $f$.
+
+Stochastic integrals of such elementary processes can be written out explicitly. The integral of the process given by (\ref{scn_mart_eq1}) with respect to a stochastic process $X$ is
+$$
+\int_0^\infty \xi\,dX = \sum_{k=1}^nZ_k(X_{t_k}-X_{s_k}).
+$$
+The integral over a finite range $[0,t]$ is,
+$$
+\int_0^t\xi\,dX=\int_0^\infty 1_{\{s\le t\}}\xi_s\,dX_s=\sum_{k=1}^nZ_k(X_{t_k\wedge t}-X_{s_k\wedge t}).
+$$
+Note that, for this expression to make sense, it is only strictly necessary for $1_{\{s\le t\}}\xi_s$ to be elementary for each $t\in\R_+$. Equivalently, $\xi$ is given by expression (\ref{scn_mart_eq1}) for $n=\infty$ and $s_k\to\infty$. Alternatively, $\xi$ is left-continuous and adapted, and there is a sequence of times $t_k\uparrow\infty$ such that it is constant over each of the intervals $(t_{k-1},t_k)$.
+
+Letting $t$ run over the domain $\R_+$, the integral $\int_0^t\xi\,dX$ defines a new process. I shall often write $Y=\int\xi\,dX$, dropping the limits, to express the stochastic integral as a process. This can equivalently be written in the differential form $dY=\xi\,dX$, which is just a shorthand for the integral expression.
+
+These elementary integrals satisfy some basic properties which follow directly from the definitions. Linearity in both the integrand $\xi$ and integrator $X$ is clear. Furthermore, associativity holds. If $\alpha,\beta$ are elementary and $Y=\int\alpha\,dX$ then
+$$
+\int\beta\,dY=\int\beta\alpha\,dX.
+$$
+In differential notation, this is simply $\beta(\alpha\,dX)=(\beta\alpha)\,dX$.
+Stopping an integral process at a random time $\tau$ is the same as stopping the integrator,
+\begin{equation}\label{scn_mart_eq2}
+\left(\int\xi\,dX\right)^\tau = \int\xi\,dX^\tau.
+\end{equation}
+
+The full theory of stochastic calculus extends these elementary integrals to arbitrary predictable integrands. However, just the elementary case defined above is enough to get going with. First, considering expectations of stochastic integrals leads to the following alternative definition of martingales and submartingales.
+
+\begin{theorem}\label{scn_mart_thm5}
+An adapted integrable process $X$ is
+\begin{itemize}
+\item a martingale if and only if
+$$
+\E\left[\int_0^\infty \xi\,dX\right]=0
+$$
+for all bounded elementary processes $\xi$.
+\item a \emph{submartingale} if and only if
+\begin{equation}\label{scn_mart_eq3}
+\E\left[\int_0^\infty\xi\,dX\right]\ge0
+\end{equation}
+for all nonnegative bounded elementary processes $\xi$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+It is enough to prove the second statement, because the first one follows immediately from applying this to both $X$ and $-X$. So, suppose that $X$ is a submartingale. An elementary and nonnegative elementary process $\xi$ can be written in the form (\ref{scn_mart_eq1}) for $Z_k$ nonnegative. Then,
+$$
+\E\left[\int_0^\infty\xi\,dX\right] = \sum_{k=1}^n\E\left[Z_k(X_{t_k}-X_{s_k})\right]
+=\sum_{k=1}^n\E\left[Z_k(\E[X_{t_k}\mid\mathcal{F}_{s_k}]-X_{s_k})\right]\ge 0.
+$$
+Conversely, suppose that inequality (\ref{scn_mart_eq3}) holds. Choosing any $s<t\in\R_+$ and $A\in\mathcal{F}_s$. The process $\xi_u=1_A1_{\{s<u\le t\}}$ is elementary and
+$$
+\E\left[1_A(X_t-X_s)\right]=\E\left[\int_0^\infty\xi\,dX\right]\ge 0.
+$$
+Choosing $A=\{\E[X_t\mid\mathcal{F}_s]<X_s\}$,
+$$
+0\ge\E\left[\min(\E[X_t\mid\mathcal{F}_s]-X_s,0)\right]=\E[1_A(X_t-X_s)]\ge 0.
+$$
+Any non-positive random variable whose expectation is zero must itself be equal to zero, almost surely. So, $\E[X_t\mid\mathcal{F}_s]\ge X_s$ as required.
+\end{proof}
+
+Elementary integrals preserve the martingale property.
+
+\begin{lemma}\label{scn_mart_lem6}
+Let $X$ be a process and $\xi$ be a bounded elementary process. Define $Y_t=\int_0^t\xi\,dX$. Then
+\begin{itemize}
+\item If $X$ is a martingale then so is $Y$.
+\item If $X$ is a submartingale and $\xi$ is non-negative then $Y$ is a submartingale.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+The first statement follows from the second applied to both $X$ and $-X$. So, it is enough to consider the case where $X$ is a submartingale. If $\alpha$ is a nonnegative elementary process then associativity of the integral gives
+$$
+\E\left[\int_0^\infty\alpha\,dY\right]=\E\left[\int_0^\infty\alpha\xi\,dX\right]\ge 0.
+$$
+This inequality follows from the previous lemma and, again by the previous lemma, it shows that $Y$ is a submartingale.
+\end{proof}
+
+Finally, optional stopping of martingales follows from the properties of elementary integrals. This extends  the martingale property to random stopping times. The value $X_\tau$ of an arbitrary process at the random time $\tau$ need not be well behaved, or even measurable, unless we restrict to nice versions of processes. So, for this post, we shall call a stopping time \emph{simple} if it only takes finitely many values in $\bar\R_+$. If $\tau$ is a bounded simple stopping time taking values in $\{0=t_0< t_1<\cdots<t_n\}$ then the process
+$$
+1_{\{t\le\tau\}}=1_{\{t=0\}}+\sum_{k=1}^n1_{\{\tau> t_{k-1}\}}1_{\{t_{k-1}<t\le t_k\}}
+$$
+is elementary and, furthermore, equation (\ref{scn_mart_eq2}) can be extended to give
+$$
+\left(\int\xi\,dX\right)^\tau = \int\xi\,dX^\tau=\int1_{\{t\le\tau\}}\xi\,dX.
+$$
+The optional stopping theorem states that the class of martingales is closed under stopping at arbitrary stopping times.
+\begin{lemma}\label{scn_mart_lem7}
+Let $X$ be a martingale (resp. submartingale, supermartingale) and $\tau$ be a simple stopping time. Then, the stopped process $X^\tau$ is also a martingale (resp. submartingale, supermartingale).
+\end{lemma}
+\begin{proof}
+This follows from applying Lemma \ref{scn_mart_lem6} to the following identity
+$$
+X^\tau = X_0 + \int 1_{\{t\le\tau\}}\,dX.
+$$
+\end{proof}
+
+\end{document}

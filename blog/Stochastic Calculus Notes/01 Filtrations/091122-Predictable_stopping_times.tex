@@ -1,0 +1,330 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Predictable Stopping Times}\fi
+
+The concept of a stopping times was introduced a couple of posts back. Roughly speaking, these are times for which it is possible to observe when they occur. Often, however, it is useful to distinguish between different types of stopping times.
+A random time for which it is possible to predict when it is about to occur is called a \emph{predictable stopping time}. As always, we work with respect to a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$.
+
+\begin{definition}\label{scn_pst_def1}
+A map $\tau\colon\Omega\to\bar\R_+$ is a \emph{predictable} stopping time if there exists a sequence of stopping times $\tau_n\uparrow\tau$ satisfying $\tau_n<\tau$ whenever $\tau\not=0$.
+\end{definition}
+
+Predictable stopping times are alternatively referred to as \emph{previsible}. The sequence of times $\tau_n$ in this definition are said to \emph{announce} $\tau$. Note that, in this definition, the random time was not explicitly required to be a stopping time. However, this is automatically the case, as the following equation shows.
+$$
+\left\{\tau\le t\right\}=\bigcap_n\left\{\tau_n\le t\right\}\in\mathcal{F}_t.
+$$
+One way in which predictable stopping times occur is as hitting times of a continuous adapted process. It is easy to predict when such a process is about to hit any level, because it must continuously approach that value.
+
+\begin{theorem}\label{scn_pst_thm2}
+Let $X$ be a continuous adapted process and $K$ be a real number. Then
+$$
+\tau=\inf\left\{t\in\R_+\colon X_t\ge K\right\}
+$$
+is a predictable stopping time.
+\end{theorem}
+\begin{proof}
+Let $\tau_n$ be the first time at which $X_t\ge K-1/n$ which, by the debut theorem, is a stopping time.
+This gives an increasing sequence bounded above by $\tau$. Also, $X_{\tau_n}\ge K-1/n$ whenever $\tau_n<\infty$ and, by left-continuity, setting $\sigma=\lim_n\tau_n$ gives $X_\sigma\ge K$ whenever $\sigma<\infty$. So, $\sigma\ge\tau$, showing that the sequence $\tau_n$ increases to $\tau$. If $0<\tau_n\le\tau<\infty$ then, by continuity, $X_{\tau_n}=K-1/n\not=K=X_{\tau}$. So, $\tau_n<\tau$ whenever $0<\tau<\infty$ and the sequence $n\wedge\tau_n$ announces $\tau$.
+\end{proof}
+
+In fact, predictable stopping times are always hitting times of continuous processes, as stated by the following result. Furthermore, by the second condition below, it is enough to prove the much weaker condition that a random time can be announced `in probability' to conclude that it is a predictable stopping time.
+
+\begin{lemma}\label{scn_pst_lem3}
+Suppose that the filtration is complete and $\tau\colon\Omega\to\bar\R_+$ is a random time. The following are equivalent.
+\begin{enumerate}
+\item $\tau$ is a predictable stopping time.
+\item For any $\epsilon,\delta,K>0$ there is a stopping time $\sigma$ satisfying
+\begin{equation}\label{scn_pst_eq1}
+\P\left(K\wedge\tau-\epsilon<\sigma<\tau{\rm\ or\ }\sigma=\tau=0\right)>1-\delta.
+\end{equation}
+\item $\tau=\inf\{t\ge 0\colon X_t=0\}$ for some continuous adapted process $X$.
+\end{enumerate}
+\end{lemma}
+\more
+\begin{proof}
+If $\tau$ is predictable then there is a sequence $\tau_n$ of stopping times announcing $\tau$.
+This means that $K\wedge\tau-\epsilon<\tau_n<\tau$ or $\tau_n=\tau=0$ for large $n$. By bounded convergence, (\ref{scn_pst_eq1}) is satisfied with $\sigma=\tau_n$ and large $n$.
+
+Now suppose that the second statement holds. In order to construct the process $X$ satisfying the third condition, it is enough to find an adapted continuous process $Y_t$ taking values in $\bar\R_+$, and which is finite for $t<\tau$ and infinite for $t\ge\tau$. Then, $X$ can be obtained by $X_t=1/(1+Y_t)$. Furthermore, $X_t$ can be replaced by $\tau-t$ on any zero probability set and, by completeness of the filtration, it will still be adapted. So, $Y$ only has to have the above properties with probability one.
+
+By equation (\ref{scn_pst_eq1}), there is a sequence $\tau_n$ of stopping times satisfying
+\begin{equation}\label{scn_pst_eq2}
+\P(n\wedge\tau-2^{-n}<\tau_n<\tau{\rm\ or\ }\tau_n=\tau=0)>1-2^{-n}.
+\end{equation}
+The \href{http://en.wikipedia.org/wiki/Borel\%E2\%80\%93Cantelli_lemma}{Borel-Cantelli lemma} shows that, with probability one, $n\wedge\tau-2^{-n}<\tau_n<\tau$ or $\tau_n=\tau=0$ for all large $n$.
+In particular, $\{\tau=0\}$ equals $\{\tau_n=0{\rm\ infinitely\ often}\}$ up to a zero probability set, so is $\mathcal{F}_0$-measurable.
+Choosing a sequence of positive reals $\lambda_n$, set $Y_t=\infty$ on the set $\tau=0$ and
+$$
+Y_t = \sum_{n=1}^\infty \lambda_n\max(t-\tau_n,0)
+$$
+otherwise. As $\tau_n\to\tau$, this reduces to a finite sum when $t<\tau$. It only remains to show that for large enough $\lambda_n$, the left limit at $\tau$
+$$
+Y_{\tau-}=\sum_{n=1}^\infty \lambda_n\max(\tau-\tau_n,0),
+$$
+will be almost surely infinite whenever $\tau>0$.
+By monotone convergence, equation (\ref{scn_pst_eq2}) gives
+$\P(\lambda_n(\tau-\tau_n)<1{\rm\ and\ }\tau>0)<2^{-n}$ for large $\lambda_n$. In this case, another application of the Borel-Cantelli lemma gives, with probability one, $\lambda_n(\tau-\tau_n)\ge 1$ for all large $n$ when $\tau>0$, so $Y_{\tau-}$ is indeed infinite.
+
+Finally, using Theorem \ref{scn_pst_thm2}, the first statement follows from the second.
+\end{proof}
+
+As with general stopping times, the class of predictable stopping times is closed under basic operations such as taking the maximum and minimum of two times.
+
+\begin{lemma}\label{scn_pst_lem4}
+If $\sigma,\tau$ are predictable stopping times, then so are $\sigma\wedge\tau,\sigma\vee\tau$.
+\end{lemma}
+\begin{proof}
+If $\sigma_n,\tau_n$ announce $\sigma$ and $\tau$ then it is clear that $\sigma_n\wedge\tau_n$ and $\sigma_n\vee\tau_n$ announce $\sigma\wedge\tau$ and $\sigma\vee\tau$ respectively.
+\end{proof}
+
+Furthermore, the predictable stopping times are closed under taking limits of sequences, under some conditions. For example, increasing sequences or eventually constant sequences of predictable stopping times are predictable.
+
+\begin{lemma}\label{scn_pst_lem5}
+Let $(\tau_n)_{n=1,2,\ldots}$ be a sequence of predictable stopping times. Then,
+\begin{itemize}
+\item $\tau=\sup_n\tau_n$ is a predictable stopping time.
+\item if there is a limit satisfying $\tau_n(\omega)=\tau(\omega)$ eventually (for all $\omega$), and the filtration is complete, then $\tau$ is a predictable stopping time.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $(\tau_{nm})_{m=1,2,\ldots}$ announce $\tau_n$. For the first statement, the sequence $\sigma_n\equiv\max\{\tau_{jk}\colon j,k\le n\}$ announces $\tau$.
+
+For the second statement, choose any $\epsilon,\delta,K>0$ and $n$ large enough such that $\P(\tau_n\not=\tau)<\delta/2$.
+By Lemma \ref{scn_pst_lem3}, there is a stopping time $\sigma$ satisfying
+$$
+\P(K\wedge\tau_n-2^{-n}<\sigma<\tau_n{\rm\ or\ }\sigma=\tau_n=0)>1-\delta/2.
+$$
+It follows that equation (\ref{scn_pst_eq1}) is satisfied and, by Lemma \ref{scn_pst_lem3}, $\tau$ is predictable.
+\end{proof}
+
+As shown in the previous post, given a stopping time $\tau$ and a set $A\in\mathcal{F}_\tau$, the time $\tau_A$ as defined below will also be a stopping time.
+\begin{equation}\label{scn_pst_eq3}
+\tau_A(\omega)\equiv\begin{cases}
+\tau(\omega),&\textrm{if }\omega\in A,\\
+\infty,&\textrm{otherwise}
+\end{cases}
+\end{equation}
+If, however, $\tau$ is a predictable stopping time then $\tau_A$ need not be predictable. For this to be true, we need to restrict the set $A$ to be in $\mathcal{F}_{\tau-}$.
+
+\begin{lemma}\label{scn_pst_lem6}
+Suppose that the filtration is complete. If $\tau$ is a predictable stopping time and $A\in\mathcal{F}_{\tau-}$, then $\tau_A$ is a predictable stopping time.
+\end{lemma}
+\begin{proof}
+Let $\tau_n$ be stopping times announcing $\tau$ and set $\mathcal{G}=\bigcup_n\mathcal{F}_{\tau_n}$. As proven in the previous post, $\mathcal{F}_{\tau-}=\sigma(\mathcal{G})$. The \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm7}{monotone class theorem} shows that for any $\delta>0$ there is a set $B\in\mathcal{G}$ with $\E[|1_A-1_B|]<\delta$.
+
+Then, $B\in\mathcal{F}_{\tau_n}$ for large $n$ so, as shown in the previous post, $(\tau_n)_B$ will be a stopping time. For any $\epsilon,\delta,K>0$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+&&\displaystyle\P(K\wedge\tau_A<(\tau_n)_B<\tau_A{\rm\ or\ }(\tau_n)_B=\tau_A=0)\smallskip\\
+&\displaystyle\ge&\displaystyle\P(K\wedge\tau_A<(\tau_n)_A<\tau_A{\rm\ or\ }(\tau_n)_A=\tau_A=0)-\P((\tau_n)_B\not=(\tau_n)_A)\smallskip\\
+&\displaystyle\ge&\displaystyle\P(K\wedge\tau<\tau_n<\tau{\rm\ or\ }\tau_n=\tau=0)-\E[|1_A-1_B|]
+\end{array}
+$$
+which, by bounded convergence, is greater than $1-\delta$ for large $n$. Lemma \ref{scn_pst_lem3} completes the proof.
+\end{proof}
+
+Predictable stopping times are sometimes used to define the predictable sigma-algebra. In these notes, it was defined as the sigma-algebra generated by the adapted and left-continuous (or, just continuous) processes, which is a bit more direct. However, an alternative definition is that it is the sigma-algebra generated by the stochastic intervals $[\tau,\infty)$ for predictable stopping times $\tau$. A stochastic interval is a `random interval' of the real numbers, whose endpoints are random variables. This expresses a subset of $\R_+\times\Omega$,
+$$
+[\tau,\infty)\equiv\left\{(t,\omega)\in \R_+\times\Omega\colon \tau(\omega)\le t\right\}.
+$$
+Similarly, the optional sigma-algebra can also be generated by such intervals, where $\tau$ is an arbitrary stopping time, not necessarily predictable. However, optional processes are not used in these notes beyond the definition in the first few posts, so we do not prove that here.
+
+\begin{lemma}\label{scn_pst_lem7}
+The predictable sigma algebra is
+$$
+\mathcal{P}=\sigma\left(\{[\tau,\infty)\colon \tau{\rm\ is\ a\ predictable\ stopping\ time}\}\right).
+$$
+\end{lemma}
+\begin{proof}
+If $\tau_n$ is a sequence of stopping times announcing $\tau$, then $X^n_t=1_{\{t>\tau_n{\rm\ or\ }\tau_n=0\}}$ are adapted left-continuous and hence predictable processes. So,
+$$
+[\tau,\infty)=\bigcap_n\left((\tau_n,\infty)\cup(\R_+\times\{\tau_n=0\})\right)\in\mathcal{P}
+$$
+So, the collection $\mathcal{G}$ of sets of the form $[\tau,\infty)$ for predictable stopping times $\tau$ is contained in the predictable sigma-algebra. Conversely, $\mathcal{P}$ is generated by the following sets
+\begin{itemize}
+\item $S=\R_+\times A$ for $A\in\mathcal{F}_0$. Letting $\tau$ be the identically zero stopping time, this is $[\tau_A,\infty)\in\mathcal{G}$.
+\item $S=(t,\infty)\times A$ for $A\in\mathcal{F}_t$. Letting $\tau_n$ be the stopping time identically equal to $t+1/n$ shows that $S=\bigcap_n[(\tau_n)_A,\infty)$ is in the sigma-algebra generated by $\mathcal{G}$.
+\end{itemize}
+So, $\mathcal{P}$ is contained in, and hence equals, $\sigma(\mathcal{G})$.
+\end{proof}
+
+Finally, it is useful to realize that the set of predictable stopping times is almost the same, regardless of whether it is defined with respect to the filtration $\mathcal{F}_t$ or the right-continuous filtration $\mathcal{F}_{t+}$. Many approaches to stochastic calculus assume that the filtration satisfies `usual conditions' and, in particular, is right-continuous. However, the results can often be directly carried across to the more general situation simply by applying them to the right-continuous filtration $\mathcal{F}_{t+}$.
+
+\begin{lemma}\label{scn_pst_lem8}
+A random time $\tau$ is a predictable stopping time if and only if it is a predictable stopping time with respect to the right-continuous filtration $\mathcal{F}_{t+}$ and $\{\tau=0\}\in\mathcal{F}_0$.
+\end{lemma}
+\begin{proof}
+Any predictable stopping time is still clearly a predictable stopping time under the larger filtration $\mathcal{F}_{t+}$, so only the converse needs to be proven. However, in this case, Lemma \ref{scn_pst_lem3} shows that $\tau$ is the first time at which some continuous and $\mathcal{F}_{t+}$-adapted process $X$ hits zero. Multiplying by $1_{\{\tau>0\}}/X_0$ if necessary, this process can be assumed to satisfy $X_0=1_{\{\tau=0\}}$, which is $\mathcal{F}_0$-measurable.
+Furthermore, by left-continuity, $X_t$ will in fact be $\mathcal{F}_{t-}$-measurable at each positive time, so it is adapted. The result now follows from Theorem \ref{scn_pst_thm2}.
+\end{proof}
+
+
+
+\subsection*{Accessible and inaccessible times}
+\label{scn_pst_sec2}
+
+The flip side of the coin to predictable stopping times are \emph{totally inaccessible} stopping times. These are times which cannot be predicted with any positive probability. Simple examples include the jump times of a Poisson process.
+
+\begin{definition}\label{scn_pst_def9}
+A stopping time $\tau$ is
+\begin{itemize}
+\item \emph{totally inaccessible} if $\P(\sigma=\tau<\infty)=0$ for all predictable stopping times $\sigma$.
+\item \emph{accessible} if there exists a sequence of predictable stopping times $\tau_n$ such that
+$$
+\tau(\omega)\in\left\{\tau_1(\omega),\tau_2(\omega),\ldots\right\}
+$$
+for all $\omega$.
+\end{itemize}
+\end{definition}
+
+
+The graph $[\tau]$ of a random time is the set $\{(\tau(\omega),\omega)\colon\omega\in\Omega,\tau(\omega) < \infty\}$, so a stopping time is accessible if its graph is contained in the graphs of a countable set of predictable stopping times.
+Accessible and totally inaccessible stopping times are always disjoint in the following sense. If $\sigma$ is accessible and $\tau$ is totally inaccessible then $\P(\sigma=\tau<\infty)=0$. This follows directly from the definition above.
+
+Arbitrary stopping times have a unique decomposition into their accessible and totally inaccessible parts. Actually, the proof below doesn't make any use if the properties of predictable stopping times, and will still work if the term `predictable stopping time' is replaced by any other type of stopping time. 
+
+\begin{theorem}\label{scn_pst_thm10}
+If $\tau$ is a stopping time, then there exists an $A\subseteq\{\tau<\infty\}$ such that $\tau_A$ (defined by equation \ref{scn_pst_eq3}) is an accessible stopping time and $\tau_{A^c}$ is a totally inaccessible stopping time.
+
+Furthermore, $A$ is uniquely defined up to a set of zero probability.
+\end{theorem}
+\begin{proof}
+First, as $\tau_A$ is a stopping time, $A\cap\{\tau\le t\}=\{\tau_A\le t\}\in\mathcal{F}_t$, so it is necessarily true that $A\in\mathcal{F}_\tau$. Set
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\mathcal{A}=\left\{A\in\mathcal{F}_\tau\colon A\subseteq\{\tau<\infty\}{\rm\ and\ }\tau_A{\rm\ is\ accessible}\right\}\smallskip\\
+&\displaystyle\alpha=\sup\left\{\P(A)\colon A\in\mathcal{A}\right\}.
+\end{array}
+$$
+If $A_n\in\mathcal{A}$ is any sequence and $A=\bigcup_nA_n$, then the graph of $\tau_A$ is contained in the union of the graphs of $\tau_{A_n}$ which, in turn, are each contained in the graphs of countable sets of predictable stopping times.
+As countable unions of countable sets are themselves countable, it follows that $\tau_A$ is accessible. So, $\mathcal{A}$ is closed under countable unions.
+In particular, choosing $A_n$ such that $\P(A_n)\to\alpha$ gives $\P(A)\ge\alpha$. Therefore, there is an $A\in\mathcal{A}$ with $\P(A)=\alpha$.
+
+For $A\in\mathcal{A}$, the next step is to show that $\tau_{A^c}$ is totally inaccessible if and only if $\P(A)=\alpha$. First, if $\P(A)=\alpha$ and $\sigma$ is a predictable stopping time then $B=A\cup\{\sigma=\tau<\infty\}$ is in $\mathcal{A}$ and $\P(B)=\alpha+\P(\sigma=\tau_{A^c}<\infty)$. From the definition of $\alpha$, this gives $\P(\sigma=\tau_{A^c}<\infty)=0$ and $\tau_{A^c}$ is totally inaccessible.
+Conversely, let $\tau_{A^c}$ be totally inaccessible. For any $B\in\mathcal{A}$, $\P(\tau_{A^c}=\tau_B<\infty)=0$ and, therefore, $\P(B\setminus A)=0$ and, consequently, $\P(A)\ge\P(B)$. So, $\P(A)=\alpha$.
+
+This shows that there is an $A\in\mathcal{A}$ satisfying $\P(A)=\alpha$, which then satisfies the conclusion of the lemma.
+Finally, if there is a $B$ also satisfying the required properties, then so do $A\cup B$ and $A\cap B$. This gives $\P(A\cup B)=\P(A\cap B)=\alpha$ and $A,B$ differ by a zero probability set.
+\end{proof}
+
+
+
+\subsection*{Thin sets and jump times of a process}
+\label{scn_pst_sec3}
+
+Stopping times are often used to control what happens when a process jumps. As we shall see, the set of jump times of a \href{http://en.wikipedia.org/wiki/C\%C3\%A0dl\%C3\%A0g}{c\`adl\`ag} adapted process can be covered by a sequence of stopping times and, furthermore, can be decomposed into predictable and totally inaccessible times. To state this in slightly more generality, we start with the definition of \emph{thin} sets, the standard example being the set of jump times of an adapted process.
+
+\begin{definition}\label{scn_pst_def11}
+A set $A\subseteq\R_+\times\Omega$ is said to be a \emph{thin set} if $A=\bigcup_{n=1}^\infty[\tau_n]$ for a sequence of stopping times $\tau_n$.
+
+A process {\it X} is said to be thin if it is \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{optional} and
+$$
+\{X\not=0\}\equiv\{(t,\omega)\in\R_+\times\Omega\colon X_t(\omega)\not=0\}
+$$
+is a thin set.
+\end{definition}
+
+So, countable unions of thin sets are thin. Also, every \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{progressively measurable} subset and, in particular, every optional subset of a thin set is itself thin.
+
+\begin{lemma}\label{scn_pst_lem12}
+If {\it A} is a thin set then any progressively measurable subset of {\it A} is thin.
+\end{lemma}
+\begin{proof}
+Suppose that $A=\bigcup_n[\tau_n]$ for stopping times $\tau_n$ and $B\subseteq A$ is progressive. Set $B_n=\{\omega\in\Omega\colon(\tau_n(\omega),\omega)\in B\}$. As $1_{B_n}$ is the value of the progressively measurable process $1_B$ at time $\tau_n$, we have $B_n\in\mathcal{F}_{\tau_n}$. So, $(\tau_n)_{B_n}$ are stopping times and
+$$
+B=\bigcup_{n=1}^\infty[(\tau_n)_{B_n}]
+$$
+is thin.
+\end{proof}
+
+For example, if {\it X} and {\it Y} are thin processes then this shows that the sum $X+Y$ is also thin. Being the sum of optional processes, $X+Y$ will be optional and, $\{X+Y\not=0\}\subseteq\{X\not=0\}\cup\{Y\not=0\}$ is thin.
+
+
+As mentioned above, thin sets are often used to represent the set of jump times of a process. For the concept of the jumps of a process {\it X} to make sense, it is necessary to apply some constraints on its sample paths. We suppose that $t\mapsto X_t$ is right-continuous with left limits everywhere. Such processes are called \href{http://en.wikipedia.org/wiki/C\%C3\%A0dl\%C3\%A0g}{\iftex\em c\`adl\`ag\fi\ifblog<em>c\`adl\`ag</em>\fi} from the French ``continu \`a droite, limites \`a gauche''. Alternatively, they are sometimes known as rcll processes (right-continuous with left limits). The left limit at any time $t > 0$ is denoted by $X_{t-}$, and we set $X_{0-}=X_0$. Then, $X_-$ is a left-continuous process. The jumps of {\it X} are denoted by $\Delta X_t=X_t-X_{t-}$.
+
+
+\begin{lemma}\label{scn_pst_lem13}
+If {\it X} is a c\`adl\`ag adapted process then $\Delta X$ is thin.
+\end{lemma}
+\begin{proof}
+First, as $X,X_-$ are adapted and respectively right and left-continuous, they are progressive. So, $\Delta X=X-X_-$ is progressive. For each $s,a\in\Q_+$ define the stopping time
+$$
+\tau_{s,a}=\inf\left\{t\ge s\colon\vert X_t-X_s\vert\ge a\right\}.
+$$
+Consider any sample path of {\it X} and time {\it t} such that $\Delta X_t\not=0$. For any positive rational $a < \vert\Delta X\vert/2$, the existence of left limits along the sample path implies the existence of a positive rational $s < t$ such that $\vert X_u-X_s\vert < a$ for all {\it u} in the interval $(s,t)$. It can be seen that $\tau_{s,a}=t$. So,
+$$
+\{\Delta X\not=0\}\subseteq \bigcup_{s,a\in\Q_+}[\tau_{s,a}]
+$$
+is thin.
+\end{proof}
+
+We shall refer to a thin set {\it A} as accessible if every stopping time $\tau$ satisfying $[\tau]\subseteq A$ is accessible. Similarly, we shall refer to {\it A} as totally inaccessible if every such stopping time is totally inaccessible. Then the collection of accessible (respectively, totally inaccessible) thin sets is closed under taking countable unions and progressively measurable subsets. Note that if {\it A} is both accessible and totally inaccessible then every stopping time $[\tau]\subseteq A$ is both accessible and totally inaccessible, so $\P(\tau < \infty)=0$. Therefore, {\it A} is \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{evanescent}. Similarly, if {\it A} is accessible and {\it B} is totally inaccessible then $A\cap B$ is evanescent.
+
+Theorem \ref{scn_pst_thm10} above generalises to give a decomposition of thin sets into their accessible and totally inaccessible parts.
+
+\begin{theorem}\label{scn_pst_thm14}
+Let {\it A} be a thin set. Then, up to evanescence, there is a unique decomposition into thin sets $A=B\cup C$, where {\it B} is accessible and {\it C} is totally inaccessible.
+\end{theorem}
+\begin{proof}
+Write $A=\bigcup_n[\tau_n]$ for a sequence of stopping times $\tau_n$. By Theorem \ref{scn_pst_thm10} there are sets $A_n\in\mathcal{F}_{\tau_n}$ such that $(\tau_n)_{A_n}$ are accessible stopping times and $(\tau_n)_{A_n^c}$ are totally inaccessible. The required decomposition $A=B\cup C$ is given by
+$$
+B=\bigcup_{n=1}^\infty[(\tau_n)_{A_n}],\
+C=\bigcup_{n=1}^\infty[(\tau_n)_{A_n^c}].
+$$
+Suppose that $A=B^\prime\cup C^\prime$ is any other such decomposition. Then,
+$$
+B^\prime=A\cap B^\prime=(B\cap B^\prime)\cup(C\cap B^\prime).
+$$
+However, $C\cap B^\prime$ is evanescent. So, $B^\prime\subseteq B$ up to evanescence. Combining this with the reverse inclusion gives $B^\prime=B$ and $C^\prime=C$ up to evanescence.
+\end{proof}
+
+We finally show that every thin set is contained in the disjoint graphs of a sequence of stopping times, each of which is either predictable or totally inaccessible. This can be useful when looking at the jumps of a process to break the problem down into the separate cases of predictable jump times and totally inaccessible jump times.
+
+\begin{theorem}\label{scn_pst_thm15}
+Suppose that the filtration is complete and that $A\subseteq\R_+\times\Omega$ is a thin set. Then $A\subseteq\bigcup_{n=1}^\infty[\tau_n]$ for a sequence of stopping times $\tau_n$ satisfying,
+\begin{itemize}
+\item For each {\it n}, $\tau_n$ is either predictable or totally inaccessible.
+\item For each $m\not=n$ we have $\tau_m\not=\tau_n$ whenever $\tau_n < \infty$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+First, by definition, there is a sequence $\sigma_n$ of stopping times such that $A=\bigcup_n[\sigma_n]$. For each {\it n} define the set
+\begin{equation}\label{scn_pst_eq4}
+A_n=\left\{\omega\in\Omega\colon\sigma_n(\omega)\not\in\{\sigma_1(\omega),\ldots,\sigma_{n-1}(\omega)\}\right\}.
+\end{equation}
+As $1_{A_n}$ is just the value of the optional process $1-1_{[\sigma_1]\cup\cdots\cup[\sigma_{n-1}]}$ at time $\sigma_n$ we have $A_n\in\mathcal{F}_{\tau_n}$. So, $\tau_n=(\sigma_n)_{A_n}$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem9}{are stopping times} with
+$$
+A=\bigcup_{n=1}^\infty[\sigma_n]=\bigcup_{n=1}^\infty[\tau_n].
+$$
+Also, by construction, we have $\omega\in A_n$ whenever $\tau_n(\omega) < \infty$ and, hence, $\tau_n(\omega)\not=\tau_m(\omega)$ for each $m < n$ as required. It only remains to be shown that the stopping times $\tau_n$ can each be chosen to be either predictable or totally inaccessible.
+
+Consider the case where {\it A} is accessible. By definition, writing $A=\bigcup_n[\sigma^0_n]$ for stopping times $\sigma^0_n$, we have that $\sigma^0_n$ are accessible. So, there is a doubly-indexed sequence of predictable times $\sigma_{n,m}$ with $[\sigma^0_n]\subseteq\bigcup_m[\sigma_{n,m}]$. Reindexing the sequence $\sigma_{m,n}$ gives a sequence $\sigma_1,\sigma_2,\ldots$ of predictable stopping times such that the thin set $A^\prime\equiv\bigcup_n[\sigma_n]$ contains {\it A}. Now apply the argument above to $A^\prime$. The set $A_n$ defined by (\ref{scn_pst_eq4}) is in $\mathcal{F}_{\sigma_n-}$, since $1_{A_n}$ is the value of the predictable process $1-1_{[\sigma_1]\cup\cdots\cup[\sigma_{n-1}]}$ at time $\sigma_n$. By Lemma \ref{scn_pst_lem6} (which requires completeness of the filtration), the times $\tau_n=(\sigma_n)_{A_n}$ are predictable. This proves the result in the case where {\it A} is accessible.
+
+Finally, consider any thin set {\it A}. By Theorem \ref{scn_pst_thm14} we can decompose $A=B\cup C$ for {\it B} accessible and {\it C} totally inaccessible. As shown above, the result can be applied to the accessible set {\it B} to get predictable stopping times $\tau^1_n$ such that $B\subseteq\bigcup_n[\tau^1_n]$ and $\tau^1_m\not=\tau^1_n$ whenever $m\not=n$ and $\tau^1_n < \infty$.
+Then apply the argument above to the thin set $C^\prime\equiv C\setminus\bigcup_n[\tau^1_n]$ to obtain stopping times $\tau^2_n$ with $C^\prime=\bigcup_n[\tau^2_n]$ and $\tau^2_m\not=\tau^2_n$ whenever $m\not=n$ and $\tau^2_n < \infty$.
+
+We have constructed predictable stopping times $\tau^1_n$ and stopping times $\tau^2_n$. The graphs $[\tau^1_n],[\tau^2_n]$ ($n\in\N$) are all disjoint and have union containing {\it A}. Furthermore, as $[\tau^2_n]$ are all contained in {\it C}, $\tau^2_n$ are totally inaccessible times. The result now follows by merging the sequences $\tau^1_n$ and $\tau^2_n$ together into a single sequence.
+\end{proof}
+
+\end{document}
