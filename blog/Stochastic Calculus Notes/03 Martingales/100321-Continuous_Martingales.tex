@@ -1,0 +1,169 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Continuous Local Martingales}\fi
+
+Continuous local martingales are a particularly well behaved subset of the class of all local martingales, and the results of the previous two posts become much simpler in this case. First, the continuous local martingale property is always preserved by stochastic integration.
+
+\begin{theorem}\label{scn_contint_thm1}
+If {\it X} is a continuous local martingale and $\xi$ is {\it X}-integrable, then $\int\xi\,dX$ is a continuous local martingale.
+\end{theorem}
+\begin{proof}
+As {\it X} is continuous, $Y\equiv\int\xi\,dX$ will also be continuous and, therefore, locally bounded. Then, by \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_cthm4}{preservation of the local martingale property}, {\it Y} is a local martingale.
+\end{proof}
+
+Next, the quadratic variation of a continuous local martingale {\it X} provides us with a necessary and sufficient condition for {\it X}-integrability.
+
+\begin{theorem}\label{scn_contint_thm2}
+Let {\it X} be a continuous local martingale. Then, a predictable process $\xi$ is {\it X}-integrable if and only if
+$$
+\int_0^t\xi^2\,d[X]<\infty
+$$
+for all $t>0$.
+\end{theorem}
+\more
+\begin{proof}
+If $\xi$ is {\it X}-integrable then the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm7}{quadratic variation} $V_t\equiv\int_0^t\xi^2\,d[X]$ is finite. Conversely, suppose that {\it V} is finite at all times. As {\it X} and, therefore, [{\it X}] are continuous, {\it V} will be continuous. So, it is locally bounded and as previously shown, \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem7}{$\xi$ is X-integrable}.
+\end{proof}
+
+In particular, for a Brownian motion {\it B}, a predictable process $\xi$ is {\it B}-integrable if and only if, almost surely,
+$$
+\int_0^t\xi^2_s\,ds<\infty
+$$
+for all $t>0$. Then, $\int\xi\,dB$ is a continuous local martingale.
+
+Quadratic variations also provide us with information about the sample paths of continuous local martingales.
+
+\begin{theorem}\label{scn_contint_thm3}
+Let {\it X} be a continuous local martingale. Then,
+\begin{itemize}
+\item {\it X} is constant on the same intervals for which [{\it X}] is constant.
+\item {\it X} has infinite variation over all intervals on which [{\it X}] is non-constant.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Consider a bounded interval ({\it s},{\it t}) for any $s<t$, and set $t^n_k=s+(t-s)k/n$ for {\it k}=0,1,...,{\it n}. By the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{definition of quadratic variation}, using convergence in probability,
+$$
+[X]_t-[X]_s=\lim_{n\to\infty}\sum_{k=1}^n(X_{t^n_k}-X_{t^n_{k-1}})^2
+\le \lim_{n\to\infty}V\max _{k=1,...,n}\vert X_{t^n_k}-X_{t^n_{k-1}}\vert
+$$
+where {\it V} is the variation of {\it X} over the interval (s,t). By continuity, $\vert X_{t^n_k}-X_{t^n_{k-1}}\vert$ tends uniformly to zero as {\it n} goes to infinity, so $[X]_t=[X]_s$ and [{\it X}] is constant over ({\it s},{\it t}) whenever the variation {\it V} is finite. This proves the second statement of the theorem, which also implies that [{\it X}] is constant on all intervals for which {\it X} is constant.
+
+It only remains to show that $X_t=X_s$ whenever $[X]_t=[X]_s$. Applying this also to the countable set of rational times {\it u} in ({\it s},{\it t}) will then show that {\it X} is constant on this interval whenever [{\it X}] is.
+
+The process $Y_u\equiv X_u-X_{u\wedge s}$ is a local martingale constant up until {\it s}, with quadratic variation $[Y]_u=[X]_u-[X]_s$ for $u\ge s$. Then $\tau=\inf\{u\colon [ Y]>0\}$ is a stopping time with respect to the right-continuous filtration $\mathcal{F}_{\cdot+}$ and, by stopping, $Y^{\tau}$ is a local martingale with zero quadratic variation $[Y^\tau]=[Y]^\tau=0$.
+Then, as previously shown, $Y^2=Y^2-[Y]$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem3}{is a martingale} and, therefore, $\E[Y_t^2]=0$.
+This shows that $X_{t\wedge\tau}=X_s$ almost surely. Finally, on the set $[X]_t=[X]_s$, we have $\tau\ge t$ and, hence, $X_t=X_{t\wedge\tau}=X_s$.
+\end{proof}
+
+Theorem \ref{scn_contint_thm3} has the following immediate consequence.
+
+\begin{corollary}\label{scn_contint_cor4}
+Any continuous FV local martingale is constant.
+\end{corollary}
+\begin{proof}
+By the second statement of Theorem \ref{scn_contint_thm3}, the quadratic variation [{\it X}] is constant. Then, by the first statement, {\it X} is constant.
+\end{proof}
+
+The quadratic covariation also tells us exactly when {\it X} converges at infinity.
+
+\begin{theorem}\label{scn_contint_thm5}
+Let {\it X} be a continuous local martingale. Then, with probability one, the following both hold.
+\begin{itemize}
+\item $X_\infty=\lim_{t\to\infty}X_t$ exists and is finite whenever $[X]_\infty<\infty$.
+\item $\limsup_{t\to\infty}X_t=\infty$ and $\liminf_{t\to\infty}X_t=-\infty$ whenever $[X]_\infty=\infty$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+By \href{\broot/2009/12/20/martingale-convergence/#scn_conv_thm4}{martingale convergence}, with probability one either $X_\infty$ exists and is finite or $\limsup_{t\to\infty}X_t$ and $\limsup_{t\to\infty}(-X_t)$ are both infinite. It just remains to be shown that, with probability one, $X_\infty$ exists if and only if $[X]_\infty$ is finite..
+
+Let $\tau_n=\inf\{t\colon [X]_t\ge n\}$. Then, $X^{\tau_n}$ is a local martingale with quadratic variation $[X^{\tau_n}]=[X]^{\tau_n}$ bounded by {\it n}. So, $\E[(X^{\tau_n}_t)^2]\le n$ and $X^{\tau_n}$ is an $L^2$-bounded martingale which, therefore, almost surely converges at infinity. In particular, on the set
+$$
+\left\{[X]_\infty<n\right\}\subseteq\left\{\tau_n=\infty\right\}
+$$
+we have $X_\infty=\lim_{t\to\infty}X_t=\lim_{t\to\infty}X^{\tau_n}_t$ outside of a set of zero probability. Therefore, $X_\infty$ almost surely exists on
+$$
+\left\{[X]_\infty<\infty\right\}=\bigcup_{n=1}^\infty\left\{[X]_\infty<n\right\}.
+$$
+
+For the converse statement, set $\tau_n=\inf\{t\colon\vert X_t\vert\ge n\}$. Then, $X^{\tau_n}$ is a local martingale bounded by {\it n} and $\E[[X]_{\tau_n}]=\E[X_{\tau_n}^2]\le n^2$. Hence, $[X]_{\tau_n}$ is almost surely finite and $[X]_\infty$ is finite on the set
+$$
+\left\{\sup_t\vert X_t\vert<n\right\}\subseteq\left\{\tau_n=\infty\right\},
+$$
+outside of a set of zero probability. Therefore, $[X]_\infty$ is almost surely finite on the set
+$$
+\left\{X_\infty{\rm\ exists}\right\}\subseteq\left\{\sup_t\vert X_t\vert<\infty\right\}=\bigcup_n\left\{\sup_t\vert X_t\vert<n\right\}.
+$$
+\end{proof}
+
+Theorems \ref{scn_contint_thm3} and \ref{scn_contint_thm5} are easily understood once it is known that all local martingales are random time-changes of standard Brownian motion, as will be covered in a later post.
+
+
+The topology of uniform convergence on compacts in probability (\href{\broot/2009/12/22/u-c-p-convergence/}{ucp convergence}) was introduced in a previous post, along with the stronger \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_sec2}{semimartingale topology}. On the space of continuous local martingales, these two topologies are actually equivalent, and can be expressed in terms of the quadratic variation. Recalling that \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm2}{semimartingale convergence implies ucp convergence} and that \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem9}{quadratic variation is a continuous map} under the semimartingale topology, it is immediate that the first and third statements below follow from the second. However, the other implications are specific to continuous local martingales.
+
+
+\begin{lemma}\label{scn_contint_lem6}
+Let $\{M^n\}_{n\in\N}$ and {\it M} be continuous local martingales. Then, as {\it n} goes to infinity, the following are equivalent.
+\begin{enumerate}
+\item $M^n$ converges ucp to {\it M}.
+\item $M^n$ converges to {\it M} in the semimartingale topology.
+\item $(M^n_0-M_0)^2+[M^n-M]_t\to0$ in probability, for each $t\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+As semimartingale convergence implies ucp convergence, the first statement follows immediately from the second. So, suppose that $M^n\xrightarrow{\rm ucp}M$. Write $N^n\equiv M^n-M$ and let $\tau_n$ be the first time at which $\vert N^n-N^n_0\vert\ge1$. Ucp convergence implies that $\tau_n$ tends to infinity in probability, so to prove the third statement it is enough to show that $[N^n]_{\tau_n\wedge t}$ tends to zero in probability. By continuity, the stopped process $(N^n-N^n_0)^{\tau_n}$ is uniformly bounded by 1, so is a square integrable martingale, and Ito's isometry gives
+$$
+\displaystyle\E\left[[N^n]_{\tau_n\wedge t}\right]=\E\left[(N^n_{\tau_n\wedge t}-N^n_0)^2\right]\to0
+$$
+as {\it n} goes to infinity. The limit here follows from the fact that $N^n_{\tau_n\wedge t}-N^n_0$ is bounded by 1 and tends to zero in probability. So, we have shown that $N^n_{\tau_n\wedge t}$ tends to zero in the $L^2$ norm and, hence, in probability.
+
+Now suppose that the third statement holds. This immediately gives $N^n_0\to0$ in probability.
+Letting $\tau_n$ be the first time at which $[N^n]\ge1$ and $\vert\xi^n\vert\le1$ be elementary predictable processes, Ito's isometry gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left(\int_0^{\tau_n\wedge t}\xi^n\,dN^n\right)^2\right]
+&\displaystyle\le\E\left[\int_0^{\tau_n\wedge t}(\xi^n)^2\,d[N^n]\right]\smallskip\\
+&\displaystyle\le\E\left[[N^n]_{\tau_n\wedge t}\right]\smallskip\\
+&\displaystyle\le\E\left[[N^n]_t\wedge1\right]
+\to0.
+\end{array}$$
+So, in particular, $\int_0^{\tau_n\wedge t}\xi^n\,dN^n\to0$ in probability. 
+Finally, as $\tau_n > t$ whenever $[N^n]_t < 1$, which has probability one in the limit $n\to\infty$, this shows that $\int_0^t\xi^n\,dN^n$ tends to zero in probability and $N^n$ tends to zero in the semimartingale topology.
+\end{proof}
+
+Applying the previous result to stochastic integrals with respect to a continuous local martingale gives a particularly strong extension of the \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence theorem} in this case. Note that this reduces convergence of the stochastic integral to convergence in probability of \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue-Stieltjes integrals} with respect to $[X]$.
+
+\begin{theorem}\label{scn_contint_thm7}
+Let {\it X} be a continuous local martingale and $\{\xi^n\}_{n\in\N}$, $\xi$ be {\it X}-integrable processes. Then, the following are equivalent.
+\begin{enumerate}
+\item $\int\xi^n\,dX$ converges ucp to $\int\xi\,dX$.
+\item $\int\xi^n\,dX$ converges to $\int\xi\,dX$ in the semimartingale topology.
+\item $\int_0^t(\xi^n-\xi)^2\,d[X]\to0$ in probability, for each $t\ge0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+This follows from applying Lemma \ref{scn_contint_lem6} to the continuous local martingales $M^n=\int\xi^n\,dX$ and $M=\int\xi\,dX$.
+\end{proof}
+
+Theorem \ref{scn_contint_thm7} also provides an alternative route to constructing the stochastic integral with respect to continuous local martingales. Although, in these notes, we first proved that continuous local martingales are semimartingales and used this to imply the existence of the quadratic variation, it is possible to construct the quadratic variation more directly. Once this is done, the space $L^1(X)$ of {\it X}-integrable processes can be defined to be the predictable processes $\xi$ such that $\int_0^t\xi^2\,d[X]$ is almost surely finite for all times {\it t}. Define the topology on $L^1(X)$ so that $\xi^n\to\xi$ if and only if $\int_0^t(\xi^n-\xi)^2\,d[X]\to0$ in probability as $n\to\infty$ for each {\it t}, and use ucp convergence for the topology on the integrals $\int\xi\,dX$. Then, Theorem \ref{scn_contint_thm7} says that $\xi\mapsto\int\xi\,dX$ is the unique continuous extension from the elementary integrands to all of $L^1(X)$.
+
+\end{document}

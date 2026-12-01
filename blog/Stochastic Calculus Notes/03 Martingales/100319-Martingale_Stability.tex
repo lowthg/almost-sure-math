@@ -1,0 +1,146 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Preservation of the Local Martingale Property}\fi
+
+Now that it has been shown that stochastic integration can be performed with respect to any local martingale, we can move on to the following important result. \emph{Stochastic integration preserves the local martingale property}. At least, this is true under very mild hypotheses. That the martingale property is preserved under integration of \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem6}{bounded elementary processes} is straightforward. The generalization to predictable integrands can be achieved using a limiting argument. It is necessary, however, to restrict to \href{\broot/2009/12/23/localization/}{locally bounded} integrands and, for the sake of generality, I start with local sub and supermartingales.
+
+\begin{theorem}\label{scn_martstab_thm0}
+Let {\it X} be a local submartingale (resp., local supermartingale) and $\xi$ be a nonnegative and locally bounded predictable process. Then, $\int\xi\,dX$ is a local submartingale (resp., local supermartingale).
+\end{theorem}
+\begin{proof}
+We only need to consider the case where {\it X} is a local submartingale, as the result will also follow for supermartingales by applying to {\it -X}.
+By localization, we may suppose that $\xi$ is uniformly bounded and that {\it X} is a proper submartingale. So, $\vert\xi\vert\le K$ for some constant {\it K}.
+Then, as \href{\broot/2010/03/15/semimartingale-completeness/#scn_smcomp_lem5}{previously shown} there exists a sequence of elementary predictable processes $\vert\xi^n\vert\le K$ such that $Y^n\equiv\int\xi^n\,dX$ converges to $Y\equiv\int\xi\,dX$ in the semimartingale topology and, hence, \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm2}{converges ucp}. We may replace $\xi_n$ by $\xi_n\vee0$ if necessary so that, being nonnegative elementary integrals of a submartingale, $Y^n$ will be submartingales. Also, $\vert\Delta Y^n\vert=\vert\xi^n\Delta X\vert\le K\vert\Delta X\vert$. Recall that a cadlag adapted process {\it X} is  \href{\broot/2009/12/23/localization/#scn_local_lem8}{locally integrable} if and only its jump process $\Delta X$ is locally integrable, and all local submartingales are locally integrable. So,
+$$
+\sup_n\vert\Delta Y^n_t\vert\le K\vert\Delta X_t\vert
+$$
+is locally integrable. Then, by \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm6}{ucp convergence for local submartingales}, {\it Y} will satisfy the local submartingale property.
+\end{proof}
+
+For local martingales, applying this result to $\pm X$ gives,
+ 
+\begin{theorem}\label{scn_martstab_thm1}
+Let {\it X} be a local martingale and $\xi$ be a locally bounded predictable process. Then, $\int\xi\,dX$ is a local martingale.
+\end{theorem}
+
+This result can immediately be extended to the class of local $L^p$-integrable martingales, denoted by $\mathcal{M}^p_{\rm loc}$.
+
+\begin{corollary}\label{scn_martstab_cor2}
+Let $X\in\mathcal{M}^p_{\rm loc}$ for some $0< p\le\infty$ and $\xi$ be a locally bounded predictable process. Then, $\int\xi\,dX\in\mathcal{M}^p_{\rm loc}$.
+\end{corollary}
+\more
+\begin{proof}
+The previous theorem shows that $Y\equiv\int\xi\,dX$ is a local martingale. By localization, we may suppose that $\xi$ is uniformly bounded, so $\vert\xi\vert\le K$ for some constant {\it K}. As $\Delta X$ is locally $L^p$-integrable,
+$$
+\vert\Delta Y\vert\le K\vert\Delta X\vert
+$$
+will also be locally $L^p$-integrable, as required.
+\end{proof}
+
+Moving on, it seems natural to ask if Theorem \ref{scn_martstab_thm1} also applies to proper martingales. That is, if {\it X} is a cadlag martingale and $\xi$ is a uniformly bounded predictable process, then is the integral $\int\xi\,dX$ necessarily a martingale? Unfortunately, this is not true. Theorem \ref{scn_martstab_thm1} shows that the integral will be a local martingale, but there are examples where it is not a proper martingale.
+However, by placing some restriction on {\it X}, it is possible to get a positive result. In particular, the following result says that $\int\xi\,dX$ will be a martingale if {\it X} is also square integrable.
+In fact, the result generalizes to $L^p$-integrable martingales for all $p>1$, although the proof of that more general statement will have to wait until after we have introduced the Burkholder-Davis-Gundy inequalities.
+
+\begin{lemma}\label{scn_martstab_lem3}
+Let {\it X} be a cadlag square integrable martingale and $\xi$ be a bounded predictable process. Then, $\int\xi\,dX$ is a square integrable martingale.
+\end{lemma}
+\begin{proof}
+Suppose that $\vert\xi\vert\le K$ for some constant {\it K} and set $Y=\int\xi\,dX$. Then, choose elementary predictable $\vert\xi^n\vert\le K$ such that $Y^n\equiv\int\xi^n\,dX\to Y$ in the semimartingale topology and, hence, $Y^n_t\to Y_t$ in probability for each time {\it t}.
+Then, $Y^n$ are martingales and, by the inequality for \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_lem3}{elementary integrals of square integrable martingales} given in the previous post,
+$$
+\E\left[(Y^n_t)^2\right]\le K^2\E\left[X_t^2\right].
+$$
+So, $\{Y^n\colon n=1,2,\ldots\}$ is $L^2$-bounded and, hence, is uniformly integrable. As convergence in probability of a uniformly integrable sequence implies $L^1$-convergence, $\E\vert Y^n_t-Y_t\vert\to 0$ as {\it n} goes to infinity. Therefore, {\it Y} is a martingale.
+Finally, passing to a subsequence so that $Y^n_t\to Y_t$ almost surely, \href{http://en.wikipedia.org/wiki/Fatou\%27s_lemma}{Fatou's lemma} can be applied
+$$
+\E\left[Y^2_t\right] = \E\left[\lim_{n\to\infty} (Y^n_t)^2\right]\le\liminf_{n\to\infty}\E\left[(Y^n_t)^2\right]\le K^2\E\left[X_t^2\right].
+$$
+So {\it Y} is square integrable as required.
+\end{proof}
+
+Finally, let us consider how Theorem \ref{scn_martstab_thm1} can be extended to arbitrary X-integrable integrands. In order for $Y\equiv\int\xi\,dX$ to be a local martingale it must, at the very least, be locally integrable. In fact, it only needs to be shown that either the positive part $Y^+$ or negative part $Y^-$ of {\it Y} is locally integrable, as the following result shows.
+
+Recall that we say that a process {\it Y} is locally integrable if there is a sequence of stopping times $\tau_n\uparrow\infty$ such that the stopped processes $1_{\{\tau_n>0\}}(Y^*)^{\tau_n}$ are all integrable, where $Y^*_t\equiv\sup_{s\le t}\vert Y_s\vert$ is the maximum process of {\it Y}. The standard definition is often taken to apply only to nonnegative increasing processes, for which $Y^*=Y$. The more general definition is used here, as it seems to give slightly cleaner statements and proofs.
+
+\begin{theorem}\label{scn_martstab_cthm4}
+Let $Y=\int\xi\,dX$ for a local martingale {\it X} and {\it X}-integrable process $\xi$. Then, the following are equivalent.
+\begin{enumerate}
+\item {\it Y} is a local martingale.
+\item {\it Y} is locally integrable.
+\item $Y^+$ is locally integrable.
+\item $Y^-$ is locally integrable.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Property 1 implies 2, because all local martingales are locally integrable. Then, 3 and 4 follow directly from 2.
+It only remains to show that 3 implies 1 because, applying the same result to {\it -Y}, 4 would then also imply 1, showing that all the conditions are equivalent.
+
+So, suppose that $Y^+$ is locally integrable. Consider the bounded predictable processes $\xi^n\equiv (\xi\wedge n)\vee(-n)$. These satisfy $\vert \xi^n\vert\le\vert\xi\vert$ and have the same sign as $\xi$ at all times. Therefore, setting $Y^n=\int\xi^n\,dX$ gives $\Delta Y^n=\xi^n\Delta X$ and $\Delta Y=\xi\Delta X$. So, $\vert\Delta Y^n\vert\le\vert\Delta Y\vert$ and $\Delta Y^n$, $\Delta Y$ have the same sign. In particular, $(\Delta Y^n)^+\le(\Delta Y)^+$. Furthermore, by Theorem \ref{scn_martstab_thm1}, $Y^n$ are local martingales and, by \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence}, tend ucp to {\it Y}. Passing to a subsequence, we may suppose that $Y^n$ \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm1}{converge uniformly} to {\it Y} on bounded intervals, with probability one.
+
+Set
+$$
+M_t\equiv\sup_n(Y^n_t)^+
+$$
+which is a cadlag adapted process.
+Being left-continuous, $Y_{t-}$ is locally integrable. So $(\Delta Y)^+\le Y^+ - Y_{\cdot-}$ is also locally integrable. Then,
+$$
+\Delta M_t \le \sup_n (\Delta Y^n)^+
+\le (\Delta Y )^+
+$$
+is locally integrable, and so is {\it M}. By localizing, we may suppose that $M^*\equiv\sup_t M_t$ has finite expectation.
+
+As \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{convex functions of martingales are submartingales}, $a\vee Y^n$ are local submartingales, for any constant {\it a}. Furthermore, as $\vert a\vee Y^n\vert$ is bounded by the integrable random variable $\vert a\vert\vee M^*$, they are proper submartingales. Then, by the dominated convergence theorem for convergence of random variables, $\E\vert a\vee Y^n_t- a\vee Y_t\vert\to 0$ as {\it n} goes to infinity. It follows that $a\vee Y$ is a submartingale.
+For any $s\le t$, monotone convergence gives
+$$
+Y_s = \lim_{a\to-\infty}a\vee Y_s\le\lim_{a\to-\infty}\E[a\vee Y_t\mid\mathcal{F}_s]
+=\E[Y_t\mid\mathcal{F}_s].
+$$
+This shows that, after localizing, {\it Y} becomes a submartingale. Therefore, in general, {\it Y} is a local submartingale.
+
+As local submartingales are locally integrable, it follows that {\it Y} and, in particular, $Y^-$ are locally integrable. Then, the same argument as above can be applied to -{\it Y} to show that it is also a local submartingale. Finally, we have shown that locally, {\it Y} and -{\it Y} are both submartingales, so {\it Y} is a local martingale.
+\end{proof}
+
+\label{scn_martstab_sec2}
+\subsection*{Example: Loss of the Local Martingale Property}
+
+Theorem \ref{scn_martstab_cthm4} is as far as we can go in establishing the preservation of the local martingale property. There do exist integrals, with respect to local martingales, which are not locally integrable and, hence, cannot themselves be local martingales. To demonstrate this, consider the following simple example.
+
+Let $U, \tau$ be independent random variables such that $\tau$ is uniformly distributed over the interval [0,1] and {\it U} has the discrete distribution $\P(U=1)=\P(U=-1)=1/2$. Then define the process
+$$
+X_t = 1_{\{t\ge\tau\}}U.
+$$
+With respect to its (completed) natural filtration $\{\mathcal{F}_t\}_{t\ge 0}$, {\it X} is a martingale.
+The only stopping times $\sigma\le\tau$ defined on this filtration are of the form $\sigma=\tau\wedge t$ for a fixed time $t\in\bar\R_+$. To see this, let {\it t} be the supremum of all times {\it s} satisfying $\P(\sigma>s)>0$.
+Then, for any $s<t$, the random variables $\{X_u\colon u\le s\}$ are all zero when restricted to the set $\{\tau>s\}$ and, therefore, any set $A\in\mathcal{F}_s$ satisfies $\P(A\mid\tau>s)=0$ or 1. In particular, $\P(\sigma>s\mid\tau>s)=1$ and, therefore, $\{\tau>s\ge\sigma\}$ has zero probability. This holds for all $s<t$, giving $\sigma\ge\tau\wedge t$. By construction, $\sigma\le t$ almost surely, giving $\sigma=\tau\wedge t$.
+
+Now consider the integral,
+$$
+Y_t = \int_0^t s^{-1}\,dX_s = 1_{\{t\ge\tau\}}\tau^{-1}U.
+$$
+If $\sigma$ is any stopping time with a positive probability of being non-zero, then $\sigma\wedge\tau=t\wedge\tau$ for some fixed positive time {\it t}. So,
+$$
+\E\vert Y_\sigma\vert =
+\E\left[1_{\{\tau\le t\}}\tau^{-1}\vert U\vert\right]
+=\int_0^{t\wedge 1} s^{-1}\,ds = \infty.
+$$
+Therefore {\it Y} is not locally integrable, and cannot be a local martingale.
+\end{document}

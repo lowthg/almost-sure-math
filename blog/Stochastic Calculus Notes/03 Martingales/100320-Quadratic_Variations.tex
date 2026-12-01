@@ -1,0 +1,186 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Quadratic Variations and the It\^o Isometry}\fi
+
+
+As local martingales are semimartingales, they have a well-defined \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variation}. These satisfy several useful and well known properties, such as the Ito isometry, which are the subject of this post.
+First, the covariation [{\it X},{\it Y}] allows the product {\it XY} of local martingales to be decomposed into local martingale and \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV} terms. Consider, for example, a standard Brownian motion {\it B}. This has quadratic variation $[B]_t=t$ and it is easily checked that $B^2_t-t$ is a martingale.
+
+\begin{lemma}\label{scn_itoisom_lem1}
+If {\it X} and {\it Y} are local martingales then {\it XY}-[{\it X},{\it Y}] is a local martingale.
+
+In particular, $X^2-[X]$ is a local martingale for all local martingales {\it X}.
+\end{lemma}
+\begin{proof}
+\href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm3}{Integration by parts} gives
+$$
+XY-[X,Y] = X_0Y_0+\int X_-\,dY+\int Y_-\,dX
+$$
+which, by \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preservation of the local martingale property}, is a local martingale.
+\end{proof}
+\more
+
+For square integrable martingales, it is possible to drop the `local' from the statement above. That is, $X^2-[X]$ will be a proper martingale.
+Before proving this, the following simple inequality will be useful. This is actually a special case of the much more general \emph{Burkholder-Davis-Gundy inequalities}, which will be covered in a later post.
+Recall that $X^*_t\equiv\sup_{s\le t}\vert X_s\vert$ denotes the maximum process of {\it X}.
+
+\begin{lemma}\label{scn_itoisom_lem2}
+Let {\it X} be a local martingale with $X_0=0$. Then,
+\begin{equation}\label{scn_itoisom_eq1}
+\E\left[[X]_t\right]\le\E\left[(X^*_t)^2\right]\le 4\E\left[[X]_t\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma \ref{scn_itoisom_lem1} there exist stopping times $\tau_n\uparrow\infty$ such that the stopped processes $(X^2-[X])^{\tau_n}$ and $X^{\tau_n}$ are martingales. So, $\E[[X]_{t\wedge\tau_n}]=\E[X_{t\wedge\tau_n}^2]$. Also, $\E[(X^*_{t\wedge\tau_n})^2]\le 4\E[X^2_{t\wedge\tau_n}]$ by \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequality}, giving
+$$
+\E\left[[X]_{t\wedge\tau_n}\right]\le\E\left[(X^*_{t\wedge\tau_n})^2\right]\le 4\E\left[X_{t\wedge\tau_n}^2\right]=4\E\left[[X]_{t\wedge\tau_n}\right].
+$$
+Letting {\it n} increase to infinity and applying monotone convergence gives (\ref{scn_itoisom_eq1}).
+\end{proof}
+
+With the aid of this inequality, we can now prove that for square integrable martingales, $X^2-[X]$ will be a proper martingale. In fact, we obtain a necessary and sufficient condition for any local martingale to be a square integrable martingale.
+
+\begin{lemma}\label{scn_itoisom_lem3}
+A local martingale {\it X} is a square integrable martingale if and only if $\E[X_0^2]<\infty$ and [{\it X}] is integrable, in which case $X^2-[X]$ is a martingale.
+\end{lemma}
+\begin{proof}
+Replacing {\it X} by $X-X_0$, we may suppose that $X_0=0$. If [{\it X}] is integrable then Lemma \ref{scn_itoisom_lem2} gives $\E[(X^*_t)^2]<\infty$, so $X^2_t-[X]_t$ is a local martingale (by Lemma \ref{scn_itoisom_lem1}) and dominated by the integrable random variable $(X^*_T)^2+[X]_T$ (for $t\le T$). Hence, it is a proper martingale. Conversely, suppose that {\it X} is a square integrable martingale. Then, Doobs inequality shows that $\E[(X^*_t)^2]\le 4\E[X_t^2]$ is finite and, by Lemma \ref{scn_itoisom_lem2}, [{\it X}] is integrable.
+\end{proof}
+
+In one direction, the above lemma generalizes in the obvious way to products of square integrable martingales.
+
+\begin{lemma}\label{scn_itoisom_lem4}
+Let {\it X} and {\it Y} be cadlag square integrable martingales. Then, [{\it X},{\it Y}] has integrable variation over any bounded time interval, and {\it XY}-[{\it X},{\it Y}] is a martingale.
+\end{lemma}
+\begin{proof}
+By the polarization identity, $[X,Y]=([X+Y]-[X-Y])/4$. So, [{\it X},{\it Y}] has variation bounded by $([X+Y]_t+[X-Y]_t)/4$  over any interval [0,{\it t}] which, by Lemma \ref{scn_itoisom_lem2}, is integrable.
+Then
+$$
+XY-[X,Y] = \left((X+Y)^2-[X+Y]\right)/4 - \left((X-Y)^2-[X-Y]\right)/4
+$$
+is a martingale, again using Lemma \ref{scn_itoisom_lem2}.
+\end{proof}
+
+Recall that quadratic variations of stochastic integrals satisfy the following \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm7}{fundamental identity}
+$$
+\left[\int\xi\,dX\right]=\int\xi^2\,d[X].
+$$
+Putting this together with the results above gives the \emph{Ito Isometry}. In the following theorem, the random variable $\int_0^\infty\xi\,dX$ has zero mean, by the martingale property, and (\ref{scn_itoisom_eq2}) gives a simple expression for the variance. Historically, the Ito isometry was first established for a Brownian motion {\it B} in which case it reads,
+$$
+\E\left[\left(\int_0^\infty\xi\,dB\right)^2\right]=\E\left[\int_0^\infty\xi^2_t\,dt\right].
+$$
+Equation (\ref{scn_itoisom_eq2}) represents an extension to more general local martingales.
+
+\begin{theorem}[Ito Isometry]\label{scn_itoisom_thm5}
+Let {\it X} be a local martingale and $\xi$ be a predictable process such that $\int_0^\infty\xi^2\,d[X]$ has finite expectation. Then, $\xi$ is {\it X}-integrable, $M\equiv\int\xi\,dX$ is an $L^2$-bounded martingale and
+\begin{equation}\label{scn_itoisom_eq2}
+\E\left[\left(\int_0^\infty\xi\,dX\right)^2\right] = \E\left[\int_0^\infty\xi^2\,d[X]\right].
+\end{equation}
+\end{theorem}
+
+By \href{\broot/2009/12/20/martingale-convergence/}{martingale convergence}, the limit $M_\infty\equiv\lim_{t\to\infty}M_t$ of the $L^2$-bounded martingale {\it M} exists almost surely. So, there is no problem with integrating up to infinity in (\ref{scn_itoisom_eq2}). Also, replacing $\xi$ by $1_{(0,\tau]}\xi$ for any stopping time $\tau$ shows that (\ref{scn_itoisom_eq2}) still holds if instead we integrate up to an arbitrary stopping time.
+
+\begin{proof}
+Let us first assume that $\xi$ is {\it X}-integrable and set $M=\int\xi\,dX$. Then, $[M]=\int\xi^2\,d[X]$ is integrable. So $(\Delta M)^2=\Delta[M]$ is locally integrable and, therefore, {\it M} is locally square integrable. By \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_cthm4}{preservation of the local martingale property}, {\it M} is a local martingale. By (\ref{scn_itoisom_eq1}),
+$$
+\E\left[(M^*_\infty)^2\right]\le 4\E\left[[M]_\infty\right]<\infty
+$$
+so {\it M} is a uniformly $L^2$-bounded martingale and Lemma \ref{scn_itoisom_lem3} says that $M^2-[M]$ is a martingale giving,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[M^2_\infty\right]&\displaystyle=\lim_{t\to\infty}\E\left[M^2_t\right]=\lim_{t\to\infty}\E\left[[M]_t\right]\smallskip\\
+&\displaystyle=\E\left[[M]_\infty\right]=\E\left[\int_0^\infty\xi^2\,d[X]\right].
+\end{array}
+$$
+as required.
+
+Now, suppose that $\xi$ is any predictable process such that $U\equiv\int_0^\infty\xi^2\,d[X]$ is integrable. It just needs to be shown that if $\vert\xi^n\vert\le\vert\xi\vert$ is a sequence of bounded predictable processes tending to zero then $\int_0^t\xi^n\,dX$ tends to zero in probability, so that $\xi$ is \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{X-integrable}. However, by the above argument,
+$$
+\E\left[\left(\int_0^t\xi^n\,dX\right)^2\right]=\E\left[\int_0^t(\xi^n)^2\,d[X]\right]
+$$
+By dominated convergence for Lebesgue-Stieltjes integration, $\int_0^t(\xi^n)^2\,d[X]$ tends to zero, and is dominated by {\it U}. Then dominated convergence for sequences of random variables says that $\E[\int_0^t(\xi^n)^2\,d[X]]\to 0$, so $\int_0^t\xi^n\,dX$ tends to zero in $L^2$ and, therefore, also in probability.
+\end{proof}
+
+More generally, the Ito isometry can be used to express the covariance between two stochastic integrals.
+
+\begin{theorem}\label{scn_itoisom_thm6}
+Let {\it X}, {\it Y} be local martingales and $\alpha,\beta$ be predictable processes such that $\int_0^\infty\alpha^2\,d[X]$ and $\int_0^\infty\beta^2\,d[Y]$ are integrable. Then, $\alpha,\beta$ are respectively {\it X}-integrable and {\it Y}-integrable, $\int\alpha\beta\,d[X,Y]$ has integrable variation and, 
+\begin{equation}\label{scn_itoisom_eq3}
+\E\left[\int_0^\infty\alpha\,dX\int_0^\infty\beta\,dY\right] = \E\left[\int_0^\infty\alpha\beta\,d[X,Y]\right].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Theorem \ref{scn_itoisom_thm5} says that $\alpha$ is {\it X}-integrable, $\beta$ is {\it Y} integrable and
+ $M\equiv\int\alpha\,dX$, $N\equiv\int\beta\,dY$ are $L^2$-bounded martingales. The \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm6}{Kunita-Watanabe inequality} shows that the variation of $[M,N]=\int\alpha\beta\,d[X,Y]$ is bounded by
+$$
+\int_0^\infty\,\vert d[M,N]\vert\le\sqrt{\int_0^\infty\alpha^2\,d[X]\int_0^\infty\beta^2\,d[Y]},
+$$
+which is integrable. Furthermore, by Lemma \ref{scn_itoisom_lem4}, $MN-[M,N]$ is a martingale and
+$$
+\E[M_\infty N_\infty]=\lim_{t\to\infty}\E[M_tN_t]=\lim_{t\to\infty}\E\left[[M,N]_t\right]=\E\left[[M,N]_\infty\right]
+$$
+giving (\ref{scn_itoisom_eq3}).
+\end{proof}
+
+We now show that for any local martingale {\it X} and predictable process $\xi$, local integrability of $\int\xi^2\,d[X]$ is sufficient to guarantee that $\xi$ is {\it X}-integrable. In fact, it is enough that $(\int\xi^2\,d[X])^{1/2}$ is locally integrable, which is a weaker condition, but the proof of that will have to wait until we have covered the Burkholder-Davis-Gundy inequalities.
+
+\begin{lemma}\label{scn_itoisom_lem7}
+For any local martingale {\it X} and predictable process $\xi$, the following are equivalent.
+\begin{enumerate}
+\item $\xi$ is {\it X}-integrable and $\int\xi\,dX\in\mathcal{M}^2_{\rm loc}$.
+\item $\int\xi^2\,d[X]$ is locally integrable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose that the first property is satisfied. Then, $M=\int\xi\,dX$ is locally square integrable. So, $\Delta [M]=(\Delta M)^2$ is locally integrable showing that $[M]=\int\xi^2\,d[X]$ is locally integrable.
+
+Conversely, suppose that 2 is satisfied. Then, there are stopping times $\tau_n\uparrow\infty$ such that $\int_0^{\tau_n}\xi^2\,d[X]$ have finite expectation. So Theorem \ref{scn_itoisom_thm5} says that $1_{(0,\tau_n]}\xi$ are {\it X}-integrable. As {\it X}-integrability is a \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem5}{local property}, this shows that $\xi$ is {\it X}-integrable and, by preservation of the local martingale property, $M=\int\xi\,dX$ is a local martingale. Finally, $(\Delta M)^2=\Delta[M]$ is locally integrable, so $M\in\mathcal{M}^2_{\rm loc}$.
+\end{proof}
+
+
+It is not true that, for a local martingale {\it X} and predictable process $\xi$, finiteness of $\int\xi^2\,d[X]$ at all times implies that $\xi$ is {\it X}-integrable. Consider the following counter-example.
+Let $\tau$ be an exponentially distributed random variable, so $\P(\tau>t)=\exp(-t)$, and set $X_t=1_{\{t\ge\tau\}}-t\wedge\tau$. This is a martingale under its natural filtration $\{\mathcal{F}_t\}_{t\ge 0}$, and its quadratic variation is $[X]_t=1_{\{t\ge\tau\}}$.
+If $\xi_t=t^{-1}$ then $\int_0^t\xi^2\,d[X]=1_{\{t\ge \tau\}}\tau^{-2}$ is finite. However, $\xi$ cannot be {\it X}-integrable, because, that would lead to
+$$
+\int_t^\tau\xi\,dX = \tau^{-1}-\int_t^\tau s^{-1}\,ds = \tau^{-1}-\log(\tau/t)
+$$
+whenever $\tau\ge t$, which diverges as {\it t} decreases to zero.
+
+It is true on the other hand, that finiteness of $\int_0^t\xi^2\,d[X]$ implies {\it X}-integrability for \emph{continuous} local martingales, since continuous processes are locally bounded and Lemma \ref{scn_itoisom_lem7} can be applied.
+
+Finally, note that Lemma \ref{scn_itoisom_lem1} can be strengthened to uniquely determine the covariation of local martingales. In fact, this is sometimes used as the initial definition of quadratic covariations.
+
+\begin{lemma}\label{scn_itoisom_lem8}
+Let {\it X}, {\it Y} be local martingales. Then, [{\it X},{\it Y}] is the \emph{unique} FV process starting at 0 and satisfying the following.
+\begin{enumerate}
+\item {\it XY}-[{\it X},{\it Y}] is a local martingale.
+\item $\Delta [X,Y]=\Delta X\Delta Y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+That [{\it X},{\it Y}] satisfies property 1 is given by Lemma \ref{scn_itoisom_lem1}, and 2 is a basic property of the covariation. Conversely, suppose that {\it V} is any other FV process starting at zero and satisfying properties 1 and 2. Then $W\equiv [X,Y]-V$ will be a continuous local martingale.
+As it is a continuous FV process, {\it W} will have \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{zero quadratic variation}. So Lemma \ref{scn_itoisom_lem3} says that $W^2$ is a martingale, giving $\E[W_t^2]=0$, and V=[{\it X},{\it Y}].
+\end{proof}
+
+
+\end{document}

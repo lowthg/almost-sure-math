@@ -1,0 +1,226 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Martingales Are Integrators}\fi
+
+
+A major foundational result in stochastic calculus is that integration can be performed with respect to any \href{\broot/2009/12/24/local-martingales/}{local martingale}.
+In these notes, a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} was defined to be a cadlag adapted process with respect to which a stochastic integral exists satisfying some simple desired properties. Namely, the integral must agree with the explicit formula for elementary integrands and satisfy bounded convergence in probability. Then, the existence of integrals with respect to local martingales can be stated as follows.
+
+
+\begin{theorem}\label{scn_mint_thm1}
+Every local martingale is a semimartingale.
+\end{theorem}
+
+This result can be combined directly with the fact that \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV processes are semimartingales}.
+
+\begin{corollary}\label{scn_mint_cor2}
+Every process of the form {\it X=M+V} for a local martingale {\it M} and FV process {\it V} is a semimartingale.
+\end{corollary}
+
+
+Working from the classical definition of semimartingales as sums of local martingales and FV processes, the statements of Theorem \ref{scn_mint_thm1} and Corollary \ref{scn_mint_cor2} would be tautologies. Then, the aim of this post is to show that stochastic integration is well defined for all classical semimartingales. Put in another way, Corollary \ref{scn_mint_cor2} is equivalent to the statement that classical semimartingales satisfy the semimartingale definition used in these notes. The converse statement will be proven in a later post on the Bichteler-Dellacherie theorem, so the two semimartingale definitions do indeed agree.
+
+\more
+
+
+Let us now move on to the proof of Theorem \ref{scn_mint_thm1} noting that, by localization, it is sufficient to prove the result for proper martingales. The previous post on \href{\broot/2010/03/03/existence-of-the-stochastic-integral/#scn_intexists_thm1}{existence of stochastic integrals} will be used. To show that a cadlag martingale {\it X} is a semimartingale, we need to prove that the following set of \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary integrals} is bounded in probability for each positive time {\it t}.
+$$
+\left\{\int_0^t\xi\,dX\colon \xi\textrm{ is elementary}, \vert\xi\vert\le 1\right\}.
+$$
+This is equivalent to stating that there is a function $f\colon\R_+\to\R_+$ such that {\it f}({\it K}) tends to zero as {\it K} goes to infinity and,
+\begin{equation}\label{scn_mint_eq1}
+\P\left(\left\vert\int_0^t\xi\,dX\right\vert> K\right)\le f(K)
+\end{equation}
+for all elementary predictable $\vert\xi\vert\le 1$.
+As always in these notes, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$. Then, on any interval (0,{\it t}], an elementary process $\xi$ can be written in the form
+\begin{equation}\label{scn_mint_eq2}
+1_{\{0<s\le t\}}\xi_s=\sum_{k=1}^nZ_k1_{\{t_{k-1}<s\le t_k\}}
+\end{equation}
+for times $0=t_0<t_1<\cdots<t_n=t$ and $\mathcal{F}_{t_{k-1}}$-measurable random variables $Z_k$. For such integrands, the stochastic integral is
+\begin{equation}\label{scn_mint_eq3}
+\int_0^t \xi\,dX = \sum_{k=1}^n Z_k(X_{t_k}-X_{t_{k-1}}).
+\end{equation}
+
+The proof that X is is semimartingale is easiest for square integrable martingales, so we handle that case first before generalizing to arbitrary martingales.
+
+\subsection*{Square Integrable Martingales}
+\label{scn_mint_sec2}
+
+The aim for now is to prove the following result for square integrable martingales.
+\begin{lemma}\label{scn_mint_lem3}
+Let {\it X} be a square integrable martingale and $\vert\xi\vert\le 1$ be elementary predictable. Then,
+\begin{equation}\label{scn_mint_eq4}
+\E\left[\left(\int_0^t\xi\,dX\right)^2\right]\le\E[X_t^2]-\E[X_0^2].
+\end{equation}
+\end{lemma}
+
+Then, by \href{http://en.wikipedia.org/wiki/Chebyshev\%27s_inequality}{Chebyshev's inequality}, (\ref{scn_mint_eq1}) will hold for $f(K)=K^{-2}\E\left[ X_t^2\right]$ so, once the above lemma is established it will follow that all cadlag square integrable martingales are indeed semimartingales.
+
+For the remainder of this section, assume that $\xi$ is as in (\ref{scn_mint_eq2}). Restricting to the finite set of times $t_k$ gives the discrete filtration $\{\mathcal{F}_{t_k}\}_{k=0,1,\ldots,n}$, reducing the problem to one involving only discrete-time stochastic processes.
+Given a discrete-time process $\{Y_k\}_{k=0,1,\ldots,n}$ denote its increments $\delta Y$, quadratic variation [{\it Y}] and `integral' $Z\cdot Y$ (for a discrete-time integrand {\it Z}) as follows,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\delta Y_k&\displaystyle\equiv Y_k-Y_{k-1},\smallskip\\
+\displaystyle Z\cdot Y_k&\displaystyle\equiv\sum_{j=1}^k Z_j\delta Y_j,\smallskip\\
+\displaystyle [Y]_k &\displaystyle\equiv \sum_{j=1}^k(\delta Y_j)^2.
+\end{array}
+$$
+The identity $[Z\cdot Y]=Z^2\cdot[Y]$ follows immediately from this.
+Summing $\delta (Y^2_k)=2Y_{k-1}\delta Y_k+(\delta Y_k)^2$ over {\it k} gives the following discrete integration by parts formula
+\begin{equation}\label{scn_mint_eq5}
+Y^2 = Y_0^2 + 2Y_{-}\cdot Y + [Y],
+\end{equation}
+where $Y_-$ denotes the process $1_{\{k>0\}}Y_{k-1}$.
+If, furthermore, Y is a discrete square integrable martingale, so that $\E[\delta Y_k\mid\mathcal{F}_{t_{k-1}}]=0$, then taking expectations gives
+\begin{equation}\label{scn_mint_eq6}
+\E[Y^2] = \E\left[Y_0^2+[Y]\right].
+\end{equation}
+Note also that if {\it Y} is a martingale and {\it Z} is a bounded and `discrete predictable' process (i.e, $Z_k$ is $\mathcal{F}_{t_{k-1}}$-measurable), then $\E[\delta(Z\cdot Y_k)\mid\mathcal{F}_{t_{k-1}}]=Z_k\E[\delta Y_k\mid\mathcal{F}_{t_{k-1}}]=0$. So, $Z\cdot Y$ will also be a martingale, and can be used in the place of {\it Y} in (\ref{scn_mint_eq6}) to obtain the discrete version of \emph{Ito's isometry},
+$$
+\E[(Z\cdot Y)^2] = \E\left[Z^2\cdot[Y]\right],
+$$
+which holds for square integrable martingales {\it Y} and bounded predictable {\it Z}.
+Finally, if $\vert Z\vert\le 1$ then Ito's isometry gives the inequality
+\begin{equation}\label{scn_mint_eq7}
+\E[(Z\cdot Y)^2] \le\E\left[[Y]\right]=\E[Y^2]-\E[Y_0^2].
+\end{equation}
+So, setting $Y_k=X_{t_k}$ and letting {\it Z} be as in (\ref{scn_mint_eq2}), equation (\ref{scn_mint_eq3}) can be written as $\int_0^t\xi\,dX=Z\cdot Y_n$. So, (\ref{scn_mint_eq7}) gives inequality (\ref{scn_mint_eq4}) as required.
+
+
+\subsection*{General Martingales}
+\label{scn_mint_sec3}
+
+\begin{lemma}\label{scn_mint_lem4}
+There exists a constant c such that the following inequality holds for any martingale X, elementary $\vert\xi\vert\le 1$ and positive real number K.
+\begin{equation}\label{scn_mint_eq8}
+\P\left(\left\vert\int_0^t\xi\,dX\right\vert\ge K\right)\le \frac{c}{K}\E\vert X_t\vert.
+\end{equation}
+\end{lemma}
+
+Taking $f(K)=cK^{-1}\E\vert X_t\vert$ in (\ref{scn_mint_eq1}), this result shows that cadlag martingales are indeed semimartingales. It was shown by Burkholder that the optimal value for {\it c} is 2 (\href{http://www.ams.org/mathscinet-getitem?mr=98f:60103}{Sharp norm comparison of martingale maximal functions and stochastic integrals}). However, for the purposes of proving Theorem \ref{scn_mint_thm1} it is only necessary to prove the result for some {\it c}, and we do not attempt to find the best value.
+
+The idea behind the proof of the lemma is to stop the martingale {\it X} before it gets too large, and then the previous method for square integrable martingales can be applied. It helps to first choose any time $t_{n+1}>t$. Then, define the stopping time
+$$
+\tau=\min\left\{t_k\colon k=0,1,\ldots,n,\ \vert X_{t_k}\vert\ge K\right\}\cup\{t_{n+1}\}.
+$$
+\href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequality} bounds the probability that the maximum of {\it X} exceeds {\it K},
+$$
+\P\left(\max_{k\le n}\vert X_{t_k}\vert \ge K\right)=\P(\tau\le t)\le\frac{1}{K}\E\vert X_t\vert.
+$$
+Next, define the discrete process {\it Y} to be equal to {\it X} prior to $\tau$ and 0 afterwards
+$$
+Y_k = 1_{\{t_k<\tau\}} X_{t_k}.
+$$
+By definition, this is uniformly bounded by {\it K} and $Y_{n+1}=0$. Also, letting {\it Z} be as in (\ref{scn_mint_eq2}) and taking $Z_{n+1}=0$ gives
+\begin{equation}\label{scn_mint_eq9}
+Z\cdot Y_n=Z\cdot Y_{n+1}=\int_0^t\xi\,dX
+\end{equation}
+whenever $\tau> t$. Unfortunately, the process {\it Y} is not a martingale. However, it can be approximated by the stopped process $\tilde Y_k=X_{t_k\wedge t\wedge\tau}$, which satisfies $\delta \tilde Y_k-\delta Y_k=1_{\{t_k=\tau\}}X_{\tau\wedge t}$. Also, by the martingale property, $\E[H\cdot\tilde Y]=0$ for any discrete, predictable and bounded  process {\it H}. If, furthermore, $\vert H\vert\le 1$ then, letting {\it m} be such that $t_m=\tau$,
+\begin{equation}\label{scn_mint_eq10}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[H\cdot Y_k]&\displaystyle=\E[H\cdot (Y-\tilde Y)_k]\smallskip\\
+&\displaystyle=-\E[1_{\{t_k\ge\tau>0\}}H_mX_{\tau\wedge t}]\smallskip\\ &\displaystyle=-\E[1_{\{t_k\ge\tau> 0\}}H_mX_t]\smallskip\\
+&\displaystyle\le\E\vert X_t\vert.
+\end{array}
+\end{equation}
+Now, a Doob decomposition $Y=Y_0+M+A$ is used, where {\it M} is a discrete martingale and {\it A} is a discrete predictable process, both starting at 0. The processes {\it M} and {\it A} are defined by
+$$
+\delta A_k = \E[\delta Y_k\mid\mathcal{F}_{t_{k-1}}],\ \delta M_k = \delta Y_k-\delta A_k.
+$$
+The following identity follows from this definition,
+$$
+\E[(\delta Y_k)^2\mid\mathcal{F}_{t_{k-1}}]=\E[(\delta M_k)^2\mid\mathcal{F}_{t_{k-1}}]+(\delta A_k)^2
+$$
+Taking expectations and summing over {\it k},
+$$
+\E\left[ [Y]\right] = \E\left[ [M]+[A] \right]\ge\E\left[ [M]\right].
+$$
+Then applying (\ref{scn_mint_eq7}) gives the following bound for the integral with respect to {\it M},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[(Z\cdot M_{n+1})^2\right] &\displaystyle\le \E\left[ [M]_{n+1}\right]\le\E\left[[Y]_{n+1}\right]\smallskip\\
+&\displaystyle=\E[Y_{n+1}^2-Y_0^2-2Y_-\cdot Y_{n+1}]\smallskip\\
+&\displaystyle\le -2\E[Y_-\cdot Y_{n+1}]\smallskip\\
+&\displaystyle\le 2K\E\vert X_t\vert.
+\end{array}
+$$
+This makes use of the integration by parts formula (\ref{scn_mint_eq5}) and, as $Y_{n+1}=0$, the inequality $Y^2_{n+1}-Y^2_0\le 0$ is used. The final inequality comes from (\ref{scn_mint_eq10}) with $-K^{-1}Y_-$ in place of {\it H}. So, Chebyshev's inequality can be used to bound the probability
+\begin{equation}\label{scn_mint_eq11}
+\P\left(\vert Z\cdot M_{n+1}\vert\ge K/2\right)\le \frac{4}{K^2}\E[(Z\cdot M_{n+1})^2]\le\frac{8}{K}\E\vert X_t\vert.
+\end{equation}
+
+Let us now look at the integral with respect to {\it A}.
+Defining $\tilde Z_k={\rm sgn}(Z_k\delta A_k)Z_k$ gives $\tilde Z_k\delta A_k=\vert Z_k\delta A_k\vert$ and the following is obtained,
+$$
+\E\left[\vert Z\cdot A\vert\right]\le\E[\tilde Z\cdot A] = \E[ \tilde Z\cdot Y]\le\E\vert X_t\vert,
+$$
+using (\ref{scn_mint_eq10}) for the final inequality.
+So, applying Chebyshev's inequality one more time,
+$$
+\P\left(\vert Z\cdot A\vert\ge K/2\right)\le\frac{2}{K}\E\left[\vert Z\cdot A\vert\right]\le\frac{2}{K}\E\vert X_t\vert.
+$$
+Combining this with (\ref{scn_mint_eq11}) ,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\vert Z\cdot Y_{n+1}\vert\ge K\right) &\displaystyle\le\P\left(\vert Z\cdot M_{n+1}\vert\ge K/2\right)
++\P\left(\vert Z\cdot A_{n+1}\vert\ge K/2\right)\smallskip\\
+&\displaystyle\le \frac{10}{K}\E\vert X_t\vert.
+\end{array}
+$$
+Finally, using expression (\ref{scn_mint_eq9}) for the integral when $\tau>t$ gives (\ref{scn_mint_eq8}) as required,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\left\vert\int_0^t\xi\,dX\right\vert\ge K\right)
+&\displaystyle\le\displaystyle\P(\tau\le t) + \P\left(\vert Z\cdot Y_{n+1}\vert\ge K\right)\smallskip\\
+&\displaystyle\le\frac{1}{K}\E\vert X_t\vert+\frac{10}{K}\E\vert X_t\vert.
+\end{array}
+$$
+
+\subsection*{Notes}
+
+It is also possible to construct the integral with respect to any cadlag martingale without relying on the previous post on \href{\broot/2010/03/03/existence-of-the-stochastic-integral/#scn_intexists_thm1}{existence of stochastic integrals}. This isn't any less work than the proof used above though.
+
+First, for a square integrable and cadlag martingale {\it X}, define the linear function $DX^2$ on the space of bounded elementary processes,
+$$
+DX^2(\xi) \equiv\E\left[\int_0^\infty\xi\,d(X^2)\right].
+$$
+As $X^2$ is a \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{submartingale}, this is a positive map. The following identity is straightforward,
+\begin{equation}\label{scn_mint_eq12}
+\E\left[\left(\int_0^t\xi\,dX\right)^2\right]=DX^2(1_{(0,t]}\xi^2).
+\end{equation}
+Furthermore, using the fact that positive submartingales are of \href{\broot/2009/12/22/class-d-processes/#scn_ui_lem4}{class (DL)}, it can be shown that $DX^2$ is countably additive on the nonnegative elementary processes. Then, \href{http://en.wikipedia.org/wiki/Carath\%C3\%A9odory\%27s_extension_theorem}{Carath\'eodory's extension theorem} allows $DX^2$ to be extended to a measure on $(\R_+\times\Omega,\mathcal{P})$, which is known as the \emph{Dol\'eans measure} of $X^2$. So, for each positive time {\it t}, $\langle\alpha,\beta\rangle\equiv DX^2(1_{(0,t]}\alpha\beta)$ defines an inner product on the space of bounded predictable processes and equation (\ref{scn_mint_eq12}) says that the stochastic integral is an isometry from the elementary processes to $L^2(\Omega,\mathcal{F},\P)$. It can then be uniquely extended as an isometry from the space of bounded predictable processes.
+
+The extension to an arbitrary cadlag martingale {\it X} can be achieved by approximating by a sequence $X^n$ of square integrable martingales, so that $\E\vert X^n_t-X_t\vert\to 0$. Lemma \ref{scn_mint_lem4} implies that convergence also holds under the semimartingale topology so that, by \href{\broot/2010/03/15/semimartingale-completeness/#scn_smcomp_thm1}{completeness}, {\it X} will also be a semimartingale.
+
+Compare this approach to the classical proof, which uses the Ito isometry for square integrable martingales
+$$
+\E\left[\left(\int_0^t\xi\,dX\right)^2\right] = \E\left[\int_0^t\xi^2\,d\langle X\rangle\right],
+$$
+where $\langle X\rangle$ is an increasing process such that $X^2-\langle X\rangle$ is a martingale.
+The extension to arbitrary local martingales involves a decomposition {\it X=M+V}, for a locally square integrable martingale {\it M} and FV process {\it V}. The method outlined here with the Dol\'eans measure avoids the rather involved construction of $\langle X\rangle$ and decompositions of martingales. The proof given in the main body of this post also avoids having to construct the Dol\'eans measure, instead relying on a characterization of semimartingales in terms of boundedness in probability.
+
+\end{document}

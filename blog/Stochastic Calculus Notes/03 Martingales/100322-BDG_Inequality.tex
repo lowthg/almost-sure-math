@@ -1,0 +1,435 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Burkholder-Davis-Gundy Inequality}\fi
+
+The Burkholder-Davis-Gundy inequality is a remarkable result relating the maximum of a \href{\broot/2009/12/24/local-martingales/}{local martingale} with its \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation}.
+Recall that [{\it X}] denotes the quadratic variation of a process {\it X}, and $X^*_t\equiv\sup_{s\le t}\vert X_s\vert$ is its maximum process.
+
+\begin{theorem}[Burkholder-Davis-Gundy]\label{scn_bdg_thm1}
+For any $1\le p<\infty$ there exist positive constants $c_p,C_p$ such that, for all local martingales {\it X} with $X_0=0$ and stopping times $\tau$, the following inequality holds.
+\begin{equation}\label{scn_bdg_eq1}
+c_p\E\left[ [X]^{p/2}_\tau\right]\le\E\left[(X^*_\tau)^p\right]\le C_p\E\left[ [X]^{p/2}_\tau\right].
+\end{equation}
+Furthermore, for continuous local martingales, this statement holds for all $0<p<\infty$.
+\end{theorem}
+
+A proof of this result is given below. For $p\ge 1$, the theorem can also be stated as follows. The set of all cadlag martingales {\it X} starting from zero for which $\E[(X^*_\infty)^p]$ is finite is a vector space, and the BDG inequality states that the norms $X\mapsto\Vert X^*_\infty\Vert_p=\E[(X^*_\infty)^p]^{1/p}$ and $X\mapsto\Vert[X]^{1/2}_\infty\Vert_p$ are equivalent.
+
+The special case {\it p}=2 is the easiest to handle, and we have previously seen that the BDG inequality \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem2}{does indeed hold} in this case with constants $c_2=1$, $C_2=4$. The significance of Theorem \ref{scn_bdg_thm1}, then, is that this extends to all $p\ge1$.
+
+
+One reason why the BDG inequality is useful in the theory of \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} is as follows. Whereas the behaviour of the maximum of a stochastic integral is difficult to describe, the quadratic variation satisfies the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm7}{simple identity} $\left[\int\xi\,dX\right]=\int\xi^2\,d[X]$. Recall, also, that stochastic integration \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preserves the local martingale property}. Stochastic integration does \emph{not} preserve the martingale property. In general, integration with respect to a martingale only results in a local martingale, even for bounded integrands. In many cases, however, stochastic integrals are indeed proper martingales. The \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm5}{Ito isometry} shows that this is true for square integrable martingales, and the BDG inequality allows us to extend the result to all $L^p$-integrable martingales, for $p> 1$.
+
+\begin{theorem}\label{scn_bdg_thm2}
+Let {\it X} be a cadlag $L^p$-integrable martingale for some $1<p<\infty$, so that $\E[\vert X_t\vert^p]<\infty$ for each {\it t}. Then, for any bounded predictable process $\xi$, $Y\equiv\int\xi\,dX$ is also an $L^p$-integrable martingale.
+\end{theorem}\more
+\begin{proof}
+Without loss of generality, suppose that $X_0=0$. If $\vert\xi\vert\le K$ for a constant {\it K}, then $[Y]=\int\xi^2\,d[X]\le K^2[X]$. Applying (\ref{scn_bdg_eq1}) gives
+\begin{equation}\label{scn_bdg_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[(Y^*_t)^p\right]&\displaystyle\le C_p\E\left[[Y]_t^{p/2}\right]\le C_pK^p\E\left[[X]_t^{p/2}\right]\smallskip\\
+&\displaystyle\le c_p^{-1}C_pK^p\E\left[(X^*)^p_t\right].
+\end{array}
+\end{equation}
+Also, by \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequality}, $\E[(X^*_t)^p]\le(p/(p-1))^p\E[\vert X_t\vert^p]<\infty$. So, $Y^*$ is $L^p$-integrable. In particular, {\it Y} is a \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{local martingale of class (DL)}, so is a proper martingale.
+\end{proof}
+
+The result does not hold for {\it p}=1, which would include all martingales. Instead, it is necessary to impose the condition that the maximum process is integrable.
+
+\begin{theorem}\label{scn_bdg_thm3}
+Let {\it X} be a cadlag martingale such that $X^*$ is integrable. Then, for any bounded predictable $\xi$, $Y\equiv\int\xi\,dX$ is a martingale and $Y^*$ is integrable.
+\end{theorem}
+\begin{proof}
+Without loss of generality, suppose that $X_0=0$. Then, applying (\ref{scn_bdg_eq2}) with {\it p}=1 shows that $Y^*$ is integrable. So, {\it Y} is a local martingale of class (DL) and is a proper martingale.
+\end{proof}
+
+It was previously shown that \href{\broot/2009/12/23/localization/#scn_local_def4}{local integrability} of $\int\xi^2\,d[X]$ is a \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem7}{sufficient condition} for a predictable process $\xi$ to be \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{X-integrable}, for a local martingale {\it X}. The BDG inequality enables us to reduce this to the weaker condition of local integrability of $\left(\int\xi^2\,d[X]\right)^{1/2}$.
+
+\begin{lemma}\label{scn_bdg_lem4}
+Let {\it X} be a local martingale. Then, for any predictable process $\xi$, the following are equivalent.
+\begin{enumerate}
+\item $\xi$ is {\it X}-integrable and $\int\xi\,dX$ is a local martingale.
+\item $\sqrt{\int\xi^2\,d[X]}$ is locally integrable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $\xi$ is {\it X}-integrable and $Y=\int\xi\,dX$ then $[Y]=\int\xi^2\,d[X]$. The local martingale condition for {\it Y} is \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_cthm4}{equivalent to local integrability} of {\it Y}. As it has jumps $\Delta Y=\xi\,\Delta X$, this is \href{\broot/2009/12/23/localization/#scn_local_lem8}{equivalent} to local integrability of $\xi\,\Delta X$, which is the same as local $L^{1/2}$-integrability of $\Delta[Y]=\xi^2\,(\Delta X)^2$ or, equivalently, local $L^{1/2}$-integrability of $[Y]$. So, if $\xi$ is {\it X}-integrable then the local martingale property for {\it Y} is equivalent to local integrability of $[Y]^{1/2}$. This shows that the first property implies the second.
+
+For the converse, suppose that 2 holds. By localization, we may suppose that $U\equiv(\int_0^\infty \xi^2\,d[X])^{1/2}$ is integrable. To prove that $\xi$ is {\it X}-integrable, it needs to be shown that if $\vert\xi^n\vert\le\vert\xi\vert$ is a sequence of bounded predictable processes tending to zero then $\int_0^t\xi^n\,dX$ tends to zero in probability as {\it n} goes to infinity. Dominated convergence for Lebesgue-Stieltjes integration implies that $U_n\equiv(\int_0^t(\xi^n)^2\,d[X])^{1/2}$ tends to zero almost surely. As $U_n\le U$, dominated convergence gives $\E[U_n]\to 0$. So, by (\ref{scn_bdg_eq1}) with {\it p}=1,
+$$
+\E\left[\left\vert\int_0^t\xi^n\,dX\right\vert\right]\le\E\left[\left(\int\xi^n\,dX\right)^*_t\right]\le C_1\E[U_n]\to 0
+$$
+and $\int_0^t\xi^n\,dX$ tends to zero in $L^1$ and, in particular, in probability.
+\end{proof}
+
+The remainder of this post is dedicated to proving Theorem \ref{scn_bdg_thm1}. We only prove (\ref{scn_bdg_eq1}) for $\tau=\infty$, and the case for general stopping times follows from applying it to the stopped process $X^\tau$ and substituting in $[X^\tau]_\infty=[X]_\tau$, $(X^\tau)^*_\infty=X^*_\tau$.
+This is one of the longer proofs in these notes, and we do not attempt to find optimal values of the constants $c_p,C_p$. The basic idea is not too difficult and, for continuous local martingales, follows quite quickly. The main problem is in handling the jumps for general local martingales.
+We will make use of a so-called \emph{good lambda inequality}, (\ref{scn_bdg_eq3}) below. The proof of Theorem \ref{scn_bdg_thm1} will depend on showing that $(X^*_\infty,[X]^{1/2}_\infty)$ and $([X]^{1/2}_\infty,X^*_\infty)$ satisfy a good lambda inequality. For the continuous local martingale case, this is possible, which results in the BDG inequalities for all values of $0<p<\infty$. However, in the noncontinuous case, it will be necessary to break the process up into a term whose jumps do not become too large, which satisfies the good lambda inequality, and separate term only involving a small number of large jumps.
+
+\begin{lemma}\label{scn_bdg_lem5}
+Let $\beta>0$ be a constant and $\psi\colon\R_+\to\R_+$ satisfy $\psi(\delta)\to 0$ as $\delta\to 0$. Then, there are positive constants $\{C_p\}_{0<p<\infty}$ such that, any pair of nonnegative random variables ({\it X},{\it Y}) satisfying
+\begin{equation}\label{scn_bdg_eq3}
+\P\left(X>\beta\lambda,Y<\delta\lambda\right)\le\psi(\delta)\P\left(X\ge\lambda\right)
+\end{equation}
+(for all $\delta,\lambda>0$) also satisfy the inequality
+$$
+\E\left[X^p\right]\le C_p\E\left[Y^p\right]
+$$
+for all $0<p<\infty$.
+\end{lemma}
+Note that $C_p$ only depends on $\beta,\psi$ and {\it p}, and is independent of the choice of random variables {\it X}, {\it Y}.
+
+\begin{proof}
+The following identity applying to all nonnegative random variables {\it X} will be used
+\begin{equation}\label{scn_bdg_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^\infty\lambda^{p-1}\P(X\ge\lambda)\,d\lambda
+&\displaystyle=\E\left[\int_0^\infty 1_{\{X\ge\lambda\}}\lambda^{p-1}\,d\lambda\right]\smallskip\\
+&\displaystyle=p^{-1}\E\left[X^p\right].
+\end{array}
+\end{equation}
+Inequality (\ref{scn_bdg_eq3}) gives
+$$
+\P(X>\beta\lambda)-\P(Y\ge\delta\lambda)\le\P(X>\beta\lambda,Y<\delta\lambda)
+\le\psi(\delta)\P(X\ge\lambda)
+$$
+Then, multiplying by $\lambda^{p-1}$, integrating, and applying (\ref{scn_bdg_eq4}),
+$$
+\E\left[(X/\beta)^p\right]-\E\left[(Y/\delta)^p\right]\le\psi(\delta)\E\left[X^p\right],
+$$
+assuming that $\E[X^p]$ is finite. Rearranging gives
+$$
+\left(\beta^{-p}-\psi(\delta)\right)\E[X^p]\le\delta^{-p}\E[Y^p].
+$$
+Choosing $\delta$ small enough that $\psi(\delta)<\beta^{-p}$ and setting $C_p=\delta^{-p}/(\beta^{-p}-\psi(\delta))$ gives the result.
+
+It just remains is to consider the edge case where $\E[X^p]$ is infinite, in which case it needs to be shown that $\E[Y^p]$ is also infinite. Noting that the good lambda inequality (\ref{scn_bdg_eq3}) remains true if $\beta$ is replaced by any larger value, we suppose without loss of generality that $\beta\ge1$. Then, consider replacing {\it X} by $X\wedge K$ for positive {\it K}. If $K\ge\lambda$, this does not affect the right hand side of (\ref{scn_bdg_eq3}) and, if $K < \lambda\le\beta\lambda$, then both sides go to zero. In any case, the good lambda inequality holds for $(X\wedge K,Y)$, so $\E[(X\wedge K)^p]$ is bounded by $C_p\E[Y^p]$. Letting {\it K} go to infinity, monotone convergence implies that $\E[Y^p]$ is infinite.
+\end{proof}
+
+\subsection*{Continuous Local Martingales}
+\label{scn_bdg_sec2}
+
+Let us first prove the result for continuous local martingales, for which (\ref{scn_bdg_eq1}) can be shown to hold for all $0<p<\infty$. This will also help motivate the proof for more general local martingales.
+We make use of the elementary result that for any positive numbers {\it a}, {\it b} and continuous local martingale {\it M} with $M_0=0$, then the probability that {\it M} hits {\it a} before -{\it b} is bounded by {\it b}/({\it a}+{\it b}). To see this, let $\tau$ be the first time at which $M\ge a$ or $M\le -b$, so $M^\tau$ is a uniformly bounded martingale. By continuity, $M^\tau\ge-b$ and, letting $p=\P(\tau<\infty,M_\tau=a)$ be the probability of hitting {\it a} before -{\it b}, the martingale property gives
+$$
+pa + (1-p)(-b)\le\E[M_\tau]=0.
+$$
+So, $p\le b/(a+b)$. For a local martingale {\it X}, the difference between the nonnegative processes $X^2$ and [{\it X}] \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{is also a local martingale}, which will be applied to the following.
+
+\begin{lemma}\label{scn_bdg_lem6}
+Suppose that {\it X}, {\it Y} are nonnegative continuous processes such that {\it X}-{\it Y} is a local martingale. Suppose, furthermore, that $\tau$ is a stopping time with $X_t=Y_t=0$ for all $t\le\tau$.
+Then,
+\begin{equation}\label{scn_bdg_eq5}
+\P\left(X^*_\infty>\beta,Y^*_\infty<\delta\right)\le(\delta/\beta)\P(\tau<\infty)
+\end{equation}
+for all $\beta,\delta>0$.
+\end{lemma}
+\begin{proof}
+The sigma algebras $\mathcal{G}_t\equiv\mathcal{F}_{\tau+t}$ define a filtration. Then, by \href{\broot/2009/12/20/optional-sampling/}{optional sampling}, conditioning on $\{\tau<\infty\}$, $M_t\equiv X_{\tau+t}-Y_{\tau+t}$ is a continuous local martingale with respect to $\mathcal{G}_t$, and $M_0=0$. On the event $S=\{X^*_\infty>\beta,Y^*_\infty<\delta\}$, {\it M} hits $\beta-\delta$ at some time and never hits $-\delta$. So, $\P(S\mid\tau<\infty)\le \delta/\beta$ and multiplying by $\P(\tau<\infty)$ gives (\ref{scn_bdg_eq5}).
+\end{proof}
+
+Applying this result in Lemma \ref{scn_bdg_lem7} below gives the good lambda inequality and, by Lemma \ref{scn_bdg_lem5}, proves the BDG inequality (\ref{scn_bdg_eq1}) for continuous local martingales for all $0<p<\infty$. From now on, whenever I state that a good lambda inequality is satisfied, it should be taken to mean that (\ref{scn_bdg_eq3}) holds for some \emph{fixed} (universal) $\beta,\psi$.
+
+\begin{lemma}\label{scn_bdg_lem7}
+Let {\it M} be a continuous local martingale with $M_0=0$. Then, $(M^*_\infty,[M]^{1/2}_\infty)$ and $([M]^{1/2}_\infty,M^*_\infty)$ satisfy a good lambda inequality.
+\end{lemma}
+\begin{proof}
+Letting $\tau$ be the first time at which $\vert M\vert\ge\lambda$, then $N\equiv M-M^{\tau}$ is a local martingale. Applying (\ref{scn_bdg_eq5}) with $X=N^2$ and $Y=[N]=[M]-[M]^\tau$ gives
+$$
+\P\left( N^*_\infty>\beta\lambda,[N]^{1/2}_\infty<\delta\lambda\right)\le(\delta/\beta)^2\P(M^*_\infty\ge\lambda).
+$$
+For any $\beta>1$, consider the event $S=\{M^*_\infty>\beta\lambda,[M]^{1/2}_\infty<\delta\lambda\}$. In this case, we have $N^*_\infty\ge M^*_\infty-\vert M_\tau\vert>\beta\lambda-\lambda$ and $[N]^{1/2}_\infty\le[M]^{1/2}_\infty<\delta\lambda$. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(S)&\displaystyle\le\P\left(N^*_\infty>(\beta-1)\lambda,[N]^{1/2}_\infty<\delta\lambda\right)\smallskip\\
+&\displaystyle\le \delta^2/(\beta-1)^2\P(M^*_\infty\ge\lambda)
+\end{array}
+$$
+which is the good lambda inequality for $(M^*_\infty,[M]^{1/2}_\infty)$ with $\psi(\delta)=\delta^2/(\beta-1)^2$.
+
+Applying a similar argument, now let $\tau$ be the first time at which $[M]\ge\lambda^2$. As above, $N\equiv M-M^\tau$ is a local martingale and applying (\ref{scn_bdg_eq5}) with $X=[N]=[M]-[M]^\tau$ and $Y=N^2$ gives
+$$
+\P\left([N]^{1/2}_\infty>\beta\lambda,N^*_\infty<\delta\lambda\right)\le (\delta/\beta)^2\P([M]^{1/2}_\infty\ge\lambda).
+$$
+For any $\beta>1$, consider the event $S=\{[M]^{1/2}_\infty>\beta\lambda,M^*_\infty<\delta\lambda\}$. Then, $[N]_\infty=[M]_\infty-[M]_\tau>\beta^2\lambda^2-\lambda^2$ and $N^*_\infty\le 2M^*_\infty<2\delta\lambda$. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(S)&\displaystyle\le\P\left([N]^{1/2}_\infty>(\beta^2-1)^{1/2}\lambda,N^*_\infty<2\delta\lambda\right)\smallskip\\
+&\displaystyle\le4\delta^2/(\beta^2-1)\P([M]^{1/2}_\infty\ge\lambda)
+\end{array}
+$$
+giving the good lambda inequality for $([M]^{1/2}_\infty,M^*_\infty)$ with $\psi(\delta)=4\delta^2/(\beta^2-1)$.
+\end{proof}
+
+\subsection*{Discrete-time Martingales}
+\label{scn_bdg_sec3}
+
+A similar idea as used above for continuous local martingales can also be used to prove the BDG inequality for more general local martingales. There are, however, additional complications. The main problem is that a noncontinuous process can jump past a level without hitting it, so the bound given for a local martingale to hit a level {\it a} before -{\it b} no longer applies. To get around this problem, the process can be decomposed into the sum of a process whose jumps are never too large and one with a small number of large jumps. To avoid tricky decompositions involving rather advanced results of stochastic calculus, we do this in discrete-time. That is, suppose that the filtration $\mathcal{F}_t$ is defined for times {\it t} in the nonnegative integers. Similarly, processes are assumed to only be defined at the nonnegative integers and stopping times only take integer (or infinite) values. The continuous-time scenario will then follow from a straightforward limiting argument.
+
+A discrete-time process {\it X} is said to be \emph{adapted} if $X_n$ is $\mathcal{F}_n$-measurable for each {\it n} and \emph{predictable} if it is $\mathcal{F}_{n-1}$-measurable for each $n\ge 1$. Given a discrete-time process {\it X}, its increments are denoted by $\delta X_n\equiv X_n-X_{n-1}$ for $n\ge 1$, and the quadratic variation is $[X]_n=\sum_{k=1}^n(\delta X_k)^2$.
+
+To handle the jump terms, the following inequality will be used. This only applies for $1\le p<\infty$, which is the reason for the BDG inequality only holding for $p\ge 1$ in the general case. Recall that $\Vert U\Vert_p\equiv\E[\vert X\vert^p]^{1/p}$ is the \href{http://en.wikipedia.org/wiki/Lp_space}{\iftex$L^p$\fi\ifblog L<sup>p</sup>\fi-norm} of a random variable {\it U}.
+
+\begin{lemma}\label{scn_bdg_lem8}
+Let {\it Z} be a nonnegative process and set $X_n=\sum_{k=1}^nZ_k$, $Y_n=\sum_{k=1}^n\E[Z_k\mid\mathcal{F}_{k-1}]$. Then, for any $1\le p<\infty$,
+$$
+\left\Vert Y_n\right\Vert_p\le p\left\Vert X_n\right\Vert_p.
+$$
+\end{lemma}
+\begin{proof}
+The function $f(x)=x^p$ is convex on the nonnegative reals. So, for any $x\le y$,
+$$
+f(y) -f(x) \le f^\prime(y)(y-x) = p y^{p-1}(y-x).
+$$
+Applying this to the increasing predictable process {\it Y} gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[Y_k^p-Y_{k-1}^p] &\displaystyle\le p\E\left[Y_k^{p-1}\E[Z_k\mid\mathcal{F}_{k-1}]\right]\smallskip\\
+&\displaystyle=p\E\left[Y_k^{p-1}Z_k\right]\le p\E\left[Y_n^{p-1}Z_k\right]
+\end{array}
+$$
+for $n\ge k$. Then, summing over {\it k},
+$$
+\E\left[Y_n^p\right]\le p\E\left[Y_n^{p-1}X_n\right].
+$$
+Setting {\it q}={\it p}/({\it p}-1) and applying \href{http://en.wikipedia.org/wiki/H\%C3\%B6lder\%27s_inequality}{H\"older's inequality},
+$$
+\left\Vert Y_n\right\Vert_p^p\le p\left\Vert Y_n^{p-1}X_n\right\Vert_1\le p\Vert Y_n^{p-1}\Vert_q\Vert X_n\Vert_p=p\Vert Y_n\Vert_p^{p-1}\Vert X_n\Vert_p
+$$
+Canceling $\Vert Y_n\Vert^{p-1}$ from both sides gives the result.
+\end{proof}
+
+Now, let us prove a discrete-time version of Lemma \ref{scn_bdg_lem6}. The additional complication is that it is necessary to bound the value of {\it X}-{\it Y} from below by a predictable process, which allows it to be stopped \emph{just before} it drops below any given level.
+
+\begin{lemma}\label{scn_bdg_lem9}
+Suppose that {\it X}, {\it Y} are nonnegative processes such that {\it X}-{\it Y} is a local martingale and {\it Z} is a predictable process with $X-Y+Z\ge 0$. Suppose, furthermore, that $\tau$ is a stopping time such that $X_n=Y_n=0$ for all $n\le\tau$. Then,
+\begin{equation}\label{scn_bdg_eq6}
+\P\left(X^*_\infty>\beta, Z^*_\infty<\delta\right)\le(\delta/\beta)\P(\tau<\infty)
+\end{equation}
+for all $\beta,\delta>0$.
+\end{lemma}
+\begin{proof}
+By optional sampling, conditioning on the event $\{\tau<\infty\}$, $M_n\equiv X_{\tau+n}-Y_{\tau+n}$ is a martingale with respect to the filtration $\mathcal{G}_n=\mathcal{F}_{\tau+n}$. Also, $\tilde Z_n\equiv Z_{\tau+n}$ is $\mathcal{G}_{\cdot}$-predictable and satisfies $M\ge -Z$.
+
+Now, define the $\mathcal{G}_{\cdot}$-stopping time $\sigma=\inf\{n\colon M_n\ge\beta-\delta{\rm\ or\ }\tilde Z_{n+1}\ge \delta\}$. The stopped process $M^\sigma+
+\delta$ is a nonnegative local martingale and, hence, is a \href{\broot/2009/12/24/local-martingales/#scn_locmart_lem2}{supermartingale}. Furthermore, on the event $\{X^*_\infty>\beta,Z^*_\infty<\delta\}$ we have $\sigma<\infty$ and $M_\sigma+\delta\ge\beta$.
+So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\beta\P\left(X^*_\infty>\beta,Z^*_\infty<\delta\mid\tau<\infty\right)
+&\displaystyle\le\E\left[M_\sigma+\delta\mid\tau<\infty\right]\smallskip\\
+&\displaystyle\le\E\left[M_0+\delta\mid\tau<\infty\right]=\delta.
+\end{array}
+$$
+Multiplying by $\beta^{-1}\P(\tau<\infty)$ gives (\ref{scn_bdg_eq6}) as required.
+\end{proof}
+
+We now move on to the discrete-time version of Lemma \ref{scn_bdg_lem7}. The difference now is that it is necessary to restrict to martingales whose increments are bounded by a predictable process.
+
+\begin{lemma}\label{scn_bdg_lem10}
+Suppose that {\it M} is a martingale satisfying $M_0= 0$ and $\vert\delta M\vert\le L$ for some predictable process {\it L}. Then, $(M^*_\infty, [M]^{1/2}_\infty+L^*_\infty)$ and $([M]^{1/2}_\infty,M^*_\infty+L^*_\infty)$ satisfy a good lambda inequality.
+\end{lemma}
+\begin{proof}
+The predictable process $Z_n\equiv[M]_{n-1}+L_n^2$ satisfies $[M]\le Z$.
+Define the stopping time $\tau=\inf\{n\colon \vert M_n\vert\ge\lambda\}$ so that $\P(\tau<\infty)\le\P(M^*_\infty\ge\lambda)$. Then $N\equiv M-M^\tau$ is a local martingale. Applying (\ref{scn_bdg_eq6}) with $X=N^2$ and $Y=[N]=[M]-[M]^\tau$ gives
+$$
+\P\left(N^*_\infty>\beta\lambda,Z^*_\infty<\delta^2\lambda^2\right)\le(\delta/\beta)^2\P\left(M^*_\infty\ge\lambda\right).
+$$
+Now consider the event $E=\{M^*_\infty>\beta\lambda,[M]^{1/2}_\infty+L^*_\infty<\delta\lambda\}$. In this case
+$$
+\delta M^*_\infty\le [M]_\infty^{1/2}\le (Z^*_\infty)^{1/2}\le[M]_\infty^{1/2}+L_\infty^*<\delta\lambda
+$$
+$$
+N^*_\infty\ge M^*_\infty-\vert M_\tau\vert\ge M^*_\infty-\lambda-\delta M^*_\infty>\beta\lambda - \lambda - \delta\lambda.
+$$
+So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(E) &\displaystyle\le\P\left(N^*_\infty>(\beta-1-\delta)\lambda,Z^*_\infty<\delta^2\lambda^2\right)\smallskip\\
+&\displaystyle\le (\delta/(\beta-1-\delta))^2\P(M^*_\infty\ge\lambda).
+\end{array}
+$$
+And $(M^*_\infty,[M]_\infty^{1/2}+L^*_\infty)$ satisfies the good lambda inequality with $\psi(\delta)=\delta^2/(\beta-1-\delta)^2$.
+
+
+The argument for $([M]^{1/2}_\infty,M^*_\infty+L^*_\infty)$ follows in a similar fashion.
+Define the stopping time $\tau=\min\{n\colon [M]_n\ge\lambda^2\}$, so $\P(\tau<\infty)\le\P([M]^{1/2}_\infty\ge\lambda)$. As above, $N=M-M^\tau$ is a local martingale and (\ref{scn_bdg_eq6}) can be applied to $X=[N]=[M]-[M]^\tau$, $Y=N^2$ and $Z=4(M^*_{n-1}+L_n)^2\ge Y_n$,
+$$
+\P\left([N]_\infty>\beta^2\lambda^2,Z^*_\infty<\delta^2\lambda^2\right)\le(\delta/\beta)^2\P([M]^{1/2}_\infty\ge\lambda).
+$$
+Now consider the event $E=\{[M]^{1/2}_\infty>\beta\lambda,M^*_\infty+L^*_\infty<\delta\lambda\}$. Then,
+$$
+(\delta M^*_\infty)^2\le (L^*_\infty)^2\le Z^*_\infty/4\le (M^*_\infty+L^*_\infty)^2<\delta^2\lambda^2
+$$
+$$
+[N]_\infty=[M]_\infty-[M]_\tau\ge [M]_\infty-\lambda^2-(\delta M^*_\infty)^2>\beta^2\lambda^2-\lambda^2-\delta^2\lambda^2.
+$$
+So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(E)&\displaystyle\le\P\left([N]_\infty>(\beta^2-1-\delta^2)\lambda^2,Z^*_\infty<4\delta^2\lambda^2\right)\smallskip\\
+&\displaystyle\le(4\delta^2/(\beta^2-1-\delta^2))\P([M]^{1/2}_\infty\ge\lambda)
+\end{array}
+$$
+and $([M]^{1/2}_\infty,M^*_\infty+L^*_\infty)$ satisfies the good lambda inequality with $\psi(\delta)=4\delta^2/(\beta^2-1-\delta^2)$.
+\end{proof}
+
+Finally, the proof of the discrete time BDG inequality will involve subtracting out the large jumps of the martingale {\it X}. Define a process {\it V} by $V_0=0$ and $\delta V_n=1_{\{\vert\delta X_n\vert\ge 2(\delta X)^*_{n-1}\}}\delta X_n$ for $n\ge 1$.
+If $i_1<\cdots<i_n$ are times at which $\delta V\not=0$ then
+$$
+2^n\vert\delta V_{i_1}\vert\le2^{n-1}\vert\delta V_{i_2}\vert\le\cdots\le2\vert\delta V_{i_{n-1}}\vert\le \vert\delta V_{i_n}\vert\le(\delta X)^*_\infty.
+$$
+So, the variation of {\it V} is bounded by
+$$
+\sum_n\vert\delta V_n\vert\le(\delta X)^*_\infty\left(1+1/2+1/4+\cdots\right)=2(\delta X)^*_\infty.
+$$
+As {\it V} will not, in general, be a martingale, a Doob decomposition will be used. Define {\it A} by $A_0=0$ and $\delta A_n=\E[\delta V\mid\mathcal{F}_{n-1}]$ for $n\ge 1$. Then, {\it N}={\it V}-{\it A} satisfies $\E[\delta N_n\mid\mathcal{F}_{n-1}]=0$ and is a martingale. Lemma \ref{scn_bdg_lem8} is now used to bound the variation of {\it A} in the $L^p$-norm, for any $p\ge 1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\left\Vert \sum_n\vert\delta A_n\vert\right\Vert_p
+&\displaystyle\le\left\Vert \sum_n\E[\vert\delta V_n\vert\mid\mathcal{F}_{n-1}]\right\Vert_p\smallskip\\
+&\displaystyle\le p\left\Vert\sum_n\vert\delta V_n\vert\right\Vert_p
+\le 2p\Vert(\delta X)^*_\infty\Vert_p.
+\end{array}
+$$
+Then, the variation of {\it N} satisfies the following bound
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\left\Vert\sum_n\vert\delta N_n\vert\right\Vert_p
+&\displaystyle\le\left\Vert\sum_n\vert\delta V_n\vert\right\Vert_p
++\left\Vert\sum_n\vert\delta A_n\vert\right\Vert_p\smallskip\\
+&\displaystyle\le 2(p+1)\Vert(\delta X)^*_\infty\Vert_p.
+\end{array}
+$$
+In particular, the supremum and quadratic variation of {\it N} satisfy the same bound,
+\begin{equation}\label{scn_bdg_eq7}
+\Vert N^*_\infty\Vert_p\le 2(p+1)\Vert (\delta X)^*_\infty\Vert_p
+\end{equation}
+\begin{equation}\label{scn_bdg_eq8}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\Vert[N]^{1/2}_\infty\Vert_p &\displaystyle=\left\Vert\left(\sum_n(\delta N_n)^2\right)^{1/2}\right\Vert_p\smallskip\\
+&\displaystyle\le\left\Vert\sum_n\vert\delta N_n\vert\right\Vert_p
+\le 2(p+1)\Vert(\delta X)^*_\infty\Vert_p.
+\end{array}
+\end{equation}
+Next, from the definition of {\it V}, {\it X}-{\it V} has increments bounded in absolute value by $2(\delta X)^*_{n-1}$ and, therefore, $\delta A_n=\E[\delta V\mid\mathcal{F}_{n-1}]=\E[\delta V-\delta X\mid\mathcal{F}_{n-1}]$ satisfies the same bound. So, the martingale {\it M}={\it X}-{\it N}={\it X}-{\it V}+{\it A} satisfies $\vert\delta M_n\vert\le 4(\delta X)^*_{n-1}$.
+Lemma \ref{scn_bdg_lem10} can now be applied to obtain the BDG inequality for discrete-time martingales.
+
+\begin{theorem}\label{scn_bdg_thm11}
+There exist positive constants $c_p,C_p$ for each $p\ge 1$ such that, for any discrete-time local martingale {\it X},
+\begin{equation}\label{scn_bdg_eq9}
+c_p\Vert [X]^{1/2}_\infty\Vert_p\le\Vert X^*_\infty\Vert_p\le C_p\Vert [X]^{1/2}_\infty\Vert_p.
+\end{equation}
+\end{theorem}
+\begin{proof}
+As $\vert\delta M_n\vert\le4(\delta X)^*_{n-1}$, Lemma \ref{scn_bdg_lem10} says that $(M^*_\infty,[M]^{1/2}_\infty+4(\delta X)^*_\infty)$ and $([M]^{1/2}_\infty,M^*_\infty+4(\delta X)^*_\infty)$ satisfy a good lambda inequality. So, by Lemma \ref{scn_bdg_lem5}, for each $0<p<\infty$ there are positive constants $C_{p,1},C_{p,2}$ (independent of the choice of {\it X}) such that
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+&\displaystyle\Vert M^*_\infty\Vert_p&\displaystyle\le C_{p,1}\Vert [M]^{1/2}_\infty+4(\delta X)^*_\infty\Vert_p,\smallskip\\
+&\displaystyle\Vert [M]^{1/2}_\infty\Vert_p&\displaystyle\le C_{p,2}\Vert M^*_\infty+4(\delta X)^*_\infty\Vert_p,
+\end{array}
+$$
+Now, as {\it X}={\it M}+{\it N}, inequality (\ref{scn_bdg_eq7}) gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\Vert X^*_\infty\Vert_p&\displaystyle\le\Vert M^*_\infty\Vert_p+2(p+1)\Vert(\delta X)^*_\infty\Vert_p\smallskip\\
+&\displaystyle\le C_{p,1}\Vert[M]^{1/2}\Vert_p+2(p+1+2C_{p,1})\Vert(\delta X)^*_\infty\Vert_p.
+\end{array}
+$$
+Also, {\it M}={\it X}-{\it N} so the triangle inequality together with (\ref{scn_bdg_eq8}) gives
+$$
+\Vert [M]^{1/2}_\infty\Vert\le\Vert[X]^{1/2}_\infty\Vert_p+2(p+1)\Vert(\delta X)^*_\infty\Vert_p.
+$$
+Hence,
+$$
+\Vert X^*_\infty\Vert_p\le C_{p,1}\Vert[X]^{1/2}\Vert_p+4(p+1+C_{p,1})\Vert(\delta X)^*_\infty\Vert_p
+$$
+and, as [{\it X}] is an increasing process with increments $(\delta X_n)^2$, we have $(\delta X)^*_\infty\le[X]^{1/2}_\infty$, giving the right hand inequality of (\ref{scn_bdg_eq9}) with $C_p=C_{p,1}+4(p+1+C_{p,1})$.
+
+A similar argument applies for the left hand side of (\ref{scn_bdg_eq9}).  The triangle inequality $\Vert[X]^{1/2}_\infty\Vert_p\le\Vert[M]^{1/2}_\infty\Vert_p+\Vert[N]^{1/2}_\infty\Vert_p$ together with (\ref{scn_bdg_eq8}) gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\Vert[X]^{1/2}_\infty\Vert_p
+&\displaystyle\le \Vert[M]^{1/2}_\infty\Vert_p+2(p+1)\Vert(\delta X)^*_\infty\Vert_p\smallskip\\
+&\displaystyle\le C_{p,2}\Vert M^*_\infty\Vert_p+2(p+1+2C_{p,2})\Vert(\delta X)^*_\infty\Vert_p.
+\end{array}
+$$
+Then, as $M^*\le X^*+N^*$, (\ref{scn_bdg_eq7}) gives,
+$$
+\Vert[X]^{1/2}_\infty\Vert_p\le C_{p,2}\Vert X^*_\infty\Vert_p+4(p+1+C_{p,2})\Vert(\delta X)^*_\infty\Vert_p.
+$$
+Finally, $(\delta X)^*\le 2X^*$, so the left hand inequality of (\ref{scn_bdg_eq9}) is satisfied for $c_p^{-1}=C_{p,2}+8(p+1+C_{p,2})$.
+\end{proof}
+
+
+
+\subsection*{Continuous-time Local Martingales}
+\label{scn_bdg_sec4}
+
+We finally prove the BDG inequality for $p\ge 1$ and an arbitrary continuous-time local martingale {\it X}, which will follow from applying a limiting argument to the discrete-time version stated in Theorem \ref{scn_bdg_thm11}.
+
+First, note that if $\tau_n$ is a sequence of stopping times increasing to infinity then $X^*_{\tau_n},\ [X]^{1/2}_{\tau_n}$ are monotonically increasing to $X^*_\infty,\ [X]^{1/2}_\infty$. Then, by monotone convergence, it is enough to show that the BDG inequality is satisfied for the stopped processes $X^{\tau_n}$.
+
+As the quadratic variation has jumps $\Delta[X]=(\Delta X)^2$, it follows that local $L^p$-integrability of {\it X} is \href{\broot/2009/12/23/localization/#scn_local_lem8}{equivalent to} local $L^{p/2}$-integrability of [{\it X}] and, therefore, to local $L^p$ integrability of $[X]^{1/2}$.
+If neither of $X^*$ and $[X]^{1/2}$ are locally $L^p$-integrable then each term in (\ref{scn_bdg_eq1}) is infinite, so the inequality is trivially satisfied. We, therefore, suppose that one and, hence, both of $X^*,[X]^{1/2}$ are locally $L^p$-integrable. By \href{\broot/2009/12/23/localization/}{localization}, we can suppose that $X^*_\infty$ and $[X]^{1/2}_\infty$ are both $L^p$-integrable, in which case {\it X} is a proper martingale.
+Now, for each {\it n}, choose a sequence of times $0=t^n_0\le t^n_1\le\cdots\uparrow\infty$ such that $\sup_k(t^n_k-t^n_{k-1})\to 0$ as {\it n} goes to infinity. For example, $t^n_k=k/n$. Then,
+$$
+[X]^{(n)}_t\equiv \sum_{k=1}^\infty (X_{t^n_k\wedge t}-X_{t^n_{k-1}\wedge t})^2
+$$
+\href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{converges ucp} to [{\it X}]. Passing to a subsequence, if necessary, we suppose that $[X]^{(n)}\to[X]$ \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm1}{uniformly on compacts} with probability one. So, $M_t\equiv\sup_n[X]^{(n)}_t$ will be a cadlag process with jumps
+$$
+\Delta M_t\le\sup_n\Delta[X]^{(n)}_t\le 2X^*_t\vert\Delta X_t\vert\le 4(X^*_\infty)^2,
+$$
+which are $L^{p/2}$-bounded. So, by localization, we suppose that $\E[M_\infty^{p/2}]$ is finite. Fixing a time {\it t} and applying Theorem \ref{scn_bdg_thm11} to the discrete-time martingale $\{X_{t^n_k\wedge t}\}_{k=0,1,\ldots}$ gives
+$$
+c_p\left\Vert([X]^{(n)}_t)^{1/2}\right\Vert_p\le\left\Vert\sup_k\vert X_{t^n_k\wedge t}\vert\right\Vert_p\le C_p\left\Vert([X]^{(n)}_t)^{1/2}\right\Vert_p.
+$$
+Then, take the limit $n\to\infty$ followed by $t\to\infty$ and apply dominated convergence to $([X]^{(n)}_t)^{p/2}\le M^{p/2}_\infty$ and $\max_k\vert X_{t^n_k\wedge t}\vert^p\le (X^*_\infty)^p$ to get
+$$
+c_p\left\Vert[X]^{1/2}_\infty\right\Vert_p\le\left\Vert X^*_\infty\right\Vert_p\le C_p\left\Vert[X]^{1/2}_\infty\right\Vert_p.
+$$
+Raising to the {\it p}'th power and replacing $c_p^p,C_p^p$ by $c_p,C_p$ gives the result.
+
+
+\subsection*{Notes}
+\label{scn_bdg_sec5}
+
+Historically, the last case of the BDG inequalities to be proven was for {\it p}=1 in the paper \href{http://dx.doi.org/10.1007/BF02771313}{`On the integrability of the martingale square function'} by Burgess Davis. It was here that the decomposition of the discrete-time martingale used above in the proof of Theorem \ref{scn_bdg_thm11} above was introduced. The proof given here follows, roughly, that given by Burkholder, Davis and Gundy in \href{http://projecteuclid.org/euclid.bsmsp/1200514221}{`Integral inequalities for convex functions of operators on martingales'}. However, that paper considers a rather more general inequality, which I briefly mention now. A function $F\colon\R_+\to\R_+$ is said to be \emph{moderate} if it is continuous, increasing and there are constants $\alpha>1$ and {\it c} such that $F(\alpha x)\le c F(x)$. For example, if $F(x)=x^p$ then we can take $c=\alpha^p$. Lemma \ref{scn_bdg_lem5} is easily generalized to show the existence of a constant {\it C} such that $\E[F(X)]\le C\E[F(Y)]$ for any pair of nonnegative random variables ({\it X},{\it Y}) satisfying the good lambda inequality (\ref{scn_bdg_eq3}). Then, the proof for continuous local martingales above also shows that there are positive constants $c_F,C_F$ such that
+$$
+c_F\E\left[F\left([X]^{1/2}_\tau\right)\right]\le\E\left[F\left(X^*_\tau\right)\right]\le C_F\E\left[F\left([X]^{1/2}_\tau\right)\right]
+$$
+for any continuous local martingale {\it X} and stopping time $\tau$. See \hrefnosnap{http://www.stat.berkeley.edu/users/evans/251week11.pdf}{here} for a quick proof along the same lines. For arbitrary local martingales, it is necessary to impose the additional condition that {\it F} is convex, so that the required generalization of Lemma \ref{scn_bdg_lem8} holds. If $F(x)=x^p$, this corresponds to $p\ge 1$.
+\end{document}
