@@ -1,0 +1,173 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{bbfourier_}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Bridge Fourier Expansions}\fi
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 1: Sine series approximations to a Brownian bridge"]<img class="size-full wp-image-3522 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2021/03/bbsine.png" alt="Sine series" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2103_bbsine.png}
+\caption{Sine series approximations to a Brownian bridge}
+\end{figure}
+\fi
+
+Brownian bridges were described in a \href{\broot/2021/03/29/brownian-bridges/}{previous post}, along with various different methods by which they can be constructed.
+Since a Brownian bridge on an interval $[0,T]$ is continuous and equal to zero at both endpoints, we can consider extending to the entire real line by partitioning the real numbers into intervals of length {\it T} and replicating the path of the process across each of these. This will result in continuous and periodic sample paths, suggesting another method of representing Brownian bridges. That is, by Fourier expansion.
+As we will see, the Fourier coefficients turn out to be independent normal random variables, giving a useful alternative method of constructing a Brownian bridge.
+
+There are actually a couple of distinct Fourier expansions that can be used, which depends on precisely how we consider extending the sample paths to the real line.
+A particularly simple result is given by the sine series, which I describe first.
+This is shown for an example Brownian bridge sample path in figure 1 above, which plots the sequence of approximations formed by truncating the series after a small number of terms. This tends uniformly to the sample path, although it is quite slow to converge as should be expected when approximating such a rough path by smooth functions.
+Also plotted, is the series after the first 100 terms, by which time the approximation is quite close to the target.
+For simplicity, I only consider \emph{standard} Brownian bridges, which are defined on the unit interval $[0,1]$. This does not reduce the generality, since bridges on an interval $[0,T]$ can be expressed as \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem3}{scaled versions of standard Brownian bridges}.
+
+
+\begin{theorem}\label{thm1}
+A standard Brownian bridge {\it B} can be decomposed as
+\begin{equation}\label{eq1}
+B_t=\sum_{n=1}^\infty\frac{\sqrt2Z_n}{\pi n}\sin(\pi nt)
+\end{equation}
+over $0\le t\le1$, where $Z_1,Z_2,\ldots$ is an IID sequence of standard normals.
+This series converges uniformly in {\it t}, both with probability one and in the $L^p$ norm for all $1\le p < \infty$.
+\end{theorem}\more
+\begin{proof}
+We extend the Brownian bridge to be of period 2 and odd.
+That is, it is first extended to the interval $[-1,1]$ by setting $B_{-t}=-B_t$, and then to the rest of the real number line by periodicity, $B_{t+2}=B_t$.
+The Fourier \href{https://en.wikipedia.org/wiki/Fourier_sine_and_cosine_series}{sine series} expansion is,
+$$
+\begin{aligned}
+B_t&=\sum_{n=1}^\infty c_n\sin(\pi nt),\\
+c_n&=\int_{-1}^1B_t\sin(\pi nt)dt.
+\end{aligned}
+$$
+We will deal with the uniform convergence in a moment but, first, let us compute the Fourier coefficients.
+We may suppose that the Brownian bridge is \href{\broot/2021/03/29/brownian-bridges/#bbridge_def2}{constructed from a Brownian motion} {\it X} by $B_t=X_t-tX_1$ for $0\le t\le1$.
+Then, integration by parts gives
+$$
+c_n=\frac2{n\pi}\int_0^1\cos(\pi nt)dX_t.
+$$
+As these are integrals of deterministic functions with respect to Brownian motion, they are joint normal with zero mean and covariances,
+$$
+\E[c_mc_n]
+=\frac{4}{mn\pi^2}\int_0^1\cos(\pi mt)\cos(\pi nt)dt.
+$$
+For $m\not=n$, this integral is zero and, hence, $c_n$ is a \href{\broot/2021/03/24/independence-of-normals/#normalind_thm2}{sequence of independent normal} random variables.
+Also, taking $m=n$ gives $\E[c_n^2]=2/(\pi n)^2$ and, hence, $Z_n\equiv n\pi c_n/\sqrt2$ is a sequence of independent standard normals.
+Substituting this into the Fourier series gives (\ref{eq1}).
+
+Only uniform convergence remains to be shown.
+Since we know that \href{https://almostsuremath.com/2020/10/20/the-kolmogorov-continuity-theorem/}{Brownian motion sample paths are locally H\"older continuous}, 
+I make use of a standard result for convergence of Fourier series of H\"older continuous functions.
+Using $B^N_t$ to denote the sum of the first {\it N} terms on the right hand side of (\ref{eq1}), we need to show that $\sup_{t\in[0,1]}\lvert B^N_t-B_t\rvert$ tends to zero both almost surely and in the $L^p$ norms as {\it N} goes to infinity, for each $1\le p < \infty$.
+
+If the sample path is $\gamma$-H\"older continuous with coefficient $C_\gamma$, then the approximations \href{https://en.wikipedia.org/w/index.php?title=Convergence_of_Fourier_series&oldid=969618008#Uniform_convergence}{satisfy the bound}
+$$
+\sup_t\lvert B^N_t-B_t\rvert\le KC_\gamma N^{-\gamma}\log N
+$$
+for a constant {\it K} independent of both $N\ge2$ and of the sample path (Dunham Jackson \emph{The theory of Approximation}, AMS Colloquium Publication Volume XI, New York 1930).
+In particular, so long as we can find $\gamma$ and $1\le p < \infty$ such that $\gamma p > 1$ and $C_\gamma$ is $L^p$-integrable then,
+$$
+\sum_N\E[\sup_t\lvert B^N_t-B_t\rvert^p]\le K^p\E[C_\gamma^p]\sum_N N^{-\gamma p}\log N < \infty.
+$$
+This implies that $B^N\to B$ uniformly both with probability one and in the $L^p$ norm.
+To find suitable $\gamma$ and {\it p}, we use the \href{\broot/2020/10/20/the-kolmogorov-continuity-theorem/#kc_thm1}{Kolmogorov continuity theorem}.
+For any times $0\le s\le t\le1$ the \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem7}{covariance structure of a Brownian bridge} shows that $B_t-B_s$ has variance bounded by $t-s$ and, hence,
+$$
+\E[\lvert B_t-B_s\rvert^p]\le a_p\lvert t-s\rvert^{p/2}
+$$
+for any $p > 0$ and constant $a_p$.
+The continuity theorem states that the sample paths are $\gamma$-H\"older continuous for all $\gamma < 1/2 - 1/p$ and, \href{\broot/2020/10/20/the-kolmogorov-continuity-theorem/#kc_lem5}{furthermore}, the $\gamma$-H\"older coefficient is $L^p$-integrable.
+So long as $p > 4$, we can ensure that $\gamma p > 1$, proving uniform convergence of the sine series both almost surely and in the $L^p$ norm.
+Finally, as the $L^p$ norm is increasing in {\it p}, this ensures convergence in the $L^p$ norm for all $1\le p\le\infty$.
+\end{proof}
+
+An alternative Fourier expansion can be used, which has both sine and cosine terms so s a little more complicated.
+However, it is still the case that the coefficients are independent normals, and this expansion is sometimes preferred to the sine series given above.
+
+\begin{theorem}\label{thm2}
+A Brownian bridge {\it B} can be decomposed as,
+\begin{equation}\label{eq2}
+\begin{aligned}
+B_t
+&=\bar B+\sum_{n=1}^\infty\frac1{\sqrt2\pi n}(Y_n\cos(2\pi nt)+Z_n\sin(2\pi nt))\\
+&=\sum_{n=1}^\infty\frac1{\sqrt2\pi n}(Y_n(\cos(2\pi nt)-1)+Z_n\sin(2\pi nt))
+\end{aligned}
+\end{equation}
+over $0\le t\le1$, where $Y_1,Z_1,Y_2,Z_2,\ldots$ is an IID sequence of standard normals and $\bar B$ is the sample mean of {\it B},
+\begin{equation}\label{eq3}
+\bar B
+= \int_0^1 B_tdt
+=-\sum_{n=1}^\infty\frac{Y_n}{\sqrt 2\pi n}.
+\end{equation}
+The series converges uniformly in {\it t}, both with probability one and in the $L^p$ norm for all $1\le p < \infty$.
+\end{theorem}
+\begin{proof}
+We extend the Brownian bridge continuously on the real line to be of period 1, $B_{t+1}=B_t$, which uniquely determines {\it B} in terms of its values on the unit interval $[0,1]$.
+The Fourier series decomposition is,
+$$
+\begin{aligned}
+B_t&=\bar B+\sum_{n=1}^\infty(a_n\cos(2\pi nt)+b_n\sin(2\pi nt)),\\
+a_n&=2\int_0^1B_t\cos(2\pi nt)dt,\\
+b_n&=2\int_0^1B_t\sin(2\pi nt)dt.
+\end{aligned}
+$$
+As above, we suppose that the Brownian bridge is constructed from a standard Brownian motion {\it X} by $B_t=X_t-tX_1$.
+Applying integration by parts,
+$$
+\begin{aligned}
+a_n&=\frac{-1}{n\pi}\int_0^1\sin(2\pi nt)dX_t,\\
+b_n&=\frac{1}{n\pi}\int_0^1\cos(2\pi nt)dX_t.
+\end{aligned}
+$$
+As they are integrals of a deterministic function with respect to Brownian motion, these coefficients are joint normal with zero mean and correlations given by,
+$$
+\begin{aligned}
+\E[a_ma_n]&=\frac{1}{mn\pi^2}\int_0^1\cos(2\pi mt)\cos(2\pi nt)dt,\\
+\E[b_mb_n]&=\frac{1}{mn\pi^2}\int_0^1\sin(2\pi mt)\sin(2\pi nt)dt,\\
+\E[a_mb_n]&=\frac{-1}{mn\pi^2}\int_0^1\cos(2\pi mt)\sin(2\pi nt)dt=0.
+\end{aligned}
+$$
+Consequently, $\E[a_ma_n]=\E[b_mb_n]=0$ whenever $m\not=n$. Hence, $\{a_1,b_1,a_2,b_2,\ldots\}$ are independent random variables and, by the expression above, they have variances $\E[a_n^2]=\E[b_n^2]=1/(2n^2\pi^2)$.
+Hence, $Y_n\equiv\sqrt2n\pi a_n$ and $Z_n\equiv\sqrt2n\pi b_n$ are independent standard normals.
+Substituting these coefficients back into the Fourier expansion gives the first line of (\ref{eq2}).
+Evaluating at $t=0$ gives the expression (\ref{eq3}) for $\bar B$ and, substituting this back into the Fourier expansion gives the second line of (\ref{eq2}).
+
+Finally, uniform convergence of the Fourier expansion follows using exactly the same argument as in the proof of theorem \ref{thm1} above.
+\end{proof}
+
+With $Y_n,Z_n$ being as in (\ref{eq2}), consider complex-valued random variables $U_n=Y_n-iZ_n$.
+These are IID with real and imaginary parts being independent standard normals.
+It is straightforward to see that $\omega U_n$ has the same distribution as $U_n$ for any $\omega\in\C$  with $\lvert\omega\rvert=1$.
+Using $\{t\}$ to denote the fractional part of real number {\it t}, we can rewrite (\ref{eq2}) as
+$$
+B_{\{t\}}-\bar B = \sum_{n=1}^\infty\frac1{\sqrt2\pi n}\Re\left[U_ne^{2\pi int}\right]
+$$
+for all $t\in\R$.
+Now, for any fixed $T\in\R$, the effect of replacing {\it t} by $T+t$ on the right hand side is the same as multiplying $U_n$ by $e^{2\pi inT}$ which, as we already noted, does not affect its distribution.
+This gives an alternative way to see that the joint distribution of $B_{\{t\}}-\bar B$ is translation \href{\broot/2021/03/29/brownian-bridges/#bbridge_cor11}{invariant with respect to the time index}.
+
+\end{document}

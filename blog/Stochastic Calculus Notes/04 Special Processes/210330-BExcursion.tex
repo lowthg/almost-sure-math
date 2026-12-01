@@ -1,0 +1,635 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{bex_}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Excursions}\fi
+
+
+\ifblog
+<p>
+[caption id="bex_fig1" align="aligncenter" width="800" caption="Figure 1: Excursions of a Brownian motion"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bexcursions.png" alt="Brownian excursions" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bexcursions.png}
+\caption{Excursions of a Brownian motion}\label{fig1}
+\end{figure}
+\fi
+
+A normalized \emph{Brownian excursion} is a nonnegative real-valued process with time ranging over the unit interval, and is equal to zero at the start and end time points.
+It can be constructed from a standard Brownian motion by conditioning on being nonnegative and equal to zero at the end time.
+We do have to be careful with this definition, since it involves conditioning on a zero probability event.
+Alternatively, as the name suggests, Brownian excursions can be understood as the excursions of a Brownian motion {\it X} away from zero.
+By continuity, the set of times at which {\it X} is nonzero will be open and, hence, can be written as the union of a collection of disjoint (and stochastic) intervals $\html(\sigma,\tau)$.
+
+In fact, Brownian motion can be reconstructed by simply joining all of its excursions back together. These are independent processes and identically distributed up to scaling.
+Because of this, understanding the Brownian excursion process can be very useful in the study of Brownian motion. However, there will by infinitely many excursions over finite time periods, so the procedure of joining them together requires some work. This falls under the umbrella of 'excursion theory', which is outside the scope of the current post. Here, I will concentrate on the properties of individual excursions.
+
+In order to select a single interval, start by fixing a time $\html T > 0$.
+As $\html X_T$ is almost surely nonzero, {\it T} will be contained inside one such interval $\html (\sigma,\tau)$.
+Explicitly,
+\begin{equation}\label{eq1}
+\begin{aligned}
+&\sigma=\sup\left\{t\le T\colon X_t=0\right\},\\
+&\tau=\inf\left\{t\ge T\colon X_t=0\right\},
+\end{aligned}
+\end{equation}
+so that $\html\sigma < T < \tau < \infty$ almost surely.
+The path of {\it X} across such an interval is $\html t\mapsto X_{\sigma+t}$ for time {\it t} in the range $\html[0,\tau-\sigma]$.
+As it can be either nonnegative or nonpositive, we restrict to the nonnegative case by taking the absolute value.
+By invariance, $\html S^{-1/2}X_{tS}$ is also a standard Brownian motion, for each fixed $\html S > 0$.
+Using a stochastic factor $\html S=\tau-\sigma$, the width of the excursion is normalised to obtain a continuous process $\html\{B_t\}_{t\in[0,1]}$ given by
+\begin{equation}\label{eq2}
+B_t=(\tau-\sigma)^{-1/2}\lvert X_{\sigma+t(\tau-\sigma)}\rvert.
+\end{equation}
+By construction, this is strictly positive over $\html 0 < t < 1$ and equal to zero at the endpoints $\html t\in\{0,1\}$.
+
+\ifblog
+<p>
+[caption id="bex_fig2" align="aligncenter" width="800" caption="Figure 2: Constructing a Brownian excursion"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bexcursion.png" alt="Brownian excursion" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bexcursion.png}
+\caption{Constructing a Brownian excursion}\label{fig2}
+\end{figure}
+\fi
+
+The only remaining ambiguity is in the choice of the fixed time {\it T}.
+
+\begin{lemma}\label{lem1}
+The distribution of {\it B} defined by (\ref{eq2}) does not depend on the choice of the time $\html T > 0$.
+\end{lemma}
+\begin{proof}
+This follows from scaling invariance of Brownian motion.
+Consider any other fixed positive time $\html\tilde T$, and use the construction above with $\html\tilde T,\tilde\sigma,\tilde\tau,\tilde B$ in place of $\html T,\sigma,\tau,B$ respectively.
+We need to show that $\html\tilde B$ and {\it B} have the same distribution.
+Using the scaling factor $\html S=\tilde T/T$, then $\html X'_t=S^{-1/2}X_{tS}$ is a standard Brownian motion.
+Also, $\html\sigma'=\tilde\sigma/S$ and $\html\tau'=\tilde\tau/S$ are random times given in the same way as $\html\sigma$ and $\html\tau$, but with the Brownian motion $\html X'$ in place of {\it X} in (\ref{eq1}).
+So,
+$$
+\tilde B_t=(\tau^\prime-\sigma^\prime)^{-1/2}\lvert X^\prime_{\sigma^\prime+t(\tau^\prime-\sigma^\prime)}\rvert
+$$
+has the same distribution as {\it B}.
+\end{proof}
+
+This leads to the definition used here for Brownian excursions.
+
+\begin{definition}\label{def2}
+A continuous process $\html\{B_t\}_{t\in[0,1]}$ is a \emph{Brownian excursion} if and only it has the same distribution as (\ref{eq2}) for a standard Brownian motion {\it X} and time $\html T > 0$.
+\end{definition}
+
+In fact, there are various alternative -- but equivalent -- ways in which Brownian excursions can be defined and constructed.
+\begin{itemize}
+\item As a normalized excursion away from zero of a Brownian motion. This is definition \ref{def2}.
+\item As a normalized excursion away from zero of a Brownian bridge. This is theorem \iftex\ref{thm6}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm6}{6}\fi.
+\item As a Brownian bridge conditioned on being nonnegative. See theorem \iftex\ref{thm9}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm9}{9}\fi\ below.
+\item As the sample path of a Brownian bridge, translated so that it has minimum value zero at time 0. This is a very interesting and useful method of directly computing excursion sample paths from those of a Brownian bridge. See theorem \iftex\ref{thm12}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm12}{12}\fi\ below, sometimes known as the Vervaat transform.
+\item As a Markov process with specified transition probabilities. See theorem \iftex\ref{thm15}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm15}{15}\fi\ below.
+\item As a transformation of Bessel process paths, see theorem \iftex\ref{thm16}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm16}{16}\fi\ below.
+\item As a Bessel bridge of order 3. This can be represented either as a Bessel process conditioned on hitting zero at time 1., or as the vector norm of a 3-dimensional Brownian bridge. See lemma \iftex\ref{thm17}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm17}{17}\fi\ below.
+\item As a solution to a stochastic differential equation. See theorem \iftex\ref{thm18}\fi\ifblog\hrefnosnap{\broot/2023/03/07/brownian-excursions/#bex_thm18}{18}\fi\ below.
+\end{itemize}\more
+
+An important property of definition (\ref{eq2}) is that the normalized excursion is independent of the times $\html\sigma$ and $\html\tau$.
+Hence, if we wanted to construct a non-normalized excursion on the random interval $\html[\sigma,\tau$], we can start with normalized version and, independently, construct the times $\html\sigma,\tau$.
+
+\begin{lemma}\label{lem3}
+For a standard Brownian motion {\it X} and fixed positive time {\it T}, the Brownian excursion $\html\{B_t\}_{t\in[0,1]}$ defined by (\ref{eq2}) is independent of the random times $\html\sigma,\tau$.
+\end{lemma}
+\begin{proof}
+Start by choosing a fixed time $\html 0 < S < T$ and consider the stopping time
+$$
+\upsilon=\inf\left\{t\ge S\colon X_t=0\right\}.
+$$
+Then, $\html\upsilon\le T$ if and only if $\html\sigma\ge S$ and, by the strong Markov property, $\html X_{\upsilon+t}$ is a standard Brownian motion on this event, independent of $\html\upsilon$.
+By scaling invariance,
+$$
+Y_t= (1-\upsilon/T)^{-\frac12}X_{\upsilon + t(1-\upsilon/T)}
+$$
+is also a standard Brownian motion conditioned on $\html\sigma\ge S$.
+Furthermore, the excursion of {\it Y} about time {\it T} is equal to {\it B} so, conditioned on $\html\sigma\ge S$, {\it B} still has the distribution of a Brownian excursion.
+Hence, {\it B} is independent of the event $\html\{\sigma\ge S\}$ and, therefore, is independent of $\html\{\sigma < S\}$.
+
+Next, choose times $\html 0 < S < T < U$ and let
+$$
+\tilde\sigma=\sup\left\{t\le U\colon X_t=0\right\}.
+$$
+Then, $\html\tilde\sigma < S$ if and only if {\it X} does not hit zero in the interval $\html[S,U]$, which is equivalent to $\html\sigma < S$ and $\html\tau > U$ and, on this event, the excursion {\it B} defined about time {\it T} coincides with that defined about {\it U}.
+Furthermore, by the argument above, the Brownian excursion defined about the time {\it U} is independent of this event, showing that {\it B} is independent of the event $\html\{\sigma < S,\tau  > U\}$.
+Finally, all events which are measurable in terms of $\html\sigma$ and $\html\tau$ are independent of {\it B}, by the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm4}{pi-system lemma}.
+\end{proof}
+
+The independence result can be taken further to decompose the Brownian motion into independent components.
+The term \emph{Rademacher distribution} describes a random variable which takes the values $\html\pm1$, each with probability $\html1/2$.
+
+\begin{theorem}\label{thm4}
+Let {\it X} be a standard Brownian motion, $\html T > 0$ be a fixed time and $\html\sigma < T < \tau$ be as defined by (\ref{eq1}).
+Then, the following collections of random variables are all independent of each other,
+\begin{itemize}
+\item the process $\html\{B_t\}_{t\in[0,1]}$ defined by (\ref{eq2}), which is a Brownian excursion.
+\item the random times $\html\{\sigma,\tau\}$.
+\item $\html{\rm sgn}(X_T)$, which has the Rademacher distribution.
+\item the process $\html\sigma^{-1/2}X_{t\sigma}$ over $\html 0\le t\le1$, which is a standard Brownian bridge.
+\item the process $\html X_{\tau+t}$ over $\html t\ge0$, which is a standard Brownian motion.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+By the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_thm3}{strong Markov property}, $\html X_{\tau+t}$ is a standard Brownian motion independent of $\html\mathcal F_\tau$.
+Since the other collections are $\html\mathcal F_\tau$-measurable, this shows that $\html X_{\tau+t}$ is independent of all of them.
+
+Next, by lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{15} of the post on Brownian bridges, $\html Y_t\equiv \sigma^{-1/2}X_{t\sigma}$ is a Brownian bridge independent of $\html 1_{[\sigma,\infty)}X$ and, since the other collections are measurable functions of this, {\it Y} is independent of all of them.
+
+It only remains to show that the first three collections listed are independent.
+As the distribution of standard Brownian motion is unchanged under flipping the sign, $\html X\to-X$, and this transformation does not affect the excursion or the times $\html\{\sigma,\tau\}$ but flips the sign of $\html X_T$, the sign of $\html X_T$ must have the Rademacher distribution independently of the first two collections.
+Finally, we just need to show that the first two collections are independent, but this is stated by lemma \ref{lem3} above.
+\end{proof}
+
+
+All of the terms in the decomposition of theorem \ref{thm4} have already-known distributions except for the excursion, which is the subject of this post, and the random times $\html\sigma,\tau$.  For completeness, we can compute the distribution of these times, which is given by a version of the \href{https://en.wikipedia.org/wiki/Arcsine_laws_(Wiener_process)}{arcsine law}.
+
+\begin{lemma}\label{lem5}
+Let {\it X} be a standard Brownian motion, $\html T > 0$ be a fixed time and $\html \sigma < T < \tau$ be as defined by (\ref{eq1}).
+Then,
+$$
+\P(\sigma < s, \tau > t) = \frac2\pi\sin^{-1}\sqrt{\frac st}
+$$
+for all times $\html 0\le s \le T\le t$.
+\end{lemma}
+\begin{proof}
+The event in question is equivalent to {\it X} being nonzero on the interval $\html[s,t]$ or, equivalently, that the stopping time $\html\upsilon \equiv\inf\{u\ge s\colon X_u=0\}$ is greater than {\it t}.
+By the strong Markov property,  conditioned on $\html\upsilon\le t$, $\html X_t$ has a symmetric distribution, so has equal chance of being greater than 0 as being less than 0.
+So, it has exactly the same probability of being the same sign as $\html X_s$ as having the opposite sign. This is known as the \emph{reflection principle} and gives
+$$
+\begin{aligned}
+\P(\upsilon \le t) &= 2\P(X_s <0<X_t{\rm\ or\ }X_s>0>X_t)\\
+&=4\P(X_s > 0 > X_t)\\
+&=4\P(X_s-X_t > X_s > 0)
+\end{aligned}
+$$
+Hence, for independent standard normals {\it U}, {\it V}, we obtain
+$$
+\begin{aligned}
+\P(\upsilon \le t)&=4\P(\sqrt{t-s}U > \sqrt{s}V > 0)\\
+&= 4\P(U\cos\theta > V\sin\theta  > 0)
+\end{aligned}
+$$
+where $\html\theta$ is the angle between 0 and $\html\pi/2$ such that $\html\sin\theta=\sqrt{s/t}$ and $\html\cos\theta=\sqrt{1-s/t}$.
+By symmetry, the angle between the {\it x}-axis and $\html (U,V)$ is uniformly distributed over $\html[0,2\pi]$, and the condition that $\html U\cos\theta > V\sin\theta > 0$ says that it lies between $\html 0$ and $\html\pi/2-\theta$. Hence,
+$$
+\P(\upsilon \le t)=\frac2\pi(\pi/2-\theta)
+$$
+giving
+$$
+\P(\sigma < s, \tau > t) =\P(\upsilon > t)=\frac2\pi\theta
+$$
+as required.
+\end{proof}
+
+The fact that the excursion {\it B} is independent of $\html(\sigma,\tau)$ and of the Brownian motion outside of this interval means that if we construct the excursions about a set of distinct times then, conditional on their intervals being disjoint, the excursions are independent. This is the situation in figure \iftex\ref{fig1}\fi\ifblog\href{#bex_fig1}{1}\fi\  above where several excursions are plotted for the same Brownian motion path.
+We could take this idea to its logical conclusion and consider the set of \emph{all} excursions of a Brownian motion sample path. These will be independent of each other and of the zero-set of the original path, so the Brownian motion can be reconstructed by 'filling in the gaps' of the set of times where it is zero. This is best understood as part of excursion theory, so I will not go deeply into it here.
+
+Since the original Brownian motion sample path can be reconstructed from the collections listed, theorem \ref{thm4} provides a useful alternative construction of the Brownian motion from several independent components.
+
+
+\subsection*{Brownian bridge excursions}
+\label{sec2}
+
+Rather than starting with Brownian motion, we can equally well construct excursions from the sample paths of a Brownian bridge. This works in exactly the same way --- compare figures \iftex\ref{fig2}\fi\ifblog\href{#bex_fig2}{2}\fi\ and \iftex\ref{fig3}\fi\ifblog\href{#bex_fig3}{3}\fi.
+
+\ifblog
+<p>
+[caption id="bex_fig3" align="aligncenter" width="800" caption="Figure 3: Constructing an excursion of a Brownian bridge"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bexcursion2.png" alt="Brownian bridge excursion" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bexcursion2.png}
+\caption{Constructing an excursion of a Brownian bridge}\label{fig3}
+\end{figure}
+\fi
+
+Theorem \ref{thm4} also follows across to this case in a straightforward fashion.
+
+\begin{theorem}\label{thm6}
+Let $\html 0 < T < 1$ be a fixed time, {\it X} be a standard Brownian bridge, and $\html\sigma < T < \tau$ be as defined by (\ref{eq1}).
+Then the process $\html\{B_t\}_{t\in[0,1]}$ defined by (\ref{eq2}),
+$$
+B_t=(\tau-\sigma)^{-1/2}\lvert X_{\sigma+t(\tau-\sigma)}\rvert
+$$
+is a Brownian excursion.
+More precisely, the following collections of random variables are all independent of each other,
+\begin{itemize}
+\item the Brownian excursion $\html B$ defined by (\ref{eq2}).
+\item the random times $\html\{\sigma,\tau\}$.
+\item $\html{\rm sgn}(X_T)$, which has the Rademacher distribution.
+\item the process $\html\sigma^{-1/2}X_{t\sigma}$ over $\html 0\le t\le1$, which is a standard Brownian bridge.
+\item the process $\html(1-\tau)^{-1/2}X_{\tau+t(1-\tau)}$ over $\html 0\le t\le1$, which is a standard Brownian bridge.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let us start with the case where {\it X} is a Brownian motion, so that theorem \ref{thm4} can be applied.
+Then, the first 4 collections of random variables in the statement of the theorem are independent with stated distributions and, independently, $\html Y_t=X_{\tau+t}$ is a standard Brownian motion.
+
+Defining the random time $\html\upsilon=\sup\{t\le1\colon X_t=0\}$, lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{15} of the post on Brownian bridges says that $\html\tilde X_t=\upsilon^{-1/2}X_{t\upsilon}$ is a Brownian bridge independent of $\html\upsilon$.
+
+Restricting to the event $\html\upsilon > T$, we have $\html\sigma < \tau < \upsilon$. Writing $\html\tilde T=T/\upsilon$ then $\html\tilde\sigma = \sigma/\upsilon$ is the last time before $\html\tilde T$ at which $\html\tilde X_{\tilde\sigma}=0$ and $\html\tilde\tau=\tau/\upsilon$ is the first time after $\html\tilde T$ for which $\html\tilde X_{\tilde\tau}=0$.
+So, the following collections of random variables are independent:
+\begin{itemize}
+\item $\html B_t=(\tau-\sigma)^{-1/2}\lvert X_{\sigma+t(\tau-\sigma)}\rvert=(\tilde\tau-\tilde\sigma)^{-1/2}\lvert \tilde X_{\tilde\sigma+t(\tilde\tau-\tilde\sigma)}\rvert$, which is a Brownian excursion.
+\item The random times $\html\{\tilde\sigma,\tilde\tau\}$.
+\item $\html{\rm sgn}(X_{T})={\rm sgn}(\tilde X_{\tilde T})$, which has the Rademacher distribution.
+\item The process $\html\sigma^{-1/2}X_{t\sigma}=\tilde\sigma^{-1/2}X_{t\tilde\sigma}$ over $\html 0\le t\le 1$, which is a Brownian bridge.
+\item The process $\html\tilde Y_t=(1-\tau)^{-1/2}Y_{t(1-\tau)}$ which is a standard Brownian motion (by the scaling property).
+\end{itemize}
+The process in the last bullet point of the statement of the theorem (defined in terms of the Brownian bridge $\html\tilde X$) can be expressed as
+$$
+\begin{aligned}
+(1-\tilde\tau)^{-1/2}\tilde X_{\tilde\tau+t(1-\tilde\tau)}
+&=(\upsilon-\tau)^{-1/2}X_{\tau+t(\upsilon-\tau)}\\
+&=(\upsilon-\tau)^{-1/2}Y_{t(\upsilon-\tau)}\\
+&=\rho^{-1/2}\tilde Y_{t\rho}
+\end{aligned}
+$$
+where $\html\rho=(\upsilon-\tau)/(1-\tau)$ is the final time before 1 for which $\html\tilde Y_\rho=0$. 
+Lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{15} of the post on Brownian bridges says that this is a Brownian bridge.
+
+We have proven the result in terms of the Brownian bridge $\html\tilde X$ and with the fixed time {\it T} replaced by $\html\tilde T=T/\upsilon$, where $\html\upsilon$ is a random variable taking values in $(T,1)$ independently of $\html\tilde X$.
+Conditioning on $\html\upsilon > 1-\epsilon$ for arbitrarily small $\html\epsilon > 0$ gives the result.
+\end{proof}
+
+The arcsine law for the distribution of the times $\html\sigma,\tau$ stated in lemma \ref{lem5} carries across to the construction from Brownian bridges.
+
+\begin{lemma}\label{lem7}
+Let {\it X} be a standard Brownian bridge, $\html 0 < T < 1$ be a fixed time and $\html\sigma < T < \tau$ be as defined by (\ref{eq1}).
+Then,
+$$
+\P(\sigma < s, \tau > t) = \frac2\pi\sin^{-1}\sqrt{\frac{s(1-t)}{t(1-s)}}
+$$
+for all times $\html 0\le s \le T\le t \le1$.
+\end{lemma}
+\begin{proof}
+Using the fact that $\html Y_t=(1+t)X_{t/(1+t)}$ \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem9}{is a Brownian motion}, vanishing at times $\html\tilde t=t/(1-t)$ whenever {\it X} vanishes at {\it t}, lemma \ref{lem5} gives
+$$
+\begin{aligned}
+\P(\sigma < s, \tau > t)
+&=\P(\tilde\sigma < \tilde s, \tilde\tau >\tilde  t)\\
+&= \frac2\pi\sin^{-1}\sqrt{\frac{\tilde s}{\tilde t}}
+\end{aligned}
+$$
+as required.
+\end{proof}
+
+In passing, I note that the fact we can construct excursions from Brownian bridges, whose law is \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem8}{symmetric under time reversal} means that the Brownian excursion distribution is also symmetric under time reversal.
+
+\begin{lemma}\label{lem8}
+If $\html B_t$ is a Brownian excursion then so is $\html B_{1-t}$.
+\end{lemma}
+\begin{proof}
+By theorem \ref{thm6}, we can suppose that {\it B} is the normalized excursion of a Brownian bridge {\it X} about a time $\html 0 < T < 1$. Then, $\html B_{1-t}$ is the normalized excursion of $\html X_{1-t}$ about the time $\html1-T$, so is also a Brownian excursion.
+\end{proof}
+
+As promised above, we can show that excursions can be expressed as Brownian bridges conditioned on being positive but, as this requires conditioning on a zero probability event, we need to be careful.
+We approximate by conditioning on {\it B} being \emph{close} to a positive process and show that this converges in the limit.
+There are various different ways in which this approximation can be done. Here, I consider conditioning on the process being positive for all {\it t} in the unit interval except near the end-points. This turns out to be relatively straightforward, although other methods also work (such as conditioning on the minimum of the process being not too small, or on the process being nonnegative at finite sets of times).
+
+By definition, the distribution of a process $\html X$ under probability measures $\html\P_n$ converges weakly to its law under $\html\P$ if $\html \E_{\P_n}[f(X)]\to\E_{\P}[f(X)]$ for any bounded continuous function $\html f$ of the paths of {\it X}. The topology of uniform convergence is used.
+
+\begin{theorem}\label{thm9}
+Let $\html\{X_t\}_{t\in[0,1]}$ be a Brownian bridge, and $\html0 < a_n < b_n < 1$ be reals with $\html a_n\to0$ and $\html b_n\to1$.
+Then, the distribution of {\it X} conditioned on $\html\inf_{t\in[a_n,b_n]}X_t > 0$ converges weakly to that of a Brownian excursion as $\html n\to\infty$.
+\end{theorem}
+\begin{proof}
+Fixing a time $\html 0 < T < 1$, theorem \ref{thm6} says that we can write
+$$
+X_t=\begin{cases}
+\sigma^{1/2}Y_{t/\sigma},&{\rm for\ }t\le\sigma,\\
+U(\tau-\sigma)^{1/2}B_{\sigma+t(\tau-\sigma)},&{\rm for\ }\sigma\le t\le\tau\\
+(1-\tau)^{1/2}Z_{t/\tau},&{\rm for\ }t\ge\tau,\\
+\end{cases}
+$$
+for Brownian bridges {\it Y,Z}, random times $\html\{\sigma,\tau\}$, Rademacher variable {\it U} and Brownian excursion {\it U}. In particular, {\it X} converges uniformly to {\it B} as $\html\sigma\to0$ and $\html\tau\to1$.
+Furthermore, each of these terms is independent.
+
+So long as {\it T} is in the interval $\html(a_n,b_n)$ then the event
+$$
+S_n=\left\{\inf_{t\in[a_n,b_n]}X_t > 0\right\}
+$$
+is equivalent to $\html\sigma < a_n$, $\html\tau > b_n$ and $\html U=1$. So, conditioned on $\html S_n$, as {\it n} goes to infinity, the distribution of {\it X} converges weakly to that of {\it B} which, by independence with $\html S_n$, is a Brownian excursion.
+\end{proof}
+
+\subsection*{The Vervaat transformation}
+\label{sec3}
+
+I now describe an interesting link between Brownian bridges and excursions. There is a straightforward conversion from Brownian bridges to excursions on a path-by-path basis.
+
+If {\it X} is a Brownian bridge, let $\html\tau^*$ be the time at which it attains its minimum so that $\html X_t\ge X_{\tau^*}$ for all times {\it t} in the unit interval. This minimum is achieved at a unique time, almost surely. We switch around the paths of {\it X} on the intervals $\html[0,\tau^*]$ and $\html[\tau^*,1]$, and subtract the minimum value $\html X_{\tau^*}$. The resulting sample path {\it B} has the Brownian excursion distribution. That is, $\html B_t$ is equal to $\html X_{\tau^*+t}-X_{\tau^*}$ when $\html t\le 1-\tau^*$ and $\html X_{\tau^*+t-1}-X_{\tau^*}$ when $\html t\ge1-\tau^*$.
+Equivalently, $\html B_t=X_s-X_{\tau^*}$ where $\html s=\tau^*+t$ modulo 1. 
+
+Going in the opposite direction, starting with an excursion {\it B}, choose a time $\html\upsilon$ uniformly distributed on the unit interval independent from {\it B}. Switching around the paths of {\it B} on the intervals $\html[0,\upsilon]$ and $\html[\upsilon,1]$, and subtracting $\html B_\upsilon$, gives a Brownian bridge.
+
+This mapping between bridges and excursions is demonstrated in figure \iftex\ref{fig4}\fi\ifblog\href{#bex_fig4}{4}\fi\ below. The top plot is of a Brownian bridge sample path. The path before the minimum is attained is shown in blue, and the part after is in green. Switching the order of these segments and shifting vertically to make it start from zero gives the Brownian excursion path in the bottom plot.
+
+This map from Brownian bridge paths to excursions was discovered by \href{https://doi.org/10.1214/aop/1176995155}{Vervaat}, and is known as the Vervaat transform.
+
+\ifblog
+<p>
+[caption id="bex_fig4" align="aligncenter" width="800" caption="Figure 4: Transforming a Brownian bridge into a Brownian excursion"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bbexcursion.png" alt="Brownian bridge to excursion" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bbexcursion.png}
+\caption{Transforming a Brownian bridge into a Brownian excursion}\label{fig4}
+\end{figure}
+\fi
+
+As was noted in the posts on \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem10}{Brownian bridges} and their \href{\broot/2021/03/31/brownian-bridge-fourier-expansions/}{Fourier expansions}, for a continuous process $\html X_t$ with time index {\it t} ranging over the unit interval, it can be useful to extend the time index to the entire real line. This is done by making it periodic so that $\html X_{t+n}=X_t$ for integer {\it n}. The periodic extension can be written as $\html X_{\{t\}}$ where $\html\{t\}$ is the fractional part of {\it t}.  So long as $\html X_0=X_1$, the extension will be continuous.
+
+With this notation, the Vervaat transform says that if {\it X} is a Brownian bridge then $\html X_{\{\tau^*+t\}}-X_{\tau^*}$ is an excursion. That is, if we translate the time index of the bridge so that its minimum is at time 0, and translate its value so that it starts at 0, then we get a Brownian excursion. Immediate consequences of this result include the fact that the range $\html\max_tX_t-\min_tX_t$ of a Brownian bridge {\it X} has the same distribution as the maximum of a Brownian excursion.
+It is interesting to that when these distributions were calculated in 1976 by Chung (\href{https://doi.org/10.1007/BF02385832}{Excursions in Brownian motion}) and Kennedy (\href{https://doi.org/10.2307/3212843}{The Distribution of the Maximum Brownian Excursion}), the fact that they are the same was seen as a curiosity.Vervaat only published his paper in 1979 providing the probabilistic reason for this apparent coincidence.
+
+I start by proving a discrete-time version of the transform, which is much more straightforward.
+
+\begin{lemma}\label{lem10}
+Let $\html\{X_t\}_{t\in[0,1]}$ be a Brownian bridge and n be a positive integer. Then, $\html X_t$ almost surely has a unique minimum for {\it t} in the set $\html\{k/n\colon k=0,1,\ldots,n-1\}$. If we let $\html\tau_n$ be the time this minimum is attained, then the process $\html X_{\{\tau_n+t\}}-X_{\tau_n}$ has the same distribution as {\it X} has when conditioned on the event
+$$
+S_n=\left\{\min_{k=1,2,\ldots,n-1}X_{\frac kn} > 0\}\right\}.
+$$
+\end{lemma}
+\begin{proof}
+From the Brownian bridge covariance structure, for times $\html 0\le s < t < 1$, $\html X_t-X_s$ is normal with nonzero variance, so is almost surely not equal to 0. Hence, for time restricted to a finite subset of $\html[0,1)$, the values of $\html X_t$ are all distinct and so it has a unique minimum.
+
+Now choose a random variable $\html\upsilon$ uniformly distributed on $\html\{0/n,1/n,\ldots,(n-1)/n\}$ independently of {\it X}.
+As \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem10}{previously shown,} the process $\html Y_t=X_{\{\upsilon+t\}}-X_\upsilon$ is also a Brownian bridge so has the same distribution as {\it X}.
+Conditioning on $\html\upsilon=\tau_n$ does not affect the distribution of {\it X}, and gives $\html Y_t=X_{\{\tau_n+t\}}-X_{\tau_n}$.
+
+On the other hand, $\html\upsilon=\tau_n$ if and only if $\html Y_t > 0$ for {\it t} in $\html\{1/n,2/n,\ldots,,(n-1)/n\}$, so conditioning on this event gives the same distribution for {\it Y} as {\it X} has conditioned on $\html S_n$.
+\end{proof}
+
+The idea is that, by letting {\it n} go to infinity, the law of {\it X} conditioned on $\html X_{k/n} > 0$ over $\html 0 < k < n$ tends to a Brownian excursion and that $\html \tau_n$ tends to $\html \tau^*$. Taking this limits will give the result. First, though, we need to show that continuous-time Brownian bridges have a unique minimum.
+
+\begin{lemma}\label{lem11}
+If {\it X} is a Brownian bridge then, with probability one, there is a unique time $\html 0\le\tau^* < 1$ at which $\html X_{\tau^*}=\min_tX_t$.
+\end{lemma}
+\begin{proof}
+We can reduce to the case where {\it X} is standard Brownian motion. Letting $\html\sigma=\sup_{t\le1}X_t$, then lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{15} of the post on Brownian bridges says that $\html B_t=\sigma^{-1/2}X_{t\sigma}$ is a Brownian bridge independently of $\html 1_{[\sigma,1]}X$. If {\it B} did not have a unique minimum, then the same would be true of {\it X} whenever $\html X_1 > 0$, which has probability 1/2. So, it is sufficient to show that Brownian motion {\it X} has a unique minimum.
+
+If {\it X} did not have a unique minimum, then for some rational time $\html 0 < t < 1$ we would have $\html\min_{s\le t}X_s=\min_{s\ge t}X_s$ with positive probability. That is, the independent Brownian motions $\html X_t-X_{t-s}$ and $\html X_t-X_{t+s}$ (with time index $\html s\ge0$) would have the same maximum. However, the maxima are independent with a continuous distribution, so are almost surely distinct.
+\end{proof}
+
+\begin{theorem}[Vervaat]\label{thm12}
+Let $\html\{X_t\}_{t\in[0,1]}$ be a Brownian bridge and $\html\tau^*\in[0,1)$ be the time at which its minimum is achieved,
+Then, $\html\tau^*$ is uniformly distributed and, independently,
+$$
+B_t=X_{\{\tau^*+t\}}-X_{\tau^*}
+$$
+is a Brownian excursion over $\html 0\le t\le1$.
+\end{theorem}
+\begin{proof}
+Use the notation of lemma \ref{lem10}.
+As {\it X} has a unique minimum and is continuous, then $\html\tau_n\to\tau$ as {\it n} goes to infinity. So, the processes $\html B^n_t\equiv X_{\{\tau_n+t\}}-X_{\tau_n}$ converge uniformly to $\html B_t$.
+
+On the other hand, the law of $\html B^n_t$ is the same as $\html X_t$ conditioned on $\html S_n$. Fixing a time $\html 0 < T < 1$, by theorem \ref{thm4} we can write
+$$
+X_t=U(\tau-\sigma)^{1/2}Y_{(t-\sigma)/(\tau-\sigma)}
+$$
+over $\html\sigma\le t\le\tau$, for random times $\html\sigma < T < \tau$, a Rademacher random variable U and, independently, a Brownian excursion {\it Y}.
+As the events $\html S_n$ only depend on the signs of {\it X}, it does not depend on {\it Y}, so is independent of {\it Y}. Therefore, conditioned on $\html S_n$, {\it Y} is still a Brownian excursion.
+
+Next, for any $\html 0 < a < T < b < 1$ then, as $\html B^n$ tends uniformly to {\it B}, for large enough {\it n} it will be strictly positive on the interval $\html[a,b]$. So, 
+$$
+\begin{aligned}
+\P(\sigma < a, \tau > b, U=1\vert\; S_n)
+&=\P\left(\min_{t\in[a,b]}X_t > 0\Big\vert\; S_n\right)\\
+&=\P\left(\min_{t\in[a,b]}B^n_t > 0\right)\\
+&\to1
+\end{aligned}
+$$
+as $n\to\infty$.
+So, conditioned on $\html S_n$, $\html\sigma\to0,\tau\to1,U\to1$ in law. Hence, {\it X} tends in law to the Brownian excursion {\it Y}.  As it also tends to {\it B}, this shows that {\it B} is a Brownian excursion.
+
+It only remains to show that $\html\tau^*$ is uniformly distributed independently of {\it B}. To this end, introduce a random variable $\html\upsilon$ uniformly distributed on $\html[0,1)$ independently of {\it X}, and set $\html\tilde X_t=X_{\{\upsilon+t\}}-X_\upsilon$, which  \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem10}{is a Brownian bridge}. Its minimum occurs at time $\html\tilde\tau^*=\{\tau^*-\upsilon\}$ and $\html\tilde X_{\{\tilde\tau^*+t\}}-\tilde X_{\tilde\tau^*}=B_t$. Hence, $\html\tilde\tau^*$ is uniformly distributed independently of {\it B} but, by construction, $\html(B,\tilde\tau^*)$ has the same distribution as $\html(B,\tau^*)$.
+\end{proof}
+
+We can also go in the opposite direction and construct Brownian bridges from the sample paths of excursions.
+
+\begin{theorem}\label{thm13}
+Let $\html\{B_t\}_{t\in[0,1]}$ be a Brownian excursion and, independently, $\html\upsilon$ be uniformly distributed on $\html[0,1)$.
+Then, $\html X_t=B_{\{\upsilon+t\}}-B_\tau$ is a standard Brownian bridge.
+\end{theorem}
+\begin{proof}
+Start by choosing {\it X} to be a Brownian bridge. By theorem \ref{thm12} it has a unique minimum at time $\html\tau^*\in[0,1)$, which is uniformly distributed and independent of the excursion $\html B_t=X_{\{\tau^*+t\}}-X_{\tau^*}$.
+
+Rearranging, $\html X_t=B_{\{\upsilon+t\}}-B_\upsilon$ is a standard Brownian bridge where $\html\upsilon=1-\tau^*$ is uniformly distributed on $\html (0,1)$ independently of {\it B}.
+\end{proof}
+
+\subsection*{The excursion distribution}
+\label{sec4}
+
+We can show that Brownian excursions are \href{\broot/markov-processes/}{Markov processes} and compute their transition probabilities.
+It turns out these are described by \href{https://en.wikipedia.org/wiki/Noncentral_chi-squared_distribution}{noncentral chi-squared distributions}.
+Recall that $\html\chi^2_n(\mu)$ is the distribution of the sum of squares of independent normally distributed random variables,
+$$
+Z_1^2+Z_2^2+\cdots+Z_n^2,
+$$
+where $\html Z_i$ have unit variances and means $\html\mu_i$ satisfying $\html\sum_i\mu_i^2=\mu$.
+Alternatively, the distribution of a $\html\chi^2_n(\mu)$ random variable {\it Z} is described by the moment generating function,
+$$
+\E[e^{-\lambda Z}]=(1+2\lambda)^{-\frac n2}\exp\left(\frac{-\lambda\mu}{1+2\lambda}\right)
+$$
+for $\html\lambda\ge0$. This also serves as a valid definition for noninteger {\it n}, although that will not be required here.
+In fact, we only require chi-squared distributions for order $\html n=3$.
+Start by looking at the distribution of a Brownian motion conditioned on when it hits zero.
+
+
+\begin{lemma}\label{lem14}
+Let {\it X} be Brownian motion with initial value $\html X_0 > 0$ and
+$$
+\tau=\inf\{t\ge0\colon X_t=0\}
+$$
+be the first time that it hits 0.
+Then, for any time $\html t > 0$, conditioned on the values of $\html X_0$ and $\html\tau > t$,
+$$
+\frac{\tau X^2_{t}}{t(\tau-t)}
+$$
+has the $\html\chi^2_3(\mu)$ distribution where
+$$
+\mu=\frac{(\tau-t)X_0^2}{t\tau}.
+$$
+\end{lemma}
+\begin{proof}
+Throughout, I will condition on the value of $\html X_0 > 0$, so this can be taken to be constant.
+Fixing a time $\html T > t$, we start by computing the distribution of $\html X_t$ on the event $\html \tau > T$ using the expression
+$$
+\E[f(X_t^2)1_{\{\tau > T\}}]=\E[f(X_t^2){\rm sgn}(X_T)].
+$$
+This is the \emph{reflection principle}. By symmetry in reflecting {\it X} about 0 after time $\html \tau$, the expectation on the right hand side restricted to $\html\tau\le T$ is zero and, restricted to $\html\tau > T$, it is equal to the left hand side.
+
+As $\html X_T-X_t$ is a centered normal with variance $\html T-t$ independently of $\html X_t$, we obtain
+$$
+\E[f(X_t^2)1_{\{\tau > T\}}]=\E[f(X_t^2)(2\Phi(X_t/\sqrt{T-t})-1)]
+$$
+where $\html\Phi$ is the cumulative normal distribution function $\html\Phi(x)=\P(N < x)$ for standard normal {\it N}. As this has derivative $\html e^{-x^2/2}/\sqrt{2\pi}$, the expression above is continuously differentiable in {\it T}, so regular continuous conditional probabilities exist with respect to $\html\tau$. Taking the derivative,
+$$
+\E[f(X_t^2)\vert\;\tau=T]\sim\E[f(X_t^2)e^{-\frac12X_t^2/(T-t)}X_t].
+$$
+I am using $\html\sim$ to mean that the two sides are equal up to a nonzero scaling factor depending only on $\html t,T,X_0$. This avoids a bit of mess since we do not need to keep of these scaling factors which, in any case, are uniquely determined by the fact that the total probability must sum to one.
+
+We compute the moment generating function of $\html Y=\tau X_t^2/(t(\tau-t))$ by setting $\html f(x)=e^{-\lambda T x/(t(T-t))}$,
+$$
+\E[e^{-\lambda Y}\vert\;\tau=T]\sim\E[e^{-\frac{a}{2}X_t^2}X_t]
+$$
+where $\html a=2\lambda T/(t(T-t))+1/(T-t)$.
+We are effectively done now. We know that $\html X_t$ is normal with mean $\html X_0$ and variance {\it t}, so have everything necessary to compute the expectation on the right hand side.  We could just plug in the probability density of $\html X_t$ and perform the integral. To avoid some of the messy details, we can use some of the ideas from the \href{\broot/2021/02/03/manipulating-the-normal-distribution/}{post on the normal distribution}.
+By equation (\href{\broot/2021/02/03/manipulating-the-normal-distribution/#normal_eq13}{13}) from that post,
+$$
+\E[e^{-\frac{a}{2}X_t^2}]=(1+at)^{-1/2}e^{-\frac{a X_0^2}{2(1+at)}}
+$$
+As $\html X_t$ has mean $\html X_0$, we can differentiate wrt this, so that $\html X_t$ has derivative equal to 1 giving,
+$$
+\begin{aligned}
+\E[e^{-\frac{a}{2}X_t^2}X_t]&=X_0(1+at)^{-3/2}e^{-\frac{a X_0^2}{2(1+at)}}\\
+&= X_0(1+at)^{-3/2}e^{-\frac{\lambda\mu}{1+2\lambda}-\frac{X_0^2}{2T}}\\
+&\sim (1+2\lambda)^{-3/2}e^{-\frac{\lambda\mu}{1+2\lambda}}
+\end{aligned}
+$$
+with $\html\mu=(T-t)X_0^2/(tT)$, where I used $\html 1+at\sim1+2\lambda$. As this is the moment generating function of the $\html\chi^2_3(\mu)$ distribution, the proof is complete.
+\end{proof}
+
+Applying the result above to Brownian excursions gives the transition probabilities.
+
+\begin{theorem}\label{thm15}
+A continuous nonnegative process $\html\{B_t\}_{t\in[0,1]}$ with natural filtration $\html\mathcal F_\cdot$ is a Brownian excursion if and only if $\html B_0=0$ and, for times $\html 0\le s < t < 1$ then, conditioned on $\html\mathcal F_s$,
+$$
+\frac{(1-s)B^2_t}{(1-t)(t-s)}
+$$
+has the $\html\chi^2_3(\mu)$ distribution where
+$$
+\mu= \frac{(1-t)B^2_s}{(1-s)(t-s)}.
+$$
+\end{theorem}
+\begin{proof}
+We just need to prove that an excursion {\it B} has these conditional distributions since, in the opposite direction, Markov processes are uniquely determined by their initial condition and transition function. 
+
+It is sufficient to consider times $\html 0 < s < t < 1$, since the case with $\html s=0$ following by taking the limit as {\it s} tends to 0.
+Using theorem \ref{thm4}, we can consider a Brownian excursion given by (\ref{eq2}),
+$$
+B_u = (\tau-\sigma)^{-1/2}\lvert X_{\sigma+u(\tau-\sigma)}\rvert
+$$
+for standard Brownian motion {\it X}, with $\html\sigma$ being the final time before 1 at which $\html X_\sigma=0$ and $\html\tau$ being the first time after 1 for which $\html X_\tau=1$.
+We condition on $\html\sigma=1-s$ and $\html\tau=1+\sigma$,  which are independent of {\it B}, and on the values of $\html X_u$ over $\html u\le1$. Then, $\html \tilde X_u=X_{1+u}$ is a Brownian motion conditioned on hitting 0 at time $\html\tilde\tau=1-s$ and $\html B_t=\tilde X_{\tilde t}$ where $\html\tilde t=t-s$. Then,
+$$
+\frac{(1-s)B_t^2}{(1-t)(t-s)}=\frac{\tilde\tau\tilde X_{\tilde t}^2}{\tilde t(\tilde\tau - \tilde t)}
+$$
+which, by lemma \ref{lem14}, has the $\html\chi^2_3(\mu)$ distribution with
+$$
+\mu=\frac{(\tilde\tau-\tilde t)\tilde X_0^2}{\tilde t\tilde\tau}=\frac{(1-t)B_s^2}{(t-s)(1-s)}.
+$$
+\end{proof}
+
+There is already a standard class of Markov processes described by noncentral chi-squared distributions. Specifically, \href{\broot /2010/07/28/bessel-processes/}{Bessel processes}.
+A nonnegative continuous Markov process {\it X} is a $\html{\rm BES}^2_n$ process if for all times $\html s < t$ then, conditioned on $\html X_s$, $\html X_t/(t-s)$ has the $\html\chi^2_n(X_s/(t-s))$ distribution. This is referred to as a squared Bessel process.
+A (non-squared) Bessel process is the square root of a $\html{\rm BES}^2_n$ process, which I denote by $\html{\rm BES}_n$.
+Then, squared and non-squared Bessel processes with initial value {\it a} will be denoted by $\html{\rm BES}^2_n(a)$ and $\html{\rm BES}_n(a)$ respectively.
+A word of warning on the notation: where I use $\html{\rm BES}_n(a)$, some authors use $\html{\rm BES}_a(n)$. There does not seem to be a universally agreed standard here so, when comparing results in these notes with other sources, the meaning of the notation should be checked.
+
+Brownian excursion sample paths can be constructed as a simple transform of the paths of a Bessel process of order 3.
+
+\begin{theorem}\label{thm16}
+A continuous process $\html\{B_t\}_{t\in[0,1]}$ is a Brownian excursion if and only if $\html(1+t)B_{t/(1+t)}$ is a $\html{\rm BES}_3(0)$ process. Equivalently, $\html B_t=(1-t)X_{t/(1-t)}$ for a $\html{\rm BES}_3(0)$ process Y.
+\end{theorem}
+\begin{proof}
+The two conditions are clearly equivalent, since $\html(1+t)B_{t/(1+t)}=X_t$ if and only if $\html B_t=(1-t)X_{t/(1-t)}$.
+Supposing that {\it X} is a $\html{\rm BES}_3(0)$, it needs to be shown that {\it B} is a Brownian excursion.
+
+Let $\html \mathcal F_\cdot$ and $\html\mathcal G_\cdot$ be the natural filtrations of {\it B} and {\it X} respectively, so that $\html\mathcal F_t = \mathcal G_{t/(1-t)}$.
+
+For times $\html0\le s < t < 1$, set $\html s' = s/(1-s)$ and $\html t'=t/(1-t)$.
+By definition, conditional on $\mathcal G_{s'}$, $\html X^2_{t'}/(t'-s')$ has the $\html\chi^2_3(\mu)$ distribution with $\html\mu=X^2_{s'}/(t'-s')$.
+A little rearrangement gives
+$$
+\begin{aligned}
+&\mathcal G_{s'}=\mathcal F_s,\\
+&\frac{X^2_{t'}}{t'-s'}=\frac{(1-s)B^2_t}{(t-s)(1-t)},\\
+&\frac{X^2_{s'}}{t'-s'}=\frac{(1-t)B^2_s}{(t-s)(1-s)}.
+\end{aligned}
+$$
+From theorem \ref{thm15}, {\it B} is a Brownian excursion.
+\end{proof}
+
+Brownian excursions can be identified as Bessel bridges, which are Bessel processes started from zero and conditioned on hitting zero at time 1. Alternatively, they can be constructed as the vector norm
+$$
+\lVert X_t\rVert = \sqrt{(X^1_t)^2+(X^2_t)^2+\ldots+(X^n_t)^2}
+$$
+of an {\it n}-dimensional Brownian bridge {\it X}. That is, $\html X=(X^1,X^2,\ldots,X^n)$ for independent Brownian bridges $\html X^1,\ldots,X^n$.
+To see this, consider an {\it n}-dimensional Brownian motion {\it X}, so its vector norm $\html B=\lVert X\rVert$ is a ${\rm BES}_n(0)$ process.
+Conditioning on $\html B_1$ being small is equivalent to conditioning on each individual $\html X^i_1$ being small so, in the limit, expresses $\html B$ conditioned on $\html B_1=0$ as the vector norm of an {\it n}-dimensional Brownian bridge.
+
+\begin{theorem}\label{thm17}
+A Bessel bridge of order 3 is a Brownian excursion. That is, if $\html X=(X^1,X^2,X^3)$ is a 3-dimensional Brownian bridge, then $\html\lVert X\rVert$ is a Brownian excursion.
+\end{theorem}
+\begin{proof}
+As $\html X^i$ are independent Brownian bridges, $\html t\mapsto (1+t)X^i_{t/(1+t)}$ \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem9}{are independent Brownian motions} and, hence, $\html(1+t)\lVert X_{t/(1+t)}\rVert$ is a $\html{\rm BES}_3(0)$ process. Then theorem \ref{thm16} says that $\html\lVert X\rVert$ is a Brownian excursion.
+\end{proof}
+
+\subsection*{The excursion SDE}
+\label{sec5}
+
+The final method I use to represent Brownian excursions is via a \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{stochastic differential equation} (SDE).
+Recall the \href{\broot/2021/03/29/brownian-bridges/#bbridge_eq5}{Brownian bridge SDE} which included the negative drift term $\html -B_t/(1-t)$ pushing it to zero at time 1.
+We expect the SDE for a Brownian excursion {\it B} to have a similar drift term but, as it is nonnegative, there should also be a positive drift term which goes to infinity as {\it B} goes to zero to push it away.
+In fact, we show that it satisfies the SDE
+\begin{equation}\label{eq3}
+dB_t=dW_t+\left(\frac1{B_t}-\frac{B_t}{1-t}\right)dt.
+\end{equation}
+
+\begin{theorem}\label{thm18}
+A nonnegative continuous process $\{B_t\}_{t\in[0,1]}$ is a Brownian excursion if and only if $B_0=0$ (almost surely) and it solves the SDE (\ref{eq3}) over $\html0 < t < 1$ for a standard Brownian motion $\{W_t\}_{t\in[0,1]}$.
+\end{theorem}
+\begin{proof}
+We are spoilt for choice on how to solve this. We could use the transition probabilities directly (\href{\broot/2021/03/29/brownian-bridges/#bbridge_lem17}{as was done for Brownian bridges}), or use the identification with Bessel bridges. Instead, I will use representation in terms of Bessel processes.
+\href{\broot/2010/07/28/bessel-processes/#scn_bp_eq6}{Recall the SDE} for a $\html{\rm BES}^2_n$ process {\it Y} 
+$$
+dY = 2\sqrt{Y}dW+ndt
+$$
+for Brownian motion {\it W}.
+Then, for a non-squared Bessel process {\it Y} we write $\html X=Y^2$, and by an application of \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} with $\html n=3$,
+\begin{equation}\label{eq4}
+dX = dW+X^{-1}dt.
+\end{equation}
+Consider the \href{\broot/2010/05/17/sdes-under-changes-of-time-and-measure/}{time-changed} process $\html B_t= (1-t)X_{t/(1-t)}$.
+Note that $\html W_{t/(1-t)}$ is centered Gaussian with independent increments and variance $\html t/(1-t)$. As this has derivative $\html(1-t)^{-2}$ we can write $\html dW_{t/(1-t)}=(1-t)^{-1}d\tilde W_t$ for a standard Brownian motion $\html\tilde W$.
+Then, SDE (\ref{eq4}) is equivalent to {\it B} satisfying
+$$
+\begin{aligned}
+dB_t &= (1-t)dX_{t/(1-t)}-X_{t/(1-t)}dt\\
+&=d\tilde W_t+B_t^{-1}dt-(1-t)^{-1}B_tdt,
+\end{aligned}
+$$
+which is SDE (\ref{eq3}) with respect to a different Brownian motion.
+Hence, {\it B} satisfies (\ref{eq3}) if and only if {\it X} satisfies (\ref{eq4}) for some other Brownian motion or, equivalently, {\it X} is a $\html{\rm BES}_3$ process. So, the result follows from theorem \ref{thm16}.
+\end{proof}
+
+\end{document}

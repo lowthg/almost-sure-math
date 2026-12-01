@@ -1,0 +1,450 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{bbridge_}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Bridges}\fi
+
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 1: Brownian bridges on subintervals of Brownian motion"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2021/03/bbridge.png" alt="Brownian bridges" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2103_bbridge.png}
+\caption{Brownian bridges on subintervals of Brownian motion}
+\end{figure}
+\fi
+
+A Brownian bridge can be defined as standard Brownian motion conditioned on hitting zero at a fixed future time {\it T}, or as any continuous process with the same distribution as this.
+Rather than conditioning, a slightly easier approach is to subtract a linear term from the Brownian motion, chosen such that the resulting process hits zero at the time {\it T}.
+This is equivalent, but has the added benefit of being independent of the original Brownian  motion at all later times.
+
+\begin{lemma}\label{lem1}
+Let {\it X} be a standard Brownian motion and $T > 0$ be a fixed time. Then, the process
+\begin{equation}\label{eq1}
+B_t = X_t - \frac tTX_T
+\end{equation}
+over $0\le t\le T$ is independent from $\{X_t\}_{t\ge T}$.
+\end{lemma}
+\begin{proof}
+As the processes are joint normal, \href{\broot/2021/03/24/independence-of-normals/}{it is sufficient that there is zero covariance} between them. So, for times $s\le T\le t$, we just need to show that $\E[B_sX_t]$ is zero.
+Using the covariance structure $\E[X_sX_t]=s\wedge t$ we obtain,
+$$
+\E[B_sX_t]=\E[X_sX_t]-\frac sT\E[X_TX_t]=s-\frac sTT=0
+$$
+as required.
+\end{proof}
+
+This leads us to the definition of a Brownian bridge.
+
+\begin{definition}\label{def2}
+A continuous process $\{B_t\}_{t\in[0,T]}$ is a \emph{Brownian bridge} on the interval $[0,T]$ if and only it has the same distribution as $X_t-\frac tTX_T$ for a standard Brownian motion {\it X}.
+
+In case that $T=1$, then {\it B} is called a \emph{standard Brownian bridge}.
+\end{definition}
+
+There are actually many different ways in which Brownian bridges can be defined, which all lead to the same result.
+\begin{itemize}
+\item As a Brownian motion minus a linear term so that it hits zero at {\it T}. This is definition \ref{def2}.
+\item As a Brownian motion {\it X} scaled as $tT^{-1/2}X_{T/t-1}$. See lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem9}{9} below.
+\item As a joint normal process with prescribed covariances. See lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem7}{7} below.
+\item As a Brownian motion conditioned on hitting zero at {\it T}. See lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem14}{14} below.
+\item As a Brownian motion restricted to the times before it last hits zero before a fixed positive time {\it T}, and rescaled to fit a fixed time interval. See lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{15} below.
+\item As a Markov process. See lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem13}{13} below.
+\item As a solution to a stochastic differential equation with drift term forcing it to hit zero at {\it T}. See lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem18}{18} below.
+\end{itemize}
+There are other constructions beyond these, such as in terms of limits of random walks, although I will not cover those in this post.\more
+
+It is well known that Brownian motion $X_t$ has scaling invariance, so that it has the same distribution as $S^{-1/2}X_{tS}$ for any fixed positive real {\it S}.
+Brownian bridges inherit the same invariance property.
+
+\begin{lemma}\label{lem3}
+If ${\it B}$ is a Brownian bridge on the interval $[0,T]$ then $S^{-1/2}B_{tS}$ is a Brownian bridge on the interval $[0,T/S]$.
+In particular, $T^{-1/2}B_{tT}$ is a standard Brownian bridge.
+\end{lemma}
+\begin{proof}
+We may suppose that $B_t=X_t-(t/T)X_T$ for a standard Brownian motion {\it X}.
+As $\tilde X_t=S^{-1/2}X_{tS}$ is also a standard Brownian motion, then
+$$
+S^{-1/2}B_{tS}=S^{-1/2}\left(X_{tS}-\frac{tS}TX_{T}\right)=\tilde X_t-\frac{t}{T/S}\tilde X_{T/S}
+$$
+is a Brownian bridge, as required.
+\end{proof}   
+
+In particular, this means that every Brownian bridge can be written as a scaled version of a standard Brownian bridge.
+We could have restricted to $T=1$ in the definition above, without any real loss of generality.
+However, it is sometimes convenient to have Brownian bridges defined on non-unit intervals, so I did not make this restriction.
+I did, however, restrict to intervals of the form $[0,T]$, although even this is not really necessary.
+Given any interval of the form $[S,T]\subseteq\R_+$ and a standard Brownian motion {\it X}, we can construct a Brownian bridge by subtracting off a linear term which makes the process go to zero at each of the endpoints {\it S} and {\it T}.
+
+\begin{lemma}\label{lem4}
+Let {\it X} be standard Brownian motion and $S < T$ be fixed nonnegative times.
+Then, the process
+$$
+B_t = X_{S+t} - X_S-\frac{t}{T-S}(X_T-X_S)
+$$
+is a Brownian bridge on the interval $[0,T-S]$, and is independent of $X_t$ over the range $t\in\R_+\setminus(S,T)$.
+\end{lemma}
+\begin{proof}
+As $\tilde X_t=X_{S+t}-X_S$ is a Brownian motion and,
+$$
+B_t = \tilde X_t - \frac{t}{T-S}\tilde X_{T-S}
+$$
+it follows from the definition that {\it B} is a Brownian bridge which, by lemma \ref{lem1}, is independent of $X_t-X_S$ over $t\ge T$.
+It only remains to show that it is also independent of $X_t$ over $t\le S$.
+However, $\{X_t\}_{t\le S}$ is independent of $\tilde X$ by the independent increments property, so is independent of {\it B}.
+\end{proof}
+
+Lemma \ref{lem4} extends in a straightforward way to an arbitrary collection of non-overlapping time intervals.
+This gives an independent collection of Brownian bridges, all of which are independent of the original Brownian motion at all times outside of these intervals.
+This is the situation shown in figure 1 above.
+The Brownian bridges are constructed on each interval of the Brownian motion by subtracting out a linear term, as shown in the top plot, and then rescaled to standard Brownian bridges in the bottom plot.
+
+\begin{lemma}\label{lem5}
+Let {\it X} be standard Brownian motion and $\{(S_i,T_i)\}_{i\in I}$ be pairwise disjoint subintervals of $\R_+$.
+Then, the processes $\{B^i_t\}_{t\in[0,T_i-S_i]}$ defined by
+\begin{equation}\label{eq2}
+B^i_t = X_{S_i+t} - X_{S_i}-\frac{t}{T_i-S_i}(X_{T_i}-X_{S_i})
+\end{equation}
+are independent Brownian bridges, and are independent of $X_t$ over the range $t\in\R_+\setminus\bigcup_i(S_i,T_i)$.
+\end{lemma}
+\begin{proof}
+For each $i\in I$, lemma \ref{lem4} says that $B^i$ is a Brownian bridge independent of $X_t$ over $t\in\R_+\setminus(S_i,T_i)$.
+For any $j\not=i$ in {\it I}, as $B^j$ depends only on {\it X} over this range, we conclude that $B^i$ is independent of all such $B^j$ as required.
+\end{proof}
+
+This result provides a very useful practical technique when simulating Brownian motion.
+Suppose we start by simulating at a fixed finite set of times.
+Then, if the values are later required at points outside of this set, we can 'interpolate' across each of the intervals between the original set of times using independent Brownian bridges.
+That is, if $S_i < t < T_i$ then,
+$$
+X_t = B^i_{t-S_i}+X_{S_i}+\frac{t-S_i}{T_i-S_i}X_{S_i}.
+$$
+Lemma \ref{lem5} holds in exactly the same way if {\it X} is itself a Brownian bridge rather than a Brownian motion.
+
+\begin{lemma}\label{lem6}
+Let {\it X} be a Brownian bridge on interval $[0,T]$ and $\{(S_i,T_i)\}_{i\in I}$ be pairwise disjoint subintervals of $[0,T]$.
+Then, the processes $\{B^i_t\}_{t\in[0,T_i-S_i]}$ defined by (\ref{eq2}) are independent Brownian bridges, and are independent of $X_t$ over the range $t\in[0,T]\setminus\bigcup_i(S_i,T_i)$.
+\end{lemma}
+\begin{proof}
+Suppose that $X_t=Y_t-tY_T/T$ for a Brownian motion {\it Y}.
+Then, (\ref{eq2}) also holds with {\it Y} in place of {\it X} and, hence, lemma \ref{lem5} says that $B^i$ are independent Brownian bridges, and independent of $Y_t$ over $t\in[0,T]\setminus\bigcup_i(S_i,T_i)$.
+Hence, they are also independent of {\it X} over this range as required.
+\end{proof}
+
+An alternative method of describing a Brownian bridge is as a joint normal process, so that its distribution is \href{\broot/2021/02/24/multivariate-normal-distributions/#mnorm_thm14}{completely determined by its means and covariances}.
+
+\begin{lemma}\label{lem7}
+A continuous real valued stochastic process $\{B_t\}_{t\in[0,T]}$ is a Brownian bridge if and only if it is joint normal with zero mean and covariances
+\begin{equation}\label{eq3}
+\E[B_sB_t]=s(T-t)/T
+\end{equation}
+for $0\le s\le t\le T$.
+\end{lemma}
+\begin{proof}
+We suppose that {\it B} is given in terms of Brownian motion {\it X} by (\ref{eq1}).
+As {\it X} is joint normal with zero mean, \href{\broot/2021/02/24/multivariate-normal-distributions/#mnorm_lem4}{the same holds for} {\it B}. For times $0\le s\le t\le1$, the covariances are given by,
+$$
+\begin{aligned}
+\E[B_sB_t]
+&=\E[(X_s-sX_T/T)(X_t-tX_T/T)]\\
+&=\E[X_s^2-sX_TX_t/T-tX_sX_T/T+stX_T^2/T^2]\\
+&=s-st/T-ts/T+stT/T^2\\
+&= s-st/T
+\end{aligned}
+$$
+as required.
+\end{proof}
+
+Although equation (\ref{eq3}) only holds for $s\le t$, by symmetry it can be written as
+$$
+\E[B_sB_t]=s\wedge t-\frac{st}T
+$$
+which holds for all $s,t\in[0,T]$, and is sometimes a more convenient form.
+As the covariance is invariant under replacing {\it s} and {\it t} by $T-s$ and $T-t$ respectively, we immediately see that Brownian bridges are preserved under time reversal. 
+
+\begin{lemma}\label{lem8}
+If $B_t$ is a Brownian bridge on the interval on the interval $[0,T]$, then so is $B_{T-t}$.
+\end{lemma}
+
+Rather than subtracting a linear term, Brownian bridges can alternatively be constructed from Brownian motion by rescaling as follows.
+
+\begin{lemma}\label{lem9}
+Let {\it X} be a Brownian motion and $T > 0$. Then, the processes $\{B_t,\tilde B_t\}_{t\in[0,T]}$ defined by
+$$
+\begin{aligned}
+&B_t = tT^{-1/2}X_{T/t-1},\\
+&\tilde B_t = (T-t)T^{-1/2}X_{t/(T-t)},
+\end{aligned}
+$$
+are Brownian bridges.
+\end{lemma}
+\begin{proof}
+As {\it B} is clearly a joint normal process with zero mean, we just need to show that the covariances are of the form (\ref{eq3}).
+For times $0 < s\le t \le T$ then, as $T/t-1 \le T/s-1$ we obtain
+$$
+\begin{aligned}
+\E[B_sB_t]
+&=st\E[X_{T/t-1}X_{T/s-1}]/T\\
+&=st(T/t-1)/T
+\end{aligned}
+$$
+as required.
+Then, $\tilde B_t=B_{T-t}$ is also a Brownian bridge by lemma \ref{lem8}.
+\end{proof}
+
+If {\it B} is a standard Brownian bridge then, by definition, it is a continuous process with $B_0=B_1$.
+Hence, we can consider extending the time index to all of $\R$ by making it periodic with period one.
+To express this, use $\{t\}$ to denote the fractional part of time {\it t}.
+That is, $\{t\}$ is a real number in the interval $[0,1)$ equal to $t-\lfloor t\rfloor$, where $\lfloor  t\rfloor$ is the largest integer less than or equal to {\it t}.
+Then, $B_{\{t\}}$ is periodic with period one, and equal to {\it B} on the unit interval.
+It would be good if this was invariant under time translations, so that $B_{\{T+t\}}$ has the same joint distribution as $B_{\{t\}}$ for each fixed real {\it T}. We know that this cannot be true, since $B_{\{t\}}$ hits zero at all integer times.
+However, we do obtain invariance if, as well as translating the time index we subtract a constant so that it is equal to zero at time zero.
+
+\begin{lemma}\label{lem10}
+If {\it B} is a Brownian bridge then, for any fixed time $T\in\R$, the process
+$$
+X_t=B_{\{T+t\}}-B_{\{T\}}
+$$
+over $t\in[0,1]$ is also a Brownian bridge.
+\end{lemma}
+\begin{proof}
+This can be proven by computing covariances and showing that it agrees with (\ref{eq3}).
+However, I will take slightly different approach.
+Consider splitting the process into the intervals $[0,T]$ and $[T,1]$.
+The process $B_{\{T+t\}}-B_{\{T\}}$ exchanges these intervals, and translates them in space so that it is zero at times 0 and 1 (and is continuous at time $1-T$, where the exchanged intervals are joined).
+Lemma \ref{lem6} shows that this decomposes the Brownian bridge into a pair of bridges, and joins them back together in the opposite order, so gives a Brownian bridge again.
+
+More precisely, supposing that $0 < T < 1$ (wlog), applying lemma \ref{lem6} to the intervals $(0,T)$ and $(T,1)$, we can write
+$$
+B_t = \begin{cases}
+tB_T/T + B^1_t,&\textrm{if }t\le T,\\
+(1-t)B_T/(1-T)+B^2_{t-T},&\textrm{if }t\ge T
+\end{cases}
+$$
+for independent Brownian bridges $B^1,B^2$ on intervals $[0,T]$ and $[0,1-T]$ respectively, which are independent of $B_T$.
+Then,
+$$
+B_{\{T+t\}}-B_T = \begin{cases}
+-tB_T/(1-T) + B^2_t,&\textrm{if }t\le 1-T,\\
+(t-1)B_T/T+B^1_{t+T-1},&\textrm{if }t\ge 1-T.
+\end{cases}
+$$
+As $-B_T$ has the same distribution as $B_{1-T}$, lemma \ref{lem6} shows that this process is again a Brownian bridge.
+\end{proof}
+
+Another method of demonstrating this invariance is to subtract a constant value from $B_{\{t\}}$ so that the resulting process is invariant under time translation.
+This works if we subtract the average value of {\it B}, and follows easily from lemma \ref{lem10}.
+
+\begin{corollary}\label{cor11}
+Let {\it B} be a standard Brownian bridge with mean $\bar B = \int_0^1 B_tdt$, and define the process $X_t=B_{\{t\}}-\bar B$ over $t\in\R$.
+Then, for any fixed time $T\in\R$, the process $X_{T+t}$ has the same joint distribution as $X_t$.
+\end{corollary}
+\begin{proof}
+Let $B^\prime_t=B_{\{T+t\}}-B_{\{T\}}$ which, by lemma \ref{lem10}, is a standard Brownian bridge with  mean $\bar B^\prime=\bar B-B_{\{T\}}$.
+We can write
+$$
+X_{T+t}=B_{\{T+t\}}-\bar B
+= B^\prime_{\{t\}}-\bar B^\prime
+$$
+which, therefore, has the same joint distribution as $X_t$.
+\end{proof}
+
+Corollary \ref{cor11} defines a continuous periodic process which is invariant under time translation, from which the original Brownian bridge is obtained via $B_t=X_t-X_0$.
+This invariant process can be described as joint normal with prescribed covariances.
+
+\begin{lemma}\label{lem12}
+The process {\it X} defined by corollary \ref{cor11} is joint normal with zero mean and covariances
+$$
+\E[X_sX_t]=\frac1{12}-\frac12\{t-s\}\{s-t\}.
+$$
+for all times $s,t\in\R$.
+\end{lemma}
+\begin{proof}
+As a standard Brownian bridge is joint normal with zero mean, the same holds for {\it X}.
+By translation invariance and periodicity,
+$$
+\begin{aligned}
+\E[(X_t-X_s)^2]
+&=\E[(X_{t-s}-X_0)^2]
+=\E[B_{\{t-s\}}^2]\\
+&=\{t-s\}(1-\{t-s\})\\
+&=\{t-s\}\{s-t\}.
+\end{aligned}
+$$
+Hence,
+$$
+\begin{aligned}
+\E[X_sX_t]
+&=\frac12\left(\E[X_s^2]+\E[X_t^2]-\E[(X_t-X_s)^2]\right)\\
+&=c-\frac12\{t-s\}\{s-t\}
+\end{aligned}
+$$
+where $c=\E[X_t^2]$ is a constant independent of {\it t}.
+As the integral of $\E[X_0X_t]=c-t(1-t)/2$ over the unit interval is zero, we obtain $c=1/12$ as required.
+\end{proof}
+
+I now move on to the next way that Brownian bridges can be described -- as a \href{\broot/2010/07/12/markov-processes/}{Markov process}.
+
+\begin{lemma}\label{lem13}
+A continuous process $\{B_t\}_{t\in[0,T]}$ is a Brownian bridge if and only if $B_0=0$ (almost surely) and it is Markov (with respect to its natural filtration $\mathcal F_\cdot$) such that for all $0\le s < t\le T$ then, conditional on $\mathcal F_s$, $B_t$ is normally distributed with mean and variance given by,
+$$
+\begin{aligned}
+&\E[B_t\;\vert \mathcal F_s]=\frac{T-t}{T-s}B_s,\\
+&{\rm Var}(B_t\;\vert \mathcal F_s)=\frac{(t-s)(T-t)}{T-s}.
+\end{aligned}
+$$
+\end{lemma}
+\begin{proof}
+Since the joint distribution of Markov processes are \href{\broot/2010/07/12/markov-processes/#scn_mp_cor4}{uniquely determined by their initial value and transition probabilities}, it is sufficient to show that a Brownian bridge {\it B} is Markov as described, and the converse statement follows automatically.
+First, by lemma \ref{lem6}, $B_{s+u}-(T-s-u)B_s/(T-s)$ is a Brownian bridge over $0\le u\le T-s$ independently of $\mathcal F_s$. Taking $u=t-s$ shows that $B_t-(T-t)B_s/(T-s)$ is normal with zero mean and variance $(t-s)(T-t)/(T-s)$ independently of $\mathcal F_s$ as required.
+\end{proof}
+
+Brownian bridges are commonly defined as Brownian motion conditioned on hitting zero at time {\it T}.
+This is a bit problematic, since the hitting zero at any fixed positive time {\it T} is a zero probability event, so cannot be conditioned on.
+Instead, we consider conditioning on $X_T$ being close to zero, rather than exactly equal to zero, and show that a Brownian bridge is obtained in the limit.
+
+\begin{lemma}\label{lem14}
+Let $\{X_t\}_{t\in[0,T]}$ be a standard Brownian motion and $S_n$ be a sequence of measurable subsets of $\R$ with positive measure.
+We suppose that, for every $\epsilon > 0$, $S_n\subseteq(-\epsilon,\epsilon)$ for sufficiently large {\it n}.
+Then, the distribution of $X$ conditioned on $X_T\in S_n$ tends weakly to that of a Brownian bridge as {\it n} goes to infinity.
+\end{lemma}
+\begin{proof}
+Let $\mathcal C$ be the space of continuous functions $z\colon[0,T]\to\R$ and $Z_t\colon \mathcal C\to\R$ be the coordinate process defined by $Z_t(z)=z_t$ over $0\le t\le T$.
+We also let $\mathcal E$ be the sigma-algebra on $\mathcal C$ generated by $\{Z_t\colon t\in[0,T]\}$, which is just the Borel sigma-algebra corresponding to the topology of uniform convergence on $\mathcal C$.
+If $\mu$ is the probability measure on $(\mathcal C,\mathcal E)$ with respect to which {\it Z} is a Brownian motion, then weak convergence of distributions, as stated in the lemma, just means that
+\begin{equation}\label{eq4}
+\E[f(X)\;\vert X_T\in S_n]\to \mu(f)
+\end{equation}
+as $n\to\infty$ for each bounded continuous function $f\colon\mathcal C\to\R$.
+
+By lemma \ref{lem1}, $X_t=B_t+tX_T/T$ for a Brownian bridge {\it B} independent of $X_T$.
+Hence, writing $Y_t=tX_T/T$,
+$$
+\E[f(X)\;\vert X_T\in S_n]=\int \E[f(z+Y)\;\vert X_T\in S_n]d\mu(z).
+$$
+For any fixed $\epsilon > 0$, we have $\lvert Y\rvert < \epsilon$ on the event $X_T\in S_n$ for all sufficiently large {\it n}.
+So, by continuity of $f$, $\E[f(z+Y)\;\vert X_T\in S_n]$ tends to $f(z)$ as $n\to\infty$.
+Hence, (\ref{eq4}) follows from bounded convergence.
+\end{proof}
+
+Next, Brownian bridges can be constructed by a restricting a standard Brownian motion {\it X} to the time interval $[0,\tau]$, where $\tau$ is the last time in a fixed interval $[0,T]$ at which {\it X} hits zero, and rescaling to the unit interval.
+
+\begin{lemma}\label{lem15}
+Let {\it X} be a Brownian motion, {\it T} be a fixed positive time and
+$$
+\tau=\sup\left\{t\in[0,T]\colon X_t=0\right\}.
+$$
+Then, the process $B_t=\tau^{-1/2}X_{t\tau}$ over $0\le t\le1$ is a standard Brownian bridge independent of $1_{[\tau,\infty)}X$.
+\end{lemma}
+
+We note that $\tau$ is not a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time} since, for any time $t\in(0,T)$, the event $\{\tau\le t\}$ is equivalent to the event that $X$ does not hit zero on $(t,T]$.
+This is not measurable with respect to $\{X_s\colon s\le t\}$ and, so, $\tau$ is not a stopping time for the natural filtration of {\it X}.
+Instead, the event mentioned is in the sigma-algebra generated by $\{X_s\colon s\ge t\}$ meaning that it is a stopping time in the reversed time direction.
+In fact, lemma \ref{lem15} is just a special case of a more general result for such 'time-reversed stopping times', which I prove now.
+
+\begin{lemma}\label{lem16}
+Let {\it X} be a Brownian motion and $\tau\colon\Omega\to(0,\infty)$ be a random time such that $\{\tau \ge t\}$ is measurable w.r.t. $\{X_s\colon s\ge t\}$ for each $t > 0$.
+Then, the process $\{B_t\}_{t\in[0,1]}$ defined by
+$$
+B_t=\tau^{-1/2}(X_{t\tau}-tX_\tau)
+$$
+is a standard Brownian bridge independent of $1_{[\tau,\infty)}X$.
+\end{lemma}
+\begin{proof}
+The process $\tilde X_t = tX_{\frac1t}$ is also a standard Brownian motion, as can be determined by computing covariances and, with respect to its natural filtration, $\tilde\tau = 1/\tau$ is a stopping time.
+Hence, by the strong Markov property, the process $Y_t=\tilde X_{\tilde\tau+t}-\tilde X_{\tilde\tau}$ is standard Brownian motion independently of $1_{(0,\tilde\tau]}\tilde X$ or, equivalently, of $1_{[\tau,\infty)}X$.
+By scaling invariance of Brownian motion,
+$\tilde Y_t = \tau^{1/2}Y_{t/\tau}$
+is a Brownian motion, again independent of $1_{[\tau,\infty)}X$.
+So, by lemma \ref{lem9}, $B_t = t\tilde Y_{1/t-1}$ is a Brownian bridge independent of $1_{[\tau,\infty)}X$.
+\end{proof}
+
+
+Finally, I move on to the description of Brownian bridges as semimartingales, which decompose into \href{\broot/2010/03/22/martingales-are-integrators/}{martingale} and finite variation terms.
+In the following lemma, we compute the finite variation process {\it V} such that a Brownian bridge {\it B} decomposes as $B=W-V$ for a local martingale {\it W} and, furthermore, show that this local martingale term is a standard Brownian motion.
+We work with respect to the natural filtration $\mathcal F_t$ of {\it B}, augmented with the zero probability events.
+
+
+\begin{lemma}\label{lem17}
+If {\it B} is a Brownian bridge on interval $[0,T]$ then the process
+$$
+V_t = \int_0^t\frac{B_s}{T-s}ds
+$$
+has integrable variation and,
+$$
+W_t=B_t+V_t
+$$
+is a standard Brownian motion over $0\le t\le T$.
+\end{lemma}
+\begin{proof}
+As $B_s$ is normal with zero mean and variance $s(T-s)/T$, we have $\E[\lvert B_s\rvert]=c\sqrt{s(T-s)/T}$ where $c=\sqrt{2/\pi}$ is the absolute expected value of a standard normal.
+Hence, the expected variation of {\it V} on the interval $[0,T]$ is
+$$
+\begin{aligned}
+\int_0^T\frac{\E[\lvert B_s\rvert]}{T-s}ds
+&=c\int_0^Ts^{1/2}(T-s)^{-1/2}{T}^{-1/2}ds\\
+&\le c\int_0^T(T-s)^{-1/2}ds\\
+&=2c\sqrt T < \infty
+\end{aligned}
+$$
+as claimed.
+It only remains to show that {\it W} is a Brownian motion.
+We first show that it is a martingale.
+For times $s < t$ then, by lemma \ref{lem13}, we have
+$$
+\begin{aligned}
+\E[V_t-V_s\;\vert\mathcal F_s]
+&=\int_s^t\frac{(T-u)B_s/(T-s)}{T-u}du\\
+&=\frac{t-s}{T-s}B_s\\
+&=\E[B_s-B_t\;\vert\mathcal F_s].
+\end{aligned}
+$$
+So, $W_t=B_t+V_t$ is a martingale.
+Next, as definition \ref{def2} expresses a Brownian bridge as standard Brownian motion plus a linear term, its \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation} is the same as for standard Brownian motion, $[B]_t=t$.
+Then, as {\it V} is \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{continuous with finite variation}, the quadratic variation of {\it W} is also given by $[W]_t=t$ so, by \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{L\'evy's characterization}, is standard Brownian motion.
+\end{proof}
+
+Lemma \ref{lem17} shows that the Brownian bridge solves the stochastic differential equation
+\begin{equation}\label{eq5}
+dB_t=dW_t-\frac{B_t}{T-t}dt
+\end{equation}
+for a Brownian motion {\it W}.
+By the \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{Lipschitz condition}, this SDE always has a unique solution for any Brownian motion {\it W}, at least over $t < T$, and provides our final characterization of Brownian bridges.
+
+\begin{lemma}\label{lem18}
+A continuous process $\{B_t\}_{t\in[0,T]}$ is a Brownian bridge if and only if $B_0=0$ (almost surely) and it solves the SDE (\ref{eq5}) for a standard Brownian motion $\{W_t\}_{t\in[0,T]}$.
+\end{lemma}
+\begin{proof}
+If {\it B} is a Brownian bridge, then lemma \ref{lem17} states that it satisfies an SDE of the form (\ref{eq5}).
+Conversely, suppose that (\ref{eq5}) is satisfied for some Brownian motion {\it W} and that $B_0=0$.
+If we set $M_t=B_t/(T-t)$ then integration by parts gives $dM_t=(T-t)^{-1}dW_t$.
+Since the integrand is deterministic, this shows that $M_t-M_s$ is independent of $\mathcal F_s$ for any $0\le s\le t < T$, and normal with zero mean and variance
+$$
+\int_s^t(T-u)^{-2}du=(t-s)(T-s)^{-1}(T-t)^{-1}.
+$$
+Hence, conditional on $\mathcal F_s$, $B_t=(T-t)M_t$ is normal with mean $(T-t)B_s/(T-s)$ and variance $(t-s)(T-t)/(T-s)$, so lemma \ref{lem13} shows that {\it B} is a Brownian bridge.
+\end{proof}
+
+\end{document}

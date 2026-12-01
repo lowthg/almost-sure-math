@@ -1,0 +1,106 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{bbfourier_}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Bridges}\fi
+
+Note: this is an incomplete post which was not uploaded to the blog.
+
+\begin{lemma}
+Let {\it B} be a Brownian bridge with pathwise sample mean $\bar B=\int_0^1 B_tdt$ and sample variance
+$$
+V = \int_0^1(B_t-\bar B)^2dt=\int_0^1B_t^2dt-\bar B^2.
+$$
+Then, $\sqrt{2\pi V}$ has probability density $\Phi$.
+\end{lemma}
+\begin{proof}
+Use the Fourier series expansion of a Brownian bridge,
+$$
+B_t=\bar B+\sum_{n=1}^\infty\frac1{\sqrt2\pi n}(Y_n\cos(2\pi nt)+Z_n\sin(2\pi nt)),
+$$
+where $Y_1,Z_1,Y_2,Z_2,\ldots$ are independent standard normals.
+Parseval's theorem gives
+$$
+2V = \frac1{\pi^2}\sum_{n=1}^\infty\frac{1}{2n^2}(Y_n^2+Z_n^2).
+$$
+However, $(Y_n^2+Z_n^2)/2$ have the ${\rm gamma}(1)$ distribution, so the result follows from theorem ???.
+\end{proof}
+
+\begin{lemma}
+Let {\it X} be a standard Brownian motion and $X^*_t=\sup_{s\le t}X_s$ be its running maximum.
+Then,
+\begin{equation}\label{eq2b}
+\begin{aligned}
+\E[1_{\{X^*_t\ge x\}}f(X_t)]
+&=\E[f(2x-X_t)]\\
+&=\E\left[e^{-2\frac xt(x-X_t)}f(X_t)\right]
+\end{aligned}
+\end{equation}
+for all measurable $f\colon\R\to\R_+$ and $x\ge0$, with $f(y)=0$ over $y > x$.
+In particular, this means that
+$$
+\P(X^*_t\ge x\vert X_t=a)=e^{-2\frac xt(x-a)}
+$$
+for almost all $a \le x$.
+\end{lemma}
+\begin{proof}
+If $\tau$ us the first time at which {\it X} hits {\it x}, then
+$$
+\hat X_t = X_{t\wedge\tau} + 1_{\{t > \tau\}}(x-X_t)
+$$
+is also a standard Brownian motion.
+This is the reflection principle, and follows from the strong Markov principle.
+As $X_{\tau+t}-x$ is a standard Brownian motion independent of the stopped process $X^\tau$ then, using the symmetry of Brownian motion under a sign change, the distribution is unchanged if the sign of $X_{\tau+t}-x$ is flipped, giving the new standard Brownian motion $\hat X$.
+
+Note that $\{X^*_t\ge x\ge X_t\}=\{\hat X_t\ge x\}$ and $X_t=2x-\hat X_t$ on this event giving,
+$$
+\E[1_{\{X^*_t\ge x\}}f(X_t)]=\E[1_{\{\hat X_t\ge x\}}f(2x-\hat X_t)].
+$$
+As $\hat X$ and $X$ have the same distribution, this gives the first line of (\ref{eq2b}).
+
+Now, letting $\varphi(y)=(2\pi)^{-1/2}e^{-y^2/2}$ be the standard normal probability density then, using the fact that $X_t$ is centered normal with variance {\it t}, we obtain
+$$
+\begin{aligned}
+\E[f(2x-X_t)]
+&=\int1_{\{\sqrt ty\ge x\}} f(2x-\sqrt ty)\varphi(y)dy\\
+&=\int1_{\{\sqrt tz\le x\}} f(\sqrt tz)\varphi(2xt^{-1/2}-z)dz\\
+&=\int1_{\{\sqrt tz\le x\}} f(\sqrt tz)e^{-2xt^{-1}(x-\sqrt tz)}\varphi(z)dz\\
+&=\E\left[1_{\{X_t\le x\}}e^{-2\frac xt(x-X_t)}f(X_t)\right]
+\end{aligned}
+$$
+as required.
+Here, the substitution $y=2xt^{-1/2}-z$ was used.
+\end{proof}
+
+\begin{corollary}
+If {\it B} is a Brownian bridge  and $a\in\R$ then, using $X_t=B_t+at$,
+$$
+\P(X^*_1\ge x) = e^{-2x(x-a)}
+$$
+for all $x\ge a_+$.
+In particular,
+$$
+\P(B^*_1 > x )=e^{-2x^2}
+$$
+for all $x\ge0$.
+\end{corollary}
+\end{document}

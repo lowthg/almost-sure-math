@@ -1,0 +1,448 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{meander_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Brownian Meanders}\fi
+
+
+\ifblog
+<p>
+[caption id="meander_fig1" align="aligncenter" width="800" caption="Figure 1: Brownian meanders"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bmeanders.png" alt="Brownian meanders" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bmeanders.png}
+\caption{Brownian meanders}\label{fig1}
+\end{figure}
+\fi
+
+
+Having previously looked at Brownian \href{\broot/2021/03/29/brownian-bridges/bridges}{bridges} and \href{\broot/2023/03/07/brownian-excursions/}{excursions}, I now turn to a third kind of process which can be constructed either as a conditioned Brownian motion or by extracting a segment from Brownian motion sample paths.
+Specifically, the \emph{Brownian meander}, which is a Brownian motion conditioned to be positive over a unit time interval. Since this requires conditioning on a zero probability event, care must be taken. Instead, it is cleaner to start with an alternative definition by appropriately scaling a segment of a Brownian motion.
+
+For a fixed positive times {\it T}, consider the last time $ \sigma$ before {\it T} at which a Brownian motion {\it X} is equal to zero,
+\begin{equation}\label{eq1}
+\sigma=\sup\left\{t\le T\colon X_t=0\right\}.
+\end{equation}
+On interval $[\sigma,T]$, the path of {\it X} will start from 0 and then be either strictly positive or strictly negative, and we may as well restrict to the positive case by taking absolute values.
+Scaling invariance says that $c^{-1/2}X_{ct}$ is itself a standard Brownian motion for any positive constant {\it c}.
+So, scaling the path of {\it X} on $[\sigma,1]$ to the unit interval defines a process
+\begin{equation}\label{eq2}
+B_t=(T-\sigma)^{-1/2}\lvert X_{\sigma+t(T-\sigma)}\rvert.
+\end{equation}
+over $ 0\le t\le1$;
+This starts from zero and is strictly positive at all other times.
+
+\ifblog
+<p>
+[caption id="meander_fig2" align="aligncenter" width="800" caption="Figure 2: Constructing a Brownian meander"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bmeander.png" alt="Brownian meander construction" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bmeander.png}
+\caption{Constructing a Brownian meander}\label{fig2}
+\end{figure}
+\fi
+
+Scaling invariance shows that the law of the process {\it B} does not depend on the choice of fixed time {\it T}
+The only remaining ambiguity is in the choice of the fixed time {\it T}.
+
+\begin{lemma}\label{lem1}
+The distribution of {\it B} defined by (\ref{eq2}) does not depend on the choice of the time $ T > 0$.
+\end{lemma}
+\begin{proof}
+Consider any other fixed positive time $\tilde T$, and use the construction above with $\tilde T,\tilde\sigma,\tilde B$ in place of $ T,\sigma,B$ respectively.
+We need to show that $\tilde B$ and {\it B} have the same distribution.
+Using the scaling factor $ S=\tilde T/T$, then $ X'_t=S^{-1/2}X_{tS}$ is a standard Brownian motion.
+Also, $\sigma'=\tilde\sigma/S$ is the last time before {\it T} at which $ X'$ is zero.
+So,
+$$
+\tilde B_t=(T-\sigma')^{-1/2}\lvert X'_{\sigma'+t(T-\sigma')}\rvert
+$$
+has the same distribution as {\it B}.
+\end{proof}
+
+This leads to the definition used here for Brownian meanders.
+
+\begin{definition}\label{def2}
+A continuous process $\{B_t\}_{t\in[0,1]}$ is a \emph{Brownian meander} if and only it has the same distribution as (\ref{eq2}) for a standard Brownian motion {\it X} and fixed time $ T > 0$.
+\end{definition}
+
+In fact, there are various alternative -- but equivalent -- ways in which Brownian excursions can be defined and constructed.
+\begin{itemize}
+\item As a scaled segment of a Brownian motion before a time {\it T} and after it last hits 0. This is definition \ref{def2}.
+\item As a Brownian motion conditioned on being positive. See theorem \ref{thm4} below.
+\item As a segment of a Brownian excursion. See lemma \ref{lem5}.
+\item As the path of a standard Brownian motion starting from its minimum, in either the forwards or backwards direction. See theorem \ref{thm6}.
+\item As a Markov process with specified transition probabilities. See theorem \ref{thm9} below.
+\item As a solution to an SDE. See theorem \ref{thm12} below.
+\end{itemize}\more
+
+\href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{Recall} that a standard Brownian motion run up until it last hits 0 before time {\it T} is a scaled Brownian bridge. 
+By the definition above, the remaining path after it last hits zero is a Brownian meander. This gives a decomposition of the Brownian path into independent components.
+
+\begin{theorem}\label{thm3}
+Let {\it X} be a standard Brownian motion, $ T > 0$ be a fixed time and $\sigma < T$ be as defined by (\ref{eq1}).
+Then, the following collections of random variables are all independent of each other,
+\begin{itemize}
+\item The scaled path of {\it X} after time $\sigma$ defined by (\ref{eq2}), which is a Brownian meander. 
+\item The process $ \sigma^{-1/2}X_{t\sigma}$ over $ 0\le t\le 1$, which is a Browian bridge.
+\item  $\sigma/T$, which has the \href{https://en.wikipedia.org/wiki/Arcsine_distribution}{arcsine distribution}.
+\item ${\rm sgn}(X_T)$, which has the Rademacher distribution.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Lemma \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem15}{15} of the Brownian bridge post tells us that $ \sigma^{-1/2}X_{t\sigma}$ is a Brownian bridge independently of the remaining path $ 1_{[\tau,T]}X$, so is independent of the remaining random variables listed.
+
+Next, the distribution of standard Brownian motion is unchanged under flipping the sign, $ X\to-X$, and this transformation does not affect the meander given by (\ref{eq2}) or the times $\sigma$ but flips the sign of $ X_T$. So, ${\rm sgn}(X_T)$ must have the Rademacher distribution independently of the other random variables.
+
+It just remains to show that $\sigma/T$ has the arcsine distribution,
+$$
+\P(\sigma < s)=\frac2\pi\sin^{-1}\sqrt{\frac sT}
+$$
+over $ s\le T$, independently of the meander {\it B}. As the distribution was already computed in lemma \href{\broot/2023/03/07/brownian-excursions/#bex_lem5}{5} of the post on excursions, only independence remains.
+
+Fixing time $ s < T$, let
+$$
+\tau = \inf\{t\ge s\colon X_t=0\}
+$$
+so that $\tau \le t$ precisely on the event that $\sigma\ge s$. By the strong Markov property, $ X_{\tau + t}$ is a Brownian motion independent of $\sigma$ and, by scaling invariance, so is
+$$
+\tilde X_t =(1-\tau/T)^{-1/2}X_{\tau+t(1-\tau/T)}
+$$
+conditioned on $\sigma < T$.
+However, the Brownian meander defined by (\ref{eq2}) using $ \tilde X$ in place of {\it X} is equal to {\it B}. Hence, conditioned on $\sigma\ge s$, {\it B} still has the distribution of a Brownian meander, showing that it is independent of $\sigma$.
+\end{proof}
+
+Since the original Brownian motion sample path on interval $[0,T]$ can be reconstructed from the components listed, theorem \ref{thm3} provides an alternative construction of Brownian motion from independent parts.
+
+As mentioned in the introduction, a meander can be constructed as a Brownian motion conditioned to be positive on the unit interval $(0,1]$.
+As this involves conditioning on a zero probability event, we take a sequence of conditional probabilities for which the Brownian motion is restricted to positive sample paths in the limit.
+There a various ways in which this limit can be done, but I will use an approach similar to the one in theorem \href{\broot/2023/03/07/brownian-excursions#thm9}{9} of the Brownian excursion post.  We only condition on {\it X} being positive after a small positive time $\epsilon$ which we allow to go to zero. The weak limit with respect to uniform convergence of sample paths is used, in the same way as in the \href{\broot/2023/03/07/brownian-excursions#thm9}{Brownian excursion post}.
+
+
+\begin{theorem}\label{thm4}
+Let $\{X_t\}_{t\in[0,1]}$ be a standard Brownian motion, and $ \epsilon > 0$.
+Then, the distribution of {\it X} conditional on $\inf_{t\in[\epsilon,1]}X_t > 0$ converges weakly to that of a Brownian meander as $ \epsilon\to0$.
+\end{theorem}
+\begin{proof}
+Theorem \ref{thm3} says that we can write
+$$
+X_t=\begin{cases}
+\sigma^{1/2}Y_{t/\sigma},&{\rm for\ }t\le\sigma,\\
+U(1-\sigma)^{1/2}B_{\sigma+t(1-\sigma)},&{\rm for\ }\sigma\le t\le1\\
+\end{cases}
+$$
+for a Brownian bridge {\it Y}, random time $\sigma$, Rademacher variable {\it U} and Brownian meander {\it B}. In particular, {\it X} converges uniformly to {\it B} as $\sigma\to0$.
+Furthermore, each of these terms is independent.
+
+The event
+$$
+S_\epsilon=\left\{\inf_{t\in[\epsilon,1]}X_t > 0\right\}
+$$
+is equivalent to $\sigma < \epsilon$ and $ U=1$. So, conditioned on $ S_\epsilon$, as $\epsilon$ goes to zero, the distribution of {\it X} converges weakly to that of {\it B} which, by independence with $ S_\epsilon$, is a Brownian meander.
+\end{proof}
+
+Recall that the a \href{\broot/2023/03/07/brownian-excursions}{Brownian excursion} is the path of a Brownian motion over the interval on which it is nonzero about a positive time {\it T}, rescaled to the unit time interval.
+By the definition above, the section of the path just before {\it T} is a meander.
+It follows that a Brownian meander can be constructed as a scaled initial section of an excursion.
+However, truncating the excursion at a fixed time does not work. Instead, we should truncate at a random time which can be shown to be distributed as the square of a uniform random variable.
+
+
+\begin{lemma}\label{lem5}
+Let {\it X} be a Brownian excursion and, independently, {\it U} be a random variable uniformly distributed on the unit interval. Then $ B_t=U^{-1}X_{tU^2}$ is a Brownian meander.
+\end{lemma}
+\begin{proof}
+Let $\sigma < T$ be given by (\ref{eq1}) and $\tau > T$ be the first time after {\it T} at which {\it X} hits zero.
+By the theorem \href{\broot/2023/03/07/brownian-excursions/#bex_thm4}{4} of the Brownian excursion post, $ B_t = (\tau-\sigma)^{-1/2}\lvert X_{\sigma+t(\tau-\sigma)}\rvert$ is a Brownian excursion independently of $\sigma,\tau$.
+Then, by definition \ref{def2} above,
+$$
+(T-\sigma)^{-1/2}\lvert X_{\sigma+t(T-\sigma)}\rvert=U^{-1}B_{tU^2}
+$$
+is a Brownian meander, where $ U^2=(T-\sigma)/(\tau-\sigma)$ is independent of {\it B}.
+However, we know the distribution of $\sigma,\tau$ from lemma \href{\broot/2023/03/07/brownian-excursions/#bex_lem5}{5} of the Brownian excursion post:
+$$
+\P(\sigma < s,\tau > t)=\frac2\pi\sin^2\sqrt{s/t}.
+$$
+Differentiating with respect to {\it s} and scaling so that it equals 1 when $ t=T$ gives conditional probabilities
+$$
+\P(\tau > t\vert\sigma=s)=\sqrt{\frac{T-s}{t-s}}.
+$$
+For any continuously distributed real random variable {\it Y} with cumulative probability function $ F(y)=\P(Y > y)$, then $F(Y)$ is uniform on the unit interval.
+Applying this to the cumulative distribution of $\tau$ conditioned on $\sigma$ computed above shows that {\it U} is uniform.
+\end{proof}
+
+\subsection*{Brownian motion near a minimum}
+
+As explained above, for a standard Brownian motion {\it X} defined over time interval {\it T}, the sample paths after they last hit zero define a Brownian meander.
+However, there is another method of extracting meanders from the sample paths. Instead of the final time at which it hits zero, consider the time $\tau^*\in[0,T]$ at which {\it X} is equal to its pathwise minimum.
+By definition of the minimum, the section of the sample path started at this time will be bounded below by its initial value and, after subtracting $ X_{\tau^*}$, will be positive. The same is true for the segment of the path \emph{before} $\tau$, which we run in reverse time order. After rescaling, this gives a pair of independent meanders.
+
+The idea is as in figure \iftex\ref{fig3}\fi\ifblog\href{#meander_fig3}{3}\fi\ below, where a Brownian motion in the top plot is decomposed into the pair of meanders in the bottom one.
+
+\ifblog
+<p>
+[caption id="meander_fig3" align="aligncenter" width="800" caption="Figure 3: Decomposing a Brownian motion into a pair of meanders"]<img class="size-full wp-image-3508 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2023/03/bmeander2.png" alt="Brownian meander pair" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2303_bmeander2.png}
+\caption{Decomposing a Brownian motion into a pair of meanders}\label{fig3}
+\end{figure}
+\fi
+
+This decomposition is similar in nature to the \href{\broot/2023/03/07/brownian-excursions/#bex_sec3}{Vervaat transform} from Brownian bridges to excursions.
+To be precise, I take $ T=1$ and the two meanders about the minimum of {\it X} at time $\tau$ are defined by
+\begin{equation}\label{eq3}
+\begin{aligned}
+&Y_t=(1-\tau)^{-1/2}(X_{\tau+t(1-\tau)} - X_\tau),\\
+&Z_t=\tau^{-1/2}(X_{(1-t)\tau}-X_\tau),
+\end{aligned}
+\end{equation}
+over $0\le t\le 1$.
+The fact that these are independent meanders was shown by Denisov (1984) \emph{\href{https://doi.org/10.1137/1128082}{A Random Walk and a Wiener Process Near a Maximum}}. Whereas Denisov performs the decomposition about the \emph{maximum} time, I look at the minimum time here.
+This is clearly the same thing due to the symmetry of Brownian motion distribution {\it X} under reflecting its value about 0.
+I only use the minimum to avoid reflecting through zero, making the plots in figure \iftex\ref{fig3}\fi\ifblog\href{#meander_fig3}{3}\fi\ a bit easier to visualize. The precise statement which we will prove is:
+
+\begin{theorem}\label{thm6}
+Let $\{X_t\}_{t\in[0,1]}$ be a standard Brownian motion. Then it almost surely has a unique minimum at a time $\tau$, which has the arcsine distribution, and the processes {\it Y}, {\it Z} are both Brownian meanders. Furthermore, {\it Y}, {\it Z} and $\tau$ are independent.
+\end{theorem}
+
+This result is actually quite intuitive. For any fixed time $ 0 < \tau < 1$, then the two processes {\it Y} and {\it Z} defined by (\ref{eq3}) are independent standard Brownian motions. This still holds, if we choose $\tau$ randomly and independent of {\it X}.
+Then, conditioning on $\tau$ being the time at which {\it X} achieves its minimum is the same as conditioning on {\it Y} and {\it Z} being positive, making them into meanders.
+However, this idea involves conditioning on zero probability events.
+It can be made rigorous by taking limits of discrete-time approximations in much the same way as the \href{\broot/2023/03/07/brownian-excursions/#bex_thm12}{proof of Vervaat's transform} in the post on excursions.
+
+Instead, I will use a bit of continuous-time stochastic calculus theory to show that the construction of meanders given in figure \iftex\ref{fig3}\fi\ifblog\href{#meander_fig3}{3}\fi\ can be directly translated into the construction (\ref{eq2}) used to define Brownian meanders. For a standard Brownian motion {\it X}, with running maximum $ X^*_t=\sup_{s\le t}X_s$, then the difference $ X^*_t-X_t$ is a nonnegative process which hits zero every time {\it X} reaches a new maximum.
+This is called the \href{\broot/2021/01/19/drawdown-point-processes/}{drawdown process} of {\it X}, as it represents the amount that it has drawn down from its maximum so far.
+It is well known that this has the same joint distribution as $\lvert X_t\rvert$, which is a 'reflecting Brownian motion'.
+This can be proved by directly showing that $ X^*-X$ and $\lvert X\rvert$ are both Markov, and computing their transition probabilities. Instead, I will make use of some stochastic integration theory which directly constructs a Brownian motion {\it W} for which $ W^*-W=\lvert X\rvert$.
+
+As theorem \ref{thm6} was stated in terms of the minimum instead of the maximum, switch the sign of {\it W} so that $ W-W^m=\lvert X\rvert$ where $ W^m_t=\inf_{s\le t}W_s$ is the running minimum.
+Then, the time $\tau$ at which {\it W} achieves its minimum value is the same as the final time at which {\it X} hits zero, and the process {\it Y} defined by (\ref{eq3}) (with {\it W} in place of {\it X}) is exactly the same as the meander {\it B} defined by (\ref{eq2}). This shows that {\it Y} is a Brownian meander by construction, and $\tau$ has the arcsine distribution by theorem \ref{thm3}.
+The process {\it Z} is also a Brownian meander by the exact same argument  applied to the reversed time Brownian motion $ W_{1-t}-W_1$.
+We still need to show independence, but theorem \ref{thm6} is almost completed.
+
+
+\begin{lemma}\label{lem7}
+If {\it X} is a standard Brownian motion then $\lvert X_t\rvert= W_t-W^m_t$ for standard Brownian motion {\it W} defined by
+\begin{equation}\label{eq4}
+W_t=\int_0^t1_{\{X_s\not=0\}}d\lvert X_s\rvert.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using theorem \hrefnosnap{\broot/2020/05/03/semimartingale-local-times/#lt_thm11}{11} of the post on local times, we have $ \lvert X\rvert=L+W$ for standard Brownian motion {\it W} and local time $ L=-W^m$ which, by lemma \hrefnosnap{\broot/2020/05/03/semimartingale-local-times/#lt_lem9}{9} of the same post, is given by
+$$
+L=\int1_{\{X=0\}}d\lvert X\rvert.
+$$
+Plugging this into $ W=\lvert X\rvert-L$ and using linearity of expectations gives the result.
+\end{proof}
+
+Proving theorem \ref{thm6} by reducing equations (\ref{eq3}) to the construction (\ref{eq2}) of a Brownian meander is now almost a formality.
+
+\begin{proof}[of theorem \ref{thm6}]
+Starting with standard Brownian motion {\it X}, let {\it W} be the standard Brownian motion given by lemma \ref{lem7}.
+If $\tau$ is the final time at which {\it W} attains its minimum in the unit time interval, then this is the same as the last time at which {\it X} is equal to zero.
+So,
+$$
+(1-\tau)^{-1/2}(W_{\tau+t(1-\tau)}-W_\tau)=(1-\tau)^{-1/2}\lvert X_{t+(1-\tau)}\rvert
+$$
+which, by construction, is a Brownian meander.
+Also, theorem \ref{thm3} shows that this meander, the time $\tau$ and the process $ \tau^{-1/2}X_{t\tau}$ (over $ 0\le t\le 1$) are independent, and $\tau$ has the arcsine distribution.
+As equation (\ref{eq4}) expresses {\it W} in terms of {\it X}, we see that $ \tau^{-1/2}W_{t\tau}$, $\tau$ and the meander constructed above are independent.
+As {\it X} and {\it W} have the same joint distribution, these statements still hold if {\it W} is replaced by {\it X}.
+
+So, we have shown that if $\tau$ is the last time at which {\it X} achieves its minimum then it has the arcsine distribution, the process {\it Y} defined by (\ref{eq3}) is a Brownian meander, and {\it Y}, {\it Z}, $\tau$ are independent.
+
+Reversing the time direction (replace $ X_t$ by $ X_{1-t}-X_1$), we see that if $\tau_0\le \tau$ is the \emph{first} time at which {\it X} hits its minimum over the unit time interval, then this also has the arcsine distribution, so is almost surely equal to $\tau$. It also shows that the process {\it Z} defined by (\ref{eq3}) is a Brownian meander.
+\end{proof}
+
+\subsection*{The Brownian meander distribution}
+
+I now explicitly describe the Brownian meander distribution, by showing that it is \href{\broot/2010/07/12/markov-processes/}{Markov} and computing its transition probabilities. 
+We obtain exact expressions for the probability densities, although they are not as nice as obtained for Brownian \href{\broot/2021/03/29/brownian-bridges/}{bridges} or \href{\broot/2023/03/07/brownian-excursions/}{excursions}, and does not correspond to any standard distributions which I am aware of.
+We also do not find constructions of meander sample paths as simple transformations of other standard processes, such as \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem9}{Brownian bridges} from Brownian motion and \href{\broot/2023/03/07/brownian-excursions/#bex_thm16}{excursions from Bessel processes}.
+
+The idea is that, once a Brownian motion becomes positive, it has positive probability of it remaining positive over any given finite time interval. So, it can be directly conditioned on this event. As a meander is just Brownian motion conditioned on being positive, this gives the conditional expectations starting at any positive time.
+
+For real {\it x} and $ t > 0$, I use the notation
+$$
+\varphi_t(x)=\frac1{\sqrt{2\pi t}}e^{-\frac{x^2}{2t}}
+$$
+for the normal density of mean 0 and variance {\it t}. I will also write
+\begin{equation}\label{eq5}
+\begin{aligned}
+\Phi_t(x)
+&=\int_{0}^x\varphi_t(y)\,dy\\
+&={\rm erf}(x/\sqrt{2t})/2
+\end{aligned}
+\end{equation}
+where ${\rm erf}$ is the \href{https://en.wikipedia.org/wiki/Error_function}{error function}. For positive {\it x} this is the probability of a normally distributed random variable of mean 0 and variance {\it t} lying between 0 and {\it x}.
+I will make use of the identity
+$$
+\E[{\rm sgn}(U)]=2\Phi_\nu(\mu)
+$$
+for a a normal random variable {\it U} of mean $\mu$ and variance $\nu$.
+To start, let us consider the distribution of a Brownian motion restricted to being positive over a time interval.
+
+\begin{lemma}\label{lem8}
+Let X be a Brownian motion and $0 < t < T$ be fixed times. Then, conditioned on being positive over the interval $[0,T]$ and on the value of $ X_0 > 0$, the probability density of $ X_t$ is
+\begin{equation}\label{eq6}
+p_{t,T,X_0}(x)=\left(\varphi_t(x-X_0)-\varphi_t(x+X_0)\right)\Phi_{T-t}(x)/\Phi_T(X_0)
+\end{equation}
+over $ x > 0$,.
+\end{lemma}
+\begin{proof}
+Throughout, I will implicitly condition on the value of $ X_0 > 0$, so this can be taken as a fixed positive constant.
+Letting $\tau$ be the first time at which {\it X} hits zero, then it is positive over the interval $[0,T]$ if and only if $\tau > T$.
+For any bounded measurable function {\it f}, the reflection principle gives
+$$
+\E[f(X_t)1_{\{\tau > T\}}]=\E[f(\lvert X_t\rvert){\rm sgn}(X_T)].
+$$
+To see this, consider the case where $\tau \le T$. Conditioned on this event, the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_thm3}{strong Markov property} says that $ X_{\tau+s}$ is a standard Brownian motion with time index {\it s}, so has symmetric distribution under changing its sign. So, it is symmetric under replacing $ X_T$ by $ -X_T$. As this also inverts the sign of the expectation on the right hand side above, it must be zero. Hence, the expectation on the right hand side is unchanged if restricted to the event $\tau >T$, giving the left hand side.
+
+As $ X_T$ is normal with mean $ X_0$ and variance {\it T}, using $ f=1$ gives
+$$
+\P(\tau > T)=2\Phi_T(X_0).
+$$
+On the other hand, conditioned on $ X_t$, $ X_T$ is normal with mean $ X_t$ and variance $ T-t$ giving
+$$
+\begin{aligned}
+\E[f(X_t)1_{\{\tau > T\}}]
+&=2\E\left[f(\lvert X_t\rvert)\Phi_{T-t}(X_t)\right]\\
+&=2\E\left[{\rm sgn}(X_t)f(\lvert X_t\rvert)\Phi_{T-t}(\lvert X_t\rvert)\right].
+\end{aligned}
+$$
+As $\pm X_t$ has probability density $\varphi_t(x\mp X_0)$, this shows that restricted to the event $\tau > T$, $ X_t$ has density
+$$
+\left(\varphi_t(x-X_0)-\varphi_t(x+X_0)\right)\Phi_{T-t}(x)
+$$
+over $ x > 0$. To condition on $ \tau > T$, we divide through by its probability $\Phi_T(X_0)$ to obtain the first expression for $ p_{t,T,X_0}(x)$.
+\end{proof}
+
+Equation (\ref{eq6}) for the transition probabilities can be rearranged as
+
+\begin{equation}\label{eq7}
+\sqrt{\frac2{\pi t}} e^{-\frac1{2t}(x^2+X_0^2)}\sinh\left(\frac{xX_0}t\right)\Phi_{T-t}(x)/\Phi_T(X_0)
+\end{equation}
+which can be further simplified to
+\begin{equation}\label{eq8}
+c\varphi_t(x)\sinh\left(\frac{xX_0}t\right)\Phi_{T-t}(x)
+\end{equation}
+for a 'normalizing constant' {\it c} chosen to make this integrate to 1 or, explicitly,
+$$
+c=2e^{-\frac{1}{2t}X_0^2}/\Phi_T(X_0).
+$$
+Equation (\ref{eq8}) can be interpreted as a product of the normalizing constant, the probability density of $ X_t$, the conditional probability of $ X$ being positive before {\it t} and the conditional probability of it being positive between {\it t} and {\it T}.
+
+Lemma \ref{lem8} directly gives the Brownian meander transition probabilities.
+\begin{theorem}\label{thm9}
+A continuous  process $\{X_t\}_{0\le t\le1}$ is a Brownian meander if and only if it starts from zero and is strictly positive at positive times, and is Markov such that for times $ 0 < s < t < 1$, the distribution of $ X_t$ conditioned on $ X_s$ has density $ p_{t-s,1-s,X_s}$ defined by (\ref{eq6}).
+\end{theorem}
+\begin{proof}
+Starting with standard Brownian motion {\it X} with natural filtration $\mathcal F_\cdot$, conditioned on being positive on time interval $[\epsilon,1]$, theorem \ref{thm4} says that this converges weakly to the law of a Brownian excursion in the limit as $\epsilon$ goes to 0.
+
+However, so long as $ 0 < \epsilon < s < t < 1$, then conditioned on $ F_s$, $ X_{s+u}$ is a Brownian motion with time index {\it u} conditioned to be positive on the inteval $[0,1-s]$. Lemma \ref{lem8} then says that $ X_t$ has probability density $ p_{t-s,1-s,X_s}$ conditioned on $\mathcal F_s$. As this holds for all $\epsilon < s$ and is continuous in $ X_s$, it remains true in the limit.
+
+For the converse, it needs to be shown that any positive Markov process with the given transition probabilities and starting from zero is a meander. However, the law of a Markov process is uniquely determined by its initial distribution and transition probabilities. We almost have all of this, but are just missing the transition probabilities for $ 0=s < t$. These can be computed by taking limit as $ s$ and $ X_s$ tend to zero, which is the same as computing the distribution of $ X_t$. I do this in Lemma \ref{lem10} below.
+\end{proof}
+
+Since a meander starts from zero, we can take the limit of the transition probabilities as $ s$ goes to zero and $ X_s$ tends to zero. This gives the probability density of $ X_t$.
+
+\begin{lemma}\label{lem10}
+If {\it X} is a Brownian meander then $ X_t$ has probability density
+$$
+2t^{-3/2}xe^{-\frac{x^2}{2t}}\Phi_{1-t}(x)
+$$
+over $ x > 0$, for all $ 0 < t < 1$.
+\end{lemma}
+\begin{proof}
+For time $ 0 < s < t$, theorem \ref{thm9} says that the probability density of $ X_t$ conditional on the value of $ X_s$ is $ p_{t-s,1-s,X_s}(x)$. We just need to take the limit of this as $ s$ goes to zero and, by continuity, $ X_s$ tends to zero.
+This is just taking the limit $ X_0\to0$ in (\ref{eq7}) with $ T=1$. Noting that $\sinh(xX_0/t)$ and $\Phi_1(X_0)$ both go to zero in this limit, use first order approximations,
+$$
+\begin{aligned}
+\sinh\left(xX_0/t\right)&\sim xX_0/t,\\
+\Phi_1(X_0)&\sim X_0/\sqrt{2\pi},
+\end{aligned}
+$$
+their ratio tends to $\sqrt{2\pi}x/t$. Using this in (\ref{eq7}) gives the claimed probability density.
+\end{proof}
+
+The law of $ X_t$, as described by lemma \ref{lem10}, is not a standard distribution as far as I am aware. At the final time $ t=1$, however, we obtain the \href{https://en.wikipedia.org/wiki/Rayleigh_distribution}{Rayleigh distribution}.
+This is a $\chi_2$ or, equivalently, a square root of the $\chi^2_2$ distribution, and also the square root of an \href{https://en.wikipedia.org/wiki/Exponential_distribution}{exponentially distributed} random variable of parameter $ 1/2$. It has probability density $ xe^{-x^2/2}$
+
+\begin{lemma}\label{lem11}
+If {\it X} is a Brownian meander then $ X_1$ has the Rayleigh distribution.
+\end{lemma}
+\begin{proof}
+The probability density of $ X_1$ can be computed by taking the $ t\to1$ limit in the density described in lemma \ref{lem10}. As the limit of $\Phi_{1-t}(x)$ is $ 1/2$, we obtain the Rayleigh distribution as claimed.
+\end{proof}
+
+\subsection*{The meander SDE}
+\label{sec5}
+
+Finally, I look at representing Brownian meanders via a \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{stochastic differential equation} (SDE).
+We should expect this to have a positive drift term which blows up to infinity if the process approaches zero in order to push it away. This is what we saw for the \href{\broot/2023/03/07/brownian-excursions/#bex_eq3}{Brownian excursion SDE}.
+In fact, we show that the meander satisfies
+\begin{equation}\label{eq9}
+dX_t=dW_t+\frac{\varphi_{T-t}(X_t)}{\Phi_{T-t}(X_t)}dt.
+\end{equation}
+for a Brownian motion {\it W}. The function $\Phi_{T-t}(x)$, which is defined by (\ref{eq5}), vanishes as {\it x} goes to zero, so that the drift tends to infinity.
+
+There are several ways in which we can try to prove that SDE (\ref{eq9}) is satisfied.
+First, using the transition probabilities, we could directly show that the difference between {\it X} and the drift term is a martingale.
+This is the approach I used for the \href{\broot/2021/03/29/brownian-bridges/#bbridge_lem17}{Brownian bridge SDE}, and would also work here.
+Second, we could try and express {\it X} as a transform of a process whose SDE is already known, such as was done for \href{\broot/2023/03/07/brownian-excursions/#bex_thm18}{Brownian excursions} although, here, there is no clear way to transform {\it X}.
+The method I will use is \href{\broot/2010/05/03/girsanov-transformations}{Girsanov transforms}. By writing {\it X} as a Brownian motion under a change of measure, its drift can be computed.
+
+
+\begin{theorem}\label{thm12}
+A continuous process $\{X_t\}_{t\in[0,1]}$ is a Brownian meander if and only if $ X_0=0$ (almost surely) and is strictly positive and solves the SDE (\ref{eq9}) over $0 < t \le 1$ for a standard Brownian motion $\{W_t\}_{t\in[0,1]}$.
+\end{theorem}
+\begin{proof}
+Fixing $\epsilon > 0$, it is sufficient to show that the SDE (\ref{eq9}) holds over $\epsilon\le t \le 1$. As previously noted in the proof of theorem \ref{thm9}, on this time range, {\it X} has the distribution of a Brownian motion conditioned on being positive. That is, we can suppose that $ X_t$ is a Brownian motion over $ t\ge\epsilon$ and, letting $\tau$ be the first time after $\epsilon$ at which it hits zero, we condition on the event $\{\tau > 1\}$.
+This conditioning is a continuous change of measure to the new probability distribution $\Q$ with Radon-Nikodym derivative
+$$
+\frac{d\Q}{d\P}\sim 1_{\{\tau > 1\}}.
+$$
+I use $ \sim$ to denote that the two sides are equal up to a constant scaling factor (i.e., a normalizing constant to make the total probability equal to 1).
+As described in the proof of lemma \ref{lem8}, this measure change has conditional expectations
+$$
+U_t\equiv\E\left[\frac{d\Q}{d\P}\;\bigg\vert\mathcal F_t\right]\sim1_{\{\tau > t\}}\Phi_{1-t}(X_t).
+$$
+for times $\epsilon\le t\le 1$.
+Over $ t < \tau$ this is just $\Phi_{1-t}(X_t)$ and, as $\Phi_{1-t}(x)$ has derivative $\varphi_{1-t}(x)$ we compute the quadratic covariation,
+$$
+U^{-1}_td[U,X]_t=\frac{\varphi_{1-t}(X_t)}{\Phi_{1-t}(X_t)}dt.
+$$
+Theorem \href{\broot/2010/05/03/girsanov-transformations/#scn_girsanov_thm11}{11} of the Girsanov transforms post tells us that, under measure $\Q$ and for times $ \tau\wedge1 > t\ge\epsilon$, {\it X} is a sum of a Brownian motion {\it W} and the drift term above. Also, we have $\tau > 1$ almost surely under the measure $\Q$, so the result holds over $\epsilon\le t < 1$.
+
+Letting $\epsilon$ go to zero, this almost completes the proof. There is one slight issue to remaining to address; theorem \href{\broot/2010/05/03/girsanov-transformations/#scn_girsanov_thm11}{11} quoted above is stated for \emph{equivalent} changes of measure whereas, here, the measure change is only continuous. This is because $\tau\le1$ with positive $\P$-probability, but has zero $\Q$-probability.
+To fix this, choose any $\delta > 0$ and let $\sigma$ be the first time after $\epsilon$ at which $ X\le\delta$. On the filtration $\mathcal F_\sigma$, the Radon-Nikodym derivative is $ \Phi_{1-\sigma}(X_\sigma)$ when $\sigma < 1$ and is 1 when $\sigma\ge1$. As this is strictly positive, the measure change is equivalent on $\mathcal F_\sigma$ and, hence, the argument above applies to {\it X} up until time $\sigma$. Letting $\delta$ go to zero, we have $\sigma\ge1$ eventually, giving the result.
+\end{proof}
+
+
+\end{document}
