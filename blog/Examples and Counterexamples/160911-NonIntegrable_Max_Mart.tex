@@ -1,0 +1,127 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+
+\begin{document}
+
+\iftex\subsection*{Martingales with Non-Integrable Maximum}\fi
+
+It is a consequence of \href{\broot/2009/12/21/martingale-inequalities/}{Doob's maximal inequality} that any $L^p$-integrable \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} has a maximum, up to a finite time, which is also $L^p$-integrable for any $p > 1$.
+Using $X^*_t\equiv\sup_{s\le t}\lvert X_s\rvert$ to denote the running absolute maximum of a cadlag martingale {\it X}, then $X^*$ is $L^p$-integrable whenever $X$ is. It is natural to ask whether this also holds for $p=1$. As martingales are integrable by definition, this is just asking whether cadlag martingales necessarily have an integrable maximum. Integrability of the maximum process does have some important consequences in the theory of martingales. By the \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/}{Burkholder-Davis-Gundy inequality}, it is equivalent to the square-root of the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variation}, $[X]^{1/2}$, being integrable. Stochastic integration over bounded integrands \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm3}{preserves the martingale property}, so long as the martingale has integrable maximal process.
+The continuous and \href{\broot/2016/08/08/purely-discontinuous-local-martingales/}{purely discontinuous} parts of a martingale {\it X} are themselves local martingales, but are not guaranteed to be proper martingales unless {\it X} has integrable maximum process.
+
+The aim of this post is to show, by means of some examples, that a cadlag martingale need not have an integrable maximum.\more
+
+\subsection*{Example 1}
+\label{sc_nonintmart_sec2}
+
+For the first example, I will construct a martingale along the same lines as that used in the post on the \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/#sc_mmm_sec2}{maximum maximum of martingales with known terminal distribution}. In that post, $X^*$ was used to denote the maximum rather than the \emph{absolute} maximum of the process but, as I will just look at nonnegative martingales, this is not important.
+
+Choosing a nonnegative integrable $h\colon(0,1)\to\R$, its running average is
+$$
+\bar h(t)=\frac1t\int_0^th(s)\,ds.
+$$
+Letting {\it U} be a random variable uniformly distributed on $(0,1)$, and defined with respect to a probability space $(\Omega,\mathcal{F},\P)$, let $\{X_t\}_{t\in[0,1]}$ be the cadlag process
+$$
+X_t=\begin{cases}
+\bar h(1-t),&\textrm{for }t < 1-U,\\
+h(U),&\textrm{for }t\ge1-U.
+\end{cases}
+$$
+Under its natural filtration, this is a martingale. Its terminal and maximum values are
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X_1&\displaystyle=h(U),\smallskip\\
+\displaystyle X^*_1&\displaystyle\ge\bar h(U).
+\end{array}
+$$
+The inequality for $X_1^*$ is an equality so long as $\bar h$ is decreasing, although that is not necessary here. Fixing any $a > 1$, consider the example
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle h(t)&\displaystyle=\frac1{t(\log(a/t))^2},\smallskip\\
+\displaystyle \bar h(t)&\displaystyle=\frac1{t\log(a/t)}.
+\end{array}
+$$
+Then, {\it h} is integrable and
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[X^*_1]&\displaystyle\ge\int_0^1\bar h(t)\,dt\smallskip\\
+&\displaystyle=\left[-\log\log(a/t)\right]_0^1=\infty.
+\end{array}
+$$
+Note that this example gives a non-continuous martingale. However, by the methods used in the post on \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/#sc_mmm_sec3}{the maximum maximum of martingales with known terminal distribution}, it is possible to construct continuous examples with the same terminal and maximum law. Letting {\it B} be a Brownian motion with initial value $B_0$ equal to $\int_0^1h(t)\,dt=1/\log(a)$, we would stop this at the first time $\tau$ at which $\bar h(B_\tau)\le h(B^*_\tau)$. Then, applying the deterministic time change $X_t=B_{\tau\wedge(t/(1-t))}$ gives the required continuous example.
+
+\subsection*{Example 2}
+\label{sc_nonintmart_sec3}
+
+Another method of constructing examples is to start with a nonnegative cadlag martingale $\{M_t\}_{t\in\R_+}$, defined with respect a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\R_+},\P)$, such that $M_t\to0$ as $t\to\infty$. The maximum, $M^*_\infty$, cannot be integrable, except where {\it M} is identically zero. This is because, otherwise, dominated convergence would give the contradiction
+$$
+\E[M_t]=\lim_{s\to\infty}\E[M_s]=0.
+$$
+Now suppose that we have a random time $\tau\colon\Omega\to\R_+$ independent of {\it M}, and let $\{X_t\}_{t\in[0,1]}$ be the process
+\begin{equation}\label{sc_nonintmart_eq1}
+X_t=M_{\tau\wedge(t/(1-t))}.
+\end{equation}
+Using independence between $\tau$ and {\it M},
+$$
+\E[\lvert X_t\rvert]=\E[M_{\tau\wedge(t/(1-t))}]=\E[M_0].
+$$
+So, {\it X} is integrable. It is also straightforward to verify that {\it X} is a martingale under its natural filtration. Its maximum has expectation,
+$$
+\E[X^*_1]=\E[M_\tau^*]=\E[f(\tau)]
+$$
+where I have set $f(t)\equiv\E[M^*_t]$. As we know that $M^*_\infty$ is not integrable, $f(t)$ increases to infinity as $t\to\infty$ so, by choosing $\tau$ such that $f(\tau)$ is not integrable, {\it X} will have nonintegrable maximum.
+
+To give an explicit example, let $\sigma$ be a random time with the exponential distribution, $\P(\sigma > t)=e^{-t}$. Then let {\it M} be the martingale
+$$
+M_t=1_{\{t <\sigma\}}e^t.
+$$
+This drops to 0 at time $\sigma$. The maximum has expectation
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\E[M^*_t]&\displaystyle=\E\left[1_{\{t < \sigma\}}e^t + 1_{\{t \ge \sigma\}}e^\sigma\right]\smallskip\\
+&\displaystyle=\P(\sigma > t)e^t-\int_0^t e^s\,d \P(\sigma > s)\smallskip\\
+&\displaystyle=1+t.
+\end{array}
+$$
+So, if $\tau\ge0$ is a random time independent of $\sigma$ and with $\E[\tau]=\infty$, then (\ref{sc_nonintmart_eq1}) defines a martingale $\{X_t\}_{t\in[0,1]}$ with nonintegrable maximum.
+
+\subsection*{Example 3}
+\label{sc_nonintmart_sec4}
+
+Finally, I'll give an example along the same lines as above, but for a continuous martingale. If {\it W} is a standard Brownian motion starting at $W_0=0$, then,
+$$
+M_t=\exp\left(W_t-\frac t2\right)
+$$
+is a martingale. In fact, it is the \href{\broot/2010/01/20/itos-lemma/#scn_ito_sec2}{Dol\'eans exponential} of {\it W}, and is \href{https://en.wikipedia.org/wiki/Geometric_Brownian_motion}{geometric Brownian motion} with zero drift. Using the fact that Brownian motion grows at rate $o(t)$, we know that $M_\infty=0$. The expected value of $M^*$ can be computed,
+$$
+\begin{array}{rl}
+\displaystyle \E[M^*_t]&\displaystyle=\E\left[M_t\vee1\right]+\E\left[\left(W_t+t/2\right)_+\right]\smallskip\\
+&\displaystyle\ge1+t/2.
+\end{array}
+$$
+This can be derived using the \href{https://en.wikipedia.org/wiki/Reflection_principle_(Wiener_process)}{reflection principle}, or by looking up the distribution of the maximum of Brownian motion with drift.
+Then, if $\tau\ge0$ is any random time independent of {\it W} with $\E[\tau]=\infty$, the process (\ref{sc_nonintmart_eq1}) defines a continuous martingale $\{X_t\}_{t\in[0,1]}$ with nonintegrable maximum.
+
+\end{document}

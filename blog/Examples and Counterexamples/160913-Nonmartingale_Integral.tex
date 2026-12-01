@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+
+\begin{document}
+
+\iftex\subsection*{Failure of the Martingale Property For Stochastic Integrals}\fi
+
+If {\it X} is a cadlag \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} and $\xi$ is a uniformly bounded \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable process}, then is the \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def1}{integral}
+\begin{equation}\label{sc_nonmartint_eq1}
+Y=\int\xi\,dX
+\end{equation}
+a martingale? If $\xi$ is \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_eq1}{elementary} this is one of most \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem6}{basic properties} of martingales. If {\it X} is a square integrable martingale, then \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_lem3}{so is \iftex$Y$\fi\ifblog<i>Y</i>\fi}. More generally, if {\it X} is an $L^p$-integrable martingale, any $p > 1$, then \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm2}{so is \iftex$Y$\fi\ifblog<i>Y</i>\fi}. Furthermore, \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm3}{integrability of the maximum} $\sup_{s\le t}\lvert X_s\rvert$ is enough to guarantee that {\it Y} is a martingale. Also, it is a \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{fundamental result of stochastic integration} that {\it Y} is at least a \href{\broot/2009/12/23/localization/#scn_local_def2}{\iftex\emph{local}\fi\ifblog<em>local</em>\fi\ martingale} and, for this to be true, it is only necessary for {\it X} to be a local martingale and $\xi$ to be locally bounded.
+In the general situation for cadlag martingales {\it X} and bounded predictable $\xi$, it need not be the case that {\it Y} is a martingale. In this post I will construct an example showing that {\it Y} can fail to be a martingale.\more
+
+The integral (\ref{sc_nonmartint_eq1}) can only fail to be a martingale when the absolute maximum of {\it X} \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm3}{is non-integrable}. So, start by choosing $\{X_t\}_{t\in[0,1]}$ be any of the examples of cadlag martingales with non-integrable maximum given in the \href{\broot/2016/09/12/martingales-with-non-integrable-maximum/}{previous post}. Denote the running maximum by
+$$
+X^*_t=\sup_{s\le t}X_s.
+$$
+For the given examples, $X^*$ is a continuous process such that $X^*_1$ is non-integrable. We consider letting the integrand in (\ref{sc_nonmartint_eq1}) be a bounded measurable function of $X^*$, $\xi_t=u(X^*_t)$. Then,
+\begin{equation}\label{sc_nonmartint_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \int_0^tu(X^*_s)\,dX_s&\displaystyle=U(X^*_t)-U(X_0)-u(X^*_t)(X_t-X_0),\smallskip\\
+\displaystyle U(x)&\displaystyle=\int u(x)\,dx.
+\end{array}
+\end{equation}
+This is a fundamental identity in the theory of Azema-Yor processes, and a quick proof was given \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/#sc_mmm_lem7}{in an earlier post} for the case where {\it u} is continuously differentiable. Using \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_eq3}{bounded convergence}, (\ref{sc_nonmartint_eq2}) also holds whenever {\it u} is a limit of a uniformly bounded sequence of continuously differentiable functions. I will let {\it u} be the square wave function
+$$
+u(x)=\sum_{n=-\infty}^\infty 1_{\{n\le x < n+1\}}(-1)^n.
+$$
+Then, $\lvert u(x)\rvert=1$ and $\lvert U(x)-U(y)\rvert\le1$ for all {\it x} and {\it y}. Using (\ref{sc_nonmartint_eq2}),
+$$
+Y_1=U(X^*_1)-U(X_0)-u(X^*_1)(X^*_1-X_1).
+$$
+Taking absolute values,
+$$
+\lvert Y_1\rvert\ge \lvert X^*_1\rvert-\lvert X_1\rvert - 1
+$$
+is not integrable. So, {\it Y} is not a martingale.
+
+\end{document}

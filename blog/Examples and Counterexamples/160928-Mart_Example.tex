@@ -1,0 +1,187 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+
+\newenvironment{hypothesis}[1]{{\bf Hypothesis #1}\itshape}{}
+
+\begin{document}
+
+\iftex\subsection*{A Martingale Which Moves Along a Deterministic Path}\fi
+
+\ifblog
+[caption id="" align="aligncenter" width="407"]<img class="" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2016/10/martpaths.png" alt="Sample Paths" width="407" height="302" border="0" /> Figure 1: Sample paths[/caption]\fi\iftex
+\begin{figure}
+\image{width=300}{http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif}{../images/1610_martpaths.png}
+\caption{Sample paths}
+\end{figure}
+\fi
+
+In this post I will construct a continuous and non-constant \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} {\it M} which only varies on the path of a deterministic function $f\colon\R_+\to\R$. That is, $M_t=f(t)$ at all times outside of the set of nontrivial intervals on which {\it M} is constant.
+Expressed in terms of the \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integral}, $dM_t=0$ on the set $\{t\colon M_t\not=f(t)\}$ and,
+\begin{equation}\label{martex_eq1}
+M_t = \int_0^t 1_{\{M_s=f(s)\}}\,dM_s.
+\end{equation}
+In the example given here, {\it f} will be right-continuous. Examples with continuous {\it f} do exist, although the constructions I know of are considerably more complicated. At first sight, these properties appear to contradict what we know about \href{\broot/2010/04/01/continuous-local-martingales/}{continuous martingales}. They vary unpredictably, behaving completely unlike any deterministic function. It is certainly the case that we cannot have $M_t=f(t)$ across any interval on which {\it M} is not constant.
+
+By a \href{\broot/2010/04/20/time-changed-brownian-motion/}{stochastic time-change}, any Brownian motion {\it B} can be transformed to have the same distribution as {\it M}. This means that there exists an increasing and right-continuous process {\it A} adapted to the same filtration as {\it B} and such that $B_t=M_{A_t}$ where {\it M} is a martingale as above. From this, we can infer that
+$$
+B_t=f(A_t),
+$$
+expressing Brownian motion as a function of an increasing process.\more
+
+Using standard \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_eq7}{properties of quadratic variations}, equation (\ref{martex_eq1}) can alternatively be expressed in terms of the quadratic variation,
+\begin{equation}\label{martex_eq2}
+[M]_t=\int_0^t1_{\{M_s=f(s)\}}\,d[M]_s.
+\end{equation}
+
+The motivation for the example given here is that it defies all methods which I have tried to prove the \href{\broot/2016/09/26/do-convex-and-decreasing-functions-preserve-the-semimartingale-property/}{hypotheses of the previous post}. That is, if $g\colon\R_+\times\R\to\R$ is such that $g(t,x)$ is convex in {\it x} and decreasing in {\it t}, then is $g(t,M_t)$ a semimartingale? In the case where {\it g} is twice continuously differentiable, then \href{\broot/2010/01/20/itos-lemma/}{Ito's Lemma} can be used to write
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle g(t,M_t)
+&\displaystyle= g(0,M_0)+\int_0^t g_x(s,M_s)\,dM_s+V^+_t+V^-_t,\smallskip\\
+\displaystyle V^+_t&\displaystyle = \frac12\int_0^t g_{xx}(s,M_s)\,d[M]_s,\smallskip\\
+\displaystyle V^-_t&\displaystyle = \int_0^tg_t(s,M_s)\,ds.
+\end{array}
+$$
+This expresses $g(t,M_t)$ as a sum of a local martingale and the, respectively increasing and decreasing, processes $V^+$ and $V^-$. One approach for non-differentiable functions is to approximate by smooth functions and try to show that the terms $V^+$ and $V^-$ remain bounded in the limit. Hence, $V=V^++V^-$ would converge to an FV process, and $g(t,M_t)$ would be a semimartingale. We can compute the expectation $\E[V^+]$ in terms of the function $C\colon\R_+\times\R\to\R$
+$$
+C(t,x) = \E\left[(M_t-x)_+\right],
+$$
+which encodes the one-dimensional marginals of {\it M}. Then,
+\begin{equation}\label{martex_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[V^+_T]&\displaystyle=
+\E\left[\int_0^T g_{xx}(t,M_t)\,d[M]_t\right]\smallskip\\
+&\displaystyle=2\int\!\!\!\int_0^T g_{xx}(t,x)C_t(t,x)\,dt\,dx
+\end{array}
+\end{equation}
+Although there is no guarantee that the time derivative $C_t$ exists in a pointwise sense, it can be understood in the sense of distributions. Then, as {\it C} is increasing in time, the theory of \href{https://en.wikipedia.org/wiki/Lebesgue?Stieltjes_integration}{Lebesgue-Stieltjes integration} implies that the integral $\int_0^T\cdot\; C_t\,dt$ is well-defined as a finite measure, so the right hand side of (\ref{martex_eq3}) is a well-defined integral if {\it g} is twice differentiable, and is finite if $g_{xx}$ has finite support.
+ Similarly, by convexity in {\it x}, the derivative $g_x$ is increasing and the integral $\int\cdot\; g_{xx}\,dx$ is a well defined measure. So, changing the order of integration, if {\it C} is differentiable the right hand side of (\ref{martex_eq3}) can be written as $\iint C_t g_{xx}\,dx\,dt$, which is well defined.
+ In general, however, (\ref{martex_eq3}) is not well defined. It may be hoped that $\iint\cdot\;C_t\,dt\,dx$ is absolutely continuous with respect to {\it x}, so that the integral of $g_{xx}$ can be defined. However, as the example constructed in this post shows, for each {\it t} the measure is singular with respect to {\it x}, with a single atom at $x=f(t)$. From (\ref{martex_eq2}),
+$$
+\iint g_{xx}C_t\,dt\,dx = \iint1_{\{x=f(t)\}}g_{xx}C_t\,dt\,dx.
+$$
+This rules out any interpretation of (\ref{martex_eq3}), as far as I know, for non-differentiable {\it g}.
+
+
+\subsection*{Construction of the Example}
+\label{martex_sec2}
+
+
+We now describe the construction of the martingale. I will just consider a martingale $\{M_t\}_{t\in[0,1]}$ with time index {\it t} in the interval $[0,1]$, which can be extended to a martingale with time index set $\R_+$ by a time change, if desired. Also, the example constructed will have $\lvert M\rvert\le1$. That is, the space-time process $(t,M_t)$ will lie in the rectangular region
+$$
+R_0=[0,1]\times[-1,1].
+$$
+We also choose {\it M} with $M_0=0$ and with $M_1=\pm1$ so that $\P(M_1=1)$ and
+$\P(M_1=-1)$ are both $1/2$.
+The idea of the construction is to use self similarity. In each of the following
+rectangular subregions of $R_0$, $M_t$ will, suitably scaled, have the same distribution as the full process.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle R_1 &\displaystyle=[0,1/4]\times[-1/2,1/2],\smallskip\\
+\displaystyle R_2 &\displaystyle=[1/4,1/2]\times[0,1],\smallskip\\
+\displaystyle R_3 &\displaystyle=[1/2,3/4]\times[-1,0],\smallskip\\
+\displaystyle R_4 &\displaystyle=[3/4,1]\times[-1,1].
+\end{array}
+$$
+Outside of these regions, {\it M} will be constant.
+This is as in Figure 2.
+
+\ifblog
+[caption id="" align="aligncenter" width="350"]<img class="" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2016/10/martregions.png" alt="subregions" width="350" height="250" border="0" /> Figure 2: Self-similar subregions[/caption]\fi\iftex
+\begin{figure}
+\image{width=200}{http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif}{../images/1610_martregions.png}
+\caption{Self-similar subregions}
+\end{figure}
+\fi
+
+For $i=1,2,3,4$ we define times $t_i=(i-1)/4$ and bijective maps $\phi_i\colon R_0\to R_i$ by,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\phi_i(t,x)&\displaystyle=\left(t_i+t/4,u_i(x)\right),\smallskip\\
+\displaystyle u_i(x)&\displaystyle=\begin{cases}
+x/2,&i=1,\\
+(x+1)/2,&i=2,\\
+(x-1)/2,&i=3,\\
+x,&i=4.
+\end{cases}
+\end{array}
+$$
+The distribution of {\it M} is defined on the range $t_i\le t\le i/4$ as follows;
+conditional on $M_{t_i}=u_i(0)$, the process $M_{t_i+s/4}$ has the same distribution as $u_i(M_s)$, otherwise $M_{t_i+s/4}=M_{t_i}$ is constant.
+
+The martingale can be constructed iteratively, starting with a process $\{M^0_t\}_{t\in[0,1]}$ satisfying $M^0_0=0$ and $\P(M^0_1=1)=\P(M^0_1=-1)=1/2$.
+For each $n\ge0$ we do the following,
+\begin{itemize}
+\item Construct three independent processes $M^{n,1},M^{n,2},M^{n,3}$ each with the same distribution as $M^n$, on some probability space.
+\item For $0\le t\le1/4$ set $M^{n+1}_t=M^{n,1}_{4t}/2$.
+\item For $1/4 < t\le1/2$ if $M^{n,1}_1=1$ set $M^{n+1}_t=(M^{n,2}_{4t-1}+1)/2$ otherwise $M^{n+1}_t=-1/2$.
+\item For $1/2 < t\le3/4$ if $M^{n,1}_1=-1$ set
+$M^{n+1}_t=(M^{n,2}_{4t-2}-1)/2$ otherwise $M^{n+1}_t=M^{n+1}_{1/2}$.
+\item For $3/4 < t\le 1$ if $M^{n,1}_1=-M^{n,2}_1$ set $M^{n+1}_t=M^{n,3}_{4t-3}$ otherwise $M^{n+1}_t=M^{n,1}_1$.
+\end{itemize}
+The distribution of $M_t$ for {\it t} in the set $\{4^{-n}k\colon 0\le k\le4^n\}$ is given by $M^m_t$, which is independent of {\it m} over $m\ge n$. Several paths computed with this procedure are shown in Figure 1.
+This uniquely defines the martingale over the index set of dyadic rationals $\mathbb{D}=\{2^{-n}k\colon 0\le k\le2^n\}$. By standard \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{martingale convergence} results, it is possible to choose a version of {\it M} which has left and right limits everywhere over $0\le t\le 1$.
+
+Continuity of the sample paths remains to be shown. To do this, fix a positive real $\alpha$ and compute the $\alpha$-variation as
+$$
+V_n=\sum_{k=1}^{4^n}\left\lvert M_{4^{-n}k}-M_{4^{-n}(k-1)}\right\rvert^\alpha.
+$$
+Looking at the limit for any sample path as {\it n} goes to infinity,
+$$
+\liminf_{n\to\infty}V_n\ge\sum_{t\in[0,1]}\left\lvert\Delta M_t\right\rvert^\alpha.
+$$
+If it can be shown that $V_n$ tends to zero in probability then continuity of {\it M} will follow. From the definition, $V_0=1$, and using the self-similarity,
+$$
+\E[V_{n+1}]=2\E[2^{-\alpha}V_n]+\frac12\E[V_n].
+$$
+This is solved by
+$$
+\E[V_n]=(2^{1-\alpha}+1/2)^n,
+$$
+which tends to zero for any $\alpha > 2$. Hence, {\it M} is a continuous martingale.
+
+It only remains to construct a function $f\colon[0,1)\to\R$ such that $M_t=f(t)$ except on a countable set of intervals where {\it M} is constant. To do this, start by defining the sets $S_0=[0,1)\times[-1,1]$ and interatively define
+$$
+S_{n+1}=\phi_1(S_n)\cup\phi_2(S_n)\cup\phi_3(S_n)\cup\phi_4(S_n).
+$$
+The set $S_1$ consists of the union of the four regions in Figure 2. By construction, on each of the intervals $[t_i,i/4)$, {\it M} is either constant or has the same distribution as {\it M} on the interval $[0,1)$ scaled by the map $\phi_i$. By induction then, for each {\it n}, there is a finite union of intervals on which {\it M} is constant and, elsewhere, $(t,M_t)$ lies inside $S_n$. This is shown in Figure 1, where the shaded region represents $S_6$. Setting
+$$
+S_\infty=\bigcap_{n=1}^\infty S_n,
+$$
+there is a countable collection of intervals on which {\it M} is constant and, $(t,M_t)$ lies inside $S_\infty$ elsewhere. So, we only need to show that $S_\infty$ is the graph of a right-continuous function.
+
+For any $t\in[0,1)$, it needs to be shown that there is a unique {\it x} with $(t,x)\in S_\infty$. Then, we can take $f(t)=x$. To prove this, write out the base 4 representation of {\it t},
+$$
+t=0.a_1a_2a_3 \ldots=\sum_{k=1}^\infty4^{-k}a_k.
+$$
+The digits $a_k$ are integers from 0 to 3, and are uniquely defined so long as we restrict to expansions which do not end with a trailing infinite sequence of 3's.
+From the definition of $S_n$ it can be seen that the set of {\it x} with $(t,x)\in S_n$ is
+$$
+u_{a_1}\circ u_{a_2}\circ\cdots\circ u_{a_n}([-1,1]).
+$$
+This is a closed interval of length $2^{-r_n}$ where $r_n$ is the number of $k\le n$ with $a_k\le2$. As the base 4 representation does not end with a trailing sequence of 3's, $r_n$ tends to infinity. So, taking the limit as {\it n} goes to infinity, the set of {\it x} with $(t,x)\in S_\infty$ is a closed interval of zero length and hence is a single point, as required.
+
+Finally, the fact that {\it f} is right-continuous follows from the simple fact that $S_n$ are left-closed sets in the sense that, for any convergent sequence $(t_k,x_k)\in S_n$ with $t_k$ decreasing, the limit lies in $S_n$.
+\end{document}
+

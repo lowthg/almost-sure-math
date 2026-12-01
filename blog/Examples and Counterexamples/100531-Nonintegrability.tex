@@ -1,0 +1,132 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Failure of Pathwise Integration for FV Processes}\fi
+
+
+\ifblog
+[caption id="" align="alignright" width="350" caption="Figure 1: A non-pathwise stochastic integral of an FV Process"]<a class="snap_noshots" href="/2010/06/02/failure-of-pathwise-integration-for-fv-processes/fvintegralplot-2/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/06/fvintegralplot.png" border="0" alt="A non-pathwise stochastic integral of an FV Process"></a>[/caption]
+\fi\iftex
+\begin{figure}
+\image{width = 350}{http://almostsure.files.wordpress.com/2010/06/fvintegralplot.png}{../images/1006_FVIntegralPlot.png}
+\caption{A non-pathwise stochastic integral of an FV process}
+\end{figure}
+\fi
+
+
+The motivation for developing a theory of \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} is that many important processes -- such as standard \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion} -- have sample paths which are \href{\broot/2009/10/08/the-pathological-properties-of-brownian-motion/}{extraordinarily badly behaved}. With probability one, the path of a Brownian motion is nowhere differentiable and has infinite variation over all nonempty time intervals. This rules out the application of the techniques of ordinary calculus. In particular, the \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Stieltjes integral} can be applied with respect to integrators of finite variation, but fails to give a well-defined integral with respect to Brownian motion. The Ito stochastic integral was developed to overcome this difficulty, at the cost both of restricting the integrand to be an adapted process, and the loss of pathwise convergence in the dominated convergence theorem (convergence in probability holds intead).
+
+However, as I demonstrate in this post, the stochastic integral represents a strict generalization of the pathwise Lebesgue-Stieltjes integral even for processes of finite variation. That is, if {\it V} has finite variation, then there can still be \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} integrands $\xi$ such that the integral $\int\xi\,dV$ is undefined as a Lebesgue-Stieltjes integral on the sample paths, but is well-defined in the Ito sense.\more
+The relevant \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{result from the notes} is the following. Recall that an FV process is a cadlag adapted process of finite variation over all bounded time intervals.
+
+\begin{lemma}\label{scex_nonint_lem1}
+Every FV process {\it V} is a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale}. Furthermore, let $\xi$ be a predictable process satisfying
+$$
+\int_0^t\vert\xi\vert\,\vert dV\vert<\infty
+$$
+almost surely, for each $t\ge 0$. Then, $\xi\in L^1(V)$ and the stochastic integral $\int\xi\,dV$ agrees with the Lebesgue-Stieltjes integral, with probability one.
+\end{lemma}
+
+The condition that $\int_0^t\vert\xi\vert\,\vert dV\vert$ is finite is equivalent to $\xi$ being {\it V}-integrable in the pathwise Lebesgue-Stieltjes sense. So Lemma \ref{scex_nonint_lem1} tells us that being pathwise {\it V}-integrable implies integrability in the Ito sense, and that the two definitions of the integral are in agreement. It is natural to ask about the converse: is being integrable in the stochastic sense sufficient to guarantee integrability as a pathwise Lebesgue-Stieltjes integral? The answer is, in general, no it isn't. I give an example below of an FV process {\it V} and predictable $\xi$ such that $\int_0^t\vert\xi\vert\,\vert dV\vert$ is almost-surely infinite, so the pathwise integral does not exist, but for which $\xi$ is {\it V}-integrable in the stochastic sense. The resulting integral $W_t=\int_0^t\xi\,dV$ is then not an FV process. So, this example also demonstrates that stochastic integration does not preserve FV processes.
+
+Before going ahead and constructing the example, it is worth noting that {\it V} must be a noncontinuous process. In fact, it can be shown that if {\it V} is a continuous FV process, then a predictable process $\xi$ is {\it V}-integrable if and only if it is almost-surely Lebesgue-Stieltjes integrable. This simple result will be covered later in my stochastic calculus notes but, for now, I just state it here without any proof.
+
+Let us now construct $V$ to be a finite variation martingale. It will then have \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{quadratic variation}
+$$
+[V]_t=\sum_{s\le t}(\Delta V_s)^2
+$$
+and, a \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem7}{sufficient condition} for a predictable process $\xi$ to be {\it V}-integrable is that
+$$
+\int_0^t\xi^2\,d[V]=\sum_{s\le t}\xi^2_s(\Delta V_s)^2
+$$
+has finite expectation for each time {\it t}. Choose any infinite sequence $T_1,T_2,\ldots$ of distinct times in the unit interval [0,1]. For example, $T_n=n/(n+1)$ as in Figure 1. Also, choose a sequence of independent random variables $U_1,U_2,\ldots$ defined on a (complete) probability space $(\Omega,\mathcal{F},\P)$, each with $\P(U_n=1)=\P(U_n=-1)=1/2$.
+The process {\it V} is then defined by the following absolutely convergent sum,
+$$
+V_t=\sum_{n=1}^\infty1_{\{T_n\le t\}}\frac{1}{n^2}U_n.
+$$
+This is a cadlag pure jump process with $\Delta V_t=\sum_n1_{\{t=T_n\}}U_n$ and variation $\int_0^1\,\vert dV\vert = \sum_n\frac{1}{n^2}<\infty$. Let $\{\mathcal{F}_t\}_{t\ge 0}$ be its natural filtration. That is, $\mathcal{F}_t$ is the sigma-algebra generated by the random variables $\{V_s\colon s\le t\}$ and the $\P$-null sets. Then, $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$ is a complete filtered probability space with respect to which {\it V} is an FV process. It is furthermore the case that {\it V} is a square integrable martingale. In fact, it has the independent increments property, so that $V_t-V_s$ is independent of $\mathcal{F}_s$ with zero mean, for $s\le t$.
+
+Next, let $\xi$ be the process
+$$
+\xi_t=\sum_{n=1}^\infty1_{\{T_n=t\}}n.
+$$
+This is measurable and deterministic, so is certainly predictable. It will also be {\it V}-integrable since
+$$
+\sum_{t\ge 0}\xi^2_t(\Delta V_t)^2=\sum_{n=1}^\infty\xi_{T_n}^2\frac{1}{n^4}=\sum_n\frac{1}{n^2}
+$$
+is bounded. By dominated convergence, its integral with respect to {\it V} is the sum over {\it n} of the integrals of $1_{\{T_n=t\}}n$, with convergence in probability.
+$$
+W_t\equiv\int_0^t\xi\,dV=\sum_{n=1}^\infty1_{\{T_n\le t\}}\frac{1}{n}U_n
+$$
+This expresses $W_t$ as a sum of the independent variables $1_{\{T_n\le t\}}\frac{1}{n}U_n$ with zero mean, and with bounded sum of squares $\sum_n1_{\{T_n\le t\}}\frac{1}{n^2}$. So, by martingale convergence for $L^2$-bounded martingales, this sum converges almost surely.
+The jumps of {\it W} are
+$$
+\Delta W_t=\xi_t\Delta V_t=\sum_n1_{\{T_n=t\}}\frac{1}{n}U_n.
+$$
+This gives the variation of {\it W} as
+$$
+\int_0^1\,\vert dW\vert=\sum_t\vert\Delta W_t\vert=\sum_n\frac{1}{n}=\infty.
+$$
+So, {\it W} is not an FV process. Similarly, 
+$$
+\int_0^1\vert\xi\vert\,\vert dV\vert=\sum_t\vert\xi_t\vert\,\vert\Delta V_t\vert=\sum_n\frac{1}{n}=\infty
+$$
+so $\xi$ is not pathwise {\it V}-integrable.
+
+In this example, only the values of $\xi$ at the times $T_n$ mattered. In the case where $T_n=n/(n+1)$ we could have instead used the piecewise continuous integrand $\xi_t=1_{\{t<1\}}t/(1-t)$ which still satisfies $\xi_{T_n}=\frac{1}{n}$ as above.
+
+
+One comment about the example given above is that, although the Lebesgue-Stieltjes integral over the unit interval is undefined on the sample paths, the \emph{improper} integral does still exist. At least, this is true for the choice $T_n=n/(n+1)$. Then, $\xi$ is bounded on $[0,t]$ for any time $t<1$ so $\int_0^t\xi\,dV$ is well defined on the individual sample paths, and
+$$
+\int_0^1\xi\,dV=\lim_{t\uparrow\uparrow1}\int_0^t\xi\,dV
+$$
+with almost-sure convergence.
+However, other choices of $T_n$ can be used so that $\int_s^t\vert\xi\vert\,\vert dV\vert$ is infinite for all $s<t\le1$, so the Lebesgue-Stieltjes integral is not well defined in the neighbourhood of \emph{any} point in the unit interval. 
+
+\ifblog
+[caption id="" align="aligncenter" width="400" caption="Figure 2: A nowhere-pathwise stochastic integral of an FV Process"]<a class="snap_noshots" href="/2010/06/02/failure-of-pathwise-integration-for-fv-processes/fvintegralplot2/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/06/fvintegralplot21.png" border="0" alt="A nowhere-pathwise stochastic integral of an FV Process"></a>[/caption]
+\fi\iftex
+\begin{figure}
+\image{width = 350}{http://almostsure.files.wordpress.com/2010/06/fvintegralplot21.png}{../images/1006_FVIntegralPlot2.png}
+\caption{A nowhere-pathwise stochastic integral of an FV process}
+\end{figure}
+\fi
+
+For example, suppose that $T_n$ have uniform density on the unit interval,
+$$
+\frac1n\sum_{k=1}^n1_{\{s<T_k\le t\}}\to t-s
+$$
+as $n\to\infty$ for all $s<t\le1$. This happens if we let $T_n$ be the fractional part of $n\alpha$ for any irrational number $\alpha$, by \href{http://en.wikipedia.org/wiki/Equidistribution_theorem}{Weyl's equidistribution theorem}. Then, $\phi(x)\equiv\sum_{k\le x}1_{\{s<T_k\le t\}}$ satisfies $\phi(x)/x\to t-s$ as $x\to\infty$ and
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_s^t\vert\xi\vert\,\vert dV\vert&\displaystyle=\sum_n1_{\{s<T_n\le t\}}\vert\xi_{T_n}\Delta V_{T_n}\vert\\
+&\displaystyle=\sum_n1_{\{s<T_n\le t\}}\frac1n\\
+&\displaystyle=\int_0^\infty \frac{1}{x}\,d\phi(x)
+\end{array}
+$$
+Integration by parts can be applied to this integral,
+$$
+\int_s^t\vert\xi\vert\,\vert dV\vert=\left[\frac{\phi(x)}{x}\right]_0^\infty + \int_0^\infty\phi(x)\frac{dx}{x^2}
+$$
+The final integral on the right hand side has integrand converging asymptotically to $(t-s)/x$ as $x\to\infty$, so the integral diverges at rate $(t-s)\log x$. This shows that $\int_s^t\vert\xi\vert\,\vert dV\vert$ is infinite on all nonempty subintervals $(s,t)$, so the pathwise integral $\int\xi\,dV$ is undefined, even as an improper integral. An example sample path with $\alpha=\sqrt{2}$ is shown in Figure 2.
+
+\end{document}

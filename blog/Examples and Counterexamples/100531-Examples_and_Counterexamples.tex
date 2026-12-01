@@ -1,0 +1,39 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Stochastic Calculus Examples and Counterexamples}\fi
+
+I have been posting my \href{\broot/stochastic-calculus/#sec_notes}{stochastic calculus notes} on this blog for some time, and they have now reached a reasonable level of sophistication. The basics of stochastic integration with respect to local martingales and general semimartingales have been introduced from a rigorous mathematical standpoint, and important results such as \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma}, the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito isometry}, \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/}{preservation of the local martingale property}, and existence of solutions to \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{stochastic differential equations} have been covered.
+
+I will now start to also post examples demonstrating results from stochastic calculus, as well as counterexamples showing how the methods can break down when the required conditions are not quite met.
+As well as knowing precise mathematical statements and understanding how to prove them, I generally feel that it can be just as important to understand the limits of the results and how they can break down. Knowing good counterexamples can help with this.
+In stochastic calculus, especially, many statements have quite subtle conditions which, if dropped, invalidate the whole result. In particular, measurability and integrability conditions are often required in subtle ways. Knowing some counterexamples can help to understand these issues.\more
+The following points demonstrate some of the issues which I plan to address with the upcoming examples.
+
+\begin{itemize}
+\item It is often assumed that we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} which is \emph{complete}. This was required for results such as the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{debut theorem} and the existence of cadlag versions of \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_sec2}{martingales} and of \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_sec2}{stochastic integrals}. If the completeness condition is dropped then none of these results hold, and it would be useful to have some examples demonstrating what can go wrong.
+\item \href{\broot/2009/12/24/local-martingales/}{Local martingales} naturally arise in stochastic calculus as \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/}{integrals of martingales}. It is easy to construct examples which are not \emph{proper} martingales. However, many easily constructed examples are either quite artificial or it is clear that the martingale property breaks down. On the other hand, the martingale property does also fail in many natural cases which are likely to be encountered in simple and practical stochastic models, but where it is not obvious that this is happening. I shall give some examples demonstrating this.
+\item We know that an integral of a bounded elementary process with respect to a martingale \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{is itself a martingale}. More generally, for locally bounded integrands, stochastic integration \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preserves the local martingale property}. It is natural to ask whether, for bounded integrands, it also preserves the martingale property. This statement is known to hold in many cases, such as for \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm2}{\iftex$L^p$\fi\ifblog L<sup>p</sup>\fi-integrable martingales} (any $p>1$) and, more generally, for any martingale \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/#scn_bdg_thm3}{whose maximum process is integrable}. This covers the cases which are likely to be encountered most of the time. However, the statement does sometimes fail, and I will post some examples where this happens.
+\item In order to define a stochastic integral \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def1}{satisfying some basic properties}, it is necessary for the processes we work with to be \emph{semimartingales}. Not only do such processes include all (adapted) finite variation processes and \href{\broot/2010/03/22/martingales-are-integrators/}{all martingales}, there are some \href{\broot/2010/03/03/existence-of-the-stochastic-integral/#scn_intexists_thm1}{very general conditions} ensuring that a process is a semimartingale. However, there \emph{are} also some natural processes for which these conditions fail, and which are not semimartingales. The standard techniques of stochastic calculus will, therefore, not apply to such processes.
+\end{itemize}
+
+
+\end{document}

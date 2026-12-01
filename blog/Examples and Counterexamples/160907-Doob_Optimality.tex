@@ -1,0 +1,78 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../latex2wp/macrosblog}
+
+
+\begin{document}
+
+\iftex\subsection*{The Optimality of Doob's Maximal Inequality}\fi
+
+One of the most fundamental and useful results in the theory of \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingales} is \href{\broot/2009/12/21/martingale-inequalities/}{Doob's maximal inequality}.
+Use $X^*_t\equiv\sup_{s\le t}\lvert X_s\rvert$ to denote the running (absolute) maximum of a process {\it X}. Then, Doob's $L^p$ maximal inequality states that, for any cadlag martingale or nonnegative submartingale {\it X} and real $p > 1$,
+\begin{equation}\label{sc_dboptim_eq1}
+\lVert X^*_t\rVert_p\le c_p \lVert X_t\rVert_p
+\end{equation}
+with $c_p=p/(p-1)$. Here, $\lVert\cdot\rVert_p$ denotes the standard \href{https://en.wikipedia.org/w/index.php?title=Lp_space&oldid=736584317#Lp_spaces}{\ifblog<i>L<sup>p</sup></i>\fi\iftex$L^p$\fi-norm}, $\lVert U\rVert_p\equiv\E[U^p]^{1/p}$.
+
+An obvious question to ask is whether it is possible to do any better. That is, can the constant $c_p$ in (\ref{sc_dboptim_eq1}) be replaced by a smaller number. This is especially pertinent in the case of small {\it p}, since $c_p$ diverges to infinity as {\it p} approaches 1. The purpose of this post is to show, by means of an example, that the answer is no. The constant $c_p$ in Doob's inequality is optimal. We will construct an example as follows.
+
+\begin{example}
+For any $p > 1$ and constant $1 \le c < c_p$ there exists a strictly positive cadlag $L^p$-integrable martingale $\{X_t\}_{t\in[0,1]}$ with $X^*_1=cX_1$.
+\end{example}
+
+For {\it X} as in the example, we have $\lVert X^*_1\rVert_p=c\lVert X_1\rVert_p$. So, supposing that (\ref{sc_dboptim_eq1}) holds with any other constant $\tilde c_p$ in place of $c_p$, we must have $\tilde c_p\ge c$. By choosing $c$ as close to $c_p$ as we like, this means that $\tilde c_p\ge c_p$ and $c_p$ is indeed optimal in (\ref{sc_dboptim_eq1}).\more
+
+A natural place to start in trying to construct examples for which (\ref{sc_dboptim_eq1}) is close to equality, is with the methods of the \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/}{previous post}. There, it was shown how to construct martingales with specified terminal distribution and with the maximum possible law for the maximum. In that post, $X^*$ was used to denote the running maximum of {\it X} rather than the absolute maximum but, as I will just construct nonnegative examples here, this is of no consequence.
+
+As in the \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/#sc_mmm_sec2}{construction of cadlag martingales} given in the previous post, start by choosing a (nonnegative) integrable and decreasing function $h\colon(0,1)\to\R$. Its running average is
+$$
+\bar h(t)=\frac1t\int_0^th(s)\,ds.
+$$
+For a random variable {\it U}, uniformly distributed on $(0,1)$ and defined with respect to a probability space $(\Omega,\mathcal{F},\P)$, we construct a cadlag process $\{X_t\}_{t\in[0,1]}$ as
+$$
+X_t=\begin{cases}
+\bar h(1-t),&\textrm{for\ }t < 1-U,\\
+h(U),&\textrm{for\ }t\ge1-U.
+\end{cases}
+$$
+This is a martingale under its natural filtration, and has the terminal and maximum values,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X_1&\displaystyle=h(U),\smallskip\\
+\displaystyle X^*_1&\displaystyle=\bar h(U).
+\end{array}
+$$
+Now, it is simple enough to guess at a form for {\it h}. Choosing $h(t)=t^{-r}$, this is decreasing for $r\ge0$ and integrable for $r < 1$. For {\it X} to be $L^p$-integrable, we need $h(t)^p=t^{-rp}$ to be integrable, which is true whenever $r\le1/p$. The running average is
+$$
+\bar h(t)=\frac1t\int_0^ts^{-r}\,ds= \frac1{1-r}h(t).
+$$
+So, $\bar h=(1-r)^{-1}h$ and, $X^*_1 = (1-r)^{-1} X_1$. The requirement of the example is satisfied so long as $(1-r)^{-1}=c$ or, equivalently, $r=1-1/c$. The condition that $1\le c < c_p$ implies that $0\le r < 1/p$, so {\it X} is an $L^p$-integrable martingale.
+
+\subsection*{Notes}
+\label{sc_dpoptim_sec2}
+
+The example constructed above is of a non-continuous martingale. It is not much more difficult to construct a continuous example. As \href{\broot/2016/09/06/the-maximum-maximum-of-martingales-with-known-terminal-distribution/#sc_mmm_sec3}{described in the previous post}, we can let {\it B} be a standard Brownian motion with initial value $B_0=\int_0^1h(t)\,dt$ and stopped at the first time for which $\bar h(B_t)=h(B^*_t)$. For the example above, this is the first time at which $cB_t=B^*_t$. This gives a uniformly integrable martingale defined over $t\in\R_+$ with $X^*_\infty=cX_\infty$. Applying a deterministic time change gives a martingale $X_{t/(1-t)}$ defined over $t\in[0,1]$.
+
+The post on \href{\broot/2009/12/21/martingale-inequalities/}{Doob's inequalities} also included the inequality
+\begin{equation}\label{sc_dboptim_eq2}
+\P(X^*_t\ge K)\le\frac1K\E[X^*_t].
+\end{equation}
+However, it is easy to see that this is optimal. For any $K > 0$ and $0 < p\le 1$, consider a martingale such that $X_1=K$ with probability $p$ and $X_1=0$ with probability $1-p$. Then, (\ref{sc_dboptim_eq2}) is an equality.
+
+\end{document}
