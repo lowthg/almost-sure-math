@@ -1,0 +1,99 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\hrule\fi\ifblog<hr>\fi
+
+
+{\bf Update:} This conjecture has now been solved! See \hrefnosnap{http://arxiv.org/abs/1408.1028}{A simple proof of the Gaussian correlation conjecture extended to multivariate gamma distributions} by T. Royen, and \hrefnosnap{http://arxiv.org/abs/1512.08776}{Royen's proof of the Gaussian correlation inequality} by \iftex Rafa\l{} Lata\l{}a\fi\ifblog Rafa&#322; Lata&#322;a\fi, and Dariusz Matlak.
+
+
+\iftex\medskip\hrule\bigskip\fi\ifblog<hr><p>\fi
+
+
+We continue investigating the \hrefnosnap{\broot/2009/09/27/the-gaussian-correlation-conjecture/}{Gaussian correlation conjecture} in this post. This states that if $\mu_n$ is the standard Gaussian measure on $\R^n$ then
+\begin{equation}\label{gcc2_1}
+\mu_n(A\cap B)\ge \mu_n(A)\mu_n(B)
+\end{equation}
+for all symmetric and convex sets $A,B$. In this entry, we consider a stronger `local' version of the conjecture, which has the advantage that it can be approached using differential calculus.
+Inequality (\ref{gcc2_1}) can alternatively be stated in terms of integrals,
+\begin{equation}\label{gcc2_2}
+\mu_n(fg)\ge\mu_n(f)\mu_n(g).
+\end{equation}
+This is clearly equivalent to (\ref{gcc2_2}) when $f,g$ are indicator functions of convex symmetric sets. More generally, using linearity, it extends to all nonnegative functions such that $f^{-1}([a,\infty))$ and $g^{-1}([a,\infty))$ are symmetric and convex subsets of $\R^n$ for positive $a$.
+A class of functions lying between these two extremes, which I consider here, are the \hrefnosnap{http://en.wikipedia.org/wiki/Logarithmically_concave_function}{log-concave functions}.\more The reason for concentrating on this class of functions is that they satisfy the following stability result, due to \hrefnosnap{http://www.ams.org/mathscinet-getitem?mr=0404557}{Pr\'ekopa} (\hrefnosnap{http::/rutcor.rutgers.edu/~prekopa/SCIENT2.pdf}{available here}) and \hrefnosnap{http://www.ams.org/mathscinet-getitem?mr=2199372}{Leindler}.
+\begin{theorem}\label{gcc2_thm_1}
+If $f\colon\R^m\times\R^n\to\R_+$ is log-concave then so is $x\mapsto\int f(x,y)dy$.
+\end{theorem}
+
+The approach used in this post is as follows; Given an nxn matrix $Q$, the idea is to consider a probability measure $\P_Q$ with respect to which we have joint normal random variables $X_1,\ldots,X_n$ and $Y_1,\ldots,Y_n$, all with zero mean and unit variance, and covariances given by
+$$
+{\rm Cov}(X_i,X_j)={\rm Cov}(Y_i,Y_j)=0\ {\rm(for\  }i\not=j{\rm)}\ {\rm and}\ {\rm Cov}(X_i,Y_j)=Q_{ij}.
+$$ 
+The random variables $(X_1,\ldots,X_n,Y_1,\ldots,Y_n)$ then have covariance matrix
+$$
+\left(\begin{array}{cc}I_n&Q\\ Q^{\rm t}&I_n\end{array}\right).
+$$
+This must be positive semidefinite or, equivalently, $\lVert Q\rVert\le 1$ in the \hrefnosnap{http://en.wikipedia.org/wiki/Operator_norm}{operator norm}. Writing $\E_Q$ for expectation with respect to the probability measure $\P_Q$, the Gaussian correlation conjecture is equivalent to the statement
+\begin{equation}\label{gcc2_3}
+\E\!_I[f(X)g(Y)]\ge\E\!_0[f(X)g(Y)].
+\end{equation}
+Furthermore, considering $\E_Q[f(X)g(Y)]$ as a function of $Q$, its partial derivatives can be calculated as follows,
+\begin{equation}\label{gcc2_4}
+\frac{\partial}{\partial Q_{ij}}\E\!_Q\left[f(X)g(Y)\right]=\E\!_Q\left[D_if(X)D_jg(Y)\right].
+\end{equation}
+Using this, the Taylor expansion to second order about Q=0 can be written as,
+$$
+\E\!_Q\left[f(X)g(Y)\right] = \E\!_0\left[f(X)g(Y)\right]+Q_{i_1j_1}Q_{i_2j_2}\mu_n(D_{i_1i_2}f)\mu_n(D_{j_1j_2}g)
+$$
+(we use the summation convention where repeated indices in a product are summed over). From Theorem \ref{gcc2_thm_1}, the function $y\mapsto\int f(x+y)\,d\mu_n(x)$ is log-concave and, therefore the matrix $(A_f)_{ij}=-\mu_n(D_{ij}f)$ is positive semidefinite. So, to second order in Q,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle \E\!_Q\left[f(X)g(Y)\right] - \E\!_0\left[f(X)g(Y)\right] &\displaystyle =&\displaystyle {\rm Tr}(Q^tA_fQA_g)\\
+&\displaystyle=&\displaystyle {\rm Tr}(A_g^{1/2}Q^tA_fQA_g^{1/2})\ge 0.
+\end{array}
+$$
+If $f,g$ are strictly log-concave, so that $A_f,A_g$ are positive definite, then this shows that $\E_Q[f(X)g(Y)]$ has a local minimum at $Q=0$. This suggests the following conjecture, which is stronger than the Gaussian correlation inequality.
+
+{\bf Conjecture}: For log-concave functions $f,g$ on $\R^n$, then over all matrices $\lVert Q\rVert\le 1$, the function $Q\mapsto\E_Q[f(X)g(Y)]$ is minimized at $Q=0$. In fact, we conjecture that it never has a (strict) local minimum at any $Q\not=0$.
+
+Certainly, this conjecture would imply (\ref{gcc2_3}). Being a stronger version of the Gaussian correlation inequality, we can be less sure that this statement holds than the original conjecture. However, if it is true then it has one advantage. That is, it can be approached locally with respect to the covariances, only considering infinitesimal changes in Q. In fact, it can be shown to be equivalent to the following (for any fixed log-concave and differentiable $f$). I do not give the proof here, to save space, but it is just an application of equation (\ref{gcc2_4}).
+
+{\bf Conjecture}: For all log-concave functions $g$, the matrix $\mu_n(D_ifD_jg)$ is never symmetric and negative definite.
+
+If this can be proven, then the correlation conjecture follows. As demonstrated in 1977 by \hrefnosnap{http://projecteuclid.org/euclid.aop/1176995808}{Pitt}, the Gaussian correlation conjecture will follow if this matrix always has nonnegative trace (this was used to prove the two dimensional case of the conjecture), which would certainly imply that it can't be negative definite.
+It is easily shown that the matrix will indeed have nonnegative trace if the Gaussian measure is replaced by the standard (Lebesgue) measure. This is because $\int f(x+y)g(x-y)\,dx$ is log-concave and symmetric in $y$ (by Theorem \ref{gcc2_thm_1}), and is therefore maximized at $y=0$. Expanding to second order in y shows that $\int D_if(x)D_jg(x)\,dx$ is symmetric and positive semidefinite. In fact, in two dimensions it can be shown that
+$$
+\int_{|x|\le r} D_if(x)D_jg(x)\,dx
+$$
+has nonnegative trace (see \hrefnosnap{http://projecteuclid.org/euclid.aop/1176995808}{Pitt}). From this it follows that $\int D_if(x)D_jg(x)\phi(|x|)\,dx$ has nonnegative trace for all decreasing functions $\phi$. In particular, letting $\phi(|x|)$ be the Gaussian density, the above conjecture follows. I don't know whether a similar argument can be carried across to an arbitrary number of dimensions.
+
+Consider, for example, the case where $f(x)$ is a function of $x^tMx$ for a positive definite matrix $M$. This includes the cases where $A$ is a centered ellipsoid (proven in 1999 by  \hrefnosnap{http://projecteuclid.org/euclid.aop/1022874822}{Harg\'e}) and, as a limit of centered ellipsoids, where it is a symmetric slab (i.e., the region between two parallel hyperplanes, independently proven in 1967 by both \hrefnosnap{http://www.ams.org/mathscinet-getitem?mr=0220392}{Khatri} and \hrefnosnap{http://www.ams.org/mathscinet-getitem?mr=0216666}{\ifblog &#x0160;id\'ak\fi\iftex\v Sid\'ak\fi}). Say, $f(x)=\theta(x^t M x)$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle M^{-1}_{ij}\mu_n(D_ifD_jg)&\displaystyle=&\displaystyle 2M^{-1}_{ij}\int \theta^\prime(x^tMx)M_{ik}x_kD_jg(x)\,d\mu_n(x)\\
+&\displaystyle =&\displaystyle 2\int \theta^\prime(x^tMx)x_jD_jg(x)\,d\mu_n(x)\ge 0.
+\end{array}
+$$
+The final inequality follows because $f$ and $g$ are necessarily decreasing along lines going radially out from the origin, implying that $\theta^\prime$ and $x_jD_jg(x)$ are both nonpositive.
+Consequently, $\mu_n(D_ifD_jg)$ is not positive definite in this case and the Gaussian correlation inequality follows for centered ellipsoids.
+\end{document}

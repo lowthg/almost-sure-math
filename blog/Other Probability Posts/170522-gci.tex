@@ -1,0 +1,650 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\renewenvironment{conjecture}[1]{{\bf Conjecture #1}\itshape}{}
+
+\begin{document}
+
+\iftex\subsection*{The Gaussian Correlation Inequality}\fi
+
+When I first created this blog, the subject of my \href{\broot/2009/09/27/the-gaussian-correlation-conjecture/}{initial post} was the \href{https://en.wikipedia.org/wiki/Gaussian_correlation_inequality}{Gaussian correlation conjecture}. Using $\mu_n$ to denote the standard {\it n}-dimensional \href{https://en.wikipedia.org/wiki/Multivariate_normal_distribution}{Gaussian probability measure}, the conjecture states that the inequality
+$$
+\mu_n(A\cap B)\ge\mu_n(A)\mu_n(B)
+$$
+holds for all symmetric convex subsets {\it A} and {\it B} of $\R^n$. By \emph{symmetric}, we mean symmetric about the origin, so that $-x$ is in {\it A} if and only $x$ is in {\it A}, and similarly for {\it B}. The \emph{standard} Gaussian measure by definition has zero mean and covariance matrix equal to the {\it n}x{\it n} identity matrix, so that
+$$
+d\mu_n(x)=(2\pi)^{-n/2}e^{-\frac12x^Tx}\,dx,
+$$
+with $dx$ denoting the Lebesgue integral on $\R^n$. However, if it holds for the standard Gaussian measure, then the inequality can also be shown to hold for any centered (i.e., zero mean) Gaussian measure.
+
+
+At the time of my original post, the Gaussian correlation conjecture was an unsolved mathematical problem, originally arising in the 1950s and formulated in its modern form in the 1970s. However, in the period since that post, the conjecture has been solved! A proof was published by Thomas Royen in 2014 [\ref{ref_Royen}]. This seems to have taken some time to come to the notice of much of the mathematical community. In December 2015, \iftex Rafa\l{} Lata\l{}a\fi\ifblog Rafa&#322; Lata&#322;a\fi, and Dariusz Matlak published a simplified version of Royen's proof [\ref{ref_Latala}]. Although the original proof by Royen was already simple enough, it did consider a generalisation of the conjecture to a kind of multivariate \href{https://en.wikipedia.org/wiki/Gamma_distribution}{gamma distribution}. The exposition by \iftex Lata\l{}a\fi\ifblog Lata&#322;a\fi\ and Matlak ignores this generality and adds in some intermediate lemmas in order to improve readability and accessibility. Since then, the result has become widely known and, recently, has even been reported in the popular press [\ref{ref_independent},\ref{ref_mail}]. There is an interesting article on Royen's discovery of his proof at Quanta Magazine [\ref{ref_quanta}] including the background information that Royen was a 67 year old German retiree who supposedly came up with the idea while brushing his teeth one morning. Dick Lipton and Ken Regan have recently written about the history and eventual solution of the conjecture on their blog [\ref{ref_godel}].
+As it has now been shown to be true, I will stop referring to the result as a `conjecture' and, instead, use the common alternative name -- the \emph{Gaussian correlation inequality}.
+
+In this post, I will describe some equivalent formulations of the Gaussian correlation inequality, or \emph{GCI} for short, before describing a general method of attacking this problem which has worked for earlier proofs of special cases. I will then describe Royen's proof and we will see that it uses the same ideas, but with some key differences.\more
+
+Probably the most surprising aspect of Royen's proof is its simplicity. Although it does involve some clever algebraic manipulations, no particularly complex mathematics is required to understand it. It seems incredible that a result which has been outstanding for so long has such a simple solution which has eluded all previous attempts. A common approach to the problem is to look at a local version of it and, by taking derivatives, replace it with a more easily manageable statement which I describe below in inequality (\ref{gci_eq11}). This `local' inequality has successfully been used before to prove special cases of GCI, such the 2-dimensional version. Royen's approach to the problem is similar and, although he does not rely on inequality (\ref{gci_eq11}), we will see that (\ref{gci_eq11}) does follow indirectly from his proof. So, it seems that the methods which have been used long before Royen published his paper were already along the correct lines but, previously, no-one had quite managed to get it to work.
+It is intriguing that nobody has produced a direct proof of inequality (\ref{gci_eq11}) -- to my knowledge, at least.
+
+%One motivation for my initial post on the Gaussian correlation inequality, or \emph{GCI} for short, was to look at possible approaches to solving it. Now that the result is solved, the motivation of this post will be different. I will describe a method of attacking this problem which has worked for earlier proofs in special cases. Then, I describe Royen's proof and we will see that it uses a very similar approach. In particular, the inequality (\ref{gci_eq11}) given in conjecture \href{#conj_C2}{C2} below is already known to imply GCI, and I will use Royen's method to show that this `local' form of the conjecture holds. It is surprising that, prior to Royen's proof, people have attempted to solve the GCI by first proving inequality (\ref{gci_eq11}), but have not been successful.
+
+There are various different, but similar, formulations of GCI, and one of the key steps in Royen's solution is to start with the correct formulation. 
+I will first describe some of the alternative formulations of the inequality. As above, using $\mu_n$ to denote the standard Gaussian measure on $\R^n$, GCI states that
+\begin{equation}\label{gci_eq1}
+\mu_n\left(A\cap B\right)\ge\mu_n(A)\mu_n(B).
+\end{equation}
+for any symmetric convex sets $A,B\subseteq\R^n$. In one dimension this is trivial, since the sets $A,B$ will be symmetric intervals, so that one contains the other. So, for $n=1$, (\ref{gci_eq1}) holds with the right hand side replaced by the larger quantity $\min(\mu_n(A),\mu_n(B))$. In dimension $n=2$, the inequality is already rather difficult to establish, and a proof was first published in 1977 by Pitt [\ref{ref_Pitt}]. For dimension $n \ge3$, no proof of (\ref{gci_eq1}) was known prior to Royen's 2014 paper.
+
+An alternative formulation can be given in terms of probabilities of multidimensional Gaussian random variables lying in specified sets.
+If $X,Y$ are zero-mean jointly Gaussian random vectors taking values in $\R^m$ and $\R^n$ respectively then,
+\begin{equation}\label{gci_eq2}
+\P\left(X\in A, Y\in B\right)\ge\P\left(X\in A\right)\P\left(Y\in B\right).
+\end{equation}
+for any symmetric convex sets $A\subseteq\R^m$ and $B\subseteq\R^n$. This is the form in which the inequality was stated by Da Gupta et al [\ref{ref_Gupta}], in 1972, in one of the earliest statements of the general conjecture. Inequality (\ref{gci_eq2}) is a clear generalization of (\ref{gci_eq1}), and reduces to it in the special case with $m=n$ and where $X=Y$ are standard Gaussian (i.e., with probability measure $\mu_n$). It can be shown without much trouble that (\ref{gci_eq1}) and (\ref{gci_eq2}) are equivalent statements. I will leave the proof of this for now, and show that the various formulations of GCI are equivalent in a moment. Dividing through by $\P(Y\in B)$, inequality (\ref{gci_eq2}) can be expressed in terms of conditional probabilities,
+$$
+\P\left(X\in A\vert Y\in B\right)\ge\P\left(X\in A\right).
+$$
+So, regardless of the correlations between {\it X} and {\it Y}, the knowledge that {\it Y} is in {\it B} increases the probability of finding {\it X} in {\it A}.
+
+GCI can also be expressed using expectations rather than probabilities. A function $f\colon\R^n\to\R^+$ is \href{https://en.wikipedia.org/wiki/Quasiconvex_function}{quasiconcave} if for all $a\in\R^+$ the set $\{x\in\R^n\colon f(x)\ge a\}$ is convex. Equivalently,
+$$
+f\left(\lambda x+(1-\lambda)y\right)\ge\min\left(f(x),f(y)\right)
+$$
+for all $x,y\in\R^n$ and $0 < \lambda < 1$. For example, \href{https://en.wikipedia.org/wiki/Indicator_function}{indicator functions} of convex sets are quasiconcave. If, as above, {\it X} and {\it Y} are zero-mean jointly Gaussian random vectors taking values in $\R^m$ and $\R^n$ respectively, then
+\begin{equation}\label{gci_eq3}
+\E\left[f(X)g(Y)\right]\ge\E\left[f(X)\right]\E\left[g(Y)\right]
+\end{equation}
+for all symmetric quasiconcave functions $f\colon\R^m\to\R^+$ and $g\colon\R^n\to\R^+$. For the specific case where $f=1_A$ and $g=1_B$ are indicator functions of sets {\it A} and {\it B}, (\ref{gci_eq3}) reduces to (\ref{gci_eq2}). The formulation of GCI given by (\ref{gci_eq3}) is expressed by the statement that $f(X)$ and $g(Y)$ have nonnegative covariance.
+
+The final formulation of GCI which I will describe here is expressed in terms of the probabilities that a sequence of Gaussian random variables lie in specified symmetric intervals of $\R$. If $X_1,\ldots,X_n$ are zero-mean jointly Gaussian real random variables then,
+\begin{equation}\label{gci_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle&\P\left(\lvert X_1\rvert\le 1,\lvert X_2\rvert\le 1,\ldots,\lvert X_n\rvert\le 1\right)\smallskip\\
+&\qquad\ge\P\left(\lvert X_1\rvert\le 1,\ldots,\lvert X_k\rvert\le 1\right)\P\left(\lvert X_{k+1}\rvert\le 1,\ldots,\lvert X_n\rvert\le 1\right)
+\end{array}
+\end{equation}
+for $1\le k\le n$. This formulation is a special case of (\ref{gci_eq2}) applied to the sets $A\subseteq\R^k$ and $B\subseteq\R^{n-k}$,
+\begin{equation}\label{gci_eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle&A=\left\{x\in\R^k\colon \lvert x_i\rvert\le 1,\ i=1,\ldots,k\right\},\\
+\displaystyle&B=\left\{y\in\R^{n-k}\colon \lvert y_i\rvert\le 1,\ i=1,\ldots,n-k\right\}.
+\end{array}
+\end{equation}
+The formulation given by (\ref{gci_eq4}) is central to Royen's proof, but has also been a common form in which the inequality has been stated ever since it was first formulated. The case with $k=1$ was proven in 1967 by both Khatri [\ref{ref_Khatri}] and Sidak [\ref{ref_Sidak}].
+%Iteratively applying (\ref{gci_eq4}) gives the rather weaker inequality
+%$$
+%\setlength\arraycolsep{2pt}
+%\begin{array}{rl}
+%\displaystyle&\P\left(\lvert X_1\rvert\le a_1,\lvert X_2\rvert\le a_2,\ldots,\lvert X_n\rvert\le a_n\right)\smallskip\\
+%&\qquad\ge\P\left(\lvert X_1\rvert\le a_1\right)\P\left(\lvert X_2\rvert\le a_2\right)\cdots\P\left(\lvert X_n\rvert\le a_n\right)
+%\end{array}
+%$$
+%which was proven in 1955 by Dunnett and Sobel [\ref{ref_Dunnett}]
+
+There is one minor technicality which I glossed over in the statements above. I merely required {\it A} and {\it B} to be symmetric and convex sets but, for the probabilities to be well-defined, the sets should be measurable. Often the additional requirement that they are closed sets is used, ensuring \href{https://en.wikipedia.org/wiki/Borel_set}{Borel measurability}. However, it is not difficult to show that for any symmetric convex set {\it A} with closure $\bar A$, the difference $\bar A\setminus A$ is contained in a set of zero probability with respect to a centered Gaussian measure. Hence, {\it A} is already guaranteed to be measurable under the \href{https://en.wikipedia.org/wiki/Complete_measure}{completion} of the measure. Furthermore, statements (\ref{gci_eq1}) and (\ref{gci_eq2}) are unchanged if {\it A} and {\it B} are replaced by their closures $\bar A$ and $\bar B$. Similarly, in (\ref{gci_eq3}), I did not require the functions $f,g$ to be measurable but, by quasiconcavity, they are guaranteed to be measurable under the completion of the probability measure.
+
+As promised, we show that each of the alternative formulations of GCI given above are equivalent.
+
+\begin{lemma}\label{gci_lem1}
+Each of the forms of GCI given by (\ref{gci_eq1}), (\ref{gci_eq2}), (\ref{gci_eq3}) and (\ref{gci_eq4}) are equivalent.
+\end{lemma}
+
+To be precise, here we mean that each of the inequalities are equivalent when stated in their full generality. That is, if any one holds in all dimensions {\it m} and {\it n} and for all pairs of symmetric convex sets (or quasiconcave functions), then all of the other statements hold.
+
+\ifblog<i>\fi\iftex{\it\fi Equivalence of (\ref{gci_eq1}) and (\ref{gci_eq2}):\ifblog</i>\fi\iftex}\fi\
+It was already noted above that inequality (\ref{gci_eq1}) is a special case of (\ref{gci_eq2}), so just the reverse implication remains to be shown. That is, assuming that inequality (\ref{gci_eq1}) holds, we need to prove (\ref{gci_eq2}). To do this, use the standard result that any centered multidimensional Gaussian vector can be expressed as a linear function of a standard Gaussian vector. In our case, this means that there is a random vector {\it Z} taking values in $\R^k$ (for some {\it k}), with the standard Gaussian distribution $\mu_k$, and such that $X=MZ$ and $Y=NZ$ for {\it m}x{\it k} and {\it n}x{\it k} matrices {\it M}, {\it N}. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \P\left(X\in A,Y\in B\right) &= \P\left(Z\in M^{-1}A, Z\in N^{-1}B\right)\smallskip\\
+&=\mu_k\left(M^{-1}A\cap N^{-1}B\right).
+\end{array}
+$$
+Applying inequality (\ref{gci_eq1}),
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \P\left(X\in A,Y\in B\right) &\ge \mu_k\left(M^{-1}A\right)\mu_k\left(N^{-1}B\right)\smallskip\\
+&=\P\left(X\in A\right)\P\left(Y\in B\right),
+\end{array}
+$$
+as required.
+
+\ifblog<i>\fi\iftex{\it\fi Equivalence of (\ref{gci_eq2}) and (\ref{gci_eq3}):\ifblog</i>\fi\iftex}\fi\
+As (\ref{gci_eq2}) is the special case of (\ref{gci_eq3}) where $f,g$ are indicator functions of symmetric convex sets, we only need to show that inequality (\ref{gci_eq2}) implies (\ref{gci_eq3}). We can decompose $f$ and $g$ as integrals of indicator functions of symmetric convex sets,
+\begin{equation}\label{gci_eq6}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle f(X)=\int_0^\infty1_{\{f(X)\ge x\}}\,dx,\smallskip\\
+&\displaystyle g(Y)=\int_0^\infty1_{\{g(Y)\ge y\}}\,dy.
+\end{array}
+\end{equation}
+Multiplying these, taking expectations, and using \href{https://en.wikipedia.org/wiki/Fubini's_theorem}{Fubini's theorem} to commute the integrals with the expectation,
+$$
+\E\left[f(X)g(Y)\right]=\int_0^\infty\int_0^\infty\P\left(f(X)\ge x, g(Y)\ge y\right)\,dxdy
+$$
+Applying inequality (\ref{gci_eq2}),
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[f(X)g(Y)\right]
+&\displaystyle\ge\int_0^\infty\int_0^\infty\P\left(f(X)\ge x\right)\P\left(g(Y)\ge y\right)\,dxdy\smallskip\\
+&\displaystyle=\E\left[f(X)\right]\E\left[g(Y)\right]
+\end{array}
+$$
+as required.
+
+\ifblog<i>\fi\iftex{\it\fi Equivalence of (\ref{gci_eq2}) and (\ref{gci_eq4}):\ifblog</i>\fi\iftex}\fi\
+It was noted above that (\ref{gci_eq4}) is a special case of (\ref{gci_eq2}) where the sets {\it A} and {\it B} are of the form given in equation (\ref{gci_eq5}). It only remains to show that inequality (\ref{gci_eq2}) follows from the assumption that (\ref{gci_eq4}) holds.
+
+Consider the case where $A\subseteq\R^m$ and $B\subseteq\R^n$ are symmetric \href{https://en.wikipedia.org/wiki/Convex_polytope}{convex polytopes}. These are convex sets of the form 
+\begin{equation}\label{gci_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+A=\left\{x\in\R^m\colon \lvert a_i\cdot x\rvert\le 1, i=1,\ldots,r\right\},\smallskip\\
+&\displaystyle
+B=\left\{y\in\R^n\colon \lvert b_j\cdot y\rvert\le 1, j=1,\ldots,s\right\},
+\end{array}
+\end{equation}
+for some $r,s\in\N$, $a_i\in\R^m$ and $b_j\in\R^n$.
+Defining the joint Gaussian random variables $\tilde X_i=a_i\cdot X$ and $\tilde Y_j=b_j\cdot Y$,
+$$
+\P\left(X\in A,Y\in B\right)=\P\left(\lvert\tilde X_i\rvert\le 1, \lvert\tilde Y_j\rvert\le 1, i=1,\ldots,r, j=1,\ldots,s\right).
+$$
+Applying inequality (\ref{gci_eq4}) to this,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\P\left(X\in A,Y\in B\right)&\displaystyle\ge\P\left(\lvert\tilde X_i\rvert\le 1, i=1,\ldots,r\right)\P\left(\lvert\tilde Y_j\rvert\le 1, j=1,\ldots,s\right)\smallskip\\
+&\displaystyle=\P\left(X\in A\right)\P\left(Y\in B\right).
+\end{array}
+$$
+This proves (\ref{gci_eq2}) for symmetric convex polytopes. It is a consequence of the \href{https://en.wikipedia.org/wiki/Hyperplane_separation_theorem}{hyperplane separation theorem} that every nonempty symmetric closed convex set is the intersection of a countable sequence of strips of the form $\{x\colon\lvert a\cdot x\rvert\le 1\}$ and, hence, is the limit of a decreasing sequence of symmetric convex polytopes. This proves (\ref{gci_eq2}) for symmetric closed convex sets. Finally, as was mentioned above, inequality (\ref{gci_eq2}) is unchanged if the sets {\it A} and {\it B} are replaced by their closures, extending (\ref{gci_eq2}) to all symmetric convex sets.
+
+\subsection*{The Local Approach}
+\label{gci_sec2}
+
+One method of attacking the Gaussian correlation inequality is to note that both sides of the inequality can be expressed as the values of some function evaluated at different points of a connected topological space. If it can shown that we can move from one of the points to the other, along a continuous path in the space on which the function is monotonic, then GCI would follow. I will describe this approach now.
+
+Let us start with a pair of independent {\it n}-dimensional random vectors {\it X} and {\it Y}, each with the standard Gaussian distribution $\mu_n$. Inequality (\ref{gci_eq1}) can be written as
+\begin{equation}\label{gci_eq8}
+\P(X\in A, X\in B)\ge\P(X\in A,Y\in B)
+\end{equation}
+for symmetric convex $A,B\subseteq\R^n$. If we can continuously transform the pair $(X,Y)$ into $(X,X)$ in such a way that the probability of being in $A\times B$ is increasing, then (\ref{gci_eq8}) will follow. A straightforward method is to define
+$$
+Y(t)=tX+\sqrt{1-t^2}Y
+$$
+over $0\le t\le 1$. Then, $Y(t)$ has the standard Gaussian distribution for each {\it t} with, $Y(0)=Y$ and $Y(1)=X$. Note that the covariance matrix
+$$
+{\rm Covar}(X,Y(t))=\E\left[XY(t)^T\right]
+$$
+is just $tI$. Throughout this post I use the term `increasing' in the non-strict sense, equivalent to `nondecreasing'.
+
+\iftex\begin{conjecture}{C1}\label{gci_C1}\fi\ifblog<blockquote id="gci_C1" style="margin-right:0px;font-style:normal"><b>Conjecture C1</b><i>\fi\ 
+For any symmetric convex sets $A,B\subseteq\R^n$, the probability
+\begin{equation}\label{gci_eq9}
+\P\left(X\in A,Y(t)\in B\right)
+\end{equation}
+is increasing in {\it t}, over the range $0\le t\le 1$.
+\iftex\end{conjecture}\fi\ifblog</i></blockquote>\fi
+
+If true, conjecture \hrefnosnap{#gci_C1}{C1} implies (\ref{gci_eq8}) and, hence, the Gaussian correlation inequality.
+Due to Sidak [\ref{ref_Sidak2}], this conjecture is known to be true if {\it A} is a \emph{symmetric slab} of the form
+$$
+A=\left\{x\in\R^n\colon \lvert a\cdot x\rvert\le1\right\}
+$$
+for some $a\in\R^n$ and, from Pitt [\ref{ref_Pitt}], is true in dimension $n=2$. Although this conjecture is not used by Royen in his 2014 proof of GCI [\ref{ref_Royen}], we will see that it does follow from his argument.
+
+One way of directly trying to prove conjecture \hrefnosnap{#gci_C1}{C1} is to differentiate (\ref{gci_eq9}) with respect to {\it t} and show that the result is positive. This is more easily done if the indicator functions $1_A$, $1_B$ are replaced by differentiable functions. If $f,g\colon\R^n\to\R$ are continuously differentiable with bounded derivative, a straightforward application of integration by parts gives
+\begin{equation}\label{gci_eq10}
+\frac{d}{dt}\E\left[f(X)g(Y(t))\right]=\sum_{i=1}^n\E\left[f_{,i}(X)g_{,i}(Y(t))\right].
+\end{equation}
+Here $f_{,i}(x)$ denotes the partial derivative with respect to the {\it i}'th component of {\it x}. By approximating with smooth functions, it can be seen that (\ref{gci_eq10}) holds for arbitrary \href{https://en.wikipedia.org/wiki/Lipschitz_continuity}{Lipschitz continuous} $f$, $g$ which, by \href{https://en.wikipedia.org/wiki/Rademacher's_theorem}{Radamacher's theorem}, is sufficient to guarantee that they are differentiable almost everywhere.
+We want to show that (\ref{gci_eq10}) is non-negative. As I will show in a moment, if it always holds at $t=1$ then it will also hold at $t < 1$. As {\it X} has distribution $\mu_n$, we arrive at the following conjecture.
+
+\iftex\begin{conjecture}{C2}\label{gci_C2}\fi\ifblog<blockquote id="gci_C2" style="margin-right:0px;font-style:normal"><b>Conjecture C2</b><i>\fi\ 
+Let $f,g\colon\R^n\to\R^+$ be symmetric \href{https://en.wikipedia.org/wiki/Quasiconvex_function}{quasiconcave} and Lipschitz continuous functions. Then, \begin{equation}\label{gci_eq11}
+\mu_n\left(\nabla f\cdot\nabla g\right)\ge0
+\end{equation}
+where $\mu_n$ is the standard Gaussian measure on $\R^n$.
+\iftex\end{conjecture}\fi\ifblog</i></blockquote>\fi
+
+Inequality (\ref{gci_eq11}) was used by Pitt to prove GCI in two dimensions, and appears as Theorem 1 of his 1977 paper [\ref{ref_Pitt}]. In fact, it is shown that if $\phi(x)=\phi(\lVert x\rVert)$ is a nonnegative decreasing function of $\lVert x\rVert$ then
+\begin{equation}\label{gci_eq12}
+\int_{\R^2}\nabla f(x)\cdot\nabla g(x)\phi(x)\,dx\ge0.
+\end{equation}
+The special case with $\phi(x)$ equal to the Gaussian density is equivalent to inequality (\ref{gci_eq11}). As stated by Pitt, his proof of (\ref{gci_eq12}) does not extend to greater than 2 dimensions but, if it could be extended to $\R^n$ then GCI would follow. It seems unlikely that it extends in this generality to three or more dimensions, unless $\phi$ is restricted to being the Gaussian density. Although Royen does not consider this inequality, we will see that (\ref{gci_eq11}) is a consequence of his proof. It is interesting that no-one has produced a direct proof of conjecture \hrefnosnap{#gci_C2}{C2}, which could then be used as an alternative proof of GCI.
+
+
+Conjecture \hrefnosnap{#gci_C1}{C1} can be stated in a more general form, which I will do now.
+Letting {\it X} and {\it Y} be centered Gaussian random vectors of dimension {\it m} and {\it n}, use $C_1$ and $C_2$ to denote their respective covariance matrices. Consider the ({\it m}+{\it n})x({\it m}+{\it n}) matrices of the form
+$$
+C_Q=\left(\begin{array}{cc}
+C_1 & Q \smallskip\\
+Q^T & C_2
+\end{array}\right).
+$$
+Here, {\it Q} is any {\it m}x{\it n} matrix.
+When $C_Q$  is positive semidefinite, let $\P_Q$ denote a probability measure for which $(X,Y)$ is a centered Gaussian random vector with correlation matrix $C_Q$.
+Inequality (\ref{gci_eq2}) can be written as,
+\begin{equation}\label{gci_eq13}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P_Q\left(X\in A,Y\in B\right)&\displaystyle\ge\P_Q\left(X\in A\right)\P_Q\left(Y\in B\right)\smallskip\\
+&\displaystyle=\P_0\left(X\in A\right)\P_0\left(Y\in B\right)\smallskip\\
+&\displaystyle=\P_0\left(X\in A,Y\in B\right).
+\end{array}
+\end{equation}
+The first equality here follows because the vectors {\it X} and {\it Y} have covariance matrices $C_1$ and $C_2$ respectively, so their distribution does not depend on {\it Q}. Hence, {\it Q} can be replaced by the zero matrix. The second equality holds because, under $\P_0$, {\it X} and {\it Y} are independent. This shows that GCI is equivalent to stating that
+$$
+Q\mapsto\P_Q\left(X\in A,Y\in B\right)
+$$
+has a global minimum at $Q=0$.
+
+Inequality (\ref{gci_eq13}) would be proved if we can find a continuous curve, $t\mapsto Q(t)$  joining 0 to an arbitrary $Q$ such that $C_{Q(t)}$ is positive semidefinite and $\P_{Q(t)}(X\in A,Y\in B)$ is increasing in {\it t}.
+A similar approach was, in effect, used by Harg\'e [\ref{ref_Harge}] in 1999 to prove GCI in arbitrary dimensions for the case where {\it A} is a symmetric \href{https://en.wikipedia.org/wiki/Ellipsoid}{ellipsoid} so,
+$$
+A=\left\{x\in\R^n\colon x^TMx\le1\right\}
+$$
+for a positive definite {\it m}x{\it m} matrix {\it M}.
+However, Harg\'e used a curve specific to the ellipsoid under consideration,
+$$
+Q(t)=e^{-M^{-1}t}Q.
+$$
+This has the limits $Q(0)=Q$ and $Q(\infty)=0$, and it can be shown that $\P_{Q(t)}(X\in A,Y\in B)$ is decreasing in {\it t}.
+
+In the general case, the only canonical choice of curve joining 0 to {\it Q} is the line segment $Q(t)=tQ$.
+So, under $\P_t\equiv\P_{Q(t)}$ the centered Gaussian vector $(X,Y)$ has covariance matrix
+\begin{equation}\label{gci_eq14}
+C(t)=\left(\begin{array}{cc}
+C_1 & tQ \smallskip\\
+tQ^T & C_2
+\end{array}\right).
+\end{equation}
+We state the following conjecture.
+
+\iftex\begin{conjecture}{C3}\label{gci_C3}\fi\ifblog<blockquote id="gci_C3" style="margin-right:0px;font-style:normal"><b>Conjecture C3</b><i>\fi\ 
+For any symmetric convex sets $A\subseteq\R^m$, $B\subseteq\R^n$, the probability
+\begin{equation}\label{gci_eq15}
+\P_t\left(X\in A,Y\in B\right)
+\end{equation}
+is increasing in {\it t} over the range $0\le t\le 1$.
+\iftex\end{conjecture}\fi\ifblog</i></blockquote>\fi
+
+This has a more general appearance than conjecture \hrefnosnap{#gci_C1}{C1}, but is easily shown to be equivalent. Sidak [\ref{ref_Sidak2}] proved this conjecture for $m=1$ and Pitt [\ref{ref_Pitt}] proved the case with $m=2$. Royen's proof of the Gaussian correlation inequality proceeds by proving \hrefnosnap{#gci_C3}{C3} for rectangular sets, of the form specified above in (\ref{gci_eq5}).
+
+
+\begin{lemma}\label{gci_lem2}
+Conjectures \hrefnosnap{#gci_C1}{C1}, \hrefnosnap{#gci_C2}{C2} and \hrefnosnap{#gci_C3}{C3} are equivalent, and imply the Gaussian correlation inequality.
+\end{lemma}
+\begin{proof}
+To be precise, in the statement of this lemma, we mean that if any of the conjectures holds in full generality (i.e., in any number of dimensions) then they all hold. It was already explained above how \hrefnosnap{#gci_C1}{C1} implies GCI, so I will concentrate on showing equivalence of the three conjectures.
+
+If \hrefnosnap{#gci_C1}{C1} holds then, representing quasiconcave functions $f$ and $g$ as integrals over indicator functions as in (\ref{gci_eq6}) and commuting the expectation with the integrals,
+$$
+\E\left[f(X)g(Y(t))\right]=\int_0^\infty\int_0^\infty\P\left(f(X)\ge x,g(Y(t))\ge y\right)\,dxdy.
+$$
+So, the expectation is increasing in {\it t}.
+If {\it f} and {\it g} are Lipschitz continuous then, the derivative (\ref{gci_eq10}) with respect to {\it t} is nonnegative and, setting $t=1$, gives conjecture \hrefnosnap{#gci_C2}{C2}.
+
+
+Now, suppose that \hrefnosnap{#gci_C2}{C2} holds. Let $X,Y$ be independent standard Gaussian random vectors of dimension {\it n} and $f,g\colon\R^n\to\R^+$ be symmetric, quasiconcave and Lipschitz continuous. Then, $Z=(X,Y)$ is a 2{\it n}-dimensional standard Gaussian random vector. For a fixed $0\le t\le1$, defining functions $\tilde f,\tilde g\colon\R^{2n}\to\R^+$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\tilde f(Z) = f(X),\smallskip\\
+&\displaystyle
+\tilde g(Z)=g(tX+\sqrt{1-t^2}Y).
+\end{array}
+$$
+Then, by \hrefnosnap{#gci_C2}{C2},
+$$
+\sum_{i=1}^n\E\left[f_{,i}(X)g_{,i}(tX+\sqrt{1-t^2}Y)\right]
+=\sum_{i=1}^{2n}\E\left[\tilde f_{,i}(Z)\tilde g_{,i}(Z)\right]\ge0.
+$$
+From (\ref{gci_eq10}), this is the derivative of $\E[f(X)g(Y(t))]$, which is therefore increasing in {\it t}.
+
+Consider symmetric convex sets $A,B\subseteq\R^n$. Using $d_A(x)$ to represent the minimum distance of {\it x} from the points of {\it A}, we can define symmetric quasiconcave and Lipschitz continuous functions
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle f_n(x)=\max(1-n d_A(x),0),\smallskip\\
+&\displaystyle g_n(x)=\max(1-n d_B(x),0),
+\end{array}
+$$
+for each integer {\it n}.
+Then, $\E[f_n(X)g_n(Y(t))]$ is increasing in {\it t}. Taking the limit as {\it n} goes to infinity, $f_n$ and $g_n$ tend to $1_{\bar A}$ and $1_{\bar B}$ respectively. Dominated convergence implies that $\P(X\in \bar A,Y(t)\in\bar B)$ is increasing in {\it t}. As $\bar A\setminus A$ and $\bar B\setminus B$ have zero Lebesgue measure, this proves conjecture \hrefnosnap{#gci_C1}{C1}.
+
+
+Conjecture \hrefnosnap{#gci_C1}{C1} is just the special case of \hrefnosnap{#gci_C3}{C3} with $m=n$ and $C_1=C_2=Q$ being the identity matrix. So, it only remains to show that conjecture \hrefnosnap{#gci_C3}{C3} follows from \hrefnosnap{#gci_C1}{C1}.
+
+Suppose that {\it X}, {\it Y} are centered jointly Gaussian random vectors with dimensions {\it m} and {\it n} respectively, and such that $(X,Y)$ has the covariance matrix $C_Q$. Then, we can write $X=M\tilde X$ and $Y=N\tilde X$ for some {\it p}-dimensional standard Gaussian random vector $\tilde X$. Enlarging the probability space if necessary, we can let $\tilde Y$ be another {\it p}-dimensional standard Gaussian vector independent from $\tilde X$. Setting
+$$
+\tilde Y(t)=t\tilde X(t)+\sqrt{1-t^2}\tilde Y
+$$
+the covariance matrix is
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+{\rm Cov}(M\tilde X,N\tilde Y(t))&\displaystyle=t{\rm Cov}(M\tilde X,N\tilde X)\smallskip\\
+&\displaystyle=t{\rm Cov}(X,Y)=tQ.
+\end{array}
+$$
+Therefore, $(M\tilde X,N\tilde Y(t))$ has the same probability distribution as $(X,Y)$ has under the measure $\P_t$. For symmetric convex sets $A\subseteq\R^m$ and $B\subseteq\R^n$,
+$$
+\P_t\left(X\in A,Y\in B\right)=
+\P\left(\tilde X\in M^{-1}A,\tilde Y(t)\in N^{-1}B\right).
+$$
+Conjecture \hrefnosnap{#gci_C1}{C1} states that the right hand side of this equality is increasing in {\it t} and, hence, conjecture \hrefnosnap{#gci_C3}{C3} follows.
+\end{proof}
+
+\subsection*{Royen's Proof of the Gaussian Correlation Inequality}
+\label{gci_sec3}
+
+I now describe Royen's proof of the Gaussian correlation inequality. The formulation best suited to this approach is inequality (\ref{gci_eq4}) above,
+\begin{equation}\label{gci_eq16}
+\P\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)\ge
+\P\left(\max_{1\le i\le k}\lvert X_i\rvert\le1\right)
+\P\left(\max_{k < i\le n}\lvert X_i\rvert\le1\right)
+\end{equation}
+for an {\it n}-dimensional centered Gaussian random vector {\it X} and any $1\le k\le n$.
+
+The idea behind the proof is then along similar lines to that described in the `local approach' above. We continuously vary the covariance matrix of {\it X} in order to transform the right hand side of (\ref{gci_eq16}) into the probability on the left. By differentiating, we aim to show that this gives an increasing function, and (\ref{gci_eq16}) will follow.
+
+\href{https://en.wikipedia.org/wiki/Laplace_transform}{Laplace transforms} will be used to compute the derivatives of the probability as the covariance matrix is varied.
+Key to this approach is to look at the transforms of the squares, $X_i^2$, of the components of {\it X} rather than of {\it X} itself. The identity
+\begin{equation}\label{gci_eq17}
+\E\left[\exp\left(-X^TAX/2\right)\right]=\lvert1+CA\rvert^{-1/2}
+\end{equation}
+holds for any {\it n}x{\it n} positive semidefinite matrix {\it A}, where {\it C} is the covariance matrix and $\lvert\cdot\rvert$ denotes the determinant. This identity can be computed directly by expressing the expectation in terms of an integral over the Gaussian density.
+
+Defining the random vector {\it Z} taking values in $\R_+^n$ by $Z_i=X_i^2/2$, (\ref{gci_eq17}) gives the Laplace transform
+\begin{equation}\label{gci_eq18}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\E\left[\exp\left(-\lambda\cdot Z\right)\right]&=\E\left[\exp\left(-X^T\Lambda X/2\right)\right]\smallskip\\
+&=\lvert1+C\Lambda\rvert^{-1/2}.
+\end{array}
+\end{equation}
+Here, $\lambda\in\R_+^n$ and $\Lambda={\rm diag}(\lambda_1,\ldots,\lambda_n)$ is the diagonal matrix formed from the components of $\lambda$. To handle the determinant in (\ref{gci_eq18}), we will make use of the identity
+\begin{equation}\label{gci_eq19}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lvert1+C\Lambda\rvert&\displaystyle=1+\sum_{\emptyset\not=J\subseteq[n]}\lvert(C\Lambda)_J\rvert\smallskip\\
+&\displaystyle=1+\sum_{\emptyset\not=J\subseteq[n]}\lvert C_J\rvert \lambda^J.
+\end{array}
+\end{equation}
+The summation is over all finite nonempty subsets {\it J} of $[n]=\{1,2,\ldots,n\}$, $\lambda^J$ denotes the product $\prod_{i\in J}\lambda_i$ and $C_J$ is the submatrix of {\it C} consisting of the elements with row and column indices in {\it J}. So, $\lvert C_J\rvert$ are the \href{https://en.wikipedia.org/wiki/Minor_(linear_algebra)}{principal minors} of {\it C}. The first equality in (\ref{gci_eq19}) is a classical identity, and follows from expanding out the \href{https://en.wikipedia.org/wiki/Leibniz_formula_for_determinants}{Leibnitz formula} for the determinant of $I+C\Lambda$, and the second equality uses the fact that the determinant of $\Lambda_J$ is $\lambda^J$.
+
+Let us now consider the covariance matrix to be a differentiable function of time, $C=C(t)$. Then, the Laplace transform (\ref{gci_eq18}) can be differentiated,
+\begin{equation}\label{gci_eq20}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\frac{d}{dt}
+\E\left[\exp\left(-\lambda\cdot Z\right)\right]&\displaystyle=-\frac12\lvert1+C\Lambda\rvert^{-3/2}\frac{d}{dt}\lvert1+C\Lambda\rvert\smallskip\\
+&\displaystyle=-\frac12\lvert1+C\Lambda\rvert^{-3/2}\sum_{\emptyset\not=J\subseteq[n]}\frac{d}{dt}\lvert C_J\rvert\lambda^J.
+\end{array}
+\end{equation}
+Now, an important step in Royen's proof of the Gaussian correlation inequality is to note that the right hand side of (\ref{gci_eq20}) can also be expressed in terms of a Laplace transform, but with respect to a different distribution than that used for {\it Z}. In fact, $\lvert1+C\Lambda\rvert^{-3/2}$ is itself a Laplace transform. To show this, for any positive integer {\it d}, let $Y_1,\ldots,Y_d$ be independent centered Gaussian random vectors each with covariance matrix {\it C}. Define the {\it n}-dimensional random vector $\tilde Z_i=\sum_{j=1}^dY_{j,i}^2/2$. Expressing $\tilde Z$ as the sum of the independent random vectors $\tilde Z^{(j)}_i=Y_{j,i}^2/2$, each of which has the same distribution as {\it Z} above, its Laplace transform can be computed,
+\begin{equation}\label{gci_eq21}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\E\left[\exp\left(-\lambda\cdot \tilde Z\right)\right]
+&\displaystyle=\E\left[\prod_{j=1}^d\exp\left(-\lambda\cdot \tilde Z^{(j)}\right)\right]\smallskip\\
+&\displaystyle=\prod_{j=1}^d \lvert1+C\Lambda\rvert^{-1/2}\smallskip\\
+&\displaystyle=\lvert1+C\Lambda\rvert^{-d/2}.
+\end{array}
+\end{equation}
+Royen refers to this as an {\it n}-variate gamma distribution, which I will denote by $\Gamma(\frac d2,C)$. It is just the same thing as the diagonal elements of a matrix with the \href{https://en.wikipedia.org/wiki/Wishart_distribution}{Wishart distribution}, scaled by a factor of 1/2.
+
+Putting the above calculations together, we can now compute how the expectations of functions of {\it Z} vary as the covariance matrix {\it C} is varied. This is stated in Lemma \ref{gci_lem3} below. I will deviate slightly from Royen's argument here. Whereas he expresses the time derivative of the probability density of {\it Z} in terms of the $\Gamma(\frac32,C)$ probability density, I instead look at the derivatives of the expectation of a smooth function. This avoids some technicalities, such as showing that $\Gamma(\frac32,C)$ has smooth probability densities and having to restrict to nonsingular covariance matrices.
+
+Equation (\ref{gci_eq22}) below can be compared with (\ref{gci_eq10}) above. They both express the derivative of the expectation of a function of our random variables in terms of an expectation over partial derivatives of the function. The difference is that now, we look at expectations of a function of $Z_i=X_i^2/2$ rather than of {\it X} directly, and the expectation on the right hand side is with respect to a different probability measure from the original one. Equation (\ref{gci_eq22}) does have a more complicated form than (\ref{gci_eq10}), involving coefficients $c_J$ which are defined in terms of derivatives of the minors of {\it C}. However, these coefficients will be nonnegative in the situation concerning us here, which is all that matters. In the following, I use $(-\partial)_J$ to denote the mixed partial derivatives
+$$
+(-\partial)_J=\prod_{j\in J}(-\partial/\partial z_j).
+$$
+
+\begin{lemma}\label{gci_lem3}
+Let the positive semidefinite matrix $C=C(t)$ be continuously differentiable in parameter {\it t}, and {\it X} be a centered Gaussian random vector with covariance matrix $C(t)$ under the measure $\P_t$, and set $Z_i=X_i^2/2$. Then, for any smooth $f\colon\R^n\to\R$ with compact support, $\E_t[f(Z)]$ is continuously differentiable with,
+\begin{equation}\label{gci_eq22}
+\frac{d}{dt}\E_t\left[f(Z)\right]=\sum_{\emptyset\not=J\subseteq[n]}
+c_J\tilde\E_t\left[(-\partial)_Jf(\tilde Z)\right].
+\end{equation}
+Here, $\tilde\E_t$ represents expectation under a probability measure for which $\tilde Z$ has the $\Gamma(\frac32,C(t))$ distribution, and $c_J\in\R$ are the coefficients
+\begin{equation}\label{gci_eq23}
+c_J=-\frac12\frac{d}{dt}\lvert C(t)_J\rvert.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the case where {\it f} is of the form $f(z)=\exp(-\lambda\cdot z)$ for some fixed $\lambda\in\R^n_+$, we have $(-\partial)_Jf=\lambda^Jf$ and, hence, (\ref{gci_eq22}) is given by substituting (\ref{gci_eq21}) for $d=3$ into (\ref{gci_eq20}) above. The general case then follows by using Laplace or Fourier transform inversion, or by approximating {\it f} by linear combinations of functions of the form $\exp(\lambda\cdot x)$.
+
+I demonstrate how Fourier transforms allow us to extend to the general case of (\ref{gci_eq22}). By analytic continuation, the above can be extended to imaginary values of $\lambda$. So, if we set $g(x,\lambda)=\exp(i\lambda\cdot x)$ then (\ref{gci_eq22}) will hold with $f(x)=g(x,\lambda)$ for fixed $\lambda\in\R^n$. If {\it f} is smooth of compact support, as in the statement of the lemma, then it can be expressed as
+$$
+f(z)=\int_{\R^n}\hat f(\lambda)g(z,\lambda)\,d\lambda
+$$
+where the Fourier transform $\hat f$ is in the \href{https://en.wikipedia.org/wiki/Schwartz_space}{Schwartz space} of rapidily decreasing functions on $\R^n$. \href{https://en.wikipedia.org/wiki/Fubini's_theorem}{Fubini's theorem} allows us to commute the integral with expectation, and by \href{https://en.wikipedia.org/wiki/Dominated_convergence_theorem}{dominated convergence} the partial derivatives commute with the integral, giving
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\frac{d}{dt}\E_t[f(Z)]
+&\displaystyle=\frac{d}{dt}\int_{\R^n}\hat f(\lambda)\E_t[g(Z,\lambda)]\,d\lambda\smallskip\\
+&\displaystyle=\sum_{\emptyset\not=J\subseteq[n]}c_J\int_{\R^n}\hat f(\lambda)\tilde\E_t[(-\partial)_Jg(\tilde Z,\lambda)]\,d\lambda\smallskip\\
+&\displaystyle=\sum_{\emptyset\not=J\subseteq[n]}c_J\tilde\E_t[(-\partial)_Jf(\tilde Z)].
+\end{array}
+$$
+Boundedness and continuity of $d\E_t[g(Z,\lambda)]/dt$ follows from (\ref{gci_eq20}) so, by dominated convergence, we see that $\E_t[f(Z)]$ is continuously differentiable.
+\end{proof}
+
+As in the explanation of the local approach to the correlation conjecture above, we consider covariance matrices $C=C(t)$ which are linearly interpolated between the full covariance matrix of {\it X} at $t=1$ and the case at $t=0$ making the first {\it k} components of {\it X} independent from the final $n-k$ components. Fortunately, in this situation, the coefficients $c_J$ introduced in Lemma \ref{gci_lem3} are always nonnegative.
+
+\begin{lemma}\label{gci_lem4}
+Suppose that covariance matrix $C(t)$ is of the form (\ref{gci_eq14}),
+$$
+C(t)=\left(\begin{array}{cc}
+C_1 & tQ \smallskip\\
+tQ^T & C_2
+\end{array}\right).
+$$
+for {\it r}\ifblog</i>x<i>\fi{\it r} matrix $C_1$, {\it s}\ifblog</i>x<i>\fi{\it s} matrix $C_2$ and {\it r}\ifblog</i>x<i>\fi{\it s} matrix $Q$, with $n=r+s$. It is assumed that {\it C} is positive semidefinite over $0\le t\le 1$. Then, the coefficients $c_J$ defined by (\ref{gci_eq23}) are nonnegative.
+\end{lemma}
+\begin{proof}
+For any $J\subseteq[n]$, $C(t)_J$ can be written as
+$$
+C(t)_J=\left(\begin{array}{cc}
+\tilde C_1 & t\tilde Q \smallskip\\
+t\tilde Q^T & \tilde C_2
+\end{array}\right).
+$$
+where $\tilde C_1,\tilde C_2,\tilde Q$ are submatrices of $C_1,C_2,Q$ respectively. For the moment, suppose that $C(t)$ is strictly positive definite, implying that $\tilde C_1$ and $\tilde C_2$ are positive definite and, in particular, are invertible. Decompose
+$$
+C(t)_J=
+\left(\begin{array}{cc}
+\tilde C_1^{1/2} & 0 \smallskip\\
+0 & \tilde C_2^{1/2}
+\end{array}\right)\left(\begin{array}{cc}
+I & tR \smallskip\\
+tR^T & I
+\end{array}\right)\left(\begin{array}{cc}
+\tilde C_1^{1/2} & 0 \smallskip\\
+0 & \tilde C_2^{1/2}
+\end{array}\right)
+$$
+where $R$ is the matrix $\tilde C_1^{-1/2}\tilde Q\tilde C_2^{-1/2}$.
+Using the \href{https://en.wikipedia.org/w/index.php?title=Determinant&oldid=780039429#Block_matrices}{block matrix determinant formula},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\lvert C(t)_J\rvert&\displaystyle=\lvert \tilde C_1\rvert\,\lvert\tilde C_2\rvert\,\lvert 1-t^2R^TR\rvert\smallskip\\
+&\displaystyle=\lvert \tilde C_1\rvert\,\lvert\tilde C_2\rvert\,\prod_\alpha(1-\alpha t^2)
+\end{array}
+$$
+where $\alpha\ge0$ runs over the eigenvalues of the positive semidefinite matrix $R^TR$. Then, $1-\alpha t^2$ is decreasing over $0\le t\le 1$ and, from the assumption that $C(t)$ is strictly positive definite, is nonzero. This implies that $1-\alpha t^2$ is nonnegative and decreasing. So, $\lvert C(t)_J\rvert$ is decreasing in {\it t}.
+
+In the case where $C(t)$ is not strictly positive definite, the above argument can be applied to the positive definite matrices $C(t)+\epsilon I$ for any $\epsilon > 0$ to see that $\lvert (C(t)+\epsilon I)_J\rvert$ is decreasing in {\it t} and, letting $\epsilon$ go to zero, $\lvert C(t)_J\rvert$ is decreasing in {\it t}, so has nonpositive derivative. Applying this to the definition (\ref{gci_eq23}) shows that $c_J$ is nonnegative.
+\end{proof}
+
+The previous two lemmas can be combined to show that we can continuously transform the probabilities on the right hand side of inequality (\ref{gci_eq16}) into the left hand side in such a way that they are increasing. This is a special case of conjecture \hrefnosnap{#gci_C3}{C3} above.
+
+\begin{lemma}\label{gci_lem5}
+Let {\it X} be a random vector with values in $\R^n$ and, for each $0\le t\le1$, let $\P_t$ be a probability measure with respect to which {\it X} is centered Gaussian with covariance matrix $C(t)$ of the form (\ref{gci_eq14}). Then,
+\begin{equation}\label{gci_eq25}
+t\mapsto\P_t\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)
+\end{equation}
+is increasing in {\it t}
+\end{lemma}
+\begin{proof}
+Let {\it Z} be the random vector taking values in $\R_+^n$ defined by $Z_i=X_i^2/2$. Choosing $\epsilon > 0$, let $\phi_\epsilon\colon\R_+\to\R_+$ be smooth, decreasing, and satisfy $\phi_\epsilon(x)=1$ for $x\le1/2$ and $\phi_\epsilon(x)=0$ for $x\ge1/2+\epsilon$. Define $f_\epsilon\colon\R^n\to\R$ by
+$$
+f_\epsilon(z)=\prod_{i=1}^n\phi_\epsilon(\lvert z_i\rvert).
+$$
+This is smooth with compact support. For any $J\subseteq[n]$  and $z\in\R_+^n$ we have,
+$$
+(-\partial)_J f_\epsilon(z)=\prod_{i\in J}(-\phi^\prime(z_i))\prod_{i\in[n]\setminus J}\phi(z_i)\ge0.
+$$
+From Lemma \ref{gci_lem3},
+$$
+\frac{d}{dt}\E_t\left[f_\epsilon(Z)\right]=\sum_{\emptyset\not=J\subseteq[n]}c_J\tilde\E_t\left[(-\partial)_Jf_\epsilon(\tilde Z)\right].
+$$
+The coefficients $c_J$ are nonnegative, by Lemma \ref{gci_lem4}, so the derivative above is nonnegative and $\E_t[f_\epsilon(Z)]$ is increasing in {\it t}.
+
+Finally, letting $\epsilon$ go to zero,
+$$
+\E_t[f_\epsilon(Z)]\to\P_t\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)
+$$
+so that (\ref{gci_eq25}) is increasing in {\it t} as claimed.
+\end{proof}
+
+Finally, GCI follows from Lemma \ref{gci_lem5}.
+
+\begin{theorem}[Gaussian Correlation Inequality]\label{gci_thm5}
+If {\it X} is an {\it n}-dimensional centered Gaussian random vector then inequality (\ref{gci_eq16}),
+$$
+\P\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)\ge
+\P\left(\max_{1\le i\le k}\lvert X_i\rvert\le1\right)
+\P\left(\max_{k < i\le n}\lvert X_i\rvert\le1\right)
+$$
+holds, for each $1\le k\le n$.
+\end{theorem}
+\begin{proof}
+Setting $r=k$ and $s=n-k$, write the covariance matrix of {\it X} in the form
+$$
+C=\left(\begin{array}{cc}
+C_1 & Q \smallskip\\
+Q^T & C_2
+\end{array}\right).
+$$
+for {\it r}x{\it r} matrix $C_1$, {\it s}x{\it s} matrix $C_2$ and {\it r}x{\it s} matrix {\it Q}. As this is positive semidefinite, $C_1$ and $C_2$ are positive semidefinite. Letting $C(t)$ be defined by (\ref{gci_eq14}), $C(0)$ is positive semidefinite and, therefore, so is
+$$
+C(t)=(1-t)C(0)+tC(1). 
+$$
+So, we can define $\P_t$ to be a probability measure with respect to which {\it X} is centered Gaussian with covariance matrix $C(t)$. Using Lemma \ref{gci_lem5},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\P\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)
+&\displaystyle=
+\P_1\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)\smallskip\\
+&\displaystyle\ge
+\P_0\left(\max_{1\le i\le n}\lvert X_i\rvert\le1\right)\smallskip\\
+&\displaystyle=
+\P_0\left(\max_{1\le i\le k}\lvert X_i\rvert\le1\right)\P_0\left(\max_{k < i\le n}\lvert X_i\rvert\le1\right)\smallskip\\
+&\displaystyle=
+\P\left(\max_{1\le i\le k}\lvert X_i\rvert\le1\right)\P\left(\max_{k < i\le n}\lvert X_i\rvert\le1\right)
+\end{array}
+$$
+as required.
+\end{proof}
+
+\subsection*{The Local Method Revisited}
+\label{gci_sec4}
+
+Looking at Royen's proof, it is very similar in appearance to the local method described previously. Both consider continuously varying the coviarance matrix of the joint multidimensional Gaussian random vectors according to (\ref{gci_eq14}), and attempt to show that the resulting probabilities are increasing. Royen diverges from previous methods in two ways. First, rather than looking directly at Gaussian measures, by squaring the components of the random vector he instead brings in properties of the multidimensional gamma distribution. Secondly, he considers GCI in the special form (\ref{gci_eq4}). This results in showing that the probability (\ref{gci_eq25}) stated in Lemma \ref{gci_lem5} is increasing, rather than the more general form (\ref{gci_eq15}) stated in conjecture \hrefnosnap{#gci_C3}{C3} above.
+
+However, it follows from Royen's proof that the conjectures discussed in the local approach above are true. It is surprising then that no-one has managed previously to solve the Gaussian correlation inequality using that approach.
+
+\begin{theorem}\label{gci_thm6}
+Conjectures \hrefnosnap{#gci_C1}{C1}, \hrefnosnap{#gci_C2}{C2} and \hrefnosnap{#gci_C3}{C3} are true.
+\end{theorem}
+\begin{proof}
+We already know, as shown in Lemma \ref{gci_lem2}, that these conjectures are equivalent. I will concentrate on proving \hrefnosnap{#gci_C1}{C1}. That is, if {\it X} and {\it Y} are independent standard Gaussian random vectors of dimension {\it n} then, setting $Y(t)=tX+\sqrt{1-t^2}Y$, the probability
+\begin{equation}\label{gci_eq26}
+\P\left(X\in A,Y(t)\in B\right)
+\end{equation}
+is increasing in {\it t} over the range $0\le t\le1$. Here, {\it A} and {\it B} are symmetric convex subsets of $\R^n$.
+
+Consider the case where {\it A} and {\it B} are convex polytopes of the form (\ref{gci_eq7}),
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+A=\left\{x\in\R^n\colon \lvert a_i\cdot x\rvert\le 1, i=1,\ldots,r\right\},\smallskip\\
+&\displaystyle
+B=\left\{y\in\R^n\colon \lvert b_j\cdot y\rvert\le 1, j=1,\ldots,s\right\},
+\end{array}
+$$
+for some $r,s\in\N$ and $a_i,b_j\in\R^n$. Defining the ({\it r} + {\it s})-dimensional random vector $\tilde X(t)$ by
+$$
+\tilde X_i(t)=\begin{cases}
+a_i\cdot X,&{\rm if\ }1\le i\le r,\smallskip\\
+b_{i-r}\cdot Y(t),&{\rm if\ }r < i\le r+s,
+\end{cases}
+$$
+its covariance matrix is seen to be as in (\ref{gci_eq14}) with $(C_1)_{ij}=a_i\cdot a_j$, $(C_2)_{ij}=b_i\cdot b_j$ and $Q_{ij}=a_i\cdot b_j$. By Lemma \ref{gci_lem5},
+$$
+\P\left(X\in A,Y(t)\in B\right)=\P\left(\max_{1\le i\le n}\lvert\tilde X_i(t)\rvert\le1\right)
+$$
+is increasing in {\it t}.
+
+This proves the result for convex polytopes. As was noted above, every closed symmetric convex set is the limit of a decreasing sequence of convex polytopes. So by taking limits, (\ref{gci_eq26}) is increasing in {\it t} for any closed symmetric convex sets {\it A} and {\it B}. Finally, if the sets are symmetric and convex we can use the fact that their closures $\bar A$ and $\bar B$ have the same Gaussian measures as {\it A} and {\it B} to conclude that (\ref{gci_eq26}) is increasing in {\it t}.
+\end{proof}
+
+\subsection*{References}
+
+\begin{enumerate}
+\item\label{ref_Gupta}Das Gupta, S., Eaton, M. L., Olkin, I., Perlman, M., Savage, L. J., Sobel, M. (1972){\it Inequalitites on the probability content of convex regions for elliptically contoured distributions}
+Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability, Vol. 2: Probability Theory, University of California Press, 241--265. \href{http://projecteuclid.org/euclid.bsmsp/1200514222}{Link}
+%\item\label{ref_Dunnett}Dunnet, C.W., Sobel, M. (1955) {\it Approximations to the Probability Integral and Certain Percentage Points of a Multivariate Analogue of Student's t-Distribution}. Biometrika, Vol. 42, No. 1/2, 258--260. \href{http://www.jstor.org/stable/2333441}{Link}
+\item\label{ref_Harge}Harg\'e, Gilles (1999) {\it A Particular Case of Correlation Inequality for the Gaussian Measure}. The Annals of Probability. Vol. 27, No. 4, 1939--1951. \href{http://doi.org/10.1214/aop/1022874822}{doi:10.1214/aop/1022874822}
+\item\label{ref_Khatri}Khatri, C.G. (1967) {\it On Certain Inequalities for Normal Distributions and their Applications to Simultaneous Confidence Bounds}. Ann. Math. Statist. 38, No. 6, 1853--1867. \href{http://doi.org/10.1214/aoms/1177698618}{doi:10.1214/aoms/1177698618}
+\item\label{ref_Latala}\iftex Lata\l{}a\fi\ifblog Lata&#322;a\fi, R., and Matlak, D. (2017) {\it Royen's Proof of the Gaussian Correlation Inequality}. Geometric Aspects of Functional Analysis: Israel Seminar (GAFA) 2014--2016, Springer International Publishing, 265--275.
+\href{http://doi.org/10.1007/978-3-319-45282-1_17}{doi:10.1007/978-3-319-45282-1\ifblog_\fi\iftex\_\fi17}.
+Preprint (2015) available at \hrefnosnap{http://arxiv.org/abs/1512.08776}{arXiv:1512.08776}
+\item\label{ref_godel} Lipton, R.J., Regan, K.W. {\it A Great Solution}. \href{https://rjlipton.wordpress.com/2017/04/30/a-great-solution/}{G\iftex odel's\fi\ifblog&ouml;del's\fi\ Lost Letter and P=NP} (blog), 30 Apr 2017.
+\item\label{ref_Pitt} Pitt, Loren D. (1977) {\it A Gaussian Correlation Inequality for Symmetric Convex Sets}. The Annals of Probability. Vol. 5, No. 3, 470--474. \href{http://doi.org/10.1214/aop/1176995808}{doi:10.1214/aop/1176995808}.
+\item\label{ref_Royen}Royen, T. (2014) {\it A simple proof of the Gaussian correlation conjecture extended to multivariate gamma distributions}. Far East Journal of Theoretical Statistics. Vol 48, Issue 2, 139--145. Preprint available at \hrefnosnap{http://arxiv.org/abs/1408.1028}{arXiv:1408.1028}
+\item\label{ref_Sidak}Sidak, Z. (1967) {\it Rectangular Confidence Regions for the Means of Multivariate Normal Distributions}. Journal of the American Statistical Association. Vol. 62, No. 318, 626--633. \href{http://doi.org/10.2307/2283989}{doi:10.2307/2283989}
+\item\label{ref_Sidak2}Sidak, Z. (1968) {\it On Multivariate Normal Probabilities of Rectangles: Their Dependence on Correlations}. The Annals of Mathematical Statistics. Vol. 39, No. 5, 1425--1434. \href{http://projecteuclid.org/euclid.aoms/1177698122}{Link}
+\item\label{ref_independent} {\it Retired German man solves one of world's most complex maths problem with simple proof}. \href{http://www.independent.co.uk/news/science/german-man-thomas-royen-solve-maths-problem-gaussian-correlation-inequality-retired-67-age-a7663936.html}{Independent}, Mon 3 April 2017.
+\item\label{ref_mail} {\it Retired 67-year-old man solves one of the world's most complex maths problems while brushing his teeth using a 'surprisingly simple' solution}. \href{http://www.dailymail.co.uk/sciencetech/article-4378586/67-year-old-man-solves-complex-maths-problems.html}{Daily Mail}, Tues 4 April 2017.
+\item\label{ref_quanta} {\it A Long-Sought Proof, Found and Almost Lost}. \href{https://www.quantamagazine.org/20170328-statistician-proves-gaussian-correlation-inequality}{Quanta Magazine}, 28 Mar 2017.
+\end{enumerate}
+
+\end{document}
