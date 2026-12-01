@@ -1,0 +1,181 @@
+% In progress...
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Convergence In Probability}\fi
+
+Note: this is an incomplete post not uploaded to the blog.
+
+\begin{definition}
+A net $X_{\alpha}\in L^0$ converges to limit {\it X} in probability if and only if
+$$
+\P(\lvert X_\alpha-X\rvert > \epsilon)\to0
+$$
+for all real $\epsilon > 0$.
+\end{definition}
+
+\begin{lemma}
+The following sets form a base of neighbourhoods of the origin of $L^0$ under the topology of convergence in probability,
+$$
+N_{\epsilon,\delta}=\left\{X\in L^0\colon\P(\lvert X\rvert > \epsilon) < \delta\right\}
+$$
+over $\epsilon,\delta > 0$.
+\end{lemma}
+
+\begin{lemma}\label{cip_lem3}
+Let $\{X_n\}_{n=1,2,\ldots}$ and {\it X} be in $L^0$. If $\epsilon_n > 0$ is a sequence of real numbers tending to zero such that
+$$
+\sum_n\P(\lvert X_n-X\rvert > \epsilon_n) < \infty
+$$
+then $X_n\to X$ almost surely.
+\end{lemma}
+\begin{proof}
+The Borel--Cantelli lemma gives $\lvert X_n-X\rvert\le\epsilon_n$ for all sufficiently large {\it n}, almost surely.
+\end{proof}
+
+\begin{lemma}\label{cip_lem1a}
+Let $\{X_n\}_{n=1,2,\ldots}$ and {\it X} be in $L^0$. Then,
+\begin{itemize}
+\item if $X_n\to X$ almost surely, then $X_n\to X$ in probability.
+\item if $X_n$ tends to {\it X} in probability then it contains a subsequence tending to {\it X} almost surely.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+By replacing $X_n$ with $X_n-X$ if necessary, we can assume without loss of generality that $X=0$.
+First, suppose that $X_n\to0$ almost surely. For each $\epsilon > 0$ this means that, with probability one, $\lvert X_n\rvert \le\epsilon$ for all sufficiently large {\it n}. Stated in other terms, there exists {\it m} (which can depend on $\omega\in\Omega$) such that $\lvert X_n\rvert\le\epsilon$ for all $n\ge m$. That is,
+$$
+\P\left(\bigcup_m\bigcap_{n\ge m}\{\lvert X_n\rvert\le\epsilon\}\right)=1.
+$$
+Hence, by monotone convergence,
+$$
+\P(\lvert X_m\rvert\le\epsilon)\ge\P\left(\bigcap_{n\ge m}\{\lvert X_n\rvert > \epsilon\}\right)\to1
+$$
+as {\it m} goes to infinity. This gives $\P(\lvert X_m\rvert > \epsilon)\to0$ as required.
+
+Next, suppose that $X_n\to0$ in probability. By definition, this means that for each positive integer {\it k} then we have $\P(\lvert X_{n_k}\rvert > 2^{-k}) < 2^{-k}$ for sufficiently large $n_k$ and, without loss of generality, we can take $n_{k+1} > n_k$. Then $X_n\to X$ almost surely by lemma \ref{cip_lem3}.
+\end{proof}
+
+
+\begin{lemma}
+On any subset $S\subseteq L^0$, convergence in probability is the strongest topology that, for sequences, is weaker than almost sure convergence.
+
+Equivalently, if $\mathcal T$ is a topology on {\it S} such that a sequence converging almost surely also converges w.r.t. $\mathcal T$ to the same limit, then $\mathcal T$ is weaker than convergence in probability.
+\end{lemma}
+\begin{proof}
+Let $\mathcal T$ be any such topology and {\it U} be a neighbourhood of some $X\in S$ with respect to this topology. We need to show that it is also a neighbourhood under convergence in probability. Choosing the following sequence of neighbourhoods under convergence in probability,
+$$
+U_n=\left\{Y\in S\colon\P(\lvert Y-X\rvert > 2^{-n}) < 2^{-n}\right\}
+$$
+it is sufficient to show that $U_n\subseteq U$ for some {\it n}. If this was not the case, then there would exist a sequence $X_n\in U_n\setminus U$ which, by lemma \ref{cip_lem3}, must converge almost surely to {\it X}. Hence, it also converges w.r.t. $\mathcal T$, giving the contradiction $X_n\in U$ for large {\it n}.
+\end{proof}
+
+\begin{example}
+Take $X_n$ to be an independent sequence of $\{0,1\}$-valued random variables with $\P(X_n=1)=1/n$. Then $X_n\to0$ in probability, but it does not converge almost surely.
+\end{example}
+\begin{proof}
+For any $\epsilon > 0$, we have $\P(\lvert X_n\rvert > \epsilon)\le1/n\to0$, so $X_n\to0$ in probability.
+As $\sum_n\P(X_n=1)=\infty$, the second Borel--Cantelli lemma says that $X_n=1$ infinitely often, with probability one. So almost sure convergence does not hold.
+\end{proof}
+
+\begin{lemma}
+Let $\{X_n\}_{n=1,2,\ldots}$ be a uniformly bounded sequence in $L^0$ converging in probability to a limit {\it X}. Then, it also converges in $L^1$ so, in particular, $\E[X_n]\to\E[X]$.
+\end{lemma}
+\begin{proof}
+Suppose that $\lvert X_n\rvert\le K$. Then, $\lvert X\rvert\le K$ almost surely (for example, lemma \ref{cip_lem1a} can be applied to see that a subsequence converges almost surely to {\it X}). 
+Then, for any $\epsilon > 0$, using the fact that $\lvert X_n-X\rvert\le2K$,
+$$
+\lvert X_n-X\rvert\le \epsilon + 2K1_{\{\lvert X_n-X\rvert > \epsilon\}}
+$$
+almost surely.
+Taking expectations,
+$$
+\E[\lvert X_n-X\rvert]\le\epsilon + 2K\P(\lvert X_n-X\rvert > \epsilon).
+$$
+By convergence in probability, the last term on the right hand side goes to zero in the limit, so $\limsup_n\E[\lvert X_n-X\rvert]\le\epsilon$ and, as $\epsilon > 0$ is arbitrary, we obtain $\E[\lvert X_n-X\rvert]\to0$.
+\end{proof}
+
+\begin{lemma}
+Let $S\subseteq L^0$. Then, the following are equivalent.
+\begin{enumerate}
+\item For every $\epsilon > 0$ there exists $K > 0$ such that $\E[1_{\{\lvert X\rvert > K\}}\lvert X\rvert] < \epsilon$ for all $X\in S$.
+\item {\it S} is $L^1$-bounded and, for every $\epsilon > 0$, there exists $\delta > 0$ such that $\E[1_A\lvert X\rvert] < \epsilon$ for all $X\in S$ and $A\in\mathcal F$ with $\P(A) < \delta$.
+\item There exist a measurable $f\colon\R\to\R^+$ such that $f(x)/\lvert x\rvert\to\infty$ as $\lvert x\rvert\to\infty$ such that $\{\E[f(X)]\colon X\in S\}$ is bounded. Furthermore, it is possible to choo
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}
+For any continuous $f\colon\R\to\R$, the map
+$$
+L^0\to L^0,\ \ X\mapsto f(X)
+$$
+is continuous under convergence in probability.
+\end{lemma}
+\begin{proof}
+\end{proof}
+
+\subsection*{Boundedness In Probability}
+
+\begin{definition}
+A set $\mathcal S\subseteq L^0$ is bounded in probability if and only if it is absorbed by every neighbourhood of 0 (under convergence in probability).
+\end{definition}
+
+\begin{lemma}
+A set $\mathcal S\subseteq L^0$ is bounded in probability if and only if for every $\epsilon > 0$ there exists $K > 0$ such that
+$$
+\P\left(\lvert X\rvert > K\right) < \epsilon
+$$
+for all $X\in\mathcal S$.
+\end{lemma}
+
+\begin{lemma}
+Let $\epsilon_n$ be a sequence of real numbers tending to zero, and which is not eventually zero. Then, a set $\mathcal S\subseteq L^0$ is bounded in probability if and only if $\epsilon_nX_n\to0$ (in probability) for all sequences $X_1,X_2,\ldots\in\mathcal S$.
+\end{lemma}
+
+\begin{lemma}
+Let $X_1,X_2,\ldots$ be a sequence in $L^0$. Then, it is bounded in probability if and only if $\epsilon_nX_n\to0$ (in probability) for all sequences $\epsilon_n\in\R$ strictly decreasing to zero.
+\end{lemma}
+
+\begin{lemma}
+A set $\mathcal S\subseteq L^0$ is bounded in probability if and only if there exists a measurable function $f\colon\R\to\R^+$ such that $f(x)\to\infty$ as $\lvert x\rvert\to\infty$ and
+$$
+\left\{\E[f(X)]\colon X\in\mathcal S\right\}
+$$
+is bounded. Furthermore, $f(x)$ can be chosen to an increasing function of $\lvert x\rvert$.
+\end{lemma}
+
+\begin{corollary}
+Any subset of $L^0$ which is $L^p$ bounded for some $0 < p\le\infty$ is also bounded in probability.
+\end{corollary}
+
+\begin{lemma}
+Let $\mathcal S\subseteq L^0$ and $A_1,A_2,\ldots$ be a sequence of sets in $\mathcal F$ such that $\bigcup_nA_n=\Omega$ and $\{1_{A_n}X\colon X\in\mathcal S\}$ is bounded in probability for each {\it n}. Then, $\mathcal S$ is bounded in probability.
+\end{lemma}
+
+
+\begin{lemma}
+Let $\mathcal S\subseteq L^1$ be convex and bounded in probability. Then, there exists a strictly positive $Z\in L^\infty$ such that
+$$
+\left\{\E[ZX]\colon X\in\mathcal S\right\}
+$$
+is bounded.
+\end{lemma}
+
+\end{document}

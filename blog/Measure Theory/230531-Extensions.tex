@@ -1,0 +1,463 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{extend_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Extending Probability Spaces and Relative Products}\fi
+
+According to Kolmogorov's axioms, to define a probability space we start with a set $\Omega$ and an \emph{event space} consisting of a sigma-algebra $\mathcal F$ on $\Omega$.  A probability measure $\P$ on this gives the probability space $(\Omega,\mathcal F,\P)$, on which we can define random variables as measurable maps from $\Omega$ to the reals or other measurable space.
+
+However, it is common practice to suppress explicit mention of the underlying \emph{sample space} $\Omega$. The values of a random variable $X\colon\Omega\to\R$ are simply written as $X$, rather than $X(\omega)$ for $\omega\in\Omega$. It is intuitively thought of as a real number which happens to be random, rather than a function.
+For one thing, we usually do not really care what the sample space is and, instead, only care about events and their probabilities, and about random variables and their expectations.
+This philosophy has some benefits. Frequently, when performing constructions, it can be useful to introduce new supplementary random variables to work with. It may be necessary to enlarge the sample space and add new events to the sigma-algebra to accommodate these.  If the underlying space is not set in stone then this is straightforward to do, and we can continue to work with these new variables as if they were always there from the start.
+
+\begin{definition}\label{def1}
+An extension $\pi$ of a probability space $(\Omega,\mathcal F,\P)$ to a new space $(\Omega',\mathcal F',\P')$,
+$$
+\pi\colon(\Omega',\mathcal F',\P')\to(\Omega,\mathcal F,\P),
+$$
+is a probability preserving measurable map $\pi\colon\Omega'\to\Omega$. That is, $\P'(\pi^{-1}E)=\P(E)$ for events $E\in\mathcal F$.
+\end{definition}
+
+By construction, events $E\in\mathcal F$ pull back to events $\pi^{-1}E\in\mathcal F'$ with the same probabilities. Random variables $X$ defined on $(\Omega,\mathcal F,\P)$ lift to variables $\pi^*X$ with the same distribution defined on $(\Omega',\mathcal F',\P')$, given by $\pi^*X(\omega)\equiv X(\pi(\omega))$. I will use the notation $X^*$ in place of $\pi^*X$ for brevity although, in applications, it is common to reuse the same symbol $X$ and simply note that we are now working with respect to an enlarged the probability space if necessary.
+
+$$
+\arraycolsep=4pt\begin{array}{rcl}
+\Omega'&\xrightarrow{\displaystyle\ \pi\ }&\Omega\medskip\\
+& \hspace{-2em}{}_{{}_{\displaystyle X^*}}\hspace{-0.6em}\searrow&\Big\downarrow X\medskip\\
+&&\,\R
+\end{array}
+$$
+
+The extension can be thought of in two steps. First, the enlargement of the sample space, $\pi\colon\Omega'\to\Omega$ on which we induce the sigma algebra $\pi^*\mathcal F$ consisting of events $\pi^{-1}E$ for $E\in\mathcal F$, and the measure $\P'(\pi^{-1}E)=\P(E)$. This is essentially a no-op,  since events and random variables on the initial space are in one-to-one correspondence with those on the enlarged space (at least, up to zero probability events).
+Next, we enlarge the sigma-algebra to $\mathcal F'\supseteq\pi^*\mathcal F$ and extend the measure $\P'$ to this. It is this second step which introduces new events and random variables.
+
+Since we may want to extend a probability space more than a single time, I look at how these combine.
+Consider an extension $\pi$ of the original probability space, and then a further extension $\rho$ of this.
+$$
+(\Omega'',\mathcal F'',\P'')\xrightarrow{\rho}
+(\Omega',\mathcal F',\P')\xrightarrow{\pi}
+(\Omega,\mathcal F,\P).
+$$
+These can be combined into a single extension $\phi=\pi\circ\rho$ of the original space,
+$$
+\phi\colon(\Omega'',\mathcal F'')\to(\Omega,\mathcal F,\P).
+$$
+
+\begin{lemma}\label{lem2}
+The composition $\phi=\pi\circ\rho$ is itself an extension of the probability space.
+\end{lemma}
+\begin{proof}
+As compositions of measurable maps are measurable, it is sufficient to check that $\phi$ preserves probabilities. This is straightforward,
+$$
+\P''(\phi^{-1}E)=\P''(\rho^{-1}\pi^{-1}E)=\P'(\pi^{-1}E)=\P(E)
+$$
+for all $E\in\mathcal F$.
+\end{proof}
+
+So far, so simple. The main purpose of this post, however, is to look at the situation with two separate extensions of the \emph{same} underlying space. Both of these will add in some additional source of randomness, and we would like to combine them into a single extension.
+
+Separate probability spaces can be combined by the \emph{product measure}, which is the measure on the product space for which the projections onto the original spaces preserves probability, and for which the sigma-algebras generated by these projections are independent. Recall that a pair of sigma-algebras $\mathcal F$ and $\mathcal G$ defined on a probability space are independent if, for any sets $A\in\mathcal F$ and $B\in\mathcal G$ then $\P(A\cap B)=\P(A)\P(B)$.
+
+Combining extensions of probability spaces will, instead, make use of \emph{relative independence}.
+\begin{definition}\label{def3}
+Let $(\Omega,\mathcal F,\P)$ be a probability space.
+Two sub-sigma-algebras $\mathcal G, \mathcal H\subseteq\mathcal F$ are relatively independent over a third sigma-algebra $\mathcal K\subseteq\mathcal G\cap\mathcal H$ if
+\begin{equation}\label{eq1}
+\P(A\cap B) = \E\left[\P(A\vert\mathcal K)\P(B\vert\mathcal K)\right]
+\end{equation}
+for all $A\in\mathcal G$ and $B\in\mathcal H$. 
+\end{definition}
+
+It can be shown that the following properties are each equivalent to this definition;
+\begin{itemize}
+\item $\E[XY\vert\mathcal K]=\E[X\vert\mathcal K]\E[Y\vert\mathcal K]$ for all bounded $\mathcal G$-measurable random variables $X$ and $\mathcal H$-measurable $Y$.
+\item $\E[X\vert\mathcal G]=\E[X\vert\mathcal K]$ for all bounded $\mathcal H$-measurable $X$.
+\item $\E[X\vert\mathcal H]=\E[X\vert\mathcal K]$ for all bounded $\mathcal G$-measurable $X$.
+\end{itemize}
+Once a probability measure is specified separately on $\mathcal G$ and $\mathcal H$ then its extension to the sigma-algebra generated by $\mathcal G\cup\mathcal H$, if it exists, is uniquely determined by relative independence. This is a consequence of the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm4}{pi-system lemma}, since (\ref{eq1}) defines it on the events $\{A\cap B\colon A\in\mathcal G,B\in\mathcal H\}$, which is a pi-system generating the same sigma-algebra.
+
+Now consider two separate extensions $\pi_1$ and $\pi_2$ of the same underlying probability space,
+$$
+(\Omega_1,\mathcal F^1,\P_1)\xrightarrow{\pi_1}
+(\Omega,\mathcal F,\P)\xleftarrow{\pi_2}
+(\Omega_2,\mathcal F^2,\P_2)
+$$
+As maps between sets, these can both be embedded into a single extension known as the \emph{pullback} or \emph{fiber product}. This is the set $\Omega'=\Omega_1\times_\Omega\Omega_2$ defined by
+$$
+\Omega_1\times_{\Omega}\Omega_2=\left\{(\omega_1,\omega_2)\in\Omega_1\times\Omega_2\colon\pi_1(\omega_1)=\pi_2(\omega_2)\right\}.
+$$
+Defining projection maps $\rho_i\colon\Omega'\to\Omega_i$ by
+$$
+\rho_1(\omega_1,\omega_2)=\omega_1,\ \rho_2(\omega_1,\omega_2)=\omega_2
+$$
+results in a commutative square with $\phi\equiv\pi_1\circ\rho_1=\pi_2\circ\rho_2$,
+$$
+\arraycolsep=1.4pt\begin{array}{rcl}
+\Omega'\ &\xrightarrow{\displaystyle\ \rho_1\ }&\Omega_1\medskip\\
+{\rho_2}\Big\downarrow\,\ &\searrow^{\hspace{-0.3em}\displaystyle\phi}&\,\Big\downarrow{\pi_1}\medskip\\
+\Omega_2\,&\xrightarrow{\displaystyle\ \pi_2\ }&\,\Omega
+\end{array}
+$$
+In fact, $\Omega'$ is exactly the cartesian product $\Omega_1\times\Omega_2$ restricted to the subset on which $\pi_1\circ\rho_1$ and $\pi_2\circ\rho_2$ agree.
+
+This constructs an extension $\phi$ of the sample space containing $\pi_1$ and $\pi_2$ as sub-extensions. However, it still needs to be made into a probability space.
+Use the smallest sigma-algebra $\mathcal F'$ on $\Omega'$ making $\rho_1,\rho_2$ into measurable maps, which is generated by $\rho_1^*\mathcal F^1\cup\rho_2^*\mathcal F^2$. 
+The probability measure $\P'$ on $(\Omega',\mathcal F')$ is uniquely determined on each of the sub-sigma-algebras by the requirement that $\rho_i$ preserve probabilities,
+$$
+\P'(\rho_i^{-1}A)=\P_i(A)
+$$
+for $i=1,2$ and $A\in\mathcal F^i$. These necessarily agree on $\phi^*\mathcal F\subseteq\rho_1^*\mathcal F^1\cap\rho_2^*\mathcal F^2$,
+$$
+\P'(\phi^*A)=\P'(\rho_i^{-1}\pi_i^{-1}A)=\P_i(\pi_i^{-1}A)=\P(A)
+$$
+for $A\in\mathcal F$. The natural way to extend $\P'$ to all of $\mathcal F'$ is to use relative independence over $\phi^*\mathcal F$.
+
+\begin{definition}\label{def4}
+The relative product of the extensions $\pi_1$ and $\pi_2$ is the extension
+$$
+\phi\colon(\Omega',\mathcal F',\P')\to(\Omega,\mathcal F,\P)
+$$
+with $\phi,\Omega',\mathcal F'$ constructed as above, and $\P'$ is the unique probability measure for which the projections $\rho_1,\rho_2$ preserve probabilities, and for which $\rho_1^*\mathcal F^1$ and $\rho_2^*\mathcal F^2$ are relatively independent over $\phi^*\mathcal F$.
+\end{definition}\more
+
+The measure $\P'$ is also known as the \emph{relative product measure}.
+As noted previously, relative independence is enough to uniquely determine the extension of $\P'$ from the $\rho_i^*\mathcal F^i$ sub-sigma-algebras. So, the relative product measure is uniquely determined, \emph{if it exists}. It is not, however, guaranteed to exist. In almost all cases of interest it will exist, such as for standard Borel spaces and, even if it doesn't, it still exists as near as makes no difference. I will look at this existence in a moment.
+For now, assuming that the relative product exists, it gives an extension of probability spaces containing $\pi_1$ and $\pi_2$ as sub-extensions. This can be expressed as a commutative square,
+$$
+\arraycolsep=1.4pt\begin{array}{ccc}
+(\Omega',\mathcal F',\P')\ &\xrightarrow{\displaystyle\ \rho_1\ }&(\Omega_1,\mathcal F^1,\P_1)\medskip\\
+{\rho_2}\Big\downarrow\,\ &\searrow^{\hspace{-0.3em}\displaystyle\phi}&\,\Big\downarrow{\pi_1}\medskip\\
+(\Omega_2,\mathcal F^2,\P_2)\,&\xrightarrow{\displaystyle\ \pi_2\ }&\,(\Omega,\mathcal F,\P)
+\end{array}
+$$
+
+The ideas outlined above extend to relative products of arbitrarily many extensions but, for simplicity, I concentrate on the product of a pair of extensions.
+
+\subsection*{Regular Extensions}
+\label{sec2}
+
+One method of extending a probability space $(\Omega,\mathcal F,\P)$ uses a \href{\broot/2010/07/12/markov-processes/#scn_mp_def1}{transition probability} $P$ from $(\Omega,\mathcal F)$ to a measurable space $(\Omega',\mathcal F')$.
+This is a map
+$$
+\begin{aligned}
+&\Omega\times\mathcal F'\to\R_+,\\
+&(\omega,A)\mapsto P(\omega,A)
+\end{aligned}
+$$
+such that, for each $\omega\in \Omega$, $A\mapsto P(\omega,A)$ is a probability measure and, for each $A\in\mathcal F'$, $\omega\mapsto P(\omega,A)$ is $\mathcal F$-measurable. This induces a probability measure $\P'$ on $(\Omega',\mathcal F')$
+$$
+\P'(A)=\int P(\omega,A)\,d\P(\omega).
+$$
+Then a measurable map $\pi\colon\Omega'\to\Omega$ will preserve probabilities and, so, define an extension of probability spaces as long as the transition probability satisfies the condition: for any $A\in\mathcal F'$ and $\omega\in\Omega\setminus\pi(A)$ then $P(\omega,A)=0$.
+
+\begin{definition}\label{def5}
+An extension of probability spaces
+$$
+\pi\colon(\Omega',\mathcal F',\P')\to(\Omega,\mathcal F,\P).
+$$
+will be called \emph{regular} if there exists a transition probability $P$ from $(\Omega,\mathcal F)$ to $(\Omega',\mathcal F')$ such that
+$$
+\P'(S)=\int P(\omega,S)\,d\P(\omega).
+$$
+for all $S\in\mathcal F'$ and $P(\omega,S)=0$ for all $\omega\in\Omega\setminus\pi(S)$.
+\end{definition}
+
+This terminology is specific to this blog and not standard, as far as I am aware.
+The term 'regular' is used since it refers to the existence of regular conditional probabilities for the sub-sigma-algebra $\mathcal F^*$. So, for $A\in\mathcal F'$, the conditional probability can be expressed as
+$$
+\P(A\vert\mathcal F^*)(\omega)=P(\pi(\omega),A).
+$$
+for almost all $\omega\in\Omega'$.
+The relevance, for our purposes, is that they guarantee the existence of relative products.
+
+\begin{lemma}\label{lem6}
+Let $\pi_1$ and $\pi_2$ be extensions of probability space $(\Omega,\mathcal F,\P)$. If at least one of these is regular, then their relative product exists.
+
+If both $\pi_1$ and $\pi_2$ are regular then so is their relative product.
+\end{lemma}
+\begin{proof}
+Use the notation above for the relative product $(\Omega',\mathcal F',\P')$.
+Suppose that $\pi_1$ is regular given by a transition probability $P_1$. 
+For $S\in\mathcal F'$, \emph{define} its probability under measure $\P'$ by,
+\begin{equation}\label{eq2}
+\P'(S)=\iint 1_{\{(\omega_1,\omega_2)\in S\}}\,P_1(\pi_2(\omega_2),d\omega_1)d\P_2(\omega_2).
+\end{equation}
+There are a few points to consider when interpreting (\ref{eq2}). First off, the integral must be restricted to elements $(\omega_1,\omega_2)$ in $\Omega'$. That is, $\pi_1(\omega_1)=\pi_2(\omega_2)$. Use $\Omega_{1,\omega}\subseteq\Omega_1$ to denote the slice of $\omega_1\in\Omega_1$ satisfying $\pi_1(\omega_1)=\omega$ and $\mathcal F_\omega^1$ to represent the sigma-algebra $\mathcal F^1$ restricted to this. The integral over $\omega_1$ in (\ref{eq2}) is thus restricted to the slice $\Omega_{1,\pi_2(\omega_2)}$ and, so, the transition probability has to be defined on such slices. This is easy enough, since any element of $\mathcal F_\omega^1$ is equal to $\Omega_{1,\omega}\cap A$ for some $A\in\mathcal F^1$. We set,
+$$
+P_1(\omega,\Omega_{2,\omega}\cap A)\equiv P_1(\omega,A).
+$$
+This is well-defined since, for any other set $B\in\mathcal F^1$ with $\Omega_{2,\omega}\cap B=\Omega_{2,\omega}\cap A$, then $\pi_1(B\setminus A)$ and $\pi_1(A\setminus B)$ both do not contain $\omega$ and, so $P_1(\omega,A)$ and $P_1(\omega,B)$ are equal by assumption.
+
+Next, for (\ref{eq2}) to be well-defined, we need $1_{\{(\omega_1,\omega_2)\in S\}}$ to be $\mathcal F^1_{\pi_2(\omega_2)}$ measurable with respect to $\omega_1$, and for
+$$
+\int 1_{\{(\omega_1,\omega_2)\in S\}}\,P_1(\pi_2(\omega_2),d\omega_1)
+$$
+to be $\mathcal F^2$ measurable with respect to $\omega_2$. This parallels the considerations required in proofs of \href{https://en.wikipedia.org/wiki/Fubini\%27s_theorem}{Fubini's theorem}. Trying $S=A\times_\Omega B$ for $A\in\mathcal F^1$ and $B\in\mathcal F^2$ then $1_{\{(\omega_1,\omega_2)\in S\}}=1_{\{\omega_1\in A\}}1_{\{\omega_2\in B\}}$, which is measurable with respect to $\omega_1$ as required. Integrating,
+$$
+\int 1_{\{(\omega_1,\omega_2)\in S\}}\,P_1(\pi_2(\omega_2),d\omega_1)=1_{\{\omega_2\in B\}}P_1(\pi_2(\omega_2),A).
+$$
+This is $\mathcal F^2$ measurable with respect to $\omega_2$ and, by the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_lem5}{monotone class theorem}, extends to all $S\in\mathcal F'$. So, (\ref{eq2}) defines a measure $\P'$.
+
+Again using $S=A\times_\Omega B$ in (\ref{eq2}),
+\begin{equation}\label{eq3}
+\P'(\rho_1^{-1}A\cap\rho_2^{-1}B)
+=\int1_{\{\omega_2\in B\}}\,P_1(\pi_2(\omega_2),A)d\P_2(\omega_2).
+\end{equation}
+Putting $B=\Omega_2$ gives,
+$$
+\begin{aligned}
+\P'(\rho_1^{-1}A)
+&=\int P_1(\pi_2(\omega_2),A)d\P_2(\omega_2)\\
+&=\int P_1(\omega,A)d\P(\omega)=\P_1(A)
+\end{aligned}
+$$
+and $A=\Omega_1$ gives,
+$$
+\begin{aligned}
+\P'(\rho_2^{-1}B)
+&=\int 1_{\{\omega_2\in B\}}P_1(\pi_2(\omega_2),\Omega_1)d\P_2(\omega_2)\\
+&=\int 1_{\{\omega_2\in B\}}d\P_2(\omega_2)=\P_2(B)
+\end{aligned}
+$$
+so that $\rho_1$ and $\rho_2$ preserve probabilities as required. It remains to prove relative independence so, from (\ref{eq3}) and using the fact that $\rho_2$ preserves probabilities,
+$$
+\begin{aligned}
+\P'(\rho_1^{-1}A\cap\rho_2^{-1}B)
+&=
+\int1_{\{\omega_2\in B\}}\,P_1(\pi_2(\omega_2),A)d\P'(\omega_1,\omega_2)\\
+&=
+\int1_{\{\omega_2\in B\}}\,P_1(\pi_1(\omega_1),A)d\P'(\omega_1,\omega_2)\\
+&=
+\int1_{\{\omega_2\in B\}}\,\P_1(A\vert\pi_1^*\mathcal F)(\omega_1)d\P'(\omega_1,\omega_2)\\
+&=\E'\left[1_{\rho_2^{-1}B}\P'(\rho_1^{-1}A\vert\phi^*\mathcal F)\right]\\
+&=\E'\left[\P'(\rho_1^{-1}A\vert\phi^*\mathcal F)\P'(\rho_2^{-1}B\vert\phi^*\mathcal F)\right]
+\end{aligned}
+$$
+showing that $\rho_1^*\mathcal F^1$ and $\rho_2^*\mathcal F^2$ are independent conditioned on $\phi^*\mathcal F$ as required.
+
+Finally, suppose that $\pi_2$ is also regular given by the transition probability $P_2$. Then, (\ref{eq2}) gives,
+$$
+\P'(S)=\iiint 1_{\{(\omega_1,\omega_2)\in S\}}\,P_1(\pi_2(\omega_2),d\omega_1)P_2(\omega,d\omega_2)d\P(\omega).
+$$
+so that $\phi$ is a regular extension given by the transition probability
+$$
+Q(\omega,S)=\iint 1_{\{(\omega_1,\omega_2)\in S\}}\,P_1(\pi_2(\omega_2),d\omega_1)P_2(\omega,d\omega_2).
+$$
+\end{proof}
+
+Often, extensions of probability spaces are constructed using a transition probability from the original space to an auxiliary measurable space $(X,\mathcal X)$. Some authors use this as \emph{the definition} of an extension, rather than the considerably more general definition \ref{def1} that I use above. While it can seem a bit confusing why they feel the need to introduce such a transition probability, which is unnecessary for many purposes, it does ensure that relative products exist or, in our terminology, that the extension is regular.
+ 
+\begin{lemma}\label{lem7}
+Let $(\Omega,\mathcal F,\P)$ be a probability space and $P$ be a transition probability from $(\Omega,\mathcal F)$ to measurable space $(X,\mathcal X)$. Setting
+$$
+\begin{aligned}
+&\Omega'=\Omega\times X,\\
+&\mathcal F'=\mathcal F\otimes\mathcal X,\\
+&\P'(d\omega,dx)=P(\omega,dx)\P(d\omega)
+\end{aligned}
+$$
+then the projection map, $\pi\colon\Omega'\to\Omega$ given by $\pi(\omega,x)=\omega$ defines a regular probability space extension.
+\end{lemma}
+\begin{proof}
+This is clearly a valid extension since $\pi$ preserves probabilities. For any $A\in\mathcal F$ then $(\omega,x)$ is in $\pi^{-1}A$ if and only if $\omega$ is in $A$,
+$$
+\begin{aligned}
+\P'(\pi^{-1}A) &=\iint 1_{\{\omega\in A\}}\,P(\omega,dx)\P(d\omega)\\
+&=\int 1_{\{\omega\in A\}}\P(d\omega)=\P(A).
+\end{aligned}
+$$
+Define a transition probability $Q$ from $(\Omega,\mathcal F)$ to $(\Omega',\mathcal F')$ by
+$$
+Q(\omega,S)=\int 1_{\{(\omega,x)\in S\}}\,P(\omega,dx).
+$$
+This represents a process going from state $\omega\in\Omega$ to state $(\omega,x)$ in the product $\Omega\times X$, where $x$ is randomly distributed according to $P(\omega,\cdot)$ and $\omega$ stays fixed.
+Integrating,
+$$
+\int Q(\omega,S)\P(d\omega)=\iint 1_{\{(\omega,x)\in S\}}Q(\omega,dx)\P(d\omega)
+$$
+as required by definition \ref{def5}. The only remaining point is that, if $\omega\in\Omega\setminus\pi(S)$ then $(\omega,x)\not\in S$ for all $x\in X$ and so,
+$$
+Q(\omega,S)=\int 1_{\{(\omega,x)\in S\}}\,P(\omega,dx)=0.
+$$
+\end{proof}
+
+Regular conditional probabilities are guaranteed to exist for random variables taking values in \href{https://en.wikipedia.org/wiki/Standard_Borel_space}{standard Borel spaces}. These are measurable spaces constructed as the Borel sigma-algebra associated with a Polish space. That is, $(Y, \mathcal Y)$ is standard Borel if there exists a complete separable metric on the sample space $Y$ for which $\mathcal Y$ is the sigma algebra generated by open sets.
+The great thing about standard Borel spaces is that they are both general enough for many purposes but, also, very special in other ways.
+They are quite general in that measurable subspaces, countable products, and countable disjoint unions all preserve the standard Borel property. The real numbers with the usual Borel sigma-algebra is standard. 
+It follows that any countable collection $\{\xi_i\}_{i\in I}$ of real random variables can be represented as a single variable taking values in standard Borel space $\R^I$. This extends to countable collections of real-valued stochastic processes in continuous time which are continuous, cadlag, or right continuous.
+This is because they can be represented by their values at rational times.
+On the other hand, every standard Borel space is either countable or isomorphic (as a measurable space) to the real numbers with its usual Borel sigma-algebra.
+
+The following is a standard result for the existence of regular conditional probabilities, but I include a proof here for completeness.
+
+\begin{lemma}\label{lem8}
+Let $(\Omega,\mathcal F,\P)$ be a probability space and $\rho,\xi$ be random variables taking values in measurable spaces $(X,\mathcal X)$ and $(Y,\mathcal Y)$ respectively.
+
+If $Y$ is a standard Borel space then there exists a transition probability $P$ from $X$ to $Y$ satisfying
+$$
+\P(\xi\in A\vert\rho)=P(\rho,A)
+$$
+almost surely, for all $A\in\mathcal Y$.
+\end{lemma}
+\begin{proof}
+As $Y$ is standard Borel, it can be assumed to be a closed subset of $\R$ with the Borel sigma-algebra. For all $q\in\Q$ define the conditional cumulative distribution function of $\xi$ as
+$$
+F_x(q)=\P(\xi\le q\vert\rho=x)
+$$
+for almost all $x\in X$. For rational numbers $q,r$, the following are satisfied for almost all $x\in X$,
+\begin{itemize}
+\item $F_x(q)\le F_x(r)$ whenever $q < r$.
+\item $F_x(q)=F_x(r)$ whenever $q < r$ and $(q,r]$ is disjoint from $Y$.
+\item $F_x(q)\to 1$ as $q\to\infty$.
+\item $F_x(q)\to0$ as $q\to-\infty$.
+\end{itemize}
+As these are countably many constraints, they will all be simultaneously satisfied outside of a zero probability event. Replacing $F_x$ with whatever we like on this null event, we can suppose that the above conditions are satisfied for all $x$.
+Now, set
+$$
+G_x(y)=\lim_{q\downarrow\downarrow y}F_x(q).
+$$
+This will satisfy all the conditions above for all real $q,r$. As it is also right-continuous in $y$ it defines a transition probability from $X$ to $Y$ by
+$$
+P(x,A)=\int 1_{\{y\in A\}}\,dG_x(y)
+$$
+for all $A\in\mathcal Y$. Choosing $A=(-\infty,y]$ gives
+$$
+\begin{aligned}
+P(x,A)
+&= G_x(y)=\lim_{q\downarrow\downarrow y}F_x(q)\\
+&=\lim_{q\downarrow\downarrow y}\P(\xi\le q\vert\rho=x)\\
+&=\P(\xi\in A\vert\rho=x).
+\end{aligned}
+$$
+By the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm4}{monotone class lemma} this holds for all $A\in\mathcal Y$.
+\end{proof}
+
+Consider an extension of probability spaces
+$$
+\pi\colon(\Omega',\mathcal F',\P')\to(\Omega,\mathcal F,\P),
+$$
+and $\xi\colon\Omega'\to X$ be a random variable taking values in a measurable space $(X,\mathcal X)$.
+Then, $\pi$ can be restricted to a subextension $\rho$ formed by just adding this random variable to the original space.
+\begin{equation}\label{eq4}
+\arraycolsep=1.4pt\begin{array}{ccl}
+(\Omega',\mathcal F',\P')&\xrightarrow{\displaystyle\ \pi\ }&(\Omega_1,\mathcal F^1,\P_1)\medskip\\
+&{}_{\hspace{-2.8em}\displaystyle\pi\times\xi}\searrow&\hspace{2em}\Big\uparrow{\rho}\medskip\\
+&&\,(\Omega\times X,\mathcal F\otimes\mathcal X,\Q)
+\end{array}
+\end{equation}
+Here, $\rho(\omega,x)=\omega$ is the projection onto $\Omega$ and $\Q(A)=\P'((\pi\times\xi)^{-1}A)$ is the induced probability measure on $\mathcal F\otimes\mathcal X$.
+By construction, $\rho$ preserves probabilities so is an extension of probability spaces. Also, the joint distribution of $\pi$ and $\xi$ in the initial extension has the same joint distribution as $\rho$ and the projection $\xi'(\omega,x)=x$ do in the new one. Hence, if $\xi$ incorporates all the additional randomness required in our extension, then we may as well use the extension $\rho$ instead.
+
+\begin{corollary}\label{cor9}
+In (\ref{eq4}), if $(X,\mathcal X)$ is a standard Borel space then the extension $\rho$ is regular.
+\end{corollary}
+\begin{proof}
+Using lemma \ref{lem8} there exists a transition probability $P$ from $(\Omega,\mathcal F)$ to $(X,\mathcal X)$ satisfying
+$$
+\P'(\xi\in A\vert\pi=\omega)=P(\omega,A)
+$$
+for all $A\in\mathcal E$ and almost all $\omega\in\Omega$.
+So, for all $A\in\mathcal F$ and $B\in\mathcal X$ we obtain
+$$
+\begin{aligned}
+\Q(A\times B)
+&=\int1_{\{\omega\in(\pi\times\xi)^{-1}(A\times B)\}}\,d\P'(\omega)\\
+&=\int P(\omega,B)1_{\{\omega\in A\}}\,d\P(\omega)\\
+&=\iint 1_{\{(\omega,x)\in A\times B\}}\,P(\omega,dx)d\P(\omega)
+\end{aligned}
+$$
+By the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_lem5}{monotone class lemma} this holds for $A\times B$ replaced by any element of $\mathcal F\otimes\mathcal X$. So lemma \ref{lem7} says that $\rho$ is a regular extension.
+\end{proof}
+
+%Frequently, extensions to probability spaces are defined by a transition probability $P$ from $(\Omega,\mathcal F)$ to an auxiliary measurable space $(\Lambda,\mathcal G)$.
+%If we let $\Omega'=\Omega\times\Lambda$, $\mathcal F'=\mathcal F\otimes\mathcal G$ and $\pi\colon\Omega'\to\Omega$ then a probability measure $\P'$ can be defined on $(\Omega',\mathcal F')$ by
+%$$
+%\E[X]=\int X(\omega,x)\,P(\omega,dx)\P(d\omega)
+%$$
+%for bounded $\mathcal F'$ measurable random variable $X$.
+
+\subsection*{Example - Extensions for which there is no relative product}
+\label{sec3}
+
+Above, I showed that with rather mild constraints, relative products of probability spaces exist. However, I did not show that they exist in general. This is because they don't! So, to gain an idea of how it can go wrong, I give an example of two extensions of a probability space for which there is no relative product.
+This example may seem a bit unnatural, which is to be expected, since in most practical cases the product does exist.
+
+Let us start with the uniform measure on the unit interval. So $\Omega=[0,1)$, $\mathcal F$ is the Lebesgue sigma-algebra, and $\P$ is the Lebesgue measure on $\Omega$.
+Next, for our example, we will need a subset $A$ of $\Omega$ with zero inner measure and unit outer measure. That is, every measurable subset of $A$ has zero measure and every measurable superset in $\Omega$ has measure 1. This is necessarily non-measurable.  Examples do exist, such as \href{https://groups.google.com/g/sci.math/c/ofkao7iugNg?pli=1}{Vitali sets}.
+The idea is that our probability space contains a random variable $X$ uniformly distributed on the unit interval. We construct an extension containing a random variable $X_A\in A$ such that $X_A=X$ almost surely, and a separate extension containing a variable $X_B\in\Omega\setminus A$ such that $X_B=X$ almost surely. These cannot both exist in the \emph{same} extension since, then, $X_A=X=X_B$ almost surely, which is impossible since they lie in disjoint sets.
+
+Now define a space $(A,\mathcal F_A,\P_A)$, where elements of $\mathcal F_A$ can, by definition, be written as $A\cap E$ for some $E\in\mathcal F$, and set $\P_A(A\cap E)=\P(E)$. This is well-defined, since if there is another $F\in\mathcal F$ with the same intersection then the difference of $E$ and $F$ is disjoint from $A$ so has zero measure by assumption, and $\P(E)=\P(F)$. Defining $\pi_A\colon A\to\Omega$ to be the identity $\pi_A(\omega)=\omega$ we have an extension,
+$$
+\pi_A\colon(A,\mathcal F_A,\P_A)\to(\Omega,\mathcal F,\P).
+$$
+Next, set $B=\Omega\setminus A$ and construct $(B,\mathcal F_B,\P_B)$ and $\pi_B$ in exactly the same way as above, but with $B$ in place of $A$. This gives two extensions of our original probability space.
+
+The fiber product $A\times_\Omega B$ is equal to the pairs $(a,b)\in A\times B$ with $a=b$. By construction, though, this is empty! Clearly, we cannot define a probability measure on an empty set, so no relative product exists.
+
+The example above might not look very satisfying. Our 'extensions' were not really making the probability space bigger. By restricting to the subsets $A$ and $B$ they were actually removing values from the sample space! As they only removed values from a set with zero inner measure, it did not affect the event space (up to zero probability events) or space of random variables but, still, the sample space was smaller. It was for this reason that the fiber product was empty.
+Maybe we should modify our definition of extensions to require them to be onto? This still does not work, as a simple modification of the above example shows.
+
+With $(A,\mathcal F_A,\P_A)$ as above, let us construct a new space $(\Omega_A,\mathcal G_A,\Q_A)$ as follows. Take $\Omega_A$ to be the product $\Omega\times A$ and $\mathcal G_A=\mathcal F\otimes\mathcal F_A$ to be the product sigma-algebra. Also, letting $\Delta_A\colon A\to\Omega_A$ be the diagonal map $\Delta_A(a)=(a,a)$, we define the probability measure
+$$
+\Q_A(E)=\P_A(\Delta^{-1}_AE).
+$$
+So, defining $\pi_A\colon\Omega_A\to\Omega$ to be the projection $\pi_A(\omega,a)=\omega$ this gives an extension
+$$
+\pi_A\colon(\Omega_A,\mathcal G_A,\Q_A)\to(\Omega,\mathcal F,\P).
+$$
+Now $\pi_A$ is onto. Constructing another extension $\pi_B$ in the same way using the set $B=\Omega\setminus A$ in place of $A$, we have two extensions of the original probability space. The fiber product is $\Omega'=\Omega\times\Omega_A\times\Omega_B$ together with projections $\rho_A\colon\Omega'\to\Omega_A$ and $\rho_B\colon\Omega'\to\Omega_B$ given by $\rho_A(\omega,a,b)=(\omega,a)$ and $\rho_B(\omega,a,b)=(\omega,b)$.
+
+There is no extension of the measures induced on $\rho^*_A\mathcal G_A$ and $\pi^*_B\mathcal G_B$ to all of the sigma-algebra $\mathcal F'$ generated by these. This is for the reason outlined above, the random variables $X(\omega,a,b)=\omega$, $X_A(\omega,a,b)=a$ and $X_B(\omega,a,b)=b$ satisfy $X_A=X=X_B$ almost surely, yet they lie in disjoint sets.
+
+To be precise, consider any measurable set $E\in\mathcal F$. Then,
+$$
+\Omega\times(A\cap E)\times B= E\times A\times B=\Omega\times A\times(B\cap E)
+$$
+up to zero probability events. The left hand equality is using the measure on $\rho^*_A\mathcal G_A$ induced by $\rho_A$ and the second us using the measure on $\rho^*_B\mathcal G_B$ induced by $\rho_B$. So, it holds under any extension $\P'$ of these measures to $\mathcal F'$ and, taking intersections,
+$$
+\Omega\times(A\cap E)\times(B\cap E)=E\times A\times B
+$$
+up to a zero probability event. So, for positive integer $n$, setting $E_k=[2^{-n}(k-1),2^{-n}k)$ we have
+$$
+\bigcup_{k=1}^{2^n}\Omega\times(A\cap E_k)\times(B\cap E_k)=\Omega\times A\times B
+$$
+up to a zero probability event. So, the left hand side has $\P'$ measure equal to 1, but decreases to the diagonal $(\omega,a,b)$ with $a=b$ as $n\to\infty$, which is empty. So, the 'measure' $\P'$ does not satisfy countable additivity, and the relative product is not defined.
+
+\subsection*{Notes}
+\label{sec4}
+
+This post has delved a bit deeper into aspects of probability space extensions than is done in many texts on probability theory. For one thing, I look at extensions defined by an arbitrary measure preserving map, whereas some texts only consider extensions defined by a transition probability to an auxiliary space. Lemma \ref{lem7} above provides one explanation for why some people may prefer to restrict to such special kinds of extension. In my terminology here, they are \emph{regular} and ensure the existence of relative products.
+If. however, we were to only consider such types of extensions from the outset then it would be a bit unsatisfactory. As well as seeming a bit artificial requiring an apparently unnecessary transition probability, it would not be clear why this restriction is in place without considering what can go wrong otherwise.
+The definition of relative products used here follows, loosely, that used by Fremlin, Measure Theory, Chapter 45. 
+
+In practice, on the occasion that a particular construction requires extending the probability space, this can be done explicitly as required -- usually by taking the independent product with a separate space.
+
+One area where relative products are almost unavoidable is in weak solutions to stochastic differential equations (SDEs). In this case, solutions exist in an extension and, by taking their relative product, we obtain two distinct solutions on the \emph{same} probability space. If the SDE satisfies pathwise uniqueness, then this would be impossible unless both weak solutions are actually measurable with respect to the original probability space and are equal.
+That is, they are \emph{strong solutions}.
+
+Comparing with the literature, Rogers \& Williams (Diffusions, Markov Processes, and Martingales: Volume 2, Theorem 17.1) directly makes use of the fact that regular conditional probabilities exist for Polish spaces, and constructs the relative product within the proof for weak solutions of SDEs, without explicitly defining the concept.
+Kallenberg instead uses the idea of 'transfer' of random variables from one probability space to another (Foundations of Modern Probability, 2nd Ed, Theorem 6.10), which is effectively the same thing as a relative product.
+
+As it is an intuitive concept which very simply explains why results such as 'pathwise uniqueness implies solutions are strong', I prefer to separate out the idea of relative products here and look at them in their own right.
+
+\end{document}
