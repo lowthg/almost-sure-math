@@ -1,0 +1,366 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{ddbm_}
+
+\begin{document}
+
+\iftex\subsection*{Bessel Point Process}\fi
+
+Note: this is an incomplete post which has not been uploaded to the blog.
+
+$$
+dX_t=\sqrt{2X}dW+adt.
+$$
+
+$$
+(X_t-X_s)/(t-s)\overset d=\chi^2_a(X_s/(t-s))
+$$
+
+$$
+\E[e^{-\lambda X_t}\vert\mathcal F_s]=(1+2\lambda(t-s))^{\frac a2}\exp\left(\frac{-\lambda X_s}{1+2\lambda(t-s))}\right)
+$$
+
+\begin{theorem}
+There exists a process $\{X^a_t\}_{a,t\ge0}$ such that,
+\begin{itemize}
+\item for each $a\ge0$, $X^a$ is a ${\rm BES}^2_0(a)$ process.
+\item for all $b\ge a\ge0$, the process $X^b-X^a$ is independent of $\{X^c\}_{c\le a}$.
+\item $X^a_t$ is jointly continuous in $t$ and cadlag in $a$.
+\end{itemize}
+Furthermore, these properties uniquely determine the joint distributions of $X^a_t$ and, for each $a < b$, then $X^b-X^a$ is a ${\rm BES}^2_0(b-a)$ process.
+\end{theorem}
+
+\begin{enumerate}
+\item as a real valued process $(a,t)\mapsto X^a_t$ on the 2-dimensional index set $\R_+^2$.
+\item as an increasing process $a\mapsto X^a$, taking values in the space of continuous functions $\R_+\to\R_+$.
+\item as a continuous process $t\mapsto X_t$ taking values in the space of increasing functions $\R_+\to\R_+$.
+\end{enumerate}
+
+\begin{lemma}
+Let $X^a_t$ be a Bessel sheet and $t_1,\ldots,t_n\ge0$ be a finite sequence of times.
+Then, $Y_a\equiv (X^a_{t_1},\ldots,X^a_{t_n})$ is a pure jump $\R_+^d$-valued L\'evy process.
+\end{lemma}
+
+\begin{lemma}
+If $X^a_t$ is a Bessel sheet then, for each fixed time $t > 0$, the process $Z_a=t^{-1}X^a_t$ is an increasing pure jump L\'evy process with L\'evy measure,
+$$
+d\eta(z)=\frac12z^{-1}e^{-z/2}dz
+$$
+and, furthermore, $Z_a\overset d=\chi^2_a$ for all $a\ge0$.
+This is a $\Gamma(\frac12,\frac12)$ process.
+\end{lemma}
+
+\begin{lemma}
+If $\{X^a_t\}_{a,t\ge0}$ is a Bessel sheet, then the process $t\mapsto X^{\cdot}_t$ is Markov with values in $D^+_0$.
+The transition function $P_t$ is such that, for any $x\colon\R_+\to\R_+$ in $D^+_0$, then $P_t(x,\cdot)$ is the distribution of the sum of two independent increasing pure jump L\'evy processes,
+$$
+a\mapsto t(Y_{x_a/t}+Z_a)
+$$
+where,
+\begin{itemize}
+\item {\it Y} is a compound Poisson process with rate 1/2 and jumps having the $\chi^2_2$ distribution.
+In particular, $Y_a\overset d= \chi^2_0(a)$.
+\item $Z_a$ is a $\Gamma(\frac12,\frac12)$ process. In particular, $Z_a\overset d= \chi^2_a$.
+\end{itemize}
+\end{lemma}
+
+\begin{lemma}
+A Bessel sheet $X^a_t$ is, almost surely, jointly cadlag in {\it t} and locally $\gamma$-H\"older continuous in $a$ for all $\gamma < 1/2$.
+\end{lemma}
+\begin{proof}
+Let us fix $b > 0$ and $d > 2$.
+We show that there exists a constants {\it A,B} such that
+\begin{equation}\label{eq1a}
+\E\left[\sup_{a\le b}\lvert X^a_t-X^a_s\rvert^d\right]\le A(t-s)^d+B(t-s)^{d/2}
+\end{equation}
+for all times $t > s > 0$.
+Then, the \href{\broot/2020/10/20/the-kolmogorov-continuity-theorem/}{Kolmogorov continuity theorem} will imply the existence of a modification of $X^a_t$ which is cadlag and increasing in {\it a} and locally $\gamma$-H\"older continuous in {\it t}, for all $0 < \gamma < 1/2-1/d$.
+Taking {\it a} and {\it d} arbitrarily large then gives the result.
+
+To prove (\ref{eq1a}), let us condition on $X^a_s=x_a$ for some $x\in D^+_0$.
+Then, using $u=t-s$, we decompose
+$$
+X^a_t=u(Y_{x_a/u}+Z_a)
+$$
+as in lemma ???.
+So,
+$$
+\lvert X_a-x_a\rvert^d\le 2^du^d(Z_a^d+\lvert Y_{x_a/u}-x_a/u\rvert^d).
+$$
+We take $A_1=2^d\E[Z_b^d]$ which, as the $\chi^2_b$ distribution has finite moments, is finite.
+As $Z_a$ is increasing in {\it a}, we obtain
+$$
+\E_x\left[\sup_{a\le b}\lvert X^a_t-x_a\rvert^d\right]\le A_1u^d+2^du^d\E_x\left[\sup_{a\le c}\lvert Y_a-a\rvert^d\right]
+$$
+where I have set $c=x_b/u$.
+Note that, as $Y_a-a$ has zero mean and independent increments, it is a martingale.
+Doob's maximal inequality can be applied,
+$$
+\E_x\left[\sup_{a\le b}\lvert X^a_t-x_a\rvert^d\right]
+\le A_1u^d+B_1u^d\E_x\left[\lvert Y_c-c\rvert^d\right]
+$$
+for a positive constant $B_1$.
+As $\E\lvert Y_c-c\rvert^d]\le\E[Y_c^d]+c^d$, where the right hand side is increasing in {\it c}, we see that it is bounded over any bounded range for {\it c}.
+On the other hand, by the central limit theorem for random variables with finite moments, then $c^{-d/2}\E_x[\lvert Y_c-c\rvert^d]$ tends to $\E[\vert U\rvert^d]$ as $c\to\infty$ for a centered normal {\it U} and, in particular, is bounded over $c\ge1$. So, we have,
+$$
+\E_z[\lvert Y_c-c\rvert^d]\le A_2+B_2c^{d/2}
+$$ 
+for some constants $A_2,B_2$.
+Putting this back into ??? gives
+$$
+\begin{aligned}
+\E_x\left[\sup_{a\le b}\lvert X^a_t-x_a\rvert^d\right]
+&\le A_1u^d+B_1A_2u^d+B_1B_2c^du^d\\
+&=A_3u^d+B_3x_b^{d/2}u^{d/2}.
+\end{aligned}
+$$
+for positive constants $A_3,B_3$.
+Substituting back $X^a_t=x^a_t$ and taking expectation gives,
+$$
+\E\left[\sup_{a\le b}\lvert X^a_t-X^a_s\rvert^d\right]
+\le A_3u^d+B_3\E[(X^b_s)^{d/2}]u^{d/2}.
+$$
+As $X^b_s$ has the $\chi^2_b$ distribution, so has finite moments, this gives the required bound.
+\end{proof}
+
+\begin{lemma}
+Let $X^a_t$ be a Bessel sheet, and set $\Delta X^a_t=X^a_t-X^{-a}_t$.
+Then, with probability one, for all $a\ge0$ the paths $t\mapsto \Delta X^a_t$ are nonnegative and $\gamma$-H\"older continuous and satisfies,
+$$
+X^a_t=\sum_{b\le a}\Delta X^b_s.
+$$
+for all times $t\ge0$.
+\end{lemma}
+
+$$
+\mathcal F_{a,t}=\sigma(X^b_s\colon b\ge a{\rm\ or\ }s\le t).
+$$
+\begin{lemma}
+Let $X^a_t$ be a joint Bessel process, and $b\ge a\ge 0$ and $t\ge s\ge0$.
+Then, conditional on $\mathcal F_{a,s}$, $(X^b_t-X^a_t)/(t-s)$ has a $\chi^2_{b-a}((X^b_s-X^a_s)/(t-s))$ distribution.
+\end{lemma}
+
+$$
+\E\left[e^{-\lambda (X^b_t-X^a_t)}\;\big\vert\mathcal F_{a,s}\right]=(1+2\lambda(t-s))^{\frac{a-b}2}\exp\left(\frac{-\lambda(X^b_s-X^a_s)}{1+2\lambda(t-s)}\right)
+$$
+$$
+\Delta X^a_t= X^a_t-X^{a-}_t 
+$$
+$$
+S=\left\{(a,\Delta X^a)\colon a > 0, \Delta X^a\not=0\right\}
+$$
+
+\begin{theorem}
+The jumps $\Delta X^a_t$ defines a simple point measure $\xi$ on $\R_+\times E$ given by,
+$$
+\xi(A)=\#(S\cap A)
+$$
+for all $A\in\mathcal B(\R_+)\otimes\mathcal E$.
+Furthermore, this is a Poisson point measure and, with probability one,
+$$
+\begin{aligned}
+X^a_t
+&=\int1_{\{b\le a\}} z_t\,d\xi(b,z)\\
+&=\sum_{(b,z)\in S}1_{\{b\le a\}}z_t
+\end{aligned}
+$$
+for all $a,t\ge0$.
+\end{theorem}
+
+$$
+\E[1-e^{-\lambda X^a_t}]=1-(1+2\lambda t)^{-a/2}
+=\frac a2\log(1+2\lambda t)+O(a^2).
+$$
+
+$$
+\int(1-e^{-\lambda x})d\nu_t(x)=\frac12\log(1+2\lambda t)
+$$
+
+$$
+\begin{aligned}
+\E[e^{-uX^a_s-vX^a_{s+t}}]
+&=(1+2vt)^{a/2}\E[e^{-(u+v/(1+2vt))X_s}]\\
+&= (1+2vt)^{-a/2}(1+2 (u+v/(1+2vt))s)^{-a/2}\\
+&=(1+2vt+2(u(1+2vt)+v)s)^{-a/2}
+\end{aligned}
+$$
+
+$$
+\int(1-e^{-uZ_s-vZ_{s+t}})d\nu(z)
+=\frac12\log (1+2vt+2(u(1+2vt)+v)s)
+$$
+
+$$
+\int e^{-uz_s}(1-e^{-vz_{s+t}})d\nu(z)
+=
+\frac12\log\frac{1+2vt+2(u(1+2vt)+v)s}{1+2us}
+$$
+
+$$
+\int1_{\{z_s=0\}}(1-e^{-vz_{s+t}})d\nu(z)
+=\frac12\log(1+2vt)
+$$
+
+$$
+\int1_{\{z_s=z_{s+\epsilon}=0\}}(1-e^{-vz_{s+t}})d\nu(z)
+=\frac12\log(1+2v(t-\epsilon))
+$$
+
+$$
+\int1_{\{z_s=0,z_{s+\epsilon}\not=0\}}(1-e^{-vz_{s+t}})d\nu(z)
+=\frac{v\epsilon}{1+2vt}+O(\epsilon^2)
+$$
+
+$$
+\int(1-e^{-uz_t})d\nu_0(z)=\frac u{1+2ut}
+$$
+
+$$
+p^0_t(x)=\frac1{(2t)^2}e^{-\frac x{2t}}
+$$
+
+$$
+\nu_0(Z_t > 0) = \frac1{2t}
+$$
+
+$$
+d\nu_0(\sigma < t) = t^{-2}dt
+$$
+
+
+
+$f(z)=f(z_{t_0},z_{t_1},\ldots,z_{t_n})$
+$$
+\nu_0(f1_{\{T_1 \le T\}})=\nu(fe^{-\frac{z_{t_n}}{2(T-t_n)}})
+$$
+
+$$
+\nu_0(f\vert T_1)=\frac{T_1^2}{2\nu_0(fe^{-\frac{z_{t_n}}{2(T-t_n)}}z_{t_n}}
+$$
+
+
+Let {\it X} be a Brownian motion started at $x$.
+$$
+\E[f(X_t)1_{\{\sigma\ge T\}}]
+$$
+
+\begin{lemma}
+For $x\in\R$, let $\P_x,\Q_{x^2}$ be probability measures on {\it E} under which {\it Z} is, respectively, a Brownian motion started at $x$ and a ${\rm BES}^2_0$ process started $x^2$.
+Then, conditioned on $\sigma$, $(Z^\sigma)^2$ has the same distribution under $\P_{x}$ as $Z$ has under $\Q_{x^2}$.
+\end{lemma}
+\begin{proof}
+$$
+\E_x[f(Z^{\sigma}_t)1_{\{\sigma < T\}}]=2\E_x[f(Z^\sigma_t)1_{\{\sqrt{T-t}U > Z_t\}}]
+$$
+
+If $\E[e^{-uZ_{T+t}}]=\exp(-uZ_t/(1+2uT))$ then $\P(Z_T=0)=\exp(-Z_t/(2T))$.
+
+$$
+\tilde\E_{x^2}[f(Z_t)1_{\{\sigma < T+t \}}]=\tilde\E_{x^2}[f(Z_t)e^{-Z_t/(2T)}]
+$$
+Differentiating gives,
+$$
+\tilde\E_x[f(Z_t)\vert\sigma=T+t]\sim\tilde\E_{x^2}[Z_tf(Z_t)e^{-Z_t/(2T)}]
+$$
+$$
+\tilde\E_x[e^{-uZ_t}\vert\sigma=T+t]\sim\tilde\E_x[Z_te^{-Z_t(u+1/(2T))}]
+\sim\frac{d}{du}\exp(-(u+1/(2T))x/(1+2t(u+1/(2T))))
+$$
+
+$\chi_0^2(a)$ distribution,
+
+$$
+e^{-a/2}\sum_{n=1}^\infty\frac{a^n}{2^nn!}\frac{x^{n-1}}{2^n(n-1)!}e^{-x/2}\sim\sum_{n=1}^\infty\frac{(ax/2)^n}{n!}x^{-1}e^{-x/2}
+=x^{-1}(e^{ax/2}-1)e^{-x/2}
+$$
+
+
+\end{proof}
+
+
+$$
+\begin{aligned}
+\tilde\E_x[e^{-uX_t}\vert\sigma=T+t]\sim\frac{d}{dT}\E_x[e^{-(u+1/(2T))Z_t}]
+&=\frac{d}{dT}\exp(-(1+2uT)x/(2T+2t(2Tu+1))\\
+&\sim \frac{(t+T)^2}{(t+T+2tTu)^2}\exp\left(\frac{x}{2T+2t}-\frac{(1+2uT)x}{2T+2t(2Tu+1)}\right)\\
+&= \frac{(t+T)^2}{(t+T+2tTu)^2}\exp\left(\frac{-T^2ux}{(t+T+2utT)(t+T)}\right)\\
+\end{aligned}
+$$
+
+$$
+\tilde\E_x[e^{-uX_t}\vert\sigma=T]=\frac{T^2}{(T+2t(T-t)u)^2}\exp\left(\frac{-(T-t)^2ux}{(T+2t(T-t)u)T}\right)
+$$
+
+$$
+\tilde\E_{xT}[e^{-uT^{-1}X_{tT}}\vert\sigma=T(1-s)]=\frac{(1-s)^2}{(1-s+2t(1-s-t)u)^2}\exp\left(\frac{-(1-s-t)^2ux}{(1-s+2t(1-s-t)u)(1-s)}\right)
+$$
+
+$$
+\hat\E_{s,x}[e^{-uZ_t}]=\frac{(1-s)^2}{(1-s+2(t-s)(1-t)u)^2}\exp\left(\frac{-(1-t)^2ux}{(1-s+2(t-s)(1-t)u)(1-s)}\right)
+$$
+
+$$
+\hat\E[e^{-uZ_t}]=\frac{1}{(1+2t(1-t)u)^2}
+$$
+
+$$
+\hat p_t(z)=\frac{1}{(2t(1-t))^2}ze^{-\frac{z}{2t(1-t)}}
+$$
+
+$$
+\begin{aligned}
+\hat\E[Z_t^\alpha]
+&=\frac{1}{(2t(1-t))^2}\int z^{\alpha+1}e^{-\frac{z}{2t(1-t)}}dz\\
+&=(2t(1-t))^\alpha\Gamma(\alpha+2)
+\end{aligned}
+$$
+
+$$
+\int ze^{-vz}dz=[ze^{-vz}/(-v)]-\int e^{-vz}dz/(-v)=v^{-2}
+$$
+
+$$
+\hat\E_{s,x}[Z_t]=4\alpha(t-s)+\alpha^2 x
+$$
+$\alpha=(1-t)/(1-s)$.
+$$
+\hat\E_{s,x}[Z_{s+h}-Z_s]=4\alpha h+(\alpha-1)(\alpha+1) x=4h-2xh/(1-s)+O(h^2)
+$$
+
+$$
+dZ_t=2\sqrt{Z_t}dW_t+2\left(2-Z_t/(1-t)\right)dt
+$$
+
+$$
+\hat\E[Z_t]=4t(1-t)
+$$
+
+$Y=Z^\alpha$ is a semimartingale for all $\alpha > 0$:
+$$
+\begin{aligned}
+dY &=\alpha Z^{\alpha-1}dZ-\frac12\alpha(1-\alpha)Z^{\alpha-2}4Zdt\\
+&=2\alpha Z^{\alpha-1/2}dW+2(\alpha(3+\alpha) Z^{\alpha-1}-2\alpha  Z^\alpha/(1-t))dt
+\end{aligned}
+$$
+$$
+dY=dW+\frac12(3Y^{-1}-2Y/(1-t))dt
+$$
+\end{document}
+

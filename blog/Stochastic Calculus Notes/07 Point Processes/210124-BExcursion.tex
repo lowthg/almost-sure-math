@@ -1,0 +1,349 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{be_}
+
+\begin{document}
+
+\iftex\subsection*{Normalized Brownian Excursions}\fi
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 3: Brownian drawdown excursion sample path"]<a href="https://almostsure.files.wordpress.com/2020/12/bombs.jpg"><img class="size-full wp-image-3377 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2020/12/bombs.jpg" alt="bomb map" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2101_excursion.png}
+\caption{Brownian motion and normalized excursion at time T.}
+\end{figure}
+\fi
+
+Note: this is an incomplete post not uploaded to the blog.
+
+This defines the probability measure $\hat\nu$ for normalized Brownian excursions.
+However, it is not very explicit, so I describe this measure now.
+I write $\hat\E$ for expectation with respect to $\hat\nu$.
+
+
+\begin{lemma}\label{lem1a}
+Let {\it X} be a standard Brownian motion, and $T > 0$ be a fixed time.
+Then, set
+$$
+\begin{aligned}
+&\tau_-=\sup\left\{t < T\colon X_t=0\right\},\\
+&\tau_+=\inf\left\{t > T\colon X_t=0\right\}
+\end{aligned}
+$$
+and consider the excursion, $Y_t=X_{(\tau_-+t)\wedge\tau_+}$.
+Then, $\lvert\hat Y\rvert$ is a Brownian excursion.
+\end{lemma}
+
+\begin{lemma}\label{le2a}
+The conclusion of lemma \ref{lem1a} holds whenever $T\colon\Omega\to\R_+$ is measurable with respect to  ${\rm sgn}(X)$.
+\end{lemma}
+
+\begin{lemma}
+Let $\mu$ be a measure on {\it E} such that {\it Z} is a Brownian motion, under which the distribution of $X_0$ is locally finite, and set $Y_t=X_{t\wedge1}$.
+Consider $f\colon[0,1]\to\R_-$ and reals $a,b > 0$.
+As $a,b$ and $\inf_{t\in[0,1]}f(t)$ tend to zero then, the distribution of {\it Y} conditional on
+$$
+X_0 < a, X_1 < b, X_t > f(t)\ ({\rm all\ }t\in(0,1))
+$$
+(assuming that this has nonzero and finite measure) tends to that of a Brownian excursion.
+\end{lemma}
+
+\begin{corollary}
+Let {\it X} be a Brownian bridge.
+Them, for $a > 0$, the distribution of {\it X} conditional on $\inf_tX_t > -a$ tends to that of a Brownian excursion, in the limit as $a$ tends to zero.
+\end{corollary}
+
+\begin{corollary}
+If {\it X} is a Brownian excursion, then the time-reflected process
+$$
+Y_t=X_{(1-t)\vee0}
+$$
+is also a Brownian excursion.
+\end{corollary}
+
+\begin{lemma}
+Under the measure $\hat\nu$, {\it Z} is a time-inhomogeneous Markov process.
+space.
+
+For $0 < t < 1$, the distribution of $Z_t$ is given by,
+\begin{equation}\label{eq1d}
+\hat\E[f(Z_t)]=\frac{1}{t(1-t)}\E[U^2f(\lvert U\rvert)]
+\end{equation}
+for all polynomially bounded and measurable $f\colon\R\to\R$, where {\it U} is a $N(0,(1-t)t)$ random variable on some probability space.
+
+For times $0 < s < t < 1$, the transition function is given by
+$$
+\hat P_{s,t}f(x)=\frac1{\alpha x}\E[Uf(\lvert U\rvert)]
+$$
+where $\alpha=(1-t)/(1-s)$, $x > 0$, and {\it U} is a $N(\alpha x,\alpha(t-s))$ random variable on some probability
+
+$$
+\hat\E[f(Z_s,Z_t)]=\frac1{2\alpha}\E[f(\lvert V\rvert)g(U)UV]
+$$
+
+\end{lemma}
+\begin{proof}
+Without loss of generality, assume that $f(x)=0$ over $x\le0$.
+Let $\P_x$ be the probability measure on {\it E} for which {\it Z} is a Brownian motion started from $x > 0$, and $\sigma$ be the first positive time at which {\it Z} hits zero.
+Recall that, by the reflection principle,
+$$
+\P_x(\sigma \le T)=2\P_x(Z_T < 0)=2\P(x < \sqrt TV)
+$$
+where {\it V} is a standard normal random variable defined on some probability space.
+So, under the measure $\nu$, we have
+$$
+\nu(f(Z_t)1_{\{{\rm len}(Z) < T\}})=\frac4{t}\E[ Uf(U)1_{\{U < \sqrt{T-t}V\}}]
+$$
+where $U\overset{d}= N(0,t)$ on some probability space independently of {\it V}.
+It can be shown that this is continuously differentiable over $T > t$, so that we obtain continuous conditional probabilities,
+$$
+\begin{aligned}
+\E_\nu[f(Z_t)\vert{\rm len}(Z)=T]
+&\sim\frac{d}{dT}\nu(f(Z_t)1_{\{{\rm len}(Z) < T\}})\\
+&\sim\E[U^2f(U)]
+\end{aligned}
+$$
+where, now, $U\overset{d}=N(0,t(1-t/T))$.
+See lemma \ref{lem5a} below for a proof of this basic fact concerning normal distributions.
+I am using the notation $A\sim B$ to mean that $A\sim cB$ for some term {\it c} which does not depend on $f$.
+As $\hat Z_t=T^{-1/2}Z_{tT}$, we obtain
+$$
+\E_\nu[f(\hat Z_t)\vert{\rm len}(Z)=T]\sim\E[U^2f(T^{-1/2} U)]
+$$
+where, now, {\it U} is centered normal with variance $tT(1-t)$.
+This expression is independent of {\it T}, and is just the expectation with respect to $\hat\nu$. Adding back the scaling factor so that the right hand side equals 1 when $f=1$ gives (\ref{eq1d}).
+
+Next, considering times $0 < t < T$ then, again applying the reflection principle,
+$$
+\begin{aligned}
+\E_x[f(Z^\sigma_t)1_{\{\sigma < T\}}]
+&=2\E_x[f(Z^\sigma_t)1_{\{Z_T < 0\}}]\\
+&=2\E_x[f(Z^\sigma_t)1_{\{Z_t<\sqrt{T-t}V\}}]\\
+&=2\E_x[f(Z_t)1_{\{Z_t < \sqrt{T-t}V\}}-f(-Z_t))1_{\{-Z_t < \sqrt{T-t}V\}}]
+\end{aligned}
+$$
+where {\it V} is a standard normal independent of $Z_t$ and, on the third line, I have applied (\ref{eq3d}).
+As $Z_t$ is normal with mean {\it x} and variance $t$, lemma \ref{lem5a} below says that this is continuously differentiable in {\it T} with,
+$$
+\begin{aligned}
+\frac{d}{dT}\E_x[f(Z^\sigma_t)1_{\{\sigma < T\}}]
+&\sim_{f,x} e^{-\frac{x^2}{2T}}\E[Uf(U)-(-U)f(-U)]\\
+&= e^{-\frac{x^2}{2T}}\E[Uf(\lvert U\rvert)]
+\end{aligned}
+$$
+where, now, conditional on $\mathcal E_s$, {\it U} is normal with mean $x(1-t/T)$ and variance $t(1-t/T)$.
+
+Next, consider times $0 < s < t < T$ and a bounded $\nu$-integrable and $\mathcal E_s$-measurable function $h\colon E\to\R$.
+Using the fact that under measure $\nu$ then, conditional on $\mathcal E_s$, $Z_{s+u}$ is a Brownian motion starting from $Z_s$ and stopped at zero, we obtain continuous conditional probabilities,
+$$
+\begin{aligned}
+\E_\nu[h(Z)f(Z_t)\vert{\rm len}(Z)=T]
+&\sim_{f,h}\frac{d}{dT} \E_\nu[h(Z)f(Z_t)1_{\{\sigma < T\}}]\\
+&\sim_{f,h}\E_\nu[h(Z)e^{-\frac{Z_s^2}{2(T-s)}}Uf(\lvert U\rvert)]
+\end{aligned}
+$$
+where, now, {\it U} is normal conditional on $\mathcal E_s$ with mean $Z_s(T-t)/(T-s)$ and variance $(T-t)(t-s)/(T-s)$.
+This is simply replacing $t,T,x$ by $t-s,T-s,Z_s$ in the argument above.
+
+$$
+\begin{aligned}
+\E[h(\hat Z)f(\hat Z_t)\vert{\rm len}(Z)=T]
+&=\E[h(S_{T^{-1}}\circ Z)f(T^{-1/2}Z_{tT})\vert{\rm len}(Z)=T]\\
+&\sim_{f,h}\E_\nu[h(\hat Z)e^{-\frac{Z_{sT}^2}{2(T-sT)}}Uf(T^{-1/2}\lvert U\rvert)]
+\end{aligned}
+$$
+where {\it U} is normal with mean $Z_{sT}(1-t)/(1-s)$ and variance $T(1-t)(t-s)/(1-s)$.
+Scaling {\it U} by $T^{-1/2}$ gives,
+$$
+\E_\nu[h(\hat Z)f(\hat Z_t)\vert{\rm len}(Z)=T]
+\sim_{f,h}\E_\nu[h(\hat Z)e^{-\frac{\hat Z_s^2}{2(1-s)}}Uf(\lvert U\rvert)]
+$$
+where now {\it U} is normal with mean $\hat Z_s(1-t)/(1-s)$ and variance $(1-t)(t-s)/(1-s)$, conditional on $\hat{\mathcal E}_s$.
+As this expression is independent of {\it T}, it gives,
+$$
+\hat\E[h(Z)f(Z_t)]\sim_{f,g}\hat\E[h(Z)e^{-\frac{Z_s^2}{2(1-s)}}Uf(\lvert U\rvert)].
+$$
+Hence, {\it Z} is Markov with transition function
+$$
+P_{s,t}f(x)\sim_{f,g}e^{-\frac{x^2}{2(1-s)}}\E[Uf(\lvert U\rvert)]
+$$
+where {\it U} is normal with mean $x(t-s)/(1-s)$ and variance $(1-t)(t-s)/(1-s)$.
+
+
+
+Next, we compute the conditional probabilities and show that {\it Z} is Markov with respect to $\hat\nu$.
+For any times $s < t < T$,
+$$
+\E_\nu[h(Z)f(Z_t)1_{\{{\rm len}(Z) < T\}}]=2\E_\nu[h(Z)f(Z_t)\Phi(-Z_t/\sqrt{T-t})].
+$$
+This is continuously differentiable in {\it T} giving conditional probabilities,
+$$
+\E_\nu[h(Z)f(Z_t)\vert {\rm len}(Z) = T]\sim\E_\nu[h(Z)f(Z_t)Z_t\phi(Z_t/\sqrt{T-t})].
+$$
+
+$$
+\E_\nu[h(\hat Z)f(\hat Z_t)\vert {\rm len}(Z) = T]
+=
+\E_\nu[h(S_{T^{-1}}\circ Z)f(T^{-1/2}Z_{tT})\vert {\rm len}(Z) = T]
+\sim\E_\nu
+$$
+
+
+$$
+\E_\nu[Af(Z_t)\vert {\rm len}(Z) = T]=2\E_\nu[Af(Z_t)Z_t\phi(Z_t/\sqrt{T-t})].
+$$
+
+
+$$
+\nu(f(Z_t)g({\rm len}(z))=\frac1{t}\E[\lvert U\rvert f(\lvert U\rvert)g(U^2/V^2+t)]
+$$
+$$
+\nu(f(Z_t,{\rm len}(z))=\frac1{t}\E[\lvert U\rvert f(\lvert U\rvert,U^2/V^2+t)]
+$$
+\end{proof}
+
+\begin{lemma}\label{lem5a}
+Let $U\sim N(x,a)$ and $V\sim N(0,1)$ be independent.
+Then, for any polynomially bounded $f\colon\R\to\R$ with $f(u)=0$ on $u < 0$,
+$$
+\frac{d}{dt}\E[f(U)1_{\{U < \sqrt tV\}}]=\frac12t^{-3/2}e^{-\frac{x^2}{2(a+t)}}\sqrt{\frac{b}{2\pi a}}\E[W f(W)]
+$$
+where {\it W} is a normal of variance $b=at/(a+t)$ and mean $xt/(a+t)$, and the expression above is continuous over $t > 0$.
+\end{lemma}
+\begin{proof}
+$$
+\E[f(U)1_{\{U < \sqrt tV\}}]=\E[f(U)\Phi(-\lvert U\rvert/\sqrt t)] 
+$$
+$$
+\frac{d}{dt}\E[f(U)1_{\{U < \sqrt tV\}}]=\frac12t^{-3/2}\E[Uf(U)\phi(-U/\sqrt t)]
+$$
+$$
+\frac{t^{-3/2}}{4\pi\sqrt{a}}\int u e^{-\frac{(u-x)^2}{2a}-\frac{u^2}{2t}}f(u)du
+=\frac{t^{-3/2}e^{-\frac{x^2}{2(a+t)}}}{4\pi\sqrt a}\int u e^{-\frac{(u-bx/a)^2}{2b}}f(u)du
+=\frac12t^{-3/2}e^{-\frac{x^2}{2(a+t)}}\sqrt{\frac{b}{2\pi a}}\E[\tilde Uf(\tilde U)]
+$$
+\end{proof}
+
+\begin{theorem}
+Under the measure $\nu$, {\it Z} is a semimartingale satisfying the SDE,
+$$
+dZ_t=dW_t+\frac{1-t-Z_t^2}{2(1-t)Z_t}dt
+$$
+\end{theorem}
+\begin{proof}
+Choosing $s < t < T$, and letting {\it U} be a bounded $\mathcal F_s$-measurable random variable,
+$$
+\nu(Uf(Z_t)1_{\{Z_T = 0\}})=2\nu(Uf(Z_t)\Phi(-Z_t/\sqrt{T-t}))
+$$
+
+$$
+\hat\E[UZ_t]=\sqrt{2\pi}T^{3/2}(T-t)^{-3/2}\nu(Uf(Z_t)\phi(Z_t/\sqrt{T-t})Z_t)
+$$
+
+$$
+\hat\E[f(Z_t)\vert\mathcal E_s]=(T-s)^{3/2}(T-t)^{-3/2}\E_\nu[f(Z_t)\phi(Z_t/\sqrt{T-t})Z_t\vert\mathcal E_s]\phi(Z_s/\sqrt{T-s})^{-1}Z_s^{-1}
+$$
+
+$$
+\hat\E[Z_{s+h}\vert\mathcal E_s]=(1+\frac32(T-s)^{-1}h)\left(Z_s+h\left(Z_s^{-1}+Z_s\frac{\phi^{\prime\prime}}{\phi}(Z_s/\sqrt{T-s})(T-s)^{-1}/2+2\frac{\phi^\prime}{\phi}(Z_s/\sqrt{T-s})(T-s)^{-1/2}\right)\right)
+$$
+$$
+\phi^\prime(z)=-z\phi(z)
+$$
+$$
+\phi^{\prime\prime}(z)=(1+z^2)\phi(z)
+$$
+
+$$
+\frac32(T-s)^{-1}Z_s+Z_s^{-1}+Z_s(1+Z_s^2/(T-s))/(T-s)/2-2Z_s(T-s)^{-2}
+$$
+
+$$
+\P_x(\sigma < T)=2\P_x(X_T < 0)=2\Phi(-x/\sqrt T)
+$$
+$$
+\E_x[f(X^\sigma_t)1_{\{\sigma < T\}}]
+=2\E_x[f(X^\sigma_t)\Phi(-X^\sigma_t/\sqrt{T-t})]
+=2\E_x[f(X_t)\Phi(-X_t/\sqrt{T-t})-f(-X_t)\Phi(X_t/\sqrt{T-t})]
+$$
+
+$$
+\frac{\sqrt{2\pi}T^{\frac 32}}{(T-t)^{\frac 32}}E_x[(f(X_t)+f(-X_t))X_t\phi(X_t/\sqrt{T-t})]
+$$
+
+$$
+\frac{\sqrt{2\pi}T^{\frac 32}}{(T-t)^{\frac 32}}E_x[f(\lvert X_t\rvert)X_t\phi(X_t/\sqrt{T-t})]
+$$
+
+$$
+\frac{T^{3/2}e^{-\frac{x^2+y^2}{2t}}}{\sqrt{2\pi}t(T-t)^{3/2}}\left(e^{\frac{xy}{t}}-e^{-\frac{xy}{t}}\right)ye^{-\frac{y^2}{2(T-t)}}
+$$
+$$
+1/\alpha=1/t+1/(T-t)=T/t(T-t)
+$$
+$$
+\frac{T^{3/2}e^{-\frac{x^2}{2t}-\frac{y^2}{2t(1-t/T)}}}{\sqrt{2\pi}t(T-t)^{3/2}}\left(e^{\frac{xy}{t}}-e^{-\frac{xy}{t}}\right)y
+$$
+$$
+\frac{e^{-\frac{x^2}{2T}}}{\sqrt{2\pi}t(1-t)^{3/2}}\left(e^{-\frac{(y-(1-t/T)x)^2}{2t(1-t/T)}}-e^{-\frac{(y+(1-t/T)x)^2}{2t(1-t/T)}}\right)y
+$$
+
+$$
+\left(e^{-\frac{(y-(1-t/T)x)^2}{2t(1-t/T)}}-e^{-\frac{(y+(1-t/T)x)^2}{2t(1-t/T)}}\right)y
+$$
+
+
+$$
+\E[(f(U)+f(-U))U]/(2x(1-t/T))
+$$
+where $U\sim N((1-t/T)x,t(1-t/T))$.
+
+
+Taking $f(U)=U-x$,
+$$
+\E[(U-x)U]/(2x(1-t/T))=
+\left(t(1-t/T)+(1-t/T)^2x^2-(1-t/T)x^2\right)/(2x(1-t/T))
+$$
+$$
+\left(t+(1-t/T)x^2-x^2\right)/(2x)
+=
+\frac{t}{2xT}\left(T-x^2\right)
+$$
+
+
+$$
+dZ_t=dW_t + \frac{1-t-Z_t^2}{2Z_t(1-t)}dt
+$$
+$$
+dZ_t^2=2Z_tdW + \frac{1-t-Z_t^2}{1-t}dt+dt
+$$
+
+Small $x$,
+$$
+e^{-\frac{y^2}{2t(1-t/T)}}y^2
+$$
+
+\end{proof}
+
+\end{document}

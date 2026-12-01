@@ -1,0 +1,407 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{ppc_}
+
+\begin{document}
+
+\iftex\subsection*{Criteria for Poisson Point Processes}\fi
+
+If {\it S} is a finite random set in a \href{https://en.wikipedia.org/wiki/Standard_Borel_space}{standard Borel} measurable space $(E,\mathcal E)$ satisfying the following two properties,
+\begin{itemize}
+\item if $A,B\in\mathcal E$ are disjoint, then the sizes of $S\cap A$ and $S\cap B$ are independent random variables,
+\item $\P(x\in S)=0$ for each $x\in E$,
+\end{itemize}
+then it is a \href{\broot/2020/12/29/poisson-point-processes/}{Poisson point process}.
+That is, the size of $S\cap A$ is a Poisson random variable for each $A\in\mathcal E$.
+This justifies the use of Poisson point processes in many different areas of probability and stochastic calculus, and provides a convenient method of showing that point processes are indeed Poisson.
+If the theorem applies, so that we have a Poisson point process, then we just need to compute the intensity measure to fully determine its distribution.
+The result above was mentioned in the previous post, but I give a precise statement and proof here.\more
+
+As described in the \href{\broot/2020/12/29/poisson-point-processes/}{previous post}, a convenient way to represent such random sets is via their counting measure, which is a measurable map from the underlying probability space to the space $\mathcal M(E,\mathcal E)$ of measures on the space $(E,\mathcal E)$.
+This counts the (random) number of points of {\it S} lying in each measurable set.
+Use $\xi$ to denote this map, or \emph{point process},
+$$
+\xi(A)=\#(S\cap A).
+$$
+As we showed, all such integer values random measures, or \emph{point processes}, \href{\broot/2020/12/29/poisson-point-processes/#ppp_lem1}{describe a random set}.
+We allow the set {\it S} to be infinite, although the definition used for random measures does require there to be a countable sequence $A_n\in\mathcal E$ covering {\it E} such that $\xi(A_n)$ are almost surely finite.
+Also, the point process definition does allow {\it S} to be a \emph{multiset}, so that individual points in {\it E} may have a multiplicity greater than one.
+We will say that $\xi$ is a \emph{simple} point process if, with probability one, the points of {\it S} each have multiplicity 1, meaning that it is a true random subset of {\it E}.
+Poisson point processes are always simple, so long as the intensity measure has no atoms. That is, $\E\xi(\{x\})=0$ for all $x\in E$.
+
+\begin{lemma}\label{lem1}
+Let $\xi$ be a Poisson point process on Borel space $(E,\mathcal E)$.
+Then, $\xi$ is simple if and only if $\xi(\{x\})=0$ almost surely for each $x\in E$.
+\end{lemma}
+\begin{proof}
+The 'only if' direction is immediate since, if $\xi(\{x\})$ was nonzero with positive probability then it would have a ${\rm Po}(\lambda)$ distribution for some $\lambda > 0$, so is greater than one with positive probability and, hence, $\xi$ is not simple.
+
+For the 'if' direction, we suppose that $\xi(\{x\})=0$ almost surely for each $x\in E$ and need to show that the process is simple.
+Let us start with the case where the intensity measure $\mu=\E\xi$ is finite.
+As $\mu(\{x\})=0$ for all $x\in E$, it is standard that for each $\epsilon > 0$, we can find a pairwise disjoint sequence $A_1,A_2,\ldots\in\mathcal E$ each with measure less than $\epsilon$, and whose union covers {\it E}.
+Letting $S\subseteq E$ be the random multiset associated with the process, note that if {\it S} contained any point $x$ with multiplicity greater than 1, then $x\in A_n$ for some {\it n}. Hence, $\xi(A_n)$ would be greater than 1.
+So,
+$$
+\begin{aligned}
+\P(S{\rm\ is\ not\ simple})
+&\le\P(\xi(A_n) > 1{\rm\ for\ some\ }n)\\
+&\le\sum_{n=1}^\infty\P(\xi(A_n) > 1)\\
+&=\sum_{n=1}^\infty(1-e^{-\mu(A_n)}(1+\mu(A_n)))\\
+&\le\frac12\sum_{n=1}^\infty\mu(A_n)^2
+\le\frac\epsilon2\sum_{n=1}^\infty\mu(A_n)\\
+&=\frac\epsilon2\mu(E).
+\end{aligned}
+$$
+Taking $\epsilon$ arbitrarily small shows that {\it S} is almost surely simple.
+For the case where $\mu$ is sigma-finite, choose a pairwise disjoint sequence $E_n\in\mathcal E$ with finite measure and whose union covers {\it E}.
+Then, the point measures $\xi_n(A)\equiv\xi(E_n\cap  A)$ are Poisson with finite intensity $\mu(E_n)$, so are simple. If {\it S} is the random multiset associated with $\xi$ then, $S\cap E_n$ is the random multiset associated with $\xi_n$ and, hence, is simple.
+So, $S=\bigcup_n(S\cap E_n)$ is a union of pairwise disjoint sets, and is a true set.
+\end{proof}
+
+I now give the main result of the post, which includes a precise statement of the criteria for Poisson point processes.
+It actually contains two distinct criteria, both of which are sufficient to guarantee that the process is Poisson.
+Firstly, there is the independent increments property.
+In fact, it is sufficient for \emph{pairwise} independence to hold.
+This means that, for any pair of disjoint sets $A,B\in\mathcal E$, then $\xi(A)$ and $\xi(B)$ are independent.
+If this holds, so that the theorem guarantees that we have a Poisson point process, then the more general independent increments property for arbitrary finite and pairwise disjoint sequences $A_1,\ldots,A_n\in\mathcal E$ also automatically holds.
+Secondly, the property that each $\xi(A)$ is Poisson is also sufficient, without requiring anything about the joint distributions.
+Recall the definition of Poisson point processes, which requires both independent increments \emph{and} that $\xi(A)$ is Poisson for all $A\in\mathcal E$.
+In the case that the process is simple and assigns zero value, with probability one, to each fixed point $x\in E$, then either of the two defining properties are sufficient on their own.
+
+\begin{theorem}\label{thm2}
+Let $\xi$ be a simple point process on a standard Borel space $(E,\mathcal E)$ such that $\xi(\{x\})=0$ almost surely, for each $x\in E$.
+Then, the following are equivalent,
+\begin{enumerate}
+\item $\xi$ has pairwise independent increments.
+\item $\xi(A)$ has a Poisson distribution for each $A\in\mathcal E$.
+\item $\xi$ is a Poisson point process.
+\end{enumerate}
+\end{theorem}
+
+The proof will be given further down, with theorem \ref{thm8} giving the equivalence of 1 and 3, and theorem \ref{thm10} giving equivalence of 2 and 3.
+For now, I will look at how it applies in a simple example.
+Considering the values of a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} stochastic process at all of its jump times naturally gives rise to a point process.
+
+\begin{lemma}\label{lem3}
+Let $\{X_t\}_{t\ge0}$ be a cadlag stochastic process taking values in separable metric space {\it E}.
+Then, the random set
+$$
+S_1=\left\{(t,X_{t-},X_t)\colon t > 0, X_{t-}\not=X_t\right\}
+$$
+defines a simple point process on $(\R_+\times E^2,\mathcal B(\R_+\times E^2))$.
+If $E=\R^d$ then,
+$$
+S_2=\left\{(t,\Delta X_t)\colon t > 0, X_{t-}\not=X_t\right\}
+$$
+also defines a simple point process, on $(\R_+\times\R^d,\mathcal B(\R_+\times\R^d))$.
+\end{lemma}
+\begin{proof}
+Simplicity is immediate in both cases, sice there cannot be more than one jump at the same time.
+Letting $\xi$ be the counting measure of set $S_1$, it needs to shown that this is measurable and that $\xi(A_n)$ is finite for some sequence $A_n$ of measurable sets whose union is all of $\R_+\times E^2$.
+Note first that, by construction, the set $S_1$ is disjoint from $\R_+\times\Delta$, where $\Delta=\{(x,x)\colon x\in E\}$ is the diagonal.
+This means that $\xi(\R_+\times\Delta)$ is zero, so we only need to consider sets disjoint from this.
+Really, we could have excluded $\R_+\times\Delta$ from the space to start with.
+
+Letting $d$ be the metric for {\it E}, choose a sequence $\epsilon_n > 0$ tending to zero and times $T_n$ tending to infinity, then set
+$$
+A_n=\left\{(t,x,y)\in\R_+\times E^2\colon t < T_n, d(x,y) > \epsilon_n\right\}.
+$$
+By the cadlag property, $A_n\cap S_1$ is finite as required.
+Suppose that this was false, then there would exist an infinite sequence of distinct times $t_m$ such that $(t_m,X_{t_m-},X_{t_m})$ are all in $A_n$.
+Passing to a subsequence if necessary, we can suppose that $t_m$ is monotonic and, hence, $X_{t_m-}$ and $X_{t_m}$ both tend to the same limit (either $X_{t-}$ or $X_t$ where $t=\lim t_m$), which contradicts the inequality $d(X_{t_m-},X_{t_m}) > \epsilon$.
+
+Next, consider any continuous function $f\colon\R_+\times E^2\to\R$ supported on one of the sets $A_n$. Then,
+$$
+\begin{aligned}
+\int fd\xi
+&=\sum_{(t,x,y)\in S_1}f(t,x,y)\\
+&=\sum_{t > 0,X_{t-}\not=X_t}f(t,X_{t-},X_t)\\
+&=\lim_{m\to\infty}\sum_{k=1}^\infty f(k/m,X_{(k-1)/m},X_{k/m}).
+\end{aligned}
+$$
+To see why this limit holds, consider the terms inside the sum and a fixed time {\it t} such that $(t,X_{t-},X_t)$ is in $A_n$.
+If, for each {\it m}, we choose {\it k} so that $(k-1)/m < t\le k/m$ then, $(k/m,X_{(k-1)/m},X_{k/m})$ tends to $(t,X_{t-},X_t)$ and, by continuity, the corresponding term in the sum tends to $f(t,X_{t-},X_t)$.
+On the other hand, by continuity and the fact that $f$ is supported on $A_n$, all of the other terms in the sum are zero for sufficiently large {\it m}.
+
+As a limit of measurable random variables, we see that $\int f d\xi$ is measurable. This is where separability of {\it E} is required, to ensure that the sigma algebras $\mathcal B(\R_+\times E^2)$ and $\mathcal B(\R_+)\otimes\mathcal B(E)\otimes\mathcal B(E)$ are the same, so continuity of $f$ guarantees that $f(t,X_{t-},X_t)$ is a measurable random variable.
+Then, by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/}{functional monotone class theorem}, $\int f d\xi$ is measurable for any bounded measurable $f\colon\R_+\times E^2\to\R$.
+Hence, if $A\in\mathcal B(\R_+\times E^2)$ then,
+$$
+\mu(A)=\lim_{n\to\infty}\mu(A_n\cap A)=\lim_{n\to\infty}\int 1_{A_n\cap A}d\xi
+$$
+is a limit of measurable random variables, so is measurable.
+
+Next, consider the case where $E=\R^d$. Use the standard Euclidean metric on {\it E}, and let $\eta$ be the counting measure of $S_2$.
+Defining
+$$
+\begin{aligned}
+&\theta\colon\R_+\times(\R^d)^2\to\R_+\times\R^d\\
+&(t,x,y)\mapsto(t,y-x),
+\end{aligned}
+$$
+then $\eta(A)=\xi(\theta^{-1}(A))$ is measurable for all $A\in\mathcal B(\R_+\times\R^d)$.
+If we let $B_n$ consist of $(t,x)\in\R_+\times\R$ such that $t < T_n$ and $\lVert x\rVert > \epsilon_n$, then $\eta(B_n)=\xi(A_n)$ is finite, showing that $\eta$ is a point process.
+\end{proof}
+
+In the context of lemma \ref{lem3}, where we have processes evolving through time, it is natural to consider point processes on both time and space.
+The measurable space on which it is defined is then of the form $\R_+\times E$, with $\R_+$ representing the time index and {\it E} representing space.
+Fundamentally, this is no different from the general case of a point process on a space {\it E}, we simply consider both time and space together as a single product space.
+It can be though of, though, as a point process on {\it E} evolving over the time index {\it t}.
+Generalizing a bit, we replace the time index set by a measurable space $(K,\mathcal K)$, so that the process is defined on $K\times E$.
+These are sometimes known as \emph{K-marked} processes.
+Although theorem \ref{thm2} could be applied directly to this product space, it helps to formulate a version specifically for K-marked processes.
+
+\begin{theorem}\label{thm4}
+Let $(K,\mathcal K)$ and $(E,\mathcal E)$ be standard Borel spaces, and $\xi$ be a simple point process on $(K\times E,\mathcal K\otimes\mathcal E)$.
+We suppose that,
+\begin{enumerate}
+\item $\xi(\{x\}\times E)=0$ almost surely, for each $x\in K$.
+\item for each $S\in\mathcal K\otimes\mathcal E$, the point measure $\eta$ on $(K,\mathcal K)$ defined by $\eta(A)=\xi((A\times E)\cap S)$ has pairwise independent increments.
+\end{enumerate}
+Then, $\xi$ is a Poisson point process.
+\end{theorem}
+\begin{proof}
+For any $S\in\mathcal K\otimes\mathcal E$, the measure $\eta$ defined by the second bullet point has pairwise independent increments, and $\eta(\{x\})=0$ almost surely for each $x\in E$, by the first one.
+Theorem \ref{thm2} says that $\eta$ is a Poisson point process, so that $\xi(S)=\eta(K)$ is Poisson.
+Since the first bullet point also says that $\xi(\{x\})=0$ almost surely, for each $x\in K\times E$, applying theorem \ref{thm2} for a second time shows that $\xi$ is a Poisson point process.
+\end{proof}
+
+There is one further technical consideration when applying theorems \ref{thm2} and \ref{thm4}.
+We are required to show that the point process has independent increments, which means showing that the independence property is satisfied for arbitrary disjoint pairs of Borel sets.
+In practise, this could be difficult to do directly other than for relatively simple sets on which the point process can be easily constructed.
+For this reason, the following simple lemma can be helpful.
+
+\begin{lemma}\label{lem5}
+Let $\xi$ be a random measure on measurable space $(E,\mathcal E)$ and $\mathcal A$ be an algebra generating $\mathcal E$.
+
+Then, $\xi$ has (pairwise) independent increments if and only if it has (pairwise) independent increments on $\mathcal A$.
+\end{lemma}
+\begin{proof}
+Let us show that if $\xi$ has 'n-wise' independent increments on $\mathcal A$, then it has 'n-wise' independent increments on $\mathcal E$, for any given positive integer {\it n}.
+I will use induction over integer $m\le n$, so suppose that $\xi(A_1),\ldots,\xi(A_n)$ are independent for any pairwise disjoint sets $A_1,A_2,\ldots,A_n\in\mathcal A$ such that $A_k\in\mathcal A$ for all $k > m$.
+
+For $m=0$, this is just the hypothesis of the lemma and, for $m=n$, it is the conclusion that we need to prove.
+Suppose that the statement holds for $m$ replaced by $m-1$ (the induction hypothesis), we need to show that it holds for $m$.
+So, suppose that $A_1,\ldots,A_n\in\mathcal E$ are pairwise disjoint and that $A_k\in\mathcal A$ for $k > m$.
+Let $\mathcal B$ consist of the sets $B\in\mathcal E$ such that
+$$
+\xi(A_1\setminus B),\ldots,\xi(A_{m-1}\setminus B),\xi(B),\xi(A_{m+1}\setminus B),\ldots,\xi(A_n\setminus B)
+$$
+are independent.
+The induction hypothesis says that $\mathcal A\subseteq\mathcal B$.
+Furthermore, as limits of independent sequences of random variables are independent, $\mathcal B$ is closed under increasing and decreasing limits.
+By the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm7}{monotone class lemma}, $\mathcal B=\mathcal E$ so, in particular, the result holds with $B=A_m$ as required.
+\end{proof}
+
+The results above can be applied to the jumps of an $\R^d$-valued process with independent increments.
+This was previously stated, with proof, in lemma \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_lem4}{4} of the post on processes with independent increments.
+Using the theory of Poisson point processes does simplify it a bit, and gives us a better understanding of this result, as well as being a much more general framework.
+
+\begin{corollary}
+Let $\{X_t\}_{t\ge0}$ be an $\R^d$-valued cadlag stochastic process with independent increments and is continuous in probability.
+Then, the random set
+$$
+S=\left\{(t,\Delta X_t)\colon t\ge0, X_{t-}\not=X_t\right\}
+$$
+defines a Poisson point process on $(\R_+\times \R^d,\mathcal B(\R_+\times \R^d))$.
+\end{corollary}
+\begin{proof}
+By lemma \ref{lem3}, the (random) counting measure of {\it S} defines a point process, which is clearly simple.
+Also, for each $t > 0$, continuity in probability means that $X_{t-}=X_t$ almost surely and, hence, $\xi(\{t\}\times\R^d)=0$.
+Theorem \ref{thm4} with $K=\R_+$ and $E=\R^d$ will give the result, so long as we can show that for each $U\in\mathcal B(\R_+\times\R^d)$, the point process $\eta(A)=\xi(A\cap U)$ has independent increments.
+
+Letting $\mathcal A$ be the algebra on $\R_+$ consisting of finite unions of intervals $(s,t]$ for $s < t$ and $\{0\}$, lemma \ref{lem5} says that it is sufficient to show that $\eta$ has independent increments on $\mathcal A$.
+Next, as each set in $\mathcal A$ is a \emph{disjoint} union of intervals of the form $(s,t]$ and $\{0\}$, to which it applies zero weight, it is sufficient to show that $\eta$ has independent increments on intervals of the form $(s,t]$.
+So, supposing that $A_k=(s_k,t_k]$ ($k=1,\ldots,n$) are pairwise disjoint, then we need to show that $\eta(A_1),\ldots,\eta(A_n)$ are independent.
+However, $\eta(A_k)$ only depends on the increments of {\it X} in the range $(s_k,t_k]$, so the result follows directly from the independent increments property of {\it X}.
+\end{proof}
+
+
+\iftex\subsection*{Proof of Theorem \ref{thm2}}\fi
+\ifblog\subsection*{Proof of Theorem  <a href="#ppc_thm2">2</a>}\fi
+
+
+The approach that I will take for proving that a point process $\xi$ is Poisson, is to first construct a Poisson point process $\eta$, and then show that it has the same distribution as $\xi$.
+For this, the following remarkable lemma will be used.
+To show that two simple point processes are equal in distribution, we only need to show that the one dimensional distributions are the same. That is $\xi(A)\overset d=\eta(A)$ for each measurable set {\it A}.
+It is not necessary to look at the joint distributions.
+In fact, we do not even need to go this far.
+It is sufficient to show that $\xi(A)$ and $\eta(A)$ have the same probability of being zero.
+
+\begin{lemma}\label{lem7}
+Let $\xi,\eta$ be simple point processes on Borel space $(E,\mathcal E)$, and $0 < p < 1$ be a real number.
+Then, the following are equivalent.
+\begin{enumerate}
+\item $\E[p^{\xi(A)}]=\E[p^{\eta(A)}]$ for all $A\in\mathcal E$.
+\item $\P(\xi(A)=0)=\P(\eta(A)=0)$ for all $A\in\mathcal E$.
+\item $\xi(A)\overset d= \eta(A)$ for all $A\in\mathcal E$.
+\item $\xi\overset d=\eta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The implications 
+\iftex{\it 4 $\Rightarrow$ 3 $\Rightarrow$ 1}\fi\ifblog <i>4&nbsp;&rArr;&nbsp;3&nbsp;&rArr;&nbsp;1</i>\fi\ are immediate from the definitions, so we just need to prove \iftex{\it 1 $\Rightarrow$ 2 $\Rightarrow$ 4}\fi\ifblog <i>1&nbsp;&rArr;&nbsp;2&nbsp;&rArr;&nbsp;4</i>\fi.
+
+\iftex{\it 2 $\Rightarrow$ 4:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;4:</i>\fi\
+For each $A\in\mathcal E$, define the measurable subset of $\mathcal M(E,\mathcal E)$,
+$$
+S_A=\left\{\mu\in\mathcal M(E,\mathcal E)\colon \mu(A)=0\right\}.
+$$
+As $S_A\cap S_B=S_{A\cap B}$, the collection $\mathcal S=\{S_A\colon A\in\mathcal E\}$ is a pi-system.
+Furthermore, by assumption, $\P(\xi\in S_A)=\P(\eta\in S_A)$ for all $A\in\mathcal E$.
+So, by the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_lem5}{pi-system lemma}, we have $\xi\overset d=\eta$ on $\sigma(\mathcal S)$.
+
+To complete the proof, we want to show the map $\mu\mapsto\mu(A)$ is $\sigma(\mathcal S)$-measurable for each $A\in\mathcal E$.
+We now make use of the assumption that $(E,\mathcal E)$ is Borel.
+Without loss of generality, this means that we can assume that {\it E} is a subset of the unit interval $[0,1)$ and that $\mathcal E$ is its Borel sigma-algebra.
+Then, for positive integers $n\le m$, define the sets
+$$
+A_{mn}=A\cap[(n-1)/m,n/m).
+$$
+By construction, for each {\it m}, the sets $A_{mn}$ are pairwise disjoint with union equal to {\it A}.
+Then, for any simple point measure $\mu\in\mathcal M(E,\mathcal E)$, we have
+\begin{equation}\label{eq1d}
+\mu(A) = \lim_{m\to\infty}\sum_{n=1}^m1_{\{\mu(A_{mn})\not=0\}}.
+\end{equation}
+As $1_{\{\mu(A_{mn})\not=0\}}\le\mu(A_{mn})$, the sum on the right is bounded above by $\mu(A)$. For the reverse inequality, choose any nonnegative integer $N\le\mu(A)$. Then, we can find {\it N} points $x\in A$ satisfying $\mu(\{x\})=1$. If {\it m} is large enough that the sets $A_{mn}$ cannot contain more than one of these points, then the sum on the right contains at least {\it N} nonzero terms, so has value at least {\it N}.
+Choosing $N=\mu(A)$ in case that this is finite, or letting {\it N} increase to infinity if it isn't, we obtain (\ref{eq1d}).
+
+Identity (\ref{eq1d}) shows that the map $\mu\mapsto\mu(A)$ on the simple point measures in $\mathcal M(E,\mathcal E)$ is $\sigma(\mathcal S)$-measurable and, hence, $\xi\overset d=\eta$.
+
+\iftex{\it 1 $\Rightarrow$ 2:}\fi\ifblog <i>1&nbsp;&rArr;&nbsp;2:</i>\fi\
+Letting the sets $A_{mn}$ be as above, we note that,
+$$
+p^{2\xi(A)}=\lim_{m\to\infty}\prod_n\left((1+p)p^{\xi(A_{mn})}-p\right).
+$$
+To see this, consider the case where $\xi(A)$ is finite.
+Then, for sufficiently large {\it m}, we have $\xi(A_{mn})$ equal to 0 or 1, so that $(1+p)p^{\xi(A_{mn})}-p=p^{2\xi(A_{mn})}$ and the equality follows from additivity of $\xi$.
+In the case where $\xi(A)$ is infinite, then each infinite $\xi(A_{mn})$ term contributes $(-p)$ to the product, with all other terms in the product bounded by one. So, as {\it m} goes to infinity, the product is bounded by larger powers of {\it p}, so tends to zero, again giving the equality. 
+
+Taking expectations and using bounded convergence,
+$$
+\E\left[p^{2\xi(A)}\right]=\lim_{m\to\infty}\E\left[\prod_n\left((1+p)p^{\xi(A_{mn})}-p\right)\right].
+$$
+If we were to expand out the product on the right hand side, it would be a linear combination of terms of the form $p^{\xi(B)}$ for sets {\it B} being unions of the $A_{mn}$.
+So, by hypothesis, the expectation is unchanged if $\xi$ is replaced by $\eta$.
+We have obtained,
+$$
+\E\left[p^{2\xi(A)}\right]=\E\left[p^{2\eta(A)}\right].
+$$
+Repeating this argument, induction gives,
+$$
+\E\left[p^{2^r\xi(A)}\right]=\E\left[p^{2^r\eta(A)}\right]
+$$
+for all positive integer {\it r}.
+Taking the limit $r\to\infty$ gives $\P(\xi(A)=0)=\P(\eta(A)=0)$ as required.
+\end{proof}
+
+The fact that it is sufficient for $\xi(A)$ to be Poisson for all measurable sets {\it A} in order to be able to conclude that a simple point process $\xi$ is Poisson, follows easily from lemma \ref{lem7}.
+The independent increments property is not necessary, as it automatically holds.
+This shows that the first statement in theorem \ref{thm2} implies that $\xi$ is a Poisson point process.
+
+\begin{theorem}\label{thm8}
+Let $\xi$ be a simple point process on Borel space $(E,\mathcal E)$ such that $\xi(A)$ is Poisson distributed for each $A\in\mathcal E$.
+Then, $\xi$ is a Poisson point process.
+\end{theorem}
+\begin{proof}
+By definition, there exists a sequence $A_n\in\mathcal E$ covering {\it E} such that $\xi(A_n)$ are almost surely finite.
+Hence, $\xi(A_n)$ are Poisson with finite parameter and, so, have finite expectation.
+Therefore, $\mu=\E\xi$ is a sigma-finite measure.
+Furthermore, $\mu(\{x\})=0$ for each $x\in E$.
+If not, then $\xi(\{x\})$ is Poisson with parameter $\mu(\{x\})$, so has positive probability of being greater than 1, which would contradict the assumption that $\xi$ is simple.
+
+By theorem \href{\broot/2020/12/29/poisson-point-processes/#ppp_thm7}{7} of the post on Poisson point processes, there exists a Poisson point process $\eta$ with intensity $\mu$ (defined on some probability space) which, by lemma \ref{lem1}, is simple.
+Then, for every $A\in\mathcal E$, both $\xi(A)$ and $\eta(A)$ are Poisson with parameter $\mu(A)$, so have the same distribution.
+Applying lemma \ref{lem7}, this means that $\xi\overset{d}{=}\eta$ is a Poisson point measure.
+\end{proof}
+
+The fact that the independent increments property is sufficient for a simple point process to be Poisson also follows quickly from lemma \ref{lem7}.
+However, I first prove the following simple result, which is interesting in its own right.
+For any random measure with independent increments, we can associate a family of deterministic measures, one for each real number between 0 and 1.
+
+\begin{lemma}\label{lem9}
+Let $\xi$ be a random measure on $(E,\mathcal E)$ with pairwise independent increments.
+Fixing $0 < p < 1$, then
+$$
+\mu(A)=-\log\E\left[p^{\xi(A)}\right]
+$$
+defines a sigma-finite measure on $(E,\mathcal E)$.
+\end{lemma}
+\begin{proof}
+First, if $A,B\in\mathcal E$ are disjoint then, by independent increments,
+$$
+\begin{aligned}
+\log\E\left[p^{\xi(A\cup B)}\right]
+&=
+\log\E\left[p^{\xi(A)}p^{\xi(B)}\right]\\
+&=
+\log\left(\E\left[p^{\xi(A)}\right]\E\left[p^{\xi(B)}\right]\right)\\
+&=
+\log\E\left[p^{\xi(A)}\right]+\log\E\left[p^{\xi(B)}\right].
+\end{aligned}
+$$
+So, $\mu$ is additive.
+Next, If $A_n\in\mathcal E$ increases to limit {\it A}, then $p^{\xi(A_n)}$ decreases to $p^{\xi(A)}$.
+Taking expectations and using bounded convergence gives $\mu(A_n)\to\mu(A)$, so $\mu$ is a measure.
+
+Finally, by definition of random measures, there exists a sequence $A_n\in\mathcal E$ whose union is all of {\it E} and for which $\xi(A_n)$ are almost surely finite. It follows that $\mu(A_n)$ are finite, so that $\mu$ is sigma-finite.
+\end{proof}
+
+I now complete the proof that independent increments is a sufficient property for a point process to be Poisson, so long as it almost surely assigns zero weight to each individual point $x\in E$.
+This shows that the second statement of theorem \ref{thm2} implies that $\xi$ is Poisson.
+
+\begin{theorem}\label{thm10}
+Let $\xi$ be a simple point process on Borel space $(E,\mathcal E)$ with pairwise independent increments, and such that $\xi(\{x\})=0$ almost surely, for all $x\in E$.
+Then, $\xi$ is a Poisson point process.
+\end{theorem}
+\begin{proof}
+Fixing any $0 < p < 1$, we can use lemma \ref{lem9} to define the sigma-finite measure
+$$
+\mu(A)=-(1-p)^{-1}\log\E\left[p^{\xi(A)}\right]
+$$
+on $(E,\mathcal E)$.
+For each $x\in E$, by assumption we have $\xi(\{x\})=0$ almost surely, so that $\mu(\{x\})=0$.
+
+Let $\eta$ be a Poisson point process on $(E,\mathcal E)$ with intensity $\mu$ which, by lemma \ref{lem1}, is simple.
+Then, for any $A\in\mathcal A$, the generating function for the Poisson distribution with parameter $\mu(A)$ gives,
+$$
+\E\left[p^{\eta(A)}\right]
+=e^{-\mu(A)(1-p)}
+=\E\left[p^{\xi(A)}\right].
+$$
+Applying lemma \ref{lem7}, this means that $\xi\overset{d}{=}\eta$ is a Poisson point measure.
+\end{proof}
+
+Finally, I note that there is an alternative and more intuitive way to prove theorem \ref{thm10}.
+For each {\it m}, we split the set $A\in\mathcal E$ up into a sequence of pairwise disjoint sets $A_{m1},A_{m2},\ldots$.
+This should be done in such a way that $\sup_n\P(\xi(A_{mn}) > 1)$ tends to zero as {\it m} goes to infinity.
+For example, the sets $A_{mn}$ used in the proof of lemma \ref{lem7} can be used.
+Then, $\xi(A)$ can be expressed as,
+$$
+\xi(A)=\lim_{m\to\infty}\sum_n1_{\{\xi(A_{mn})\not=0\}}.
+$$
+If $\xi$ has independent increments, then the sum is over an independent sequence of $\{0,1\}$-valued random variables.
+The \href{https://en.wikipedia.org/wiki/Poisson_limit_theorem}{Poisson limit theorem} can be used to deduce that this has a Poisson distribution.
+
+As we have already proven lemma \ref{lem7} above, and it leads to a short proof of Theorem \ref{thm10}, I went with this method instead.
+This also gives the benefit of only requiring \emph{pairwise} independent increments.
+
+
+\end{document}

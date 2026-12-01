@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{ppprop_}
+
+\begin{document}
+
+\iftex\subsection*{Properties of Point Processes}\fi
+
+\subsection*{Diffuse Random Measures}
+
+Note: this is an incomplete post which was not uploaded to the blog.
+
+\begin{lemma}
+Let $\xi$ be a diffuse random measure on Borel space $(E,\mathcal E)$ with independent increments.
+Then, $\xi=\mu$ almost surely, for some deterministic sigma-finite measure $\mu$ on $(E,\mathcal E)$.
+\end{lemma}
+\begin{proof}
+Fixing any $0 < p < 1$, we can use lemma \ref{lem9d} to define the sigma-finite measure
+$$
+\mu(A)=(\log p)^{-1}\log\E\left[p^{\xi(A)}\right]
+$$
+or, equivalently, $\E[p^{\xi(A)}]=p^{\mu(A)}$.
+Let $A_{mn}$ be as above. Then,
+$$
+p^{a\xi(A)}=\lim_{m\to\infty}\prod_n(ap^{\xi(A_{mn})}+1-a)
+$$
+
+$$
+\E[p^{a\xi(A)}]=\lim_{m\to\infty}\E\left[\prod_n(ap^{\xi(A_{mn})}+1-a)\right]
+$$
+
+$$
+\E[p^{2\xi(A)}]=\lim_{m\to\infty}\E\left[\prod_n(2p^{\xi(A_{mn})}-1)\right]
+=\lim_{m\to\infty}\prod_n(2p^{\mu(A_{mn})}-1)
+=p^{2\mu(A)}.
+$$
+Hence, $x^{\xi(A)}$ has zero variance, and we obtain $\xi(A)=\mu(A)$ almost surely.
+\end{proof}
+
+\subsection*{Other Stuff}
+
+If we count a large number of events, each of which independently has a small probability of occurring, then the \href{https://en.wikipedia.org/wiki/Poisson_limit_theorem}{Poisson limit theorem} states that the result approximates a Poisson distribution.
+
+\begin{lemma}\label{lem1a}
+Let $N_1,N_2,\ldots$ be a sequence of random variables, each of which can be written as a sum,
+$$
+N_n=\sum_{k=1}^\infty X_{nk},
+$$
+where $X_{n1},X_{n2},\ldots$ is an independent sequence of $\{0,1\}$-valued random variables with $\P(X_{nk}=1)=p_{nk}$.
+
+If $\sup_kp_{nk}\to0$ and $\sum_kp_{nk}\to\lambda$ as $n\to\infty$, then $N_n$ converges in distribution to ${\rm Po}(\lambda)$.
+\end{lemma}
+\begin{proof}
+It is enough to show that the generating functions converge.
+Using independence, for any fixed $0 < x < 1$,
+$$
+\begin{aligned}
+\E[x^{N_n}]
+&=\prod_{k=1}^\infty\left(1-p_{nk}(1-x)\right)\\
+&=\prod_{k=1}^\infty e^{-p_{nk}(1-x)-O(p_{nk}^2)}\\
+&=e^{-\lambda_n(1-x)-\sum_kO(p_{nk}^2)}
+\end{aligned}
+$$
+where $\lambda_n=\sum_kp_{nk}$ and $O(p_{nk}^2)$ are nonnegative terms bounded by a multiple of $p_{nk}^2$.
+In the case where $\lambda_n$ tends to a finite limit $\lambda$ then,
+$$
+\sum_kp_{nk}^2\le\lambda_n\sup_kp_{nk}\to0.
+$$
+Hence, taking limits of generating functions gives
+$$
+\E[x^{N_n}]\to e^{-\lambda(1-x)},
+$$
+which is the generating function for the ${\rm Po}(\lambda)$ distribution, as required.
+It only remains to include the case where $\lambda_n$ tends to infinity.
+However, this gives
+$$
+\E[x^{N_n}]\le e^{-\lambda_n(1-x)}\to0,
+$$
+which is the moment generating function of the ${\rm Po}(\infty)$ distribution.
+\end{proof}
+
+Since a measure 
+
+\begin{lemma}
+Let $(E,\mathcal E)$ be a Borel space and $\{\xi(A)\}_{A\in\mathcal E}$ be a collection of $\bar\R_+$-valued random variables satisfying
+$$
+\mu\left(\bigcup_{n=1}^\infty A_n\right)=\sum_{n=1}^\infty\mu(A_n)
+$$
+almost surely, for all pairwise disjoint sequences $A_n\in\mathcal E$.
+Suppose, also, that there exists a sequence $A_n\in\mathcal E$ with union $\bigcup_nA_n=E$.
+
+Then, there exists an $(E,\mathcal E)$-random measure $\xi^\prime$ on $(E,\mathcal E)$ such that $\xi^\prime(A)=\xi(A)$ almost surely, for all $A\in\mathcal E$.
+Furthermore, $\xi^\prime$ is uniquely defined up to probability one.
+\end{lemma}
+
+$$
+\E[N]={\rm Var}(N)=a.
+$$
+$$
+\E\left[e^{-\lambda N}\right]=e^{-a(1-e^{-\lambda})}
+$$
+
+
+
+\begin{lemma}
+If $\xi$ is a Poisson point process on a measurable space $(E,\mathcal E)$, then its expected value $\E\xi$ is a sigma-finite measure which uniquely determines the distribution of $\xi$.
+\end{lemma}
+\begin{proof}
+Choose
+\end{proof}
+
+\begin{lemma}
+Let $(E,\mathcal E,\mu)$ be a probability space, N be a ${\rm P}(a)$ random variable for some finite $a\in\R_+$ and, conditional on N, let $X_1,X_2,\ldots,X_N$ be an IID sequence sequence of E-valued random variables each with distribution $\mu$.
+
+Then, the random multiset
+$$
+S=\{X_1,X_2,\ldots,X_N\}
+$$
+is a Poisson point measure with expectation $\mu$.
+\end{lemma}
+
+For any measurable space $(E,\mathcal E)$, we can construct a canonical 
+
+\subsection*{Sums of Poisson Point Processes}
+
+
+\begin{lemma}
+Let $\xi$ be a Poisson point process for the measure space $(E,\mathcal E,\mu)$.
+If $f\colon E\to\bar\R_+$ is measurable then,
+\begin{equation}
+\E\left[e^{-\int fd\xi}\right]=e^{-\int(1-e^{-f})d\mu}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$$
+f=\sum_{k=1}^nc_k1_{A_k}
+$$
+$$
+\int fd\xi=\sum_{k=1}^nc_k\xi(A_k)
+$$
+$$
+\begin{aligned}
+\E\left[e^{-\int fd\xi}\right]
+&=\prod_{k=1}^n\E\left[e^{-c_k\xi(A_k)}\right]\\
+&=\prod_{k=1}^ne^{-\mu(A_k)(1-e^{-c_k})}\\
+&=\exp\left(-\sum_{k=1}^n(1-e^{-c_k})\mu(A_k)\right)\\
+&=\exp\left(-\int(1-e^{-f})d\mu\right)
+\end{aligned}
+$$
+\end{proof}
+
+\begin{lemma}
+Let $\xi$ be a Poisson point process on measure space $(E,\mathcal E,\mu)$.
+Then, the following are equivalent,
+\begin{enumerate}
+\item $f$ is almost surely $\xi$-integrable.
+\item $f$ is $\xi$-integrable with nonzero probability.
+\item $f\wedge1$ is $\mu$-integrable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first statement trivially implies the second.
+So, start by supposing that the second statement holds.
+By definition, this means that $\int f d\xi$ is finite with positive probability, and hence that
+$$
+\E\left[e^{-\int fd\xi}\right]=e^{-\int(1-e^{-f})d\mu} > 0.
+$$
+So,
+$$
+\int(1-e^{-f})d\mu < \infty
+$$
+\end{proof}
+
+\subsection*{Ubiquity of Poisson Point Processes}
+
+
+
+\end{document}
