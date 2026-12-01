@@ -1,0 +1,472 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Properties of the Dual Projections}\fi
+
+In the \href{\broot/2019/02/08/dual-projections/}{previous post} I introduced the definitions of the dual optional and predictable projections, firstly for processes of integrable variation and, then, generalised to processes which are only required to be \href{\broot/2009/12/23/localization/}{locally} (or \href{\broot/2009/12/23/localization/#scn_local_sec3}{prelocally}) of integrable variation. We did not look at the properties of these dual projections beyond the fact that they exist and are uniquely defined, which are significant and important statements in their own right.
+
+
+To recap, recall that an IV process, {\it A}, is right-continuous and such that its variation
+\begin{equation}\label{scn_dualprop_eq1}
+V_t\equiv \lvert A_0\rvert+\int_0^t\,\lvert dA\rvert
+\end{equation}
+is integrable at time $t=\infty$, so that $\E[V_\infty] < \infty$.
+The dual optional projection is defined for processes which are \emph{prelocally IV}. That is, {\it A} has a dual optional projection $A^{\rm o}$ if it is right-continuous and its variation process is prelocally integrable, so that there exist a sequence $\tau_n$ of \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping times} increasing to infinity with $1_{\{\tau_n > 0\}}V_{\tau_n-}$ integrable.
+More generally, {\it A} is a \emph{raw FV} process if it is right-continuous with almost-surely finite variation over finite time intervals, so $V_t < \infty$ (a.s.) for all $t\in\R^+$. Then, if a jointly measurable process $\xi$ is {\it A}-integrable on finite time intervals, we use
+$$
+\xi\cdot A_t\equiv\xi_0A_0+\int_0^t\xi\,dA
+$$
+to denote the integral of $\xi$ with respect to {\it A} over the interval $[0,t]$, which takes into account the value of $\xi$ at time 0 (unlike the integral $\int_0^t\xi\,dA$ which, implicitly, is defined on the interval $(0,t]$). In what follows, whenever we state that $\xi\cdot A$ has any properties, such as being IV or prelocally IV, we are also including the statement that $\xi$ is {\it A}-integrable so that $\xi\cdot A$ is a well-defined process.
+Also, whenever we state that a process has a dual optional projection, then we are also implicitly stating that it is prelocally IV.
+
+From \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm3}{theorem 3} of the previous post, the dual optional projection $A^{\rm o}$ is the unique prelocally IV process satisfying
+$$
+\E[\xi\cdot A^{\rm o}_\infty]=\E[{}^{\rm o}\xi\cdot A_\infty]
+$$
+for all measurable processes $\xi$ with \href{\broot/2017/03/06/the-projection-theorems-2/}{optional projection} ${}^{\rm o}\xi$ such that $\xi\cdot A^{\rm o}$ and ${}^{\rm o}\xi\cdot A$ are IV. Equivalently, $A^{\rm o}$ is the unique \href{\broot/2016/11/15/optional-processes/}{optional} FV process such that
+$$
+\E[\xi\cdot A^{\rm o}_\infty]=\E[\xi\cdot A_\infty]
+$$
+for all optional $\xi$ such that $\xi\cdot A$ is IV, in which case $\xi\cdot A^{\rm o}$ is also IV so that the expectations in this identity are well-defined.
+
+I now look at the elementary properties of dual optional projections, as well as the corresponding properties of dual predictable projections. The most important property is that, according to the definition just stated, the dual projection exists and is uniquely defined. By comparison, the properties considered in this post are elementary and relatively easy to prove. So, I will simply state a theorem consisting of a list of all the properties under consideration, and will then run through their proofs. Starting with the dual optional projection, the main properties are listed below as Theorem \ref{scn_dualprop_thm1}.
+
+Note that the first three statements are saying that the dual projection is indeed a linear projection from the prelocally IV processes onto the linear subspace of optional FV processes. As explained in the \href{\broot/2019/02/08/dual-projections/}{previous post}, by comparison with the \href{\broot/2018/12/23/projection-in-discrete-time/#scn_disproj_sec4}{discrete-time setting}, the dual optional projection can be expressed, in a non-rigorous sense, as taking the optional projection of the infinitesimal increments,
+\begin{equation}\label{scn_dualprop_eq2}
+dA^{\rm o}={}^{\rm o}dA.
+\end{equation}
+As $dA$ is interpreted via the \href{https://en.wikipedia.org/wiki/Lebesgue?Stieltjes_integration}{Lebesgue-Stieltjes integral} $\int\cdot\,dA$, it is a random measure rather than a real-valued process. So, the optional projection of $dA$ appearing in (\ref{scn_dualprop_eq2}) does not really make sense. However, Theorem \ref{scn_dualprop_thm1} does allow us to make sense of (\ref{scn_dualprop_eq2}) in certain restricted cases. For example, if {\it A} is differentiable so that $dA=\xi\,dt$ for a process $\xi$, then (\ref{scn_dualprop_eq9}) below gives $dA={}^{\rm o}\xi\,dt$. This agrees with (\ref{scn_dualprop_eq2}) so long as ${}^{\rm o}(\xi\,dt)$ is interpreted to mean ${}^{\rm o}\xi\,dt$. Also, restricting to the jump component of the increments, $\Delta A=A-A_-$, (\ref{scn_dualprop_eq2}) reduces to (\ref{scn_dualprop_eq11}) below.
+
+We defined the dual projection via expectations of integrals $\xi\cdot A$ with the restriction that this is IV. An alternative approach is to first define the dual projections for IV processes, as was done in \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm1}{theorems 1 and 2} of the previous post, and then extend to (pre)locally IV processes by localisation of the projection. That this is consistent with our definitions follows from the fact that (pre)localisation commutes with the dual projection, as stated in (\ref{scn_dualprop_eq10}) below.
+
+\begin{theorem}\label{scn_dualprop_thm1}\
+\begin{enumerate}
+\item\label{scn_dualprop_thm1_1} A raw FV process {\it A} is optional if and only if $A^{\rm o}$ exists and is equal to {\it A}.
+\item\label{scn_dualprop_thm1_2} If the dual optional projection of {\it A} exists then,
+\begin{equation}\label{eq_dualprop_eq3}
+(A^{\rm o})^{\rm o}=A^{\rm o}.
+\end{equation}
+\item\label{scn_dualprop_thm1_3} If the dual optional projections of {\it A} and {\it B} exist, and $\lambda$, $\mu$ are $\mathcal F_0$-measurable random variables then,
+\begin{equation}\label{scn_dualprop_eq4}
+(\lambda A+\mu B)^{\rm o}=\lambda A^{\rm o}+\mu B^{\rm o}.
+\end{equation}
+\item\label{scn_dualprop_thm1_4} If the dual optional projection $A^{\rm o}$ exists then $\E[\lvert A_0\rvert\,\vert\mathcal F_0]$ is almost-surely finite and
+\begin{equation}\label{scn_dualprop_eq5}
+A^{\rm o}_0=\E[A_0\,\vert\mathcal F_0].
+\end{equation}
+\item\label{scn_dualprop_thm1_5} If {\it U} is a random variable and $\tau$ is a stopping time, then $U1_{[\tau,\infty)}$ is prelocally IV if and only if $\E[1_{\{\tau < \infty\}}\lvert U\rvert\,\vert\mathcal F_\tau]$ is almost surely finite, in which case
+\begin{equation}\label{eq_dualprop_eq6}
+\left(U1_{[\tau,\infty)}\right)^{\rm o}=\E[1_{\{\tau < \infty\}}U\,\vert\mathcal F_\tau]1_{[\tau,\infty)}.
+\end{equation}
+\item\label{scn_dualprop_thm1_6} If the prelocally IV process {\it A} is nonnegative and increasing then so is $A^{\rm o}$ and,
+\begin{equation}\label{scn_dualprop_eq7}
+\E[\xi\cdot A^{\rm o}_\infty]=\E[{}^{\rm o}\xi\cdot A_\infty]
+\end{equation}
+for all nonnegative measurable $\xi$ with optional projection ${}^{\rm o}\xi$. If {\it A} is merely increasing then so is $A^{\rm o}$ and (\ref{scn_dualprop_eq7}) holds for nonnegative measurable $\xi$ with $\xi_0=0$.
+\item\label{scn_dualprop_thm1_7} If {\it A} has dual optional projection $A^{\rm o}$ and $\xi$ is an optional process such that $\xi\cdot A$ is prelocally IV then, $\xi$ is $A^{\rm o}$-integrable and,
+\begin{equation}\label{scn_dualprop_eq8}
+(\xi\cdot A)^{\rm o}=\xi\cdot A^{\rm o}.
+\end{equation}
+\item\label{scn_dualprop_thm1_8} If {\it A} is an optional FV process and $\xi$ is a measurable process with optional projection ${}^{\rm o}\xi$ such that $\xi\cdot A$ is prelocally IV then, ${}^{\rm o}\xi$ is {\it A}-integrable and,
+\begin{equation}\label{scn_dualprop_eq9}
+(\xi\cdot A)^{\rm o}={}^{\rm o}\xi\cdot A.
+\end{equation}
+\item\label{scn_dualprop_thm1_9} If {\it A} has dual optional projection $A^{\rm o}$ and $\tau$ is a stopping time then,
+\begin{equation}\label{scn_dualprop_eq10}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle(A^{\tau})^{\rm o}=(A^{\rm o})^{\tau},\smallskip\\
+&\displaystyle(A^{\tau-})^{\rm o}=(A^{\rm o})^{\tau-}.
+\end{array}
+\end{equation}
+\item\label{scn_dualprop_thm1_10} If the dual optional projection $A^{\rm o}$ exists, then its jump process is the optional projection of the jump process of {\it A},
+\begin{equation}\label{scn_dualprop_eq11}
+\Delta A^{\rm o}={}^{\rm o}\!\Delta A.
+\end{equation}
+\item\label{scn_dualprop_thm1_11} If {\it A} has dual optional projection $A^{\rm o}$ then
+\begin{equation}\label{scn_dualprop_eq12}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\xi_0\lvert A^{\rm o}_0\rvert + \int_0^\infty\xi\,\lvert dA^{\rm o}\rvert\right]\le\E\left[{}^{\rm o}\xi_0\lvert A_0\rvert + \int_0^\infty{}^{\rm o}\xi\,\lvert dA\rvert\right],\smallskip\\
+&\displaystyle\E\left[\xi_0(A^{\rm o}_0)_+ + \int_0^\infty\xi\,(dA^{\rm o})_+\right]\le\E\left[{}^{\rm o}\xi_0(A_0)_+ + \int_0^\infty{}^{\rm o}\xi\,(dA)_+\right],\smallskip\\
+&\displaystyle\E\left[\xi_0(A^{\rm o}_0)_- + \int_0^\infty\xi\,(dA^{\rm o})_-\right]\le\E\left[{}^{\rm o}\xi_0(A_0)_- + \int_0^\infty{}^{\rm o}\xi\,(dA)_-\right],
+\end{array}
+\end{equation}
+for all nonnegative measurable $\xi$ with optional projection ${}^{\rm o}\xi$.
+\item\label{scn_dualprop_thm1_12} Let $\{A^n\}_{n=1,2,\ldots}$ be a sequence of right-continuous processes with variation
+$$
+V^n_t=\lvert A^n_0\rvert + \int_0^t\lvert dA^n\rvert.
+$$
+If $\sum_n V^n$ is prelocally IV then,
+\begin{equation}\label{scn_dualprop_eq13}
+\left(\sum\nolimits_n A^n\right)^{\rm o}=\sum\nolimits_n\left(A^n\right)^{\rm o}.
+\end{equation}
+\end{enumerate}
+\end{theorem}\more
+
+The proofs of these statements are all relatively direct applications of the definition of the dual optional projection but, as it is a rather long list, I leave the proof until \href{#scn_dualprop_sec2}{later} and, instead, move directly on to the properties of dual predictable projections. Recall that a process {\it A} is locally IV if there exists a sequence $\tau_n$ of stopping times increasing to infinity such that $1_{\{\tau_n > 0\}}A^{\tau_n}$ are IV. For such a process, its dual predictable projection $A^{\rm p}$ is the unique locally IV process satisfying
+$$
+\E[\xi\cdot A^{\rm p}_\infty]=\E[{}^{\rm p}\cdot A_\infty]
+$$
+for all measurable $\xi$ with \href{\broot/2017/03/06/the-projection-theorems-2/}{predictable projection} ${}^{\rm p}\xi$ such that $\xi\cdot A^{\rm p}$ and ${}^{\rm p}\xi\cdot A$ are IV. Equivalently, $A^{\rm p}$ is the unique \href{\broot/2016/11/22/predictable-processes/}{predictable} FV process such that
+$$
+\E[\xi\cdot A^{\rm p}_\infty]=\E[\xi\cdot A_\infty]
+$$
+for all predictable $\xi$ such that $\xi\cdot A$ is IV, in which case $\xi\cdot A^{\rm p}$ is also IV.
+
+The list of properties stated in Theorem \ref{scn_dualprop_thm1} above carry across to the dual predictable projection. The only significant difference here is the addition of an extra property in statement 13 below, which interprets the dual predictable projection of an adapted locally IV process as its \href{\broot/2011/11/22/compensators/}{compensator}.
+
+Below, whenever we state that the dual predictable projection of a process {\it A} exists then we are implicitly also saying that {\it A} is locally IV.
+
+\begin{theorem}\label{scn_dualprop_thm2}\
+\begin{enumerate}
+\item\label{scn_dualprop_thm2_1} A raw FV process {\it A} is predictable if and only if $A^{\rm p}$ exists and is equal to {\it A}.
+\item\label{scn_dualprop_thm2_2} If the dual predictable projection of {\it A} exists then,
+\begin{equation}\label{eq_dualprop_eq14}
+(A^{\rm p})^{\rm p}=A^{\rm p}.
+\end{equation}
+\item\label{scn_dualprop_thm2_3} If the dual predictable projections of {\it A} and {\it B} exist, and $\lambda$, $\mu$ are $\mathcal F_0$-measurable random variables then,
+\begin{equation}\label{scn_dualprop_eq15}
+(\lambda A+\mu B)^{\rm p}=\lambda A^{\rm p}+\mu B^{\rm p}.
+\end{equation}
+\item\label{scn_dualprop_thm2_4} If the dual predictable projection $A^{\rm p}$ exists then $\E[\lvert A_0\rvert\,\vert\mathcal F_0]$ is almost-surely finite and
+\begin{equation}\label{scn_dualprop_eq16}
+A^{\rm p}_0=\E[A_0\,\vert\mathcal F_0].
+\end{equation}
+\item\label{scn_dualprop_thm2_5} If {\it U} is a random variable and $\tau$ is a \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time}, then $U1_{[\tau,\infty)}$ is locally IV if and only if $\E[1_{\{\tau < \infty\}}\lvert U\rvert\,\vert\mathcal F_{\tau-}]$ is almost surely finite, in which case
+\begin{equation}\label{eq_dualprop_eq17}
+\left(U1_{[\tau,\infty)}\right)^{\rm p}=\E[1_{\{\tau < \infty\}}U\,\vert\mathcal F_{\tau-}]1_{[\tau,\infty)}.
+\end{equation}
+\item\label{scn_dualprop_thm2_6} If the locally IV process {\it A} is nonnegative and increasing then so is $A^{\rm p}$ and,
+\begin{equation}\label{scn_dualprop_eq18}
+\E[\xi\cdot A^{\rm p}_\infty]=\E[{}^{\rm p}\xi\cdot A_\infty]
+\end{equation}
+for all nonnegative measurable $\xi$ with predictable projection ${}^{\rm p}\xi$. If {\it A} is merely increasing then so is $A^{\rm p}$ and (\ref{scn_dualprop_eq18}) holds for nonnegative measurable $\xi$ with $\xi_0=0$.
+\item\label{scn_dualprop_thm2_7} If {\it A} has dual predictable projection $A^{\rm p}$ and $\xi$ is a predictable process such that $\xi\cdot A$ is locally IV then, $\xi$ is $A^{\rm p}$-integrable and,
+\begin{equation}\label{scn_dualprop_eq19}
+(\xi\cdot A)^{\rm p}=\xi\cdot A^{\rm p}.
+\end{equation}
+\item\label{scn_dualprop_thm2_8} If {\it A} is a predictable FV process and $\xi$ is a measurable process with predictable projection ${}^{\rm p}\xi$ such that $\xi\cdot A$ is locally IV then, ${}^{\rm p}\xi$ is {\it A}-integrable and,
+\begin{equation}\label{scn_dualprop_eq20}
+(\xi\cdot A)^{\rm p}={}^{\rm p}\xi\cdot A.
+\end{equation}
+\item\label{scn_dualprop_thm2_9} If {\it A} has dual predictable projection $A^{\rm p}$ and $\tau$ is a stopping time then,
+\begin{equation}\label{scn_dualprop_eq21}
+(A^{\tau})^{\rm p}=(A^{\rm p})^{\tau}.
+\end{equation}
+If $\tau$ is a predictable stopping time then,
+\begin{equation}\label{scn_dualprop_eq22}
+(A^{\tau-})^{\rm p}=(A^{\rm p})^{\tau-}.
+\end{equation}
+\item\label{scn_dualprop_thm2_10} If the dual predictable projection $A^{\rm p}$ exists, then its jump process is the predictable projection of the jump process of {\it A},
+\begin{equation}\label{scn_dualprop_eq23}
+\Delta A^{\rm p}={}^{\rm p}\!\Delta A.
+\end{equation}
+\item\label{scn_dualprop_thm2_11} If {\it A} has dual predictable projection $A^{\rm p}$ then
+\begin{equation}\label{scn_dualprop_eq24}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\xi_0\lvert A^{\rm p}_0\rvert + \int_0^\infty\xi\,\lvert dA^{\rm p}\rvert\right]\le\E\left[{}^{\rm p}\xi_0\lvert A_0\rvert + \int_0^\infty{}^{\rm p}\xi\,\lvert dA\rvert\right],\smallskip\\
+&\displaystyle\E\left[\xi_0(A^{\rm p}_0)_+ + \int_0^\infty\xi\,(dA^{\rm p})_+\right]\le\E\left[{}^{\rm p}\xi_0(A_0)_+ + \int_0^\infty{}^{\rm p}\xi\,(dA)_+\right],\smallskip\\
+&\displaystyle\E\left[\xi_0(A^{\rm p}_0)_- + \int_0^\infty\xi\,(dA^{\rm p})_-\right]\le\E\left[{}^{\rm p}\xi_0(A_0)_- + \int_0^\infty{}^{\rm p}\xi\,(dA)_-\right],
+\end{array}
+\end{equation}
+for all nonnegative measurable $\xi$ with predictable projection ${}^{\rm p}\xi$.
+\item\label{scn_dualprop_thm2_12} Let $\{A^n\}_{n=1,2,\ldots}$ be a sequence of right-continuous processes with variation
+$$
+V^n_t=\lvert A^n_0\rvert + \int_0^t\lvert dA^n\rvert.
+$$
+If $\sum_n V^n$ is locally IV then,
+\begin{equation}\label{scn_dualprop_eq25}
+\left(\sum\nolimits_n A^n\right)^{\rm p}=\sum\nolimits_n\left(A^n\right)^{\rm p}.
+\end{equation}
+\item\label{scn_dualprop_thm2_13} If {\it A} is an adapted locally IV process then $A^{\rm p}$ is the unique predictable FV process such that $A-A^{\rm p}$ is a local martingale starting from 0.
+\end{enumerate}
+\end{theorem}
+
+As with Theorem \ref{scn_dualprop_thm1}, we leave the proof of the above until \href{#scn_dualprop_sec3}{further down} in this post. For now, we show the following property combining the dual optional and projections.
+
+\begin{theorem}\label{scn_dualprop_thm3}
+Let {\it A} be locally an IV process. Then, $A^{\rm o}$ is locally IV and
+$$
+(A^{\rm o})^{\rm p}=(A^{\rm p})^{\rm o}=A^{\rm p}.
+$$
+\end{theorem}
+\begin{proof}
+As {\it A} is locally IV, there exists a sequence $\tau_n$ of stopping times increasing to infinity such that $1_{\{\tau_n > 0\}}A^{\tau_n}$ are IV. So, {\it A} is prelocally IV and, from (\ref{scn_dualprop_eq10}),
+$$
+1_{\{\tau_n > 0\}}(A^{\rm o})^{\tau_n}=\left(1_{\{\tau_n > 0\}}A^{\tau_n}\right)^{\rm o}
+$$
+is IV. So, $A^{\rm o}$ is locally IV. If $\xi$ is a predictable process such that $\xi\cdot A$ is IV, then $\xi\cdot A^{\rm o}$ and, hence, $\xi\cdot(A^{\rm o})^{\rm p}$, are IV and,
+$$
+\E[\xi\cdot(A^{\rm o})^{\rm p}_\infty]
+=\E[\xi\cdot A^{\rm o}_\infty]
+=\E[\xi\cdot A_\infty].
+$$
+From the definition, this means that $(A^{\rm o})^{\rm p}$ is the dual predictable projection of {\it A}. Finally, as $A^{\rm p}$ is predictable and, hence, optional, it is equal to its optional projection $(A^{\rm p})^{\rm o}=A^{\rm p}$.
+\end{proof}
+
+Finally, the difference between the dual optional and predictable projections is always a local martingale.
+
+\begin{lemma}\label{scn_dualprop_lem4}
+Let {\it A} be a locally IV process. Then, $A^{\rm o}-A^{\rm p}$ is a local martingale.
+\end{lemma}
+\begin{proof}
+By theorem \ref{scn_dualprop_thm3},
+$$
+A^{\rm o}-A^{\rm p}=A^{\rm o}-(A^{\rm o})^{\rm p}
+$$
+which, by statement 13 of theorem \ref{scn_dualprop_thm2}, is a local martingale.
+\end{proof}
+
+\subsection*{Proof of Theorem 1}
+\label{scn_dualprop_sec2}
+
+I will now go through and prove each of the statements of theorem \ref{scn_dualprop_thm1} in turn. It should be noted that the statements all follow quite directly from theorems \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm1}{1} and \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm2}{2} of the previous post, so along as all the processes to which optional projection is applied are actually IV and all integrands are bounded. Extending to prelocally IV processes and unbounded integrands can be done in several ways. One method is to choose a localising sequence of stopping times $\tau_n$ and apply the results to the prestopped processes $1_{\{\tau_n > 0\}}A^{\tau_n-}$, taking the limit $n\to\infty$ to extend the results to the prelocally IV process {\it A}. \href{https://en.wikipedia.org/wiki/Dominated_convergence_theorem}{Dominated convergence} can be used to remove the boundedness requirements for the integrands. An alternative approach, which is closer to the definitions we are using for the dual projections, is to choose an optional process $\beta > 0$ such that $\beta\cdot A$ is IV, in the same way as in the proof of \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm3}{theorem 3} of the previous post. The result for $\beta\cdot A$ can be extended to apply to {\it A} by simply cancelling out the $\beta$ term at the end. We use this approach for statements 6, 7, 8 and 12 below.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_1}{1}:}\fi\iftex\emph{Proof of 1:}\fi\
+First, by definition, the dual optional projection is optional and so, if $A=A^{\rm o}$, then {\it A} is optional. Conversely, suppose that {\it A} is an optional FV process. Then \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_lem4}{it is adapted} and so its variation process (\ref{scn_dualprop_eq1}) is also adapted and, hence, \href{\broot/2009/12/23/localization/#scn_local_lem13}{is prelocally integrable}. This shows that {\it A} is prelocally IV so has an optional projection which, from the definition, is equal to {\it A}.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_2}{2}:}\fi\iftex\emph{Proof of 2:}\fi\
+By definition, $A^{\rm o}$ is optional and prelocally IV and, hence, is equal to its own dual optional projection.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_3}{3}:}\fi\iftex\emph{Proof of 3:}\fi\
+We start with the case where {\it A} and {\it B} are IV, and $\lambda$ and $\mu$ are uniformly bounded. Then, for bounded measurable $\xi$, applying \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm1}{theorem 1} of the previous post,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\xi\cdot(\lambda A^{\rm o}+\mu B^{\rm o})_\infty]
+&\displaystyle=\E[(\lambda\xi)\cdot A^{\rm o}_\infty]+\E[(\mu\xi)\cdot B^{\rm o}_\infty]\smallskip\\
+&\displaystyle=\E[(\lambda\,{}^{\rm o}\xi)\cdot A_\infty]+\E[(\mu\,{}^{\rm o}\xi)\cdot B_\infty]\smallskip\\
+&\displaystyle=\E[{}^{\rm o}\xi\cdot(\lambda A+\mu B)_\infty].
+\end{array}
+$$
+Again, by \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm1}{theorem 1} of the previous post, this implies (\ref{scn_dualprop_eq4}).
+
+We generalise to the case where it is only assumed that {\it A} and {\it B} are prelocally IV, and $\lambda$ and $\mu$ are $\mathcal F_0$-measurable. By definition, there exists stopping times $\sigma_n,\tau_n$ increasing to infinity as $n\to\infty$, and such that $1_{\{\sigma_n > 0\}}A^{\sigma_n-}$ and $1_{\{\tau_n > 0\}}A^{\tau_n-}$ are IV. Also define stopping times $\upsilon_n=0$ on $\{\lvert\lambda\rvert+\lvert\mu\rvert > n\}$ and $\upsilon_n=\infty$ otherwise. Setting $\nu_n=\sigma_n\wedge\tau_n\wedge\upsilon_n$ then $1_{\{\nu_n > 0\}}\lambda$ and $1_{\{\nu_n > 0\}}\mu$ are bounded. We will apply statement \ifblog\href{#scn_dualprop_thm1_9}{9}\fi\iftex 9\fi, which will be proven below, in order to commute the dual optional projection with pre-stopping at time $\nu_n$.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\nu_n > 0\}}((\lambda A+\mu B)^{\rm o})^{\nu_n-}
+&\displaystyle=(1_{\{\nu_n > 0\}}\lambda A^{\nu_n-}+1_{\{\nu_n > 0\}}\mu B^{\nu_n-})^{\rm o}\smallskip\\
+&\displaystyle=(1_{\{\nu_n > 0\}}\lambda (A^{\nu_n-})^{\rm o}+1_{\{\nu_n > 0\}}\mu(B^{\nu_n-})^{\rm o})\smallskip\\
+&\displaystyle=(1_{\{\nu_n > 0\}}\lambda (A^{\rm o})^{\nu_n-}+1_{\{\nu_n > 0\}}\mu(B^{\rm o})^{\nu_n-})\smallskip\\
+&\displaystyle=1_{\{\nu_n > 0\}}(\lambda A^{\rm o}+\mu B^{\rm o})^{\nu_n-}.
+\end{array}
+$$
+The second equality is an application of (\ref{scn_dualprop_eq4}) for the case proven above. This shows that (\ref{scn_dualprop_eq4}) holds on the interval $[0,\nu_n)$ and letting {\it n} go to infinity gives the result.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_4}{4}:}\fi\iftex\emph{Proof of 4:}\fi\
+As {\it A} is prelocally IV, $A_0$ is \href{\broot/2009/12/23/localization/#scn_local_lem14}{integrable with respect to} $\mathcal F_0$. Also, as it is optional, $A^{\rm o}_0$ is $\mathcal F_0$-measurable.
+Then, if {\it U} is an $\mathcal F_0$-measurable random variable such that $UA_0$ is integrable then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[UA^{\rm o}_0]
+&\displaystyle=\E[(U1_{[0]})\cdot A^{\rm o}_\infty]\smallskip\\
+&\displaystyle=\E[(U1_{[0]})\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[UA_0].
+\end{array}
+$$
+By definition of conditional expectations, this is equivalent to (\ref{scn_dualprop_eq5}).
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_5}{5}:}\fi\iftex\emph{Proof of 5:}\fi\
+Writing $A=U1_{[\tau,\infty)}$, if {\it A} is prelocally IV then $A_\tau=1_{\{\tau < \infty\}}U$ \href{\broot/2009/12/23/localization/#scn_local_lem14}{is integrable w.r.t.} $\mathcal F_\tau$. So,
+$$
+\E[1_{\{\tau < \infty\}}\lvert U\rvert\,\vert\mathcal F_\tau]=\E[\lvert A_\tau\rvert\,\vert\mathcal F_\tau] < \infty
+$$
+almost surely. Conversely, if $V\equiv\E[1_{\{\tau < \infty\}}\lvert U\rvert\,\vert\mathcal F_\tau]$ is almost surely finite, we can define a sequence of stopping times $\tau_n$ increasing to infinity by, $\tau_n=\tau$ whenever $V > n$ and $\tau_n=\infty$ when $V \le n$. Then, $1_{\{\tau_n > 0\}}A^{\tau_n-}$ has variation bounded by {\it n} and, hence, {\it A} is prelocally IV.
+
+Writing $B=\E[1_{\{\tau < \infty\}}U\,\vert\mathcal F_\tau]1_{[\tau,\infty)}$ then, for optional $\xi$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\xi\cdot B_\infty]
+&\displaystyle=\E[\xi_\tau\E[1_{\{\tau < \infty\}}U\,\vert\mathcal F_\tau]]\smallskip\\
+&\displaystyle=\E[{}^{\rm o}\xi_\tau U]=\E[{}^{\rm o}\xi\cdot A_\infty]
+\end{array}
+$$
+whenever $\xi\cdot B$ and ${}^{\rm o}\xi\cdot A$ are IV, showing that $B=A^{\rm o}$.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_6}{6}:}\fi\iftex\emph{Proof of 6:}\fi\
+Let {\it A} be a nonnegative increasing prelocally IV process. By definition, there exists stopping times $\tau_n$ increasing to infinity such that $1_{\{\tau_n > 0\}}A^{\tau_n-}$ are IV and, by \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm1}{theorem 1} of the previous post, have nonnegative and increasing dual optional projections. We apply statement \ifblog\href{#scn_dualprop_thm1_9}{9}\fi\iftex 9\fi, which will be proven below, in order to commute the dual optional projection with pre-stopping at time $\tau_n$ to see that
+$$
+1_{\{\tau_n > 0\}}(A^{\rm o})^{\tau_n-}=(1_{\{\tau_n > 0\}}A)^{\rm o}
+$$
+is nonnegative and increasing. Letting {\it n} go to infinity shows that $A^{\rm o}$ is nonnegative and increasing.
+We show that (\ref{scn_dualprop_eq7}) holds for nonnegative measurable $\xi$. Although it need not be the case that $\xi$ is $A^{\rm o}$ integrable or that ${}^{\rm o}\xi$ is {\it A}-integrable, as the integrals are nonnegative, the expectations in (\ref{scn_dualprop_eq7}) are well-defined although, possibly, infinite. First (\ref{scn_dualprop_eq7}) holds whenever $\xi\cdot A^{\rm o}$ and ${}^{\rm o}\xi\cdot A$ are integrable, from the definition of the dual optional projection. Furthermore, as {\it A} is prelocally IV, there exists an optional $\beta > 0$ such that $\beta\cdot A$ and, hence, $\beta\cdot A^{\rm o}$ are IV. We can approximate $\xi$ by a sequence of optional processes $\xi^n=\xi\wedge(n\beta)$. Then, (\ref{scn_dualprop_eq7}) holds with $\xi^n$ in place of $\xi$ and, $\xi^n\uparrow\xi$. By \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem4}{dominated convergence of optional projections}, ${}^{\rm o}\xi^n\uparrow{}^{\rm o}\xi$ as {\it n} goes to infinity. So, by monotone convergence of the expectations, (\ref{scn_dualprop_eq7}) holds for all nonnegative measurable $\xi$.
+
+Next, suppose that {\it A} is increasing but not necessarily nonnegative. Then $B\equiv A+\lvert A_0\rvert$ is nonnegative and, applying statement \ifblog\href{#scn_dualprop_thm1_5}{5}\fi\iftex 5\fi\ above,
+$$
+A^{\rm o}=B^{\rm o}-\E[\lvert A_0\rvert\,\vert\mathcal F_0]
+$$
+is increasing. If $\xi$ is a nonnegative measurable process with $\xi_0=0$ then $\xi\cdot B^{\rm o}=\xi\cdot A^{\rm o}$ and, as ${}^{\rm o}\xi_0=0$, we also have ${}^{\rm o}\xi\cdot B={}^{\rm o}\xi\cdot A$. Hence, (\ref{scn_dualprop_eq7}) follows by applying the equality to {\it B}.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_7}{7}:}\fi\iftex\emph{Proof of 7:}\fi\
+As $\xi\cdot A$ is prelocally IV, there exists an optional process $\beta > 0$ such that $\beta\cdot(\xi\cdot A)=(\beta\xi)\cdot A$ is IV. From the definition of the dual optional projection, $(\beta\xi)\cdot A^{\rm o}$ is also IV, so, integrating over $\beta^{-1}$ shows that $\xi$ is {\it A}-integrable and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[(\zeta\beta)\cdot(\xi\cdot A)^{\rm o}_\infty]
+&\displaystyle=\E[({}^{\rm o}\zeta\beta)\cdot(\xi\cdot A)_\infty]\smallskip\\
+&\displaystyle=\E[({}^{\rm o}\zeta\beta\xi)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[(\zeta\beta\xi)\cdot A^{\rm o}_\infty]
+\end{array}
+$$
+holds for all bounded measurable $\zeta$. Therefore,
+$$
+\beta\cdot(\xi\cdot A)^{\rm o}=(\beta\xi)\cdot A^{\rm o}.
+$$
+Integrating $\beta^{-1}$ with respect to both sides gives (\ref{scn_dualprop_eq8}).
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_8}{8}:}\fi\iftex\emph{Proof of 8:}\fi\
+As {\it A} is optional FV, statement \ifblog\href{#scn_dualprop_thm1_1}{1}\fi\iftex 1\fi\ says that it is prelocally IV with dual optional projection $A^{\rm o}=A$. As $\xi\cdot A$ is prelocally IV, there exists an optional $\beta > 0$ so that $\beta\cdot(\xi\cdot A)=(\beta\xi)\cdot A$ is IV. From the definition of the dual optional projection, $\beta\cdot(\xi\cdot A)^{\rm o}$ is also IV.
+Similarly, there is an optional $\gamma > 0$ such that $\gamma\cdot A$ is IV and, by choosing $\beta\lvert{}^{\rm o}\xi\rvert\le\gamma$ we can ensure that $(\beta\,{}^{\rm o}\xi)\cdot A$ is IV. Then, applying the definition of the dual optional projection and using $A^{\rm o}=A$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[(\zeta\beta)\cdot(\xi\cdot A)^{\rm o}_\infty]
+&\displaystyle=\E[({}^{\rm o}\zeta\beta)\cdot(\xi\cdot A)_\infty]\smallskip\\
+&\displaystyle=\E[({}^{\rm o}\zeta\beta\xi)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[{}^{\rm o}({}^{\rm o}\zeta\beta\xi)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[{}^{\rm o}(\zeta\beta\,{}^{\rm o}\xi)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[(\zeta\beta\,{}^{\rm o}\xi)\cdot A_\infty]
+\end{array}
+$$
+for all bounded measurable $\zeta$. So,
+$$
+\beta\cdot(\xi\cdot A)^{\rm o}=(\beta\,{}^{\rm o}\xi)\cdot A.
+$$
+Integrating $\beta^{-1}$ with respect to both sides gives (\ref{scn_dualprop_eq9}).
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_9}{9}:}\fi\iftex\emph{Proof of 9:}\fi\
+If $\tau$ is a stopping time then $1_{[0,\tau]}$ is optional (in fact, it is predictable). Applying statement \ifblog\href{#scn_dualprop_thm1_7}{7}\fi\iftex 7\fi\ above,
+$$
+(A^\tau)^{\rm o}=(1_{[0,\tau]}\cdot A)^{\rm o}=1_{[0,\tau]}\cdot A^{\rm o}=(A^{\rm o})^\tau.
+$$
+Similarly, $\xi\equiv1_{[0,\tau)}+1_{\{\tau=0\}}1_{[0]}$ is optional and $A^{\tau-}=\xi\cdot A$. Again applying statement  \ifblog\href{#scn_dualprop_thm1_7}{7}\fi\iftex 7\fi,
+$$
+(A^{\tau-})^{\rm o}=(\xi\cdot A)^{\rm o}=\xi\cdot A^{\rm o}=(A^{\rm o})^{\tau-}.
+$$
+as required.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_10}{10}:}\fi\iftex\emph{Proof of 10:}\fi\
+As {\it A} is prelocally IV, $\E[\lvert\Delta A_\tau\rvert\,\vert\mathcal F_\tau]$ \href{\broot/2009/12/23/localization/#scn_local_lem14}{is almost surely finite} for each stopping time $\tau$, so its optional projection exists.
+Next, as $A^{\rm o}_-$ is left-continuous and adapted, it is optional (in fact, it is predictable). So, $\Delta A^{\rm o}=A^{\rm o}-A^{\rm o}_-$ is optional. In particular, \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{this means that} $\Delta A^{\rm o}_\tau$ is $\mathcal F_\tau$-measurable. We procede in a similar fashion as in the proof of statement  \ifblog\href{#scn_dualprop_thm1_4}{4}\fi\iftex 4\fi. For any $\mathcal F_\tau$-measurable random variable such that $U\Delta A_\tau$ is integrable, then $\xi\equiv 1_{\{\tau > 0\}}U1_{[\tau]}$ is optional and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[U\Delta A^{\rm o}_\tau]
+&\displaystyle=\E[(1_{\{\tau > 0\}}U1_{[\tau]})\cdot A^{o}_\infty]\smallskip\\
+&\displaystyle=\E[(1_{\{\tau > 0\}}U1_{[\tau]})\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[U\Delta A_\tau]
+\end{array}
+$$
+So, by definition of the conditional expectation, $\E[\Delta A_\tau\,\vert\mathcal F_\tau]$ is equal to $\Delta A^{\rm o}_\tau$, showing that $\Delta A^{\rm o}$ is the optional projection of $\Delta A$.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_11}{11}:}\fi\iftex\emph{Proof of 11:}\fi\
+Denoting the increasing part of {\it A} by
+$$
+B_t\equiv(A_0)_++\int_0^t\,(dA)_+
+$$
+then $B$ and $B-A$ are nonnegative and increasing. By statement \ifblog\href{#scn_dualprop_thm1_6}{6}\fi\iftex 6\fi\ above, this means that $B^{\rm o}$ and $B^{\rm o}-A^{\rm o}$ are nonnegative and increasing. So, $\xi\cdot B^{\rm o}$ and $\xi\cdot B^{\rm o}-\xi\cdot A^{\rm o}$ is increasing, for nonnegative bounded $\xi$.
+Denoting the increasing part of $\xi\cdot A^{\rm o}$ by
+$$
+C_t\equiv \xi_0(A^{\rm o}_0)_++\int_0^t\xi\,(dA^{\rm o})_+
+$$
+this means that $\xi\cdot B^{\rm o}-C$ is increasing. Taking expectations and applying (\ref{scn_dualprop_eq7}),
+$$
+\E[C_\infty]\le\E[\xi\cdot B^{\rm o}_\infty]=\E[{}^{\rm o}\xi\cdot B_\infty].
+$$
+This proves the second of equalities (\ref{scn_dualprop_eq12}) for bounded $\xi$ and, by monotone convergence, shows that it holds for all nonnegative $\xi$. The third equality of (\ref{scn_dualprop_eq12}) follows from the second one applied to $-A$, and the first follows from adding together the second and third ones.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm1_12}{12}:}\fi\iftex\emph{Proof of 12:}\fi\
+As $V^n\pm A^n$ are nonnegative increasing processes, we have $\lvert A^n\rvert\le V^n$. By the hypothesis of the theorem, $V\equiv\sum_nV^n$ is prelocally integrable and, hence,
+$$
+\sum\nolimits_n\lvert A^n\rvert\le V,
+$$
+so the sum $A\equiv\sum_nA^n$ is absolutely convergent and $V\pm A$ is increasing. This shows that the variation of {\it A} is bounded by {\it V}, so {\it A} is prelocally IV. Next, by statement  \ifblog\href{#scn_dualprop_thm1_6}{6}\fi\iftex 6\fi\ above, $(V^n)^{\rm o}\pm(A^n)^{\rm o}$ and $V^{\rm o}-\sum_{n\le m}(V^n)^{\rm o}$ are nonnegative increasing processes. So,
+$$
+\sum\nolimits_n\lvert (A^n)^{\rm o}\rvert\le\sum\nolimits_n (V^n)^{\rm o}\le V^{\rm o}.
+$$
+Therefore, $B\equiv\sum_n(A^n)^{\rm o}$ is also absolutely convergent. This shows that, at least, both sides of (\ref{scn_dualprop_eq13}) are well-defined. We just need to demonstrate that they are equal. To do this, we make use of the identities
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\xi\cdot A = \sum\nolimits_n\xi\cdot A^n,\smallskip\\
+&\displaystyle\xi\cdot B = \sum\nolimits_n\xi\cdot (A^n)^{\rm o},
+\end{array}
+$$
+For $\xi$ of the form $U1_{[0,T]}$, for a random variable {\it U} and time $T\ge0$, these are trivial, and extends to arbitrary bounded measurable $\xi$ by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{functional monotone class theorem}. Then, if $\xi$ is any bounded process such that $\xi\cdot V^{\rm o}$ and ${}^{\rm o}\xi\cdot V$ are IV, we have
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\xi\cdot A^{\rm o}_\infty]
+&\displaystyle=\E[{}^{\rm o}\xi\cdot A_\infty]
+=\E\left[\sum\nolimits_n{}^{\rm o}\xi\cdot A^n_\infty\right]\smallskip\\
+&\displaystyle=\sum\nolimits_n\E\left[{}^{\rm o}\xi\cdot A^n_\infty\right]
+=\sum\nolimits_n\E\left[\xi\cdot(A^n)^{\rm o}_\infty\right]\smallskip\\
+&\displaystyle=\E\left[\sum\nolimits_n\xi\cdot(A^n)^{\rm o}_\infty\right]
+=\E[\xi\cdot B_\infty].
+\end{array}
+$$
+In particular, as {\it V} is prelocally integrable, there will be a bounded optional $\beta > 0$ such that $\beta\cdot V$ and, hence, $\beta\cdot V^{\rm o}$ are prelocally IV. Then, for any bounded measurable $\xi$, we can apply the identity above with $\xi\beta$ in place of $\xi$,
+$$
+\E[(\xi\beta)\cdot A^{\rm o}_\infty]=\E[(\xi\beta)\cdot B_\infty].
+$$
+As this holds for all bounded measurable $\xi$, we have $\beta\cdot A^{\rm o}=\beta\cdot B$ and, integrating over $\beta^{-1}$, gives $A^{\rm o}=B$ as required.
+
+
+\subsection*{Proof of Theorem 2}
+\label{scn_dualprop_sec3}
+
+The first 12 statements of theorem \ref{scn_dualprop_thm1} correspond directly to the 12 statements of theorem \ref{scn_dualprop_thm1} and, for the main part, the proofs given above carry across directly. We simply replace `optional' with `predictable', `prelocally IV' with `locally IV', the prestopped process $1_{\{\tau_n > 0\}}A^{\tau_n-}$ by the stopped processes $1_{\{\tau_n > 0\}}A^{\tau_n}$, and `stopping time' by `predictable stopping time' (and $\mathcal F_\tau$ by $\mathcal F_{\tau-}$) where necessary. Here, I will merely mention the points where the argument does not directly carry across and say how it can be modified.
+
+First, in the proof of statement \ifblog\href{#scn_dualprop_thm1_1}{1}\fi\iftex 1\fi, we used the fact that if {\it A} is adapted then so is its variation {\it V} which, consequently, is prelocally IV. In the case where {\it A} is predictable then, by approximating the variation {\it V} along partitions of $\R^+$ (see (\href{\broot/2019/02/08/dual-projections/#scn_dualproj_eq17}{17}) from the previous post), it can be seen that {\it V} is also predictable. This is enough to show that {\it V} \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem3}{is locally bounded}. This fact follows from the fact that, for the stopping times $\tau_n=\inf\{t\ge0\colon V_t\ge n\}$, the stochastic intervals $[\tau_n,\infty)$ are equal to $\{V\ge n\}\in\mathcal P$ and, hence, $\tau_n$ \href{\broot/2016/11/29/the-section-theorems/#scn_sec_lem5}{are predictable stopping times}. If $\tau_{n1},\tau_{n2},\ldots$ \href{\broot/2009/11/30/predictable-stopping-times/}{announce} $\tau_n$, then the stopping times $\sigma_n=\tau_{1n}\vee\cdots\vee\tau_{nn}$ are increasing to infinity, and $1_{\{\sigma_n > 0\}}V^{\sigma_n} \le n$. In particular, {\it V} is locally integrable as required.
+
+In the proof of statement \ifblog\href{#scn_dualprop_thm1_5}{5}\fi\iftex 5\fi, we showed that, for a stopping time $\tau$ and random variable $V=\E[\lvert U\rvert\,\vert\mathcal F_{\tau}]$, then the process $U1_{[\tau,\infty)}$ is prelocally IV so long as {\it V} is almost surely finite. This follows from the fact that $B\equiv V1_{[\tau,\infty)}$ is prelocally integrable. In the case where $\tau$ is a predictable stopping time and the sigma-algebra $\mathcal F_\tau$ is replaced by $\mathcal F_{\tau-}$, then the process {\it B} will be an increasing predictable process, so will be locally IV by the argument in the previous paragraph.
+
+In statement \ifblog\href{#scn_dualprop_thm2_9}{9}\fi\iftex 9\fi\ of theorem \ref{scn_dualprop_thm2}, identity (\ref{scn_dualprop_eq22}) only applies when $\tau$ is a predictable stopping time, whereas the equivalent statement (\ref{scn_dualprop_eq10}) of theorem \ref{scn_dualprop_thm1} applied for all stopping times. This is because they are applications of (\ref{scn_dualprop_eq8},\ref{scn_dualprop_eq19}) with $\xi\equiv1_{[0,\tau)}+1_{\{\tau=0\}}1_{[0]}$, which is optional for any stopping time $\tau$, but requires $\tau$ to be a predictable stopping time for $\xi$ to be predictable so that (\ref{scn_dualprop_eq19}) applies.
+
+
+Finally, statement \href{#scn_dualprop_thm2_13}{13} of theorem \ref{scn_dualprop_thm2} does not correspond to any of the statements of theorem  \ref{scn_dualprop_thm1}, so I give a proof here.
+
+\ifblog\emph{Proof of \href{#scn_dualprop_thm2_13}{13}:}\fi\iftex\emph{Proof of 13:}\fi\
+Starting with the case where {\it A} is IV, then $M\equiv A-A^{\rm p}$ is an adapted process satisfying
+$$
+\E\left[\int_0^t\xi\cdot M_\infty\right]=\E[\xi\cdot A_\infty]-\E[\xi\cdot A^{\rm p}_\infty]=0
+$$
+for bounded predictable $\xi$. In particular, it holds for bounded elementary $\xi$, showing that {\it M} \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{is a martingale}. Next suppose that {\it A} is locally IV. Then, there are stopping times $\tau_n$ increasing to infinity such that $1_{\{\tau_n > 0\}}A^{\tau_n}$ is IV. Then,
+$$
+M^{\tau_n} = 1_{\{\tau_n > 0\}}(A^{\tau_n}-(A^{\tau_n})^{\rm p})
+$$
+is a martingale, so {\it M} is a local martingale. To show uniqueness, suppose that {\it B} is a predictable FV process such that $A-B$ is a local martingale starting from zero. Then, $C\equiv A^{\rm p}-B$ is a predictable local martingale starting from zero.
+By the first statement of Theorem \ref{scn_dualprop_thm2}, {\it C} is a locally IV process starting from zero and with dual predictable projection equal to itself. Letting $\tau_n$ be a sequence of stopping times increasing to infinity such that $C^{\tau_n}$ are IV. Then, as they are class (D) local martingales, $C^{\tau_n}$ \href{\broot/2009/12/24/local-martingales/#scn_locmart_thm1}{are proper martingales} and hence,
+$$
+\E[\xi\cdot C^{\tau_n}_\infty]=0
+$$
+for bounded elementary $\xi$. By the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{functional monotone class theorem}, this extends to all bounded predictable $\xi$.
+Then, as {\it C} is its own dual predictable projection,
+$$
+\E[\xi\cdot C^{\tau_n}_\infty]=\E[{}^{\rm p}\xi\cdot C^{\tau_n}_\infty]=0
+$$
+for all bounded measurable $\xi$. So, $C^{\tau_n}=0$ and, letting {\it n} go to infinity, $B=A^{\rm p}$.
+\end{document}

@@ -1,0 +1,228 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Measurable Projection and the Debut Theorem}\fi
+
+I will discuss some of the immediate consequences of the following deceptively simple looking result.
+
+\begin{theorem}[Measurable Projection]\label{scn_mp_thm1}
+If $(\Omega,\mathcal{F},\P)$ is a complete probability space and $A\in\mathcal{B}(\R)\otimes\mathcal{F}$ then $\pi_\Omega(A)\in\mathcal{F}$.
+\end{theorem}
+
+The notation $\pi_B$ is used to denote the projection from the \href{https://en.wikipedia.org/wiki/Cartesian_product}{cartesian product} $A\times B$ of sets {\it A} and {\it B} onto {\it B}. That is, $\pi_B((a,b)) = b$. As is standard, $\mathcal{B}(\R)$ is the \href{https://en.wikipedia.org/wiki/Borel_set}{Borel sigma-algebra} on the reals, and $\mathcal{A}\otimes\mathcal{B}$ denotes the \href{https://en.wikipedia.org/w/index.php?title=Sigma-algebra&oldid=742678023#Product_.CF.83-algebra}{product of sigma-algebras}.
+
+Theorem \ref{scn_mp_thm1} seems almost obvious. Projection is a very simple map and we may well expect the projection of, say, a Borel subset of $\R^2$ onto $\R$ to be Borel. In order to formalise this, we could start by noting that sets of the form $A\times B$ for Borel {\it A} and {\it B} have an easily described, and measurable, projection, and the Borel sigma-algebra is the closure of the collection such sets under countable unions and under intersections of decreasing sequences of sets. Furthermore, the projection operator commutes with taking the union of sequences of sets. Unfortunately, this method of proof falls down when looking at the limit of decreasing sequences of sets, which does not commute with projection. For example, the decreasing sequence of sets $S_n=(0,1/n)\times\R\subseteq\R^2$ all project onto the whole of $\R$, but their limit is empty and has empty projection.
+
+There is an interesting history behind Theorem \ref{scn_mp_thm1}, as mentioned by Gerald Edgar on MathOverflow (\ref{ref_GE}) in answer to \href{http://mathoverflow.net/q/879/1004}{\ifblog<i>The most interesting mathematics mistake?</i>\fi\iftex{\it The most interesting mathematics mistake?}\fi} In a 1905 paper, Henri Lebesgue asserted that the projection of a Borel subset of the plane onto the line is again a Borel set (Lebesgue, (\ref{ref_HL}), pp 191--192). This was based on the erroneous assumption that projection commutes with the limit of a decreasing sequence of sets. The mistake was spotted, in 1916, by Mikhail Suslin, and led to his investigation of \href{https://en.wikipedia.org/wiki/Analytic_set}{analytic sets} and to begin the study of what is now known as \href{https://en.wikipedia.org/wiki/Descriptive_set_theory}{descriptive set theory}. See Kanamori, (\ref{ref_AK}), for more details. In fact, as was shown by Suslin, projections of Borel sets need not be Borel. So, by considering the case where $\Omega=\R$ and $\mathcal{F}=\mathcal{B}(\R)$, Theorem \ref{scn_mp_thm1} is false if the completeness assumption is dropped. I will give a proof of Theorem \ref{scn_mp_thm1} but, as it is a bit involved, this is left for a later post.
+
+For now, I will state some consequences of the measurable projection theorem which are important to the theory of continuous-time stochastic processes, starting with the following. Throughout this post, the underlying probability space $(\Omega,\mathcal{F})$ is assumed to be complete, and stochastic processes are taken to be real-valued, or take values in the extended reals $\bar\R=\R\cup\{\pm\infty\}$, with time index ranging over $\R_+$. For a first application of measurable projection, it allows us to show that the supremum of a  \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{jointly measurable} processes is measurable.
+
+\begin{lemma}\label{scn_mp_lem2}
+If {\it X} is a jointly measurable process and $S\in\mathcal{B}(\mathbb{R}_+)$ then $\sup_{s\in S}X_s$ is measurable.
+\end{lemma}
+\begin{proof}
+Setting $U=\sup_{s\in S}X_s$ then, for each real {\it K}, $U > K$ if and only if $X_s > K$ for some $s\in S$. Hence,
+$$
+U^{-1}\left((K,\infty]\right)=\pi_\Omega\left((S\times\Omega)\cap X^{-1}\left((K,\infty]\right)\right).
+$$
+By the measurable projection theorem, this is in $\mathcal{F}$ and, as sets of the form $(K,\infty]$ generate the Borel sigma-algebra on $\mathbb{\bar R}$, {\it U} is $\mathcal{F}$-measurable.
+\end{proof}
+
+Next, the running maximum of a jointly measurable process is again jointly measurable.
+
+\begin{lemma}\label{scn_mp_lem3}
+If {\it X} is a jointly measurable process then $X^*_t\equiv\sup_{s\le t}X_s$ is also jointly measurable.
+\end{lemma}\more
+\begin{proof}
+The process $Y_t\equiv\sup_{s < t}X_s$ is left-continuous, and is measurable by Lemma \ref{scn_mp_lem2}.
+So, \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/#scn_procs_lem2}{\ifblog<i>Y</i>\fi\iftex $Y$\fi\ is jointly measurable}. Then, $X^*=X\vee Y$ is jointly measurable.
+\end{proof}
+
+
+Lemma \ref{scn_mp_lem2} extends in the obvious way to \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{progressively measurable} processes. For the remainder of this post, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\R_+},\P)$.
+
+\begin{lemma}\label{scn_mp_lem4}
+If {\it X} is a progressively measurable process and $S\in\mathcal{B}([0,t])$ for some time {\it t}, then $\sup_{s\in S}X_s$ is $\mathcal{F}_t$-measurable.
+\end{lemma}
+\begin{proof}
+By definition of progressive measurability, for each time {\it t}, $1_{[0,t]}X$ is $\mathcal{B}(\R_+)\otimes\mathcal{F}_t$-measurable. Hence, by Lemma \ref{scn_mp_lem2},
+$$
+\sup_{s\in S}X_s=\sup_{s\in S}1_{\{s\in[0,t]\}}X_s
+$$
+is $\mathcal{F}_t$-measurable.
+\end{proof}
+
+We can also show that the running maximum of a progressively measurable process is itself progressive.
+
+\begin{lemma}\label{scn_mp_lem5}
+If {\it X} is an a progressively measurable process then $X^*_t\equiv\sup_{s\le t}X_s$ is itself progressively measurable so, in particular, \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_lem4}{is adapted}.
+\end{lemma}
+\begin{proof}
+By definition, for any fixed time $t\ge0$, the process $1_{[0,t]}X$ is $\mathcal{B}(\R_+)\otimes\mathcal{F}_t$-measurable. Lemma \ref{scn_mp_lem3} then says that $1_{[0,t]}X^*$ is also $\mathcal{B}(\R_+)\otimes\mathcal{F}_t$-measurable, so $X^*$ is progressive.
+\end{proof}
+
+It is often useful to look at the left or right limits of stochastic processes. As arbitrary processes do not necessarily have paths for which these limits exist, we look at the limit supremum. The limit supremum and left/strict-left/right/strict-right limits of a process are defined as
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\limsup_{s\to t}X_s&\displaystyle=\lim_{\epsilon\to0}\sup_{s\in(t-\epsilon,t+\epsilon)}X_s,\smallskip\\
+\displaystyle\limsup_{s\uparrow t}X_s&\displaystyle=\lim_{\epsilon\to0}\sup_{s\in(t-\epsilon,t]}X_s,\smallskip\\
+\displaystyle\limsup_{s\uparrow\uparrow t}X_s&\displaystyle=\lim_{\epsilon\to0}\sup_{s\in(t-\epsilon,t)}X_s,\smallskip\\
+\displaystyle\limsup_{s\downarrow t}X_s&\displaystyle=\lim_{\epsilon\to0}\sup_{s\in[t,t+\epsilon)}X_s,\smallskip\\
+\displaystyle\limsup_{s\downarrow\downarrow t}X_s&\displaystyle=\lim_{\epsilon\to0}\sup_{s\in(t,t+\epsilon)}X_s.
+\end{array}
+$$
+
+To be clear, when $t=0$ I take $X_s=X_0$ for $s < 0$ in these definitions so that, for example, $\limsup_{s\uparrow\uparrow0}X_s=X_0$.
+Measurable projection enables us to show that these processes are progressively measurable processes whenever {\it X} is.
+
+\begin{lemma}\label{scn_mp_lem6}
+If {\it X} is a progressively measurable process then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle t&\displaystyle\mapsto\limsup_{s\uparrow t}X_s,\smallskip\\
+\displaystyle t&\displaystyle\mapsto\limsup_{s\uparrow\uparrow t}X_s
+\end{array}
+$$
+are progressively measurable. If, furthermore, the filtration $\mathcal{F}_\cdot$ is right-continuous, then
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle t&\displaystyle\mapsto\limsup_{s\downarrow t}X_s,\smallskip\\
+\displaystyle t&\displaystyle\mapsto\limsup_{s\downarrow\downarrow t}X_s,\smallskip\\
+\displaystyle t&\displaystyle\mapsto\limsup_{s\to t}X_s
+\end{array}
+$$
+are progressively measurable.
+\end{lemma}
+\begin{proof}
+For each positive integer {\it n}, choose a sequence of times $0=t^n_0 < t^n_1 < \cdots$ increasing to infinity, and such that the mesh $\sup_k(t^n_k-t^n_{k-1})$ goes to zero as {\it n} goes to infinity. For example, $t^n_k=k/n$. Define the process $Y^n$ by $Y^n_0=X_0$ and
+$$
+Y^n_t=\sup\left\{X_s\colon s\in[t^n_{k-1},t)\right\}.
+$$
+for {\it t} in the interval $(t^n_{k-1},t^n_k]$. This is left-continuous and, by Lemma \ref{scn_mp_lem4}, is adapted. So, \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_lem4}{it is progressive} and, hence,
+$$
+\limsup_{s\uparrow\uparrow t}X_s=\lim_{n\to\infty}Y^n_t
+$$
+is progressive. This also implies that
+$$
+\limsup_{s\uparrow t}X_s = X_t\vee\limsup_{s\uparrow\uparrow t}X_s
+$$
+is progressive. Now, with times $t^n_k$ as above, define the processes $Z^n$ by
+$$
+Z^n_t=\sup\left\{X_s\colon s\in(t,t^n_k]\right\}
+$$
+for {\it t} in the interval $[t^n_{k-1},t^n_k)$. This is right-continuous and $Z_t\equiv\lim_{n\to\infty}Z^n_t$ is equal to $\limsup_{s\downarrow\downarrow t}X_s$.
+By Lemma \ref{scn_mp_lem4}, $X_t$ is $\mathcal{F}_{t_k}$-measurable over $t < t^n_k$.
+Choosing any times $t > s \ge 0$, for all large enough {\it n} there exists {\it k} with $t\ge t^n_k > s$. So, $1_{[0,s]}Z^n$ will be $\mathcal{B}(\R_+)\otimes\mathcal{F}_t$-measurable. Letting {\it n} go to infinity and then letting {\it s} increase to {\it t} shows that $1_{[0,t)}Z$ is $\mathcal{B}(\R_+)\otimes\mathcal{F}_t$-measurable. Furthermore, $Z_t$ is $\mathcal{F}_{t+\epsilon}$-measurable for all positive $\epsilon$, so is $\mathcal{F}_{t+}$-measurable. Then,
+$$
+1_{[0,t]}Z=1_{[0,t)}Z + 1_{[t]}Z_t
+$$
+is $\mathcal{B}(\R_+)\otimes\mathcal{F}_{t+}$-measurable. If $\mathcal{F}_{t+}=\mathcal{F}_t$ for all {\it t} this shows that {\it Z} is progressive. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\lim_{s\downarrow t}X_s = X_t\vee\limsup_{s\downarrow\downarrow t}X_s\smallskip\\
+&\displaystyle\lim_{s\to t}X_s = (\limsup_{s\uparrow t}X_s)\vee(\limsup_{s\downarrow t}X_s)
+\end{array}
+$$
+are also progressive.
+\end{proof}
+
+The graph of a random time $\tau\colon\Omega\to\bar\R_+$ is
+$$
+[\tau]\equiv\left\{(t,\omega)\in\R_+\times\Omega\colon t=\tau(\omega)\right\}.
+$$
+Measurable projection allows us to classify \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_def1}{stopping times} by the measurability of their graphs.
+
+\begin{lemma}\label{scn_mp_lem7}
+Let $\tau\colon\Omega\to\bar\R_+$ be any map. Then,
+\begin{itemize}
+\item $\tau$ is measurable if and only if $[\tau]$ is jointly measurable.
+\item $\tau$ is a stopping time if and only if $[\tau]$ is progressive.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Clearly, if $\tau$ is measurable then $[\tau]$ will be jointly measurable and, if $\tau$ is a stopping time then
+$$
+1_{[\tau]}=1_{[\tau,\infty)}-1_{(\tau,\infty)}
+$$
+is a difference of right and left-continuous adapted processes and, hence, \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_lem4}{is progressive}.
+
+Conversely, setting $X=1_{[\tau]}$ then,
+$$
+X^*_t=1_{\{\tau\le t\}}.
+$$
+So, if {\it X} is jointly measurable then Lemma \ref{scn_mp_lem3} shows that $\tau$ is measurable and, if {\it X} is progressive, then Lemma \ref{scn_mp_lem5} shows that $\tau$ is a stopping time.
+\end{proof}
+
+\subsection*{The Debut Theorem}
+\label{scn_mp_sec2}
+
+A common use of measurable projection is in the proof of the \emph{debut theorem}. This states that the first time that a progressively measurable process enters a (Borel) measurable set is a stopping time. We have already proven a version of this \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_thm2}{for right-continuous processes} in these notes, which only required elementary measure theory. I now look at the general version.
+
+The \emph{debut} of a set $A\subseteq\R_+\times\Omega$ is
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle D_A\colon\Omega\to\bar\R_+,\smallskip\\
+&\displaystyle D_A(\omega)=\inf\left\{t\in\R_+\colon(t,\omega)\in A\right\}.
+\end{array}
+$$
+The debut theorem states that this is a stopping time when {\it A} is progressive.
+
+\begin{theorem}[Debut Theorem]\label{scn_mp_thm8}
+If $A\subseteq\R_+\times\Omega$ is progressively measurable, and the underlying filtration is right-continuous, then $D_A$ is a stopping time.
+\end{theorem}
+\begin{proof}
+For each positive time {\it t}, the set of $\omega\in\Omega$ for which $D_A < t$ is
+$$
+\left\{D_A < t\right\}=\pi_\Omega\left(\left([0,t)\times\Omega\right)\cap A\right)
+$$
+As {\it A} is progressive $([0,t)\times\Omega)\cap A$ is in $\mathcal{B}(\R_+)\otimes\mathcal{F}_t$ and, by Theorem \ref{scn_mp_thm1}, its projection is in $\mathcal{F}_t$. As the filtration is right-continuous, this means that $D_A$ \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem4}{is a stopping time}.
+\end{proof}
+
+Conversely, as $\{D_A < \infty\}$ is equal to the projection $\pi_\Omega(A)$, the measurable projection theorem is also an immediate consequence of the debut theorem, and Theorems \ref{scn_mp_thm1} and \ref{scn_mp_thm8} are seen to be equivalent.
+
+The debut theorem implies that, for progressive processes, hitting times of measurable sets are stopping times. When {\it X} is right-continuous and {\it K} is closed, this was proven by more elementary methods much \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_thm2}{earlier in these notes}. The generalisation here requires measurable projection.
+
+\begin{theorem}\label{scn_mp_thm9}
+If {\it X} is a progressively measurable process and $K\subseteq\R$ is Borel then, assuming the underlying filtration $\mathcal{F}_\cdot$ is right-continuous,
+$$
+\tau\equiv\inf\left\{t\in\R_+\colon X_t\in K\right\}
+$$
+is a stopping time.
+\end{theorem}
+\begin{proof}
+This follows immediately from Theorem \ref{scn_mp_thm8}, as $\tau$ is the debut of the progressively measurable set $X^{-1}(K)$.
+\end{proof}
+
+
+\subsection*{References}
+\label{scn_mp_sec2}
+
+\begin{enumerate}
+\item\label{ref_GE}Edgar, G. (2014) {\it Most interesting mathematics mistake?} MathOverflow. \href{http://mathoverflow.net/a/898/1004}{Link}.
+\item\label{ref_AK}Kanamori, A. (1995) {\it The Emergence of Descriptive Set Theory}. From Dedekind to G\"odel: Essays on the Deveopment of the Foundations of Mathematics, Syth\`ese Library volume 251, 241--262. \href{http://dx.doi.org/10.1007/978-94-015-8478-4\iftex\_\fi\ifblog_\fi10}{doi:10.1007/978-94-015-8478-4\iftex\_\fi\ifblog_\fi10}. Free \href{http://math.bu.edu/people/aki/2.pdf}{pdf} available from his website.
+\item\label{ref_HL}Lebesgue, H. (1905) {\it Sur les fonctions repr\'esentables analytiquement}. Journal de Math\'ematiques Pures et Appliqu\'ees. Vol. 1, 139--216. \href{http://eudml.org/doc/234955}{Link}.\end{enumerate}
+
+\end{document}

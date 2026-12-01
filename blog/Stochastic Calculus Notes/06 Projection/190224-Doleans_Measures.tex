@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Dol\'eans Measures}\fi
+
+Note: This is an incomplete post which has not been uploaded to the blog.
+
+An \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary} stochastic process defined with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$ is a piecewise constant, left-continuous, and adapted process of the form
+$$
+\xi_t=Z_01_{[0]}+\sum_{k=1}^nZ_k1_{\{s_k < t\le t_k\}}.
+$$
+Here, $n$ is a nonnegative integer, $s_k < t_k$ are fixed times in $\R^+$, and $Z_k$ are random variables which are $\mathcal F_{s_k}$-measurable, for $k\ge1$, and $Z_0$ is $\mathcal F_0$-measurable. As usual, we assume that the underlying filtered probability space is complete. The relevance of elementary processes to our approach to stochastic calculus is that there is a simple explicit form for the integral of an elementary process $\xi$ with respect to any other real valued process $X$,
+\begin{equation}\label{scn_doleans_eq6x}
+\xi\cdot X_t = Z_0X_0+\sum_{k=1}^nZ_k(X_{t_k\wedge t}-X_{s_k\wedge t}).
+\end{equation}
+As in recent posts, we are using $\xi\cdot X_t$ to denote the integral over the range $[0,t]$, which takes into account of the value of $\xi$ at time 0. A major achievement of the theory of stochastic integration is to extend the integral to all bounded \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} processes $\xi$. In contrast to classical integrals which evaluate to a real number, $\xi\cdot X_t$ is a random variable. This opens up the possibility of defining stochastic integration for integrators {\it X} for which the \href{https://en.wikipedia.org/wiki/Lebesgue?Stieltjes_integration}{Lebesgue-Stieltjes} integral does not exist on individual sample paths of {\it X}, leading to the theory of \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}. However, extending the integral in this way is not straightforward and, in particular, showing that \href{\broot/2010/03/22/martingales-are-integrators/}{local martingales are good integrators} is an important but difficult statement to establish. If, instead, we take the expected value of (\ref{scn_doleans_eq6x}) then we obtain an expression for $\E[\xi\cdot X]$, which is just a real number. We can then attempt to extend this, as a classical measure, to the entire predictable sigma-algebra. This is a much simpler problem than constructing the stochastic integral itself, but is still a powerful technique. As we will see in this post, such measures exist for \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{submartingales} and \href{\broot/2012/04/12/quasimartingales/}{quasimartingales}, and leads directly to a construction of the stochastic integral for square-integrable martingales and to the \href{\broot/2011/12/30/the-doob-meyer-decomposition/}{Doob-Meyer decomposition}.
+
+\begin{definition}[Dol\'eans Measure]
+The Dol\'eans measure, $\mu_X$, of a real-valued integrable process {\it X} is a finite signed measure on $(\R^+\times\Omega,\mathcal P)$ satisfying
+\begin{equation}\label{scn_doleans_eq1x}
+\mu_X(\xi)=\E\left[\xi\cdot X_\infty\right]
+\end{equation}
+for all bounded elementary processes $\xi$.
+\end{definition}\more
+
+In many cases, the Dol\'eans measure is a much simpler object to study than the stochastic integral $\xi\cdot X$. For example, in case {\it X} is a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} starting from zero, $\mu_X$ is identically zero. More generally, if {\it X} decomposes as the sum of a martingale starting from zero and a cadlag integrable variation process {\it A}, then it can be seen that $\mu_X(\xi)$ is equal to $\E[\xi\cdot A_\infty]$ where the integral with respect to {\it A} is defined as the Lebesgue-Stieltjes integral along sample paths.
+We note that, in general, it is not immediate that the Dol\'eans measure exists. However, if it does, then it is uniquely defined.
+
+\begin{lemma}
+If it exists, the Dol\'eans measure $\mu_X$ is uniquely defined and is a $\P$\href{\broot/2019/02/08/dual-projections/#scn_dualproj_def5}{-measure} on $\mathcal P$.
+\end{lemma}
+\begin{proof}
+As the elementary predictable sets \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_lem3}{generate the predictable sigma-algebra}, the uniqueness of $\mu_X$ is an immediate consequence of the \href{https://en.wikipedia.org/wiki/Monotone_class_theorem}{monotone class theorem}. To show that it is a $\P$-measure, we just need to show that it vanishes on evanescent processes. If $\xi$ is evanescent, then $\xi=1_A\xi$ for some $A\in\mathcal F$ with zero probability. By assumption on the underlying probability space, $A\in\mathcal F_0$. It follows that $1_A\zeta$ is predictable for any predictable $\zeta$. In particular, if $\zeta$ is elementary then $(1_A\zeta)\cdot X=1_A(\zeta\cdot X)$ and, hence, $\mu_X(1_A\zeta)=0$. The functional monotone class theorem extends this to all bounded predictable $\zeta$ so, in particular, $\mu_X(\xi)=\mu_X(1_A\xi)=0$.
+\end{proof}
+
+The most straightforward class of Dol\'eans measures is for integrable variation processes, as the integral $\xi\cdot X$ can be defined in the pathwise sense and is integrable. Recall that we use \emph{raw IV process} to refer to a right-continuous integrable process with integrable variation over the whole of $[0,\infty)$.
+
+\begin{lemma}
+If {\it X} is a right-continuous raw IV process, then its Dol\'eans measure exists and satisfies (\ref{scn_doleans_eq1x}) for all bounded predictable $\xi$.
+\end{lemma}
+\begin{proof}
+This is stated by \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm6}{theorem 6} of the post on dual projections.
+\end{proof}
+
+Using the results of the post on dual projections and, specifically, the section on $\P$\href{\broot/2019/02/08/dual-projections/#scn_dualproj_sec2}{-measures}, we see that the Doob-Meyer decomposition for a process {\it X} is a consequence of the existence of its Dol\'eans measure.
+
+\begin{theorem}\label{scn_doleans_thm4}
+Let {\it X} be a real-valued integrable and adapted process with Dol\'eans measure $\mu_X$. Then, there is a unique decomposition
+\begin{equation}\label{scn_doleans_eq3x}
+X = M + A
+\end{equation}
+where {\it M} is a martingale starting from zero and {\it A} is a predictable FV process. Furthermore, {\it A} is of integrable variation and
+\begin{equation}\label{scn_doleans_eq4x}
+\mu_X(\xi)=\E[\xi\cdot A_\infty]
+\end{equation}
+for all bounded predictable $\xi$ and, if $\mu_X$ is a positive measure, then {\it A} is increasing.
+\end{theorem}
+\begin{proof}
+We use the results on $\P$-measures from \href{\broot/2019/02/08/dual-projections/#scn_dualproj_sec2}{the post on dual projections}. By \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm7}{theorem 7} of that post, there exists a unique predictable $\P$-measure, $\mu_X^{\rm p}$ on $\mathcal B(\R)\otimes\mathcal F$ extending $\mu_X$. Then, there is a \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm6}{unique integrable IV process} {\it A} satisfying $\mu_A=\mu_X^{\rm p}$, implying (\ref{scn_doleans_eq4x}). By equivalence of statements 1 and 5 of \href{\broot/2019/02/08/dual-projections/#scn_dualproj_thm10}{theorem 10}, {\it A} is predictable. So, writing $M=X-A$, for bounded elementary $\xi$,
+$$
+\E\left[\xi\cdot M_\infty\right]=\mu_X(\xi)-\mu_A(\xi)=0.
+$$
+Therefore, {\it M} \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{is a martingale} as required.
+
+To prove uniqueness, suppose that $X=M^\prime+A^\prime$ is another such decomposition. Then, $A-A^\prime$ is a local martingale and, \href{\broot/2019/02/24/properties-of-the-dual-projections/#scn_dualprop_thm2_13}{hence} $A^\prime=A^{\rm p}=A$ as required.
+\end{proof}
+
+Of particular interest for Dol\'eans measures, is the fact that they exist for submartingales.
+
+\begin{theorem}[Dol\'eans]\label{scn_doleans_thm5}
+Let {\it X} be a \href{\broot/2009/12/22/class-d-processes/}{class (D)} cadlag submartingale. Then, its Dol\'eans measure $\mu_X$ exists and, if $X_0\ge0$, is a positive measure.
+\end{theorem}
+
+The proof of this is given \href{#scn_doleans_sec2}{below}. First, we demonstrate some of the important consequences of theorem \ref{scn_doleans_thm5}, starting with the \href{\broot/2011/12/30/the-doob-meyer-decomposition/}{Doob-Meyer decomposition}.
+
+\begin{theorem}[Doob-Meyer Decomposition]
+Let {\it X} be a class (D) cadlag submartingale. Then, there is a unique decomposition
+$$
+X = M + A
+$$
+where {\it M} is a martingale starting from zero and {\it A} is a predictable increasing process.
+\end{theorem}
+\begin{proof}
+Replacing {\it X} by $X-X_0$ if necessary, we may suppose that $X_0=0$. Theorem \ref{scn_doleans_thm5} says that the Dol\'eans measure of {\it X} exists and is positive.  So, the result follows from theorem \ref{scn_doleans_thm4}.
+\end{proof}
+
+Next, square-integrable martingales, {\it X}, satisfy a form of the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm5}{Ito isometry} which refers to the Dol\'eans measure of $X^2$.
+
+\begin{lemma}
+Let {\it X} be a cadlag $L^2$-bounded martingale. Then, $X^2$ is a class (D) submartingale with Dol\'eans measure $\mu_{X^2}$ satisfying
+\begin{equation}\label{scn_doleans_eq2x}
+\E\left[(\xi\cdot X_\infty)^2\right]=\mu_{X^2}(\xi^2)
+\end{equation}
+for all bounded elementary $\xi$.
+\end{lemma}
+\begin{proof}
+As {\it X} is a square-integrable martingale, $X^2$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{is a submartingale}.
+Applying Doob's $L^2$ \href{\broot/2009/12/21/martingale-inequalities/}{martingale inequality}
+$$
+\E\left[\sup_tX_t^2\right]\le4\sup_t\E[X_t^2] < \infty
+$$
+shows that $X^2$ is dominated by an integrable random variable $\sup_tX^2_t$, so is class (D). Theorem \ref{scn_doleans_thm5} says that its Dol\'eans measure $\mu_{X^2}$ exists and is a positive measure. It just remains to verify (\ref{scn_doleans_eq2x}). Rearranging the elementary integrals gives
+$$
+(\xi\cdot X)^2=\xi^2\cdot X^2+2(\xi(\xi\cdot X-\xi X))\cdot X
+$$
+and $\xi(\xi\cdot X-\xi X)$ is elementary. As {\it X} is a square integrable martingale, the final term above is a martingale, so has zero expectation giving
+$$
+\E[(\xi\cdot X_\infty)^2]=\E[\xi^2\cdot X^2_\infty]=\mu_{X^2}(\xi^2)
+$$
+as required.
+\end{proof}
+
+A consequence of the Ito isometry, (\ref{scn_doleans_eq2x}), is that the stochastic integral can be defined for martingales which are bounded in the $L^2$ norm.
+
+\begin{theorem}[Stochastic Integration]\label{scn_doleans_thm8}
+Let {\it X} be a cadlag $L^2$-bounded martingale. Then, there exists a unique linear map
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle L^2(\mu_{X^2})\to L^2(\P),\smallskip\\
+&\displaystyle\xi\mapsto\xi\cdot X_\infty
+\end{array}
+$$
+satisfying (\ref{scn_doleans_eq6x}) for bounded elementary $\xi$, and satisfying (\ref{scn_doleans_eq2x}) for all $\xi\in L^2(\mu_{X^2})$.
+\end{theorem}
+\begin{proof}
+By the monotone class theorem, the bounded elementary processes form a dense subspace of $L^2(\mu_{X^2})$. Equation (\ref{scn_doleans_eq2x}) says that $\xi\mapsto\xi\cdot X_\infty$ is an isometry from this dense subspace to $L^2(\P)$ and, by \href{https://en.wikipedia.org/wiki/Continuous_linear_extension}{continuous linear extensions}, has a unique extension to all of $L^2(\mu_{X^2})$ satisfying (\ref{scn_doleans_eq2x}).
+\end{proof}
+
+It should be noted that, \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem6}{using localization}, the existence of the stochastic integral can immediately be generalized from $L^2$-bounded martingales to all processes which are \href{\broot/2009/12/23/localization/}{locally} square-integrable martingales and, then, using pathwise integration for FV processes, to all sums of local square integrable martingales and FV processes. This \href{\broot/2011/03/28/the-bichteler-dellacherie-theorem/#scn_bdt_thm1}{consists exactly of the space of semimartingales}. So, it is possible to use theorem \ref{scn_doleans_thm8} as the foundation for the general theory of stochastic integration.
+
+\subsection*{Existence of the Dol\'eans Measure of a Submartingale}
+\label{scn_doleans_sec2}
+
+We now prove theorem \ref{scn_doleans_thm5}, showing that the Dol\'eans measure of a class (D) cadlag submartingale {\it X} exists and, if $X_0\ge0$, is a positive measure.
+Replacing $X$ by $X-X_0$ if necessary, we may suppose, without loss of generality. that $X_0=0$. Defining $\mu$ on the bounded elementary processes by
+$$
+\mu(\xi)=\E[\xi\cdot X_\infty]=\E\left[\int_0^\infty\xi\,dX\right],
+$$
+it needs to be shown that this extends to a finite measure on the predictable sigma-algebra. We verify the following properties
+\begin{enumerate}
+\item $\mu$ is a linear nonnegative map ${\rm b}\mathcal E\to\R$ such that $\mu([0])=0$ and $\mu([0,t])$ is bounded over $t\in\R^+$.
+\item $\mu((t,t_n])\to0$ as $n\to\infty$ for any $t\in\R^+$ and sequence $t_n\in\R^+$ decreasing to $t$.
+\item $\mu((\tau_n,t])\to0$ as $n\to\infty$ for any $t\in\R^+$ and sequence of elementary stopping times $\tau_n$ increasing to infinity.
+\end{enumerate}
+That $\mu$ is linear follows from linearity of the integral $\xi\mapsto\xi\cdot X$, and the submartingale condition ??? implies that $\E[\xi\cdot X_\infty]\ge0$ for nonnnegative elementary $\xi$, so $\mu$ is nonnegative. The condition $\mu([0])=0$ is immediate from the assumption that $X_0=0$ and, the class (D) property implies that, in particular, $\mu([0,t])=\E[X_t]$ is bounded over $t\in\R^+$.
+
+Next, consider a $t\in\R^+$, a sequence $t_n\in\R^+$ decreasing to $t$, and a sequence of simple stopping times $\tau_n$ increasing to infinity. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\mu((t,t_n])=\E[X_{t_n}-X_t]\to0,\smallskip\\
+&\displaystyle\mu((\tau_n,t])=\E[1_{\{\tau_n < t\}}(X_t-X_{\tau_n\wedge t})]\to0.
+\end{array}
+$$
+In the first line, right-continuity of {\it X} implies that the term inside the expectation tends to zero. In both cases, the class (D) property implies that the terms inside the expectations are uniformly integrable over {\it n}, so the expectations vanish in the limit $n\to\infty$.
+
+We have verified the three requirements above for $\mu$ and, now, show that this is sufficient to extend to a positive measure on the predictable sigma-algebra. The idea is to use the Caratheodary Extension Theorem.
+
+
+\subsection*{Quasimartingales}
+\label{scn_doleans_sec3}
+
+
+\begin{theorem}
+Let {\it X} be a class (D) cadlag quasimartingale. Then, its Dol\'eans measure exists.
+\end{theorem}
+
+\begin{theorem}[Doob-Meyer Decomposition]
+Let {\it X} be a cadlag class (D) quasimartingale. Then, there is a unique decomposition
+$$
+X = M + A
+$$
+where {\it M} is a martingale starting from zero and {\it A} is a predictable increasing process.
+\end{theorem}
+
+\end{document}

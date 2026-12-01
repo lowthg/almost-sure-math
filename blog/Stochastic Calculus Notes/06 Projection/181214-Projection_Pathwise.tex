@@ -1,0 +1,132 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Pathwise Properties of Optional and Predictable Projections}\fi
+
+Recall that the the \href{\broot/2017/03/06/the-projection-theorems-2/}{optional and predictable projections} of a process are defined, firstly, by a measurability property and, secondly, by their values at \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping times}. Namely, the optional projection is measurable with respect to the \href{\broot/2016/11/15/optional-processes/}{optional sigma-algebra}, and its value is defined at each stopping time by a conditional expectation of the original process. Similarly, the predictable projection is measurable with respect to the \href{\broot/2016/11/22/predictable-processes/}{predictable sigma-algebra} and its value at each \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time} is given by a conditional expectation. While these definitions can be powerful, and many properties of the projections follow immediately, they say very little about the sample paths. Given a stochastic process {\it X} defined on a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$ with optional projection ${}^{\rm o}\!X$ then, for each $\omega\in\Omega$, we may be interested in the sample path $t\mapsto{}^{\rm o}\!X_t(\omega)$. For example, is it continuous, right-continuous, \href{\broot/2009/12/18/cadlag-modifications/}{cadlag}, etc? Answering these questions requires looking at ${}^{\rm o}\!X_t(\omega)$ simultaneously at the uncountable set of times $t\in\R^+$, so the definition of the projection given by specifying its values at each individual stopping time, up to almost-sure equivalence, is not easy to work with. I did establish some of the basic properties of the projections in the \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/}{previous post}, but these do not say much regarding sample paths.
+
+I will now establish the basic properties of the sample paths of the projections. Although these results are quite advanced, most of the work has already been done in these notes when we established some \href{\broot/2017/02/28/pathwise-regularity-of-optional-and-predictable-processes/}{pathwise properties of optional and predictable processes} in terms of their behaviour along sequences of stopping times, and of predictable stopping times. So, the proofs in this post are relatively simple and will consist of applications of these earlier results.
+
+Before proceeding, let us consider what kind of properties it is reasonable to expect of the projections. Firstly, it does not seem reasonable to expect the optional projection ${}^{\rm o}\!X$ or the predictable projection ${}^{\rm p}\!X$ to satisfy properties not held by the original process {\it X}. Therefore, in this post, we will be concerned with the sample path properties which are \emph{preserved} by the projections. Consider a process with constant paths. That is, $X_t=U$ at all times {\it t}, for some bounded random variable {\it U}. This has about as simple sample paths as possible, so any properties preserved by the projections should hold for the optional and predictable projections of {\it X}. However, we know what \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{the projections of this process} are. Letting {\it M} be the \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} defined by $M_t=\E[U\,\vert\mathcal F_t]$ then, assuming that the underlying filtration is right-continuous, {\it M} has a \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag modification} and, furthermore, this modification \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{is the optional projection} of {\it X}. So, assuming that the filtration is right-continuous, the optional projection of {\it X} is cadlag, meaning that it is right-continuous and has left limits everywhere. So, we can hope that the optional projection preserves these properties. If the filtration is not right-continuous, then {\it M} need not have a cadlag modification, so we cannot expect optional projection to preserve right-continuity in this case. However, {\it M} does still have a \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{version with left and right limits everywhere}, which \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{is the optional projection} of {\it X}. So, without assuming right-continuity of the filtration, we may still hope that the optional projection preserves the existence of left and right limits of a process. Next, the predictable projection \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{is equal to the left limits}, ${}^{\rm p}\!X_t=M_{t-}$, which is left-continuous with left and right limits everywhere. Therefore, we can hope that predictable projections preserve left-continuity and the existence of left and right limits. The existence of cadlag martingales which are not continuous, such as the \href{\broot/2010/06/24/poisson-processes/}{compensated Poisson process}, imply that optional projections do not generally preserve left-continuity and the predictable projection does not preserve right-continuity.
+
+Recall that I previously constructed \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/}{a version of the optional projection} and \href{\broot/2016/11/01/predictable-projection-for-left-continuous-processes/}{the predictable projection} for processes which are, respectively, right-continuous and left-continuous. This was done by defining the projection at each deterministic time and, then, enforcing the respective properties of the sample paths. We can use the results in those posts to infer that the projections do indeed preserve these properties, although I will now more direct proofs in greater generality, and using the more general definition of the optional and predictable projections.
+
+We work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$.
+As usual, we say that the sample paths of a process satisfy any stated property if they satisfy it \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+Since integrability conditions will be required, I mention those now. Recall that a process {\it X} is of \href{\broot/2009/12/22/class-d-processes/}{class (D)} if the set of random variables $X_\tau$, over stopping times $\tau$, is uniformly integrable. It will be said to be \emph{locally of class (D)} if there is a sequence $\tau_n$ of stopping times increasing to infinity and such that $1_{\{\tau_n > 0\}}1_{[0,\tau_n]}X$ is of class (D) for each {\it n}. Similarly, it will be said to be \emph{prelocally of class (D)} if  there is a sequence $\tau_n$ of stopping times increasing to infinity and such that $1_{[0,\tau_n)}X$ is of class (D) for each {\it n}.
+
+
+\begin{theorem}\label{scn_projpaths_thm1}
+Let {\it X} be pre-locally of class (D), with optional projection ${}^{\rm o}\!X$. Then,
+\begin{itemize}
+\item if {\it X} has left limits, so does ${}^{\rm o}\!X$.
+\item if {\it X} has right limits, so does ${}^{\rm o}\!X$.
+\end{itemize}
+Furthermore, if the underlying filtration is right-continuous then,
+\begin{itemize}
+\item if {\it X} is right-continuous, so is ${}^{\rm o}\!X$.
+\item if {\it X} is \href{\broot/2009/12/18/cadlag-modifications/}{cadlag}, so is ${}^{\rm o}\!X$.
+\end{itemize}
+\end{theorem}\more
+\begin{proof}
+First, as {\it X} is prelocally of class (D), there exists stopping times $\tau_n$ increasing to infinity such that $X^n\equiv1_{[0,\tau_n)}X$ is of class (D) for each {\it n}. As $[0,\tau_n)$ is optional, the optional projection satisfies,
+$$
+1_{[0,\tau_n)}{}^{\rm o}\!X={}^{\rm o}\!X^n.
+$$
+As $X^n$ satisfies any of the conditions considered in the theorem (left limits, right limits, right-continuity) whenever {\it X} does, it is enough to prove the result for $X^n$. That is, we may suppose that {\it X} is of class (D).
+
+Using \href{\broot/2017/02/28/pathwise-regularity-of-optional-and-predictable-processes/#scn_pathwise_thm3}{theorem 3} of the post on pathwise regularity of optional and predictable processes, we can now run through the statements of the theorem.
+
+Let $\tau_n$ be a uniformly bounded and decreasing sequence of stopping times. If {\it X} has right limits then $X_{\tau_n}$ converges and, under the class (D) assumption, is uniformly integrable. So,
+\begin{equation}\label{scn_projpaths_eq1x}
+\E[{}^{\rm o}\!X_{\tau_n}]=\E[X_{\tau_n}]\to\E[\lim\nolimits_nX_{\tau_n}].
+\end{equation}
+The first equality is straight from the definition of the optional projection. So, $\E[{}^{\rm o}\!X_{\tau_n}]$ converges to a limit and, as ${}^{\rm o}\!X$ is optional, this implies that it has right limits everywhere.
+Similarly, if {\it X} has left limits, then we can consider a uniformly bounded increasing sequence of stopping times, $\tau_n$. As above, the limit (\ref{scn_projpaths_eq1x}) holds, and we conclude that ${}^{\rm o}\!X$ has left limits.
+
+We now suppose that {\it X} is right-continuous, and consider a uniformly bounded sequence of stopping times $\tau_n$ decreasing to a limit $\tau$. If the underlying filtration is right-continuous, $\tau$ \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem5}{will also be a stopping time}. So, using the fact that $X_{\tau_n}$ is uniformly integrable and converges to $X_\tau$,
+$$
+\E[{}^{\rm o}\!X_{\tau_n}]=\E[X_{\tau_n}]\to\E[X_\tau]=\E[{}^{\rm o}\!X_\tau].
+$$
+As ${}^{\rm o}\!X$ is optional, we conclude that it is right-continuous.
+
+Finally, if the filtration is right-continuous and {\it X} is cadlag, then ${}^{\rm o}\!X$ will be cadlag, by combining the results above for right-continuity and the existence of left limits.
+\end{proof}
+
+The predictable projection behaves similarly, except that instead of right-continuity, it preserves left-continuity.
+
+\begin{theorem}\label{scn_projpaths_thm2}
+Let {\it X} be a locally of class (D), with predictable projection ${}^{\rm p}\!X$. Then,
+\begin{itemize}
+\item if {\it X} has left limits, so does ${}^{\rm p}\!X$.
+\item if {\it X} has right limits, so does ${}^{\rm p}\!X$.
+\item if {\it X} is left-continuous, so is ${}^{\rm p}\!X$.
+\item if {\it X} is caglad, so is ${}^{\rm p}\!X$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The proof follows similar lines as that given above for the optional projection. As {\it X} is locally of class (D), there exists a sequence of stopping times $\tau_n$ increasing to infinity, and such that $X^n\equiv1_{\{\tau_n > 0\}}1_{[0,\tau_n]}X$ is of class (D). As $1_{\{\tau_n > 0\}}1_{[0,\tau_n]}$ is predictable,
+$$
+1_{\{\tau_n > 0\}}1_{[0,\tau_n]}{}^{\rm p}\!X={}^{\rm p}\!X^n.
+$$
+As $X^n$ satisfies any of the properties of the theorem (left limits, right limits, left-continuity) whenever {\it X} does, we just need to prove the result for each $X^n$. That is, we may suppose that {\it X} is of class (D).
+
+Using \href{\broot/2017/02/28/pathwise-regularity-of-optional-and-predictable-processes/#scn_pathwise_thm4}{theorem 4} from the post on regularity of the paths of optional and predictable processes, we run through the statements of the theorem.
+
+Let $\tau_n$ be a uniformly bounded and decreasing sequence of predictable stopping times. If {\it X} has right limits then the sequence $X_{\tau_n}$ converges and, using the class (D) property, is uniformly integrable. So, from the definition of the predictable projection,
+\begin{equation}\label{scn_projpaths_eq2x}
+\E[{}^{\rm p}\!X_{\tau_n}]=\E[X_{\tau_n}]\to\E[\lim\nolimits_nX_{\tau_n}].
+\end{equation}
+So, $\E[{}^{\rm p}\!X_{\tau_n}]$ converges and, as ${}^{\rm p}\!X$ is predictable, this implies that ${}^{\rm p}\!X$ has right limits. Similarly, if {\it X} has left limits, then we can let $\tau_n$ be a uniformly bounded increasing sequence of predictable stopping times. As above, the limit (\ref{scn_projpaths_eq2x}) holds, and we conclude that ${}^{\rm p}\!X$ has left limits. 
+
+Now suppose that {\it X} is left-continuous and let $\tau_n$ be a uniformly bounded sequence of predictable stopping times increasing to a limit $\tau$. Then, $\tau$ \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem5}{is also a predictable stopping time}. Using the fact that $X_{\tau_n}$ converges to $X_\tau$ and, by the class (D) property, is uniformly integrable, the definition of the predictable projections gives,
+$$
+\E[{}^{\rm p}\!X_{\tau_n}]=\E[X_{\tau_n}]\to\E[X_\tau]=\E[{}^{\rm p}\!X_\tau].
+$$
+As ${}^{\rm p}\!X$ is predictable, we conclude that it is left-continuous.
+
+Finally, recall that a process {\it X} is caglad if it is left-continuous with right limits. The above results applied separately for left-continuity and right limits implies that ${}^{\rm p}\!X$ will be caglad.
+\end{proof}
+
+\subsection*{Necessity of the Integrability Conditions}
+
+Above, we imposed integrability conditions before showing that the optional and predictable projections preserve various pathwise properties. Specifically, for the optional projection, it was required that the process is prelocally of class (D) and, for the predictable projection, it was required to be locally of class (D). By the means of a simple example, I will now demonstrate that the results are not true if these conditions are dropped. I construct a continuous process whose optional and predictable projections exist, but do not have left and right limits everywhere (so, also, are neither right-continuous nor left-continuous).
+
+In the following example, we will let the underlying filtration be trivial, so that $\mathcal F_t$ consists of the events of probability 0 or 1. In that case, every $\mathcal F_\cdot$-stopping time will be almost-surely constant. It then follows that the predictable and optional projection of a process {\it X} exist if and only if $X_t$ is integrable at each time, and the projections are equal to the deterministic process
+$$
+{}^{\rm o}\!X_t={}^{\rm p}\!X_t = \E[X_t].
+$$
+Now, suppose that there is a nonnegative random variable, {\it U}, defined on the probability space, with infinite expectation. I will consider the case where $\P(U\ge x)=1/x$ for all $x\ge1$, which can be constructed by $U=1/V$ for {\it V} uniformly distributed on the unit interval. It can be seen that $\E[ K\wedge U]=\log K$ for all $K > 0$. Starting with a continuous function $\varphi\colon\R_{>0}\to\R^+$, define a process
+$$
+X_t = \min\left(\varphi(\lvert 1-t\rvert),\lvert 1-t\rvert U\right).
+$$
+This is continuous with $X_1=0$ and, for all $s > 0$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle{}^{\rm o}\!X_{1\pm s}
+={}^{\rm p}\!X_{1\pm s}
+&\displaystyle=\E[\min(\varphi(s),sU)]\smallskip\\
+&\displaystyle=s\log(\varphi(s)/s).
+\end{array}
+$$
+For example, taking $\varphi(s)=s\exp(s^{-2})$, we see that ${}^{\rm o}\!X_{1\pm s}$ and ${}^{\rm p}\!X_{1\pm s}$ diverge to infinity as {\it s} goes to zero. This would contradict theorems \ref{scn_projpaths_thm1} and \ref{scn_projpaths_thm2} above, if the integrability conditions were dropped.
+\end{document}

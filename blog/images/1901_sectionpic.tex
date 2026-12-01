@@ -1,0 +1,43 @@
+% process with "latex sectionpic && dvips sectionpic -E -o"
+\documentclass{minimal}
+\usepackage{pstricks,pst-eps,pst-node,pst-plot,amsfonts}
+
+\begin{document}
+
+\TeXtoEPS
+\begin{pspicture}(-1.1,-0.5)(8.5,5.6)
+\psaxes[labels=none,ticks=none]{->}(8.5,5.6)
+\rput[r](-0.1,5.1){$(\Omega,\mathcal{F})$}
+\rput[t](4.5,-0.1){$(\mathbb{R},\mathcal{B})$}
+
+\newrgbcolor{S}{0.4 0.4 0.6}
+\psset{fillstyle=solid,fillcolor=S,linestyle=none,showpoints=false,yunit=0.7}
+\psccurve(3,3)(3,6)(4,6)(5,7)(6,6)(6,3)(4,4)
+\psccurve(4.5,3.5)(4.5,2)(5,1.5)(4,2)(4,3)
+\psccurve(6,0.2)(6.2,1)(5.7,1)
+
+\psset{fillstyle=none,linestyle=dashed,linewidth=0.01}
+\psline(0,0.2)(6,0.2)
+\psline(6.05,1.1)(0,1.1)
+\psline(0,1.42)(4.8,1.42)
+\psline(4.4,3)(3.1,3)
+\psline(3.15,6.07)(5,6.07)
+\psline(5,7)(0,7)
+
+\psset{linestyle=solid,linewidth=0.03}
+\pscurve(6,0.2)(5.9,0.7)(6.05,1.1)
+\pscurve(4.8,1.42)(4.2,2.2)(4.4,3)
+\pscurve(3.1,3)(2.8,4.5)(3.15,6.07)
+\pscurve(5,6.07)(5.1,6.5)(5,7)
+
+\rput[bl](3.6,4.6){$S\in \mathcal{B}\otimes\mathcal{F}$}
+\rput[c](1,3.6){\rnode{A}{$\tau(\omega)$}}
+\rput[c](2.75,4.5){\rnode{B}{}}
+\rput[c](4.15,2.2){\rnode{C}{}}
+\ncline{->}{A}{B}
+\ncline{->}{A}{C}
+
+\end{pspicture}
+\endTeXtoEPS
+
+\end{document}

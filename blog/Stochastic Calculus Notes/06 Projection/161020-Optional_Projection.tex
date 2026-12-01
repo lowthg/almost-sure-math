@@ -1,0 +1,446 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Optional Projection For Right-Continuous Processes}\fi
+
+In \href{https://en.wikipedia.org/wiki/Filtering_problem_(stochastic_processes)}{filtering theory}, we have a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$ and a \emph{signal process} $\{X_t\}_{t\in\R_+}$. The sigma-algebra $\mathcal{F}_t$ represents the collection of events which are observable up to and including time {\it t}. The process {\it X} is not assumed to be \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted}, so need not be directly observable. For example, we may only be able to measure an \emph{observation process} $Z_t=X_t+\epsilon_t$, which incorporates some noise $\epsilon_t$, and generates the filtration $\mathcal{F}_t$, so is adapted. The problem, then, is to compute an estimate for $X_t$ based on the observable data at time {\it t}. Looking at the expected value of {\it X} conditional on the observable data, we obtain the following estimate for {\it X} at each time $t\in\R_+$,
+\begin{equation}\label{scn_opproj_eq1}
+Y_t=\E[X_t\;\vert\mathcal{F}_t]{\rm\ \ (a.s.)}
+\end{equation}
+The process {\it Y} is adapted. However, as (\ref{scn_opproj_eq1}) only defines {\it Y} up to a zero probability set, it does not give us the paths of {\it Y}, which requires specifying its values simultaneously at the uncountable set of times in $\R_+$. Consequently, (\ref{scn_opproj_eq1}) does not tell us the distribution of {\it Y} at random times. So, it is necessary to specify a good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{version} for {\it Y}.
+
+\emph{Optional projection} gives a uniquely defined process which satisfies (\ref{scn_opproj_eq1}), not just at every time {\it t} in $\R_+$, but also at all \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping times}. The full theory of optional projection for \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{jointly measurable} processes requires the optional section theorem. As I will demonstrate, in the case where {\it X} is right-continuous, optional projection can be done by more elementary methods.
+
+Throughout this post, it will be assumed that the underlying filtered probability space satisfies the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions}, meaning that it is complete and right-continuous, $\mathcal{F}_{t+}=\mathcal{F}_t$. Stochastic processes are considered to be defined \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}. That is, two processes are considered to be the same if they are equal up to evanescence. In order to apply (\ref{scn_opproj_eq1}), some integrability requirements need to imposed on {\it X}. Often, to avoid such issues, optional projection is defined for uniformly bounded processes. For a bit more generality, I will relax this requirement a bit and use \href{\broot/2009/12/23/localization/#scn_local_sec3}{prelocal integrability}. Recall that, in these notes, a process {\it X} is prelocally integrable if there exists a sequence of stopping times $\tau_n$ increasing to infinity and such that
+\begin{equation}\label{scn_opproj_eq2}
+1_{\{\tau_n > 0\}}\sup_{t < \tau_n}\lvert X_t\rvert
+\end{equation}
+is integrable. This is a \href{\broot/2009/12/23/localization/#scn_local_lem14}{strong enough condition} for the conditional expectation (\ref{scn_opproj_eq1}) to exist, not just at each fixed time, but also whenever {\it t} is a stopping time. The main result of this post can now be stated.
+
+\begin{theorem}[Optional Projection]\label{scn_opproj_thm1}
+Let {\it X} be a right-continuous and prelocally integrable process. Then, there exists a unique right-continuous process {\it Y} satisfying (\ref{scn_opproj_eq1}).
+\end{theorem}
+
+Uniqueness is immediate, as (\ref{scn_opproj_eq1}) determines {\it Y}, almost-surely, at each fixed time, and this is enough to \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/#scn_procs_lem1}{uniquely determine right-continuous processes} up to evanescence. Existence of {\it Y} is the important part of the statement, and the proof will be left until \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_pf1}{further down} in this post.
+
+The process defined by Theorem \ref{scn_opproj_thm1} is called the \emph{optional projection} of {\it X}, and is denoted by ${}^{\rm o}\!X$. That is, ${}^{\rm o}\!X$ is the unique right-continuous process satisfying
+\begin{equation}\label{scn_opproj_eq3}
+{}^{\rm o}\!X_t=\E[X_t\;\vert\mathcal{F}_t]{\rm\ \ (a.s.)}
+\end{equation}
+for all times {\it t}. In practise, the process {\it X} will usually not just be right-continuous, but will also have left limits everywhere. That is, it is \href{\broot/2009/12/18/cadlag-modifications/}{cadlag}.
+
+\begin{theorem}\label{scn_opproj_thm2}
+Let {\it X} be a cadlag and prelocally integrable process. Then, its optional projection is cadlag.
+\end{theorem}
+
+A simple example of optional projection is where $X_t$ is constant in {\it t} and equal to an integrable random variable {\it U}. Then, ${}^{\rm o}\!X_t$ is the \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag version} of the martingale $\E[U\;\vert\mathcal{F}_t]$.\more
+
+The proof of Theorem \ref{scn_opproj_thm2} will also be left until \href{#scn_opproj_lem13}{later}. Existence of the optional projection for cadlag processes is simpler than for right-continuous processes, and I will prove the existence of the optional projection separately for cadlag and right-continuous processes below. For now, we show the basic properties of the optional projection assuming that it exists. Linearity of the projection is straightforward.
+
+\begin{lemma}\label{scn_opproj_lem3}
+Let {\it X} and {\it Y} be right-continuous and prelocally integrable processes. Then, for $\mathcal{F}_0$-measurable random variables $\lambda$, $\mu$,
+$$
+{}^{\rm o}(\lambda X+\mu Y)=\lambda\,^{\rm o}\!X+\mu\,^{\rm o}Y.
+$$
+\end{lemma}
+\begin{proof}
+It is clear that $\lambda X+\mu Y$ is right-continuous and prelocally integrable. Setting $Z=\lambda\,^{\rm o}\!X+\mu\,^{\rm o}Y$ we have,
+$$
+Z_t=\lambda\E[X_t\;\vert\mathcal{F}_t]+\mu\E[Y_t\;\vert\mathcal{F}_t]
+=\E[\lambda X_t+\mu Y_t\;\vert\mathcal{F}_t]
+$$
+almost surely. So, by definition, {\it Z} is the optional projection of $\lambda X+\mu Y$.
+\end{proof}
+
+It is also easy to show that optional projection commutes with multiplication by an adapted process.
+
+\begin{lemma}\label{scn_opproj_lem4}
+Let {\it U} and {\it X} be right-continuous processes such that {\it U} is adapted and {\it X} and {\it UX} are prelocally integrable. Then,
+\begin{equation}\label{scn_opproj_eq4}
+{}^{\rm o}(UX)=U\,^{\rm o}\!X.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The process $Z=U\,^{\rm o}\!X$ is right-continuous and, as {\it U} is adapted,
+$$
+Z_t=U_t\E[X_t\;\vert\mathcal{F}_t]=\E[U_tX_t\;\vert\mathcal{F}_t]
+$$
+almost surely. So, by definition, {\it Z} is the optional projection of {\it UX}.
+\end{proof}
+
+One of the most important properties of the optional projection is the fact that equation (\ref{scn_opproj_eq3}) still holds when {\it t} is generalized to be any stopping time.
+
+\begin{theorem}\label{scn_opproj_thm5}
+If {\it X} is a right-continuous and prelocally integrable process then, for all stopping times $\tau$,
+\begin{equation}\label{scn_opproj_eq5}
+1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau=\E\left[1_{\{\tau < \infty\}}X_\tau\;\vert\mathcal{F}_\tau\right]{\rm\ \ (a.s.)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+In order to avoid having to keep multiplying by the term $1_{\{\tau < \infty\}}$ in expressions such as (\ref{scn_opproj_eq5}), I will take all processes to be 0 at infinity.
+Suppose, first, that $\sup_t\lvert X_t\rvert$ is integrable. Let {\it U} be a bounded $\mathcal{F}_\tau$-measurable random variable. If $\tau$ is a simple stopping time taking values in a finite set $S\subseteq\R_+$ then, using the fact that $1_{\{\tau=t\}}U$ is $\mathcal{F}_t$-measurable for all times {\it t},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[U\,^{\rm o}\!X_\tau]&\displaystyle=\sum_{t\in S}\E[1_{\{\tau = t\}}U\,^{\rm o}\!X_t]\smallskip\\
+&\displaystyle=\sum_{t\in S}\E[1_{\{\tau = t\}}UX_t]
+=\E[UX_\tau].
+\end{array}
+$$
+As ${}^{\rm o}\!X_\tau$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{is $\mathcal{F}_\tau$-measurable}, this proves (\ref{scn_opproj_eq5}) and, in particular, implies that the set of random variables
+$$
+\lvert{}^{\rm o}\!X_\tau\rvert=\lvert\E[X_\tau\;\vert\mathcal{F}_\tau]\rvert\le\E[\sup_t\lvert X_t\rvert\;\vert\mathcal{F}_\tau],
+$$
+over simple stopping times $\tau$ is uniformly integrable.
+
+Next, let $\tau$ be an arbitrary stopping time and $\tau_n\ge\tau$ be a sequence of simple stopping times decreasing to $\tau$. Then, using right-continuity of {\it X} and ${}^{\rm o}\!X$ and the fact that {\it U} is $\mathcal{F}_{\tau_n}$-measurable,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[U\,^{\rm o}\!X_\tau]&\displaystyle=\lim_{n\to\infty}\E[U\,^{\rm o}\!X_{\tau_n}]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[UX_{\tau_n}]=\E[UX_\tau].
+\end{array}
+$$
+This proves (\ref{scn_opproj_eq5}) in the case where $\sup_t\lvert X_t\rvert$ is integrable.
+
+If {\it X} is prelocally integrable, then let $\tau_n$ be stopping times increasing to infinity such that (\ref{scn_opproj_eq2}) is integrable. From Lemma \ref{scn_opproj_lem4},
+$$
+{}^{\rm o}(1_{[0,\tau_n)}X)=1_{[0,\tau_n)}{}^{\rm o}\!X
+$$
+and the above shows that
+$$
+1_{\{\tau < \tau_n\}}{}^{\rm o}\!X_\tau = \E[1_{\{\tau < \tau_n\}}X_\tau\;\vert\mathcal{F}_\tau]
+=1_{\{\tau < \tau_n\}}\E[X_\tau\;\vert\mathcal{F}_\tau]
+$$
+(almost surely). Letting $\tau_n$ increase to infinity gives the result.
+\end{proof}
+
+Finally, we show that optional projection is indeed a \href{https://en.wikipedia.org/wiki/Projection_(linear_algebra)}{projection operator}. That is, applying it twice gives the same result as applying it once.
+
+\begin{lemma}\label{scn_opproj_lem6}
+If {\it X} is a right-continuous and prelocally integrable process, then so is its optional projection ${}^{\rm o}\!X$ and,
+$$
+{}^{\rm o}({}^{\rm o}\!X)={}^{\rm o}\!X.
+$$
+\end{lemma}
+\begin{proof}
+The fact that ${}^{\rm o}\!X$ is adapted and right-continuous means that it is equal to its own optional projection, just so long as we can show that it satisfies the requirement of prelocal integrability. Supposing first that $\sup_t\lvert X_t\rvert$ is integrable, we have the bound,
+$$
+\lvert{}^{\rm o}\!X_t\rvert=\lvert\E[X_t\;\vert\mathcal{F}_t]\rvert\le\E\left[\sup_{t\ge0}\lvert X_t\rvert\;\Big\vert\mathcal{F}_t\right]
+$$
+The right hand side is a martingale so, taking a cadlag version, \href{\broot/2009/12/23/localization/#scn_local_lem10}{is locally integrable} and hence prelocally integrable. Now, for arbitrary prelocally integrable {\it X}, let $\tau_n$ be a sequence of stopping times increasing to infinity such that (\ref{scn_opproj_eq2}) is integrable. Then, using Lemma (\ref{scn_opproj_lem4}),
+$$
+1_{[0,\tau_n)}{}^{\rm o}\!X={}^{\rm o}(1_{[0,\tau_n)}X)
+$$
+is prelocally integrable for each {\it n}. So, ${}^{\rm o}\!X$ is prelocally integrable as required.
+\end{proof}
+
+
+\subsection*{Optional Projection of Increasing Processes}
+\label{scn_opproj_sec2}
+
+Existence of the optional projection for increasing processes is relatively simple, and follows from the existence of cadlag modifactions of \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_def2}{submartingales}.
+
+\begin{lemma}\label{scn_opproj_lem7}
+Let {\it X} be an integrable, right-continuous and increasing process. Then, its optional projection exists and is a cadlag submartingale.
+\end{lemma}
+\begin{proof}
+As {\it X} is integrable, the process {\it Y} can de defined at each time {\it t} by (\ref{scn_opproj_eq1}). For times $s\le t$, the fact that {\it X} is increasing gives
+$$
+\E[Y_t\;\vert\mathcal{F}_s]=\E[X_t\;\vert\mathcal{F}_s]\ge\E[X_s\;\vert\mathcal{F}_s]=Y_s.
+$$
+So, {\it Y} is a submartingale. If $t_n$ is a sequence of times decreasing to $t$ then, by \href{https://en.wikipedia.org/wiki/Dominated_convergence_theorem}{dominated convergence},
+$$
+\E[Y_{t_n}]=\E[X_{t_n}]\to\E[X_t]=\E[Y_t]
+$$
+as {\it n} goes to infinity. Therefore, {\it Y} \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{has a cadlag modification} which, by definition, is the optional projection of {\it X}.
+\end{proof}
+
+\subsection*{Optional Projection of Integrable Variation Processes}
+\label{scn_opproj_sec3}
+
+Now, suppose that {\it X} is right-continuous with finite variation over each bounded interval. By the \href{https://www.encyclopediaofmath.org/index.php/Function_of_bounded_variation#Jordan_decomposition}{Jordan decomposition}, $X-X_0$ can be represented as the difference of increasing and right-continuous processes $X^+$, $X^-$, starting from 0,
+$$
+X_t=X_0 + X^+_t-X^-_t
+$$
+and the sum of $X^+$ and $X^-$ is the variation of {\it X},
+\begin{equation}\label{scn_opproj_eq6}
+X^+_t+X^-_t=\int_0^t\,\lvert dX\rvert.
+\end{equation}
+It can be seen that $X^+_t$ and $X^-_t$ are measurable, by writing
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X^+&\displaystyle=\lim\sum_{k=1}^n(X_{t_k}-X_{t_{k-1}})_+,\smallskip\\
+\displaystyle X^-&\displaystyle=\lim\sum_{k=1}^n(X_{t_k}-X_{t_{k-1}})_-,
+\end{array}
+$$
+where the limit is taken over a sequence of partitions $0=t_0\le t_1\le\cdots\le t_n=t$ with mesh $\max_k\lvert t_k-t_{k-1}\rvert$ going to zero. This decomposition gives a quick method of extending Lemma \ref{scn_opproj_lem7} to processes with integrable variation.
+
+\begin{lemma}\label{scn_opproj_lem8}
+Let {\it X} be a right-continuous integrable process with integrable variation over all finite time periods. Then, its optional projection exists and is cadlag.
+\end{lemma}
+\begin{proof}
+As {\it X} has integrable variation over finite time periods, (\ref{scn_opproj_eq6}) shows that its increasing and decreasing components are integrable. So, applying Lemma \ref{scn_opproj_lem7}, the optional projections of $X_0+X^+$ and $X^-$ exist and are cadlag submartingales. The optional projection of {\it X} can then be constructed as
+$$
+{}^{\rm o}\!X_t={}^{\rm o}(X_0+X^+)_t-{}^{\rm o}(X^-)_t.
+$$
+\end{proof}
+
+This proof tells us more than just that ${}^{\rm o}\!X$ exists and is cadlag. It expresses ${}^{\rm o}\!X$ as the difference of submartingales. Although I will not make use of it here, this additional information is incorporated by the following lemma.
+
+\begin{lemma}\label{scn_opproj_lem9}
+Under the hypothesis of Lemma \ref{scn_opproj_lem8}, ${}^{\rm o}\!X$ is a \href{\broot/2012/04/12/quasimartingales/}{quasimartingale} with \href{\broot/2012/04/12/quasimartingales/#scn_qm_def1}{mean variation}
+$$
+{\rm Var}_t({}^{\rm o}\!X)\le\E\left[\int_0^t\,\lvert dX\rvert\right].
+$$
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma \ref{scn_opproj_lem8}, the optional projections of $Y=X_0+X^+$ and $Z=X^-$ are submartingales and ${}^{\rm o}\!X={}^{\rm o}Y-{}^{\rm o}\!Z$. Using \href{\broot/2012/04/12/quasimartingales/#scn_qm_eq4}{subadditivity} of the mean variation,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {\rm Var}_t({}^{\rm o}\!X)&\displaystyle\le{\rm Var}_t({}^{\rm o}Y)+{\rm Var}_t({}^{\rm o}\!Z)\smallskip\\
+&\displaystyle=\E[{}^{\rm o}Y_t-{}^{\rm o}Y_0]+\E[{}^{\rm o}Z_t-{}^{\rm o}Z_0]\smallskip\\
+&\displaystyle=\E[Y_t-Y_0]+\E[Z_t-Z_0]\smallskip\\
+&\displaystyle=\E[X^+_t+X^-_t]=\E\left[\int_0^t\,\lvert dX\rvert\right]
+\end{array}
+$$
+The first equality here is just the formula for the \href{\broot/2012/04/12/quasimartingales/#scn_qm_lem3}{mean variation of a submartingale} and the final equality is (\ref{scn_opproj_eq6}). In particular, ${\rm Var}_t({}^{\rm o}\!X)$ is finite so, by definition, {\it X} is a quasimartingale.
+\end{proof}
+
+\subsection*{Optional Projection of Cadlag Processes}
+\label{scn_opproj_sec4}
+
+I will construct the optional projection of cadlag processes by taking limits of integrable variation processes, and apply the results above. The approximation by processes of integrable variation is given by the following lemma.
+
+\begin{lemma}\label{scn_opproj_lem10}
+Let {\it X} be a cadlag process such that $\sup_{t\ge0}\lvert X_t\rvert$ is integrable. Then, there exists a sequence $\{X^n\}_{n=1,2,\ldots}$ of cadlag processes of integrable variation such that, for each $t\in\R_+$,
+\begin{equation}\label{scn_opproj_eq7}
+\E\left[\sup_{s\le t}\lvert X_s-X^n_s\rvert\right]\to0
+\end{equation}
+as {\it n} goes to infinity.
+\end{lemma}
+\begin{proof}
+For any fixed $\epsilon > 0$ and $t\ge0$, it is enough to construct an integrable variation process {\it Y} such that
+\begin{equation}\label{scn_opproj_eq8}
+\E\left[\sup_{s\le t}\lvert X_s-Y_s\rvert\right] < \epsilon.
+\end{equation}
+Applying this to a sequence of times $t_n$ increasing to infinity and $\epsilon_n$ decreasing to zero will then give the required processes $Y^n$.
+Choosing $0 < \delta < \epsilon$, define the sequence $\tau_0,\tau_1,\ldots$ of random times,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \tau_0 &\displaystyle=0,\smallskip\\
+\displaystyle \tau_{n+1}&\displaystyle=\inf\left\{s\ge\tau_n\colon\lvert X_s-X_{\tau_n}\rvert\ge\delta\right\}.
+\end{array}
+$$
+As {\it X} is not adapted, these will not be stopping times. However, the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_thm2}{debut theorem for right-continuous processes}, applied with respect to the constant filtration $\mathcal{G}_s=\mathcal{F}$, shows that $\tau_n$ are $\mathcal{F}$-measurable. Furthermore, the sequence $\tau_n$ increases to infinity. Otherwise, as {\it X} has left limits everywhere, the sequence $X_{\tau_n}$ would converge to a finite limit, contradicting the inequality $\lvert X_{\tau_n}-X_{\tau_{n-1}}\rvert\ge\delta$.
+
+Now, for each $n\ge0$, define the process
+$$
+Z^n_t=\sum_{k=1}^n1_{\{\tau_{k-1}\le t < \tau_k\}}X_{\tau_{k-1}}.
+$$
+These are cadlag with variation
+$$
+\sum_{k=1}^n\lvert X_{\tau_k}-X_{\tau_{k-1}}\rvert\le (2n+1)\sup_{t\ge0}\lvert X_t\rvert,
+$$
+which is integrable. Also, by construction, we have $\lvert X_s-Z^n_s\rvert < \delta$ for $\tau_n > s$ and $Z^n_s=0$ otherwise. So, using dominated convergence,
+$$
+\lim_{n\to\infty}\E\left[\sup_{s\le t}\lvert X_s-Z^n_s\rvert\right]\le\delta < \epsilon.
+$$
+Taking $Y=Z^n$ for large enough {\it n} gives (\ref{scn_opproj_eq8}).
+\end{proof}
+
+Now, the optional projection of a cadlag process can be constructed as the limit of optional projections of integrable variation processes. We start with the case where {\it X} is dominated in $L^1$.
+
+\begin{lemma}\label{scn_opproj_lem11}
+Let {\it X} be a cadlag process such that $\sup_{t\ge0}\lvert X_t\rvert$ is integrable. Then the optional projection of {\it X} exists and is cadlag.
+\end{lemma}
+\begin{proof}
+Let $X^n$ be a sequence of cadlag integrable variation processes satisfying (\ref{scn_opproj_eq7}). Lemma \ref{scn_opproj_lem8} guarantees that the optional projections ${}^{\rm o}\!X^n$ exist and are cadlag. Looking at the difference of the optional projections at a time $s\le t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\left\lvert{}^{\rm o}\!X^n_s-{}^{\rm o}\!X^m_s\right\rvert &\displaystyle=\left\lvert\E[X^n_s-X^m_s\;\vert\mathcal{F}_s]\right\rvert\smallskip\\
+&\displaystyle\le\E\left[\sup_{u\le t}\lvert X^n_u-X^m_u\rvert\;\Big\vert\mathcal{F}_s\right].
+\end{array}
+$$
+The right hand side of this inequality is a martingale, so \href{\broot/2009/12/21/martingale-inequalities/#scn_mi_thm1}{Doob's maximal inequality} can be applied for any $K > 0$.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \P\left(\sup_{s\le t}\lvert{}^{\rm o}\!X^n_s-{}^{\rm o}\!X^m_s\rvert\ge K\right) &\displaystyle\le K^{-1}\E\left[\sup_{u\le t}\lvert X^n_u-X^m_u\rvert\right]\smallskip\\
+&\displaystyle\to0
+\end{array}
+$$
+as {\it m} and {\it n} go to infinity. So, the sequence ${}^{\rm o}\!X^n$ converges \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_def1}{ucp} to a \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm1}{cadlag limit} {\it Y}. By dominated convergence, taking limits in probability,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle Y_t=\lim_{n\to\infty}{}^{\rm o}\!X^n_t&\displaystyle=\lim_{n\to\infty}\E[X^n_t\;\vert\mathcal{F}_t]\smallskip\\
+&\displaystyle=\E[X_t\;\vert\mathcal{F}_t],
+\end{array}
+$$
+and {\it Y} is the optional projection of {\it X}.
+\end{proof}
+
+To complete the construction of the optional projection for cadlag processes, Lemma \ref{scn_opproj_lem11} needs to be extended to the case where {\it X} is only prelocally integrable. This generalization is done by the following.
+
+\begin{lemma}\label{scn_opproj_lem12}
+Let {\it X} be a prelocally integrable right-continuous process, and suppose that $\tau_n$ are stopping times increasing to infinity such that the optional projections of $1_{[0,\tau_n)}X$ exist. Then, the optional projection of {\it X} exists and
+\begin{equation}\label{scn_opproj_eq9}
+1_{[0,\tau_n)}{}^{\rm o}\!X={}^{\rm o}(1_{[0,\tau_n)}X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $m < n$, as $\tau_m\le\tau_n$, equation (\ref{scn_opproj_eq4}) gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{[0,\tau_m)}{}^{\rm o}(1_{[0,\tau_n)}X)&\displaystyle={}^{\rm o}(1_{[0,\tau_m)}1_{[0,\tau_n)}X)\smallskip\\
+&\displaystyle={}^{\rm o}(1_{[0,\tau_m)}X).
+\end{array}
+$$
+So, the optional projections agree at times $t <\tau_m$, and we can define a process {\it Y} by $Y_t={}^{\rm o}(1_{[0,\tau_n)}X)_t$ for $t < \tau_n$. So, {\it Y} is right-continuous on the interval $[0,\tau_n)$ and, taking the limit as {\it n} goes to infinity, {\it Y} is right-continuous. Also,
+$$
+1_{\{t < \tau_n\}}Y_t={}^{\rm o}(1_{[0,\tau_n)}X)_t=\E[1_{\{t < \tau_n\}}X_t\;\vert\mathcal{F}_t].
+$$
+Taking the limit as {\it n} goes to infinity gives (\ref{scn_opproj_eq1}), so {\it Y} is the optional projection of {\it X} and satisfies (\ref{scn_opproj_eq9}).
+\end{proof}
+
+Finally, for prelocally integrable cadlag processes, we complete the construction of the optional projection, proving Theorem \ref{scn_opproj_thm2}.
+
+\begin{lemma}\label{scn_opproj_lem13}
+Let {\it X} be a cadlag and prelocally integrable process. Then, its optional projection ${}^{\rm o}\!X$ exists and is cadlag.
+\end{lemma}
+\begin{proof}
+As {\it X} is prelocally integrable, there exists a sequence of stopping times $\tau_n$ increasing to infinity such that (\ref{scn_opproj_eq2}) is integrable. Lemma \ref{scn_opproj_lem11} says that $1_{[0,\tau_n)}X$ has a cadlag optional projection. So, by Lemma \ref{scn_opproj_lem12}, the optional projection of {\it X} exists and satisfies (\ref{scn_opproj_eq9}). This shows that ${}^{\rm o}\!X_t$ is cadlag over $t < \tau_n$ and, taking the limit as {\it n} goes to infinity, is cadlag.
+\end{proof}
+
+\subsection*{Optional Projection of Right-Continuous Processes}
+\label{scn_opproj_sec5}
+
+I now look at the optional projection of right-continuous processes. This is more difficult than the cadlag case, because it is not possible to find integrable variation processes approximating {\it X} in the sense of Lemma \ref{scn_opproj_lem10}. Indeed, the convergence in (\ref{scn_opproj_eq7}) implies \href{\broot/2009/12/22/u-c-p-convergence/}{uniform convergence in probability}, and \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm1}{ucp limits of cadlag processes} are necessarily cadlag. Instead, I will use sequences approximating {\it X} pointwise from above and below. In the following, for any processes {\it X} and {\it Y}, the inequality $X\ge Y$ means that {\it X} is greater than {\it Y} up to evanescence. That is, outside of a zero probability set, $X_t\ge Y_t$ for all {\it t}. Similarly, convergence of a sequence of processes $X^n$ to a limit {\it X} is to be taken as pointwise convergence up to evanescence. So, outside of a zero probability set, $X^n_t\to X_t$ for all times {\it t}.
+
+
+\begin{lemma}\label{scn_opproj_lem14}
+Let {\it X} be a right-continuous process such that $\sup_t\lvert X_t\rvert$ is integrable. Then, there exists a sequence, $\{X^n\}_{n=1,2,\ldots}$ of cadlag integrable processes of integrable total variation such that $X^n$ is decreasing in {\it n} and tends to {\it X} as {\it n} goes to infinity.
+\end{lemma}
+\begin{proof}
+Choose a sequence of finite sets $S_n\subseteq(0,\infty)$ such that $S_n\subseteq S_{n+1}$ for each {\it n}, and $\bigcup_nS_n$ is dense in $\R_+$. For any given {\it n} we write $S_n$ as $\{t_1 < t_2 < \cdots < t_r\}$. Setting $t_0=0$ and $t_{r+1}=\infty$, define the process $X^n$ by
+$$
+X^n_t=\sup\left\{X_s\colon s\in[t,t_k)\right\}
+$$
+for all {\it t} in $[t_{k-1},t_k)$. As $S_m$ is a refinement of $S_n$ for $m\ge n$, the supremum in the definition of $X^m_t$ is taken over a subinterval of $[t,t_k)$ and, hence, $X^m\le X^n$. Also, as $\bigcup_nS_n$ is dense in $\R_+$, right-continuity ensures that $X^n_t$ tends to $X_t$ as {\it n} goes to infinity.
+
+It is straightforward to see that $X^n_t$ is right-continuous and decreasing across each interval $[t_{k-1},t_k)$, so it is cadlag. Furthermore, $\lvert X^n\rvert$ is bounded by $\lvert\sup_tX_t\rvert$, so the variation of $X^n$ across each of the intervals $[t_{k-1},t_k)$ and at each of the times $t_k$ is bounded by $2\lvert\sup_tX_t\rvert$. Hence, the total variation on $\R_+$ is
+$$
+\int_0^\infty\,\lvert dX^n\rvert\le 2(2r+1)\sup_{t\ge0}\lvert X_t\rvert,
+$$
+which is integrable.
+\end{proof}
+
+I will make use of the approximation of {\it X} by integrable variation processes given by Lemma \ref{scn_opproj_lem14}. This is much weaker than the convergence stated in Lemma \ref{scn_opproj_lem10} for the cadlag case, so it makes the proof that their optional projections converge more difficult than the argument used in the proof of \ref{scn_opproj_lem11} above. I start by showing that it is enough to show convergence, almost surely, at each stopping time.
+
+\begin{lemma}\label{scn_opproj_lem15}
+Let $\{X^n\}_{n=1,2,\ldots}$ be a sequence of non-negative right-continuous adapted processes, and suppose that it is decreasing in {\it n}.
+If, for all stopping times $\tau$,
+$$
+1_{\{\tau < \infty\}}X^n_\tau\to0{\rm\ \ (a.s.)}
+$$
+as $n\to\infty$, then $X^n\to0$.
+\end{lemma}
+\begin{proof}
+Choosing any $\epsilon > 0$ it is enough to show that $\lim_nX^n < \epsilon$. Let $\mathcal{T}$ denote the set of stopping times $\tau$ such that $\lim_n1_{[0,\tau)}X^n < \epsilon$. Then $\mathcal{T}$ is closed under taking the maximum of pairs of stopping times, and under taking the limit of increasing sequences. So, the \href{http://planetmath.org/essentialsupremum}{essential supremum} $\tau^*$ of $\mathcal{T}$ is itself in $\mathcal{T}$. It just remains to show that $\tau^*=\infty$ almost surely.
+
+Choosing any {\it m}, define the stopping time
+$$
+\sigma=\inf\left\{t\ge\tau^*\colon X^m_t\ge\epsilon\right\}.
+$$
+So $X^m < \epsilon$ on the interval $[\tau^*,\sigma)$, implying that $\sigma\in\mathcal{T}$. By maximality of $\tau^*$, this gives $\sigma=\tau^*$ and, by right-continuity, $X^m_{\tau^*}\ge\epsilon$ almost surely whenever $\tau^* < \infty$. If $\tau^*$ is finite with nonzero probability then this contradicts the condition that $X^m_{\tau^*}\to0$ (almost surely). Therefore, $\tau^*=\infty$ almost surely.
+\end{proof}
+
+The optional projection of a process at a stopping time is given simply by the conditional expectation as in (\ref{scn_opproj_eq5}). By applying this together with Lemma \ref{scn_opproj_lem15}, it can be shown that optional projection satisfies a monotone convergence property.
+
+\begin{lemma}[Monotone Convergence]\label{scn_opproj_lem16}
+Let $\{X^n\}_{n=1,2,\ldots}$ be a sequence of prelocally integrable right-continuous processes decreasing to 0 as {\it n} goes to infinity.
+
+Then, supposing that their optional projections ${}^{\rm o}\!X^n$ exist, they also decrease to 0.
+\end{lemma}
+\begin{proof}
+For $m\ge n$ we have
+$$
+{}^{\rm o}\!X^m_t=\E[X^m_t\;\vert\mathcal{F}_t]\le\E[X^n_t\;\vert\mathcal{F}_t]={}\!X^n_t
+$$
+almost surely. By right-continuity this implies that, outside of a zero probability set, ${}^{\rm o}\!X^n_t$ is decreasing in {\it n} for all {\it t}.
+For any stopping time $\tau$, Theorem \ref{scn_opproj_thm5} gives
+$$
+1_{\{\tau < \infty\}}{}^{\rm o}\!X^n_\tau=\E[1_{\{\tau < \infty\}}X^n_\tau\;\vert\mathcal{F}_\tau]
+\to0
+$$
+almost surely. The limit here is using monotone convergence for the conditional expectation. Finally, Lemma \ref{scn_opproj_lem15} gives ${}^{\rm o}\!X^n\to0$ as required.
+\end{proof}
+
+We can now construct the optional projection of a right-continuous process by approximating with processes of integrable variation, as in Lemma \ref{scn_opproj_lem14}, and applying monotone convergence.
+
+\begin{lemma}\label{scn_opproj_lem17}
+Let {\it X} be a right-continuous process such that $\sup_t\lvert X_t\rvert$ is integrable. Then, its right-continuous optional projection exists.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{scn_opproj_lem14}, there exists a sequence $Y^n$ of integrable cadlag processes of integrable variation decreasing to {\it X} as {\it n} goes to infinity. Applying the same result to $-X$, there also exists a sequence $Z^n$ of integrable cadlag processes of integrable variation \emph{increasing} to {\it X}. So, $Y^n-Z^n$ is decreasing to 0. Applying Lemma \ref{scn_opproj_lem8}, the optional projections
+$$
+{}^{\rm o}(Y^n-Z^n)={}^{\rm o}Y^n-{}^{\rm o}\!Z^n
+$$
+exist. As $Y^n$ and $Z^n$ are respectively decreasing and increasing in {\it n}, the same holds for their optional projections. Lemma \ref{scn_opproj_lem16} says that ${}^{\rm o}Y^n-{}^{\rm o}\!Z^n$ is decreasing to zero. So, we can define a process {\it W} up to evanescence by
+$$
+W_t=\lim_{n\to\infty}{}^{\rm o}Y^n_t=\lim_{n\to\infty}{}^{\rm o}\!Z^n_t.
+$$
+By dominated convergence,
+$$
+W_t=\lim_{n\to\infty}\E[Y^n_t\;\vert\mathcal{F}_t]=\E[X_t\;\vert\mathcal{F}_t]
+$$
+almost surely. To show that {\it W} is the optional projection of {\it X}, only right-continuity remains. If $t_m$ is a sequence decreasing to {\it t} then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle W_{t_m}&\displaystyle\le{}^{\rm o}Y^n_{t_m}\to {}^{\rm o}Y^n_t.\smallskip\\
+\displaystyle W_{t_m}&\displaystyle\ge{}^{\rm o}Z^n_{t_m}\to {}^{\rm o}Z^n_t.
+\end{array}
+$$
+as {\it m} goes to infinity, for each fixed {\it n}. Then letting {\it n} go to infinity gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\limsup_{m\to\infty}W_{t_m}\le W_t,\smallskip\\
+\displaystyle\liminf_{m\to\infty}W_{t_m}\ge W_t.
+\end{array}
+$$
+Therefore, $W_{t_m}\to W_t$ as required.
+\end{proof}
+
+All that remains is to extend Lemma \ref{scn_opproj_lem17} to prelocally integrable processes.
+
+\iftex{\it Proof of Theorem \ref{scn_opproj_thm1}:}\fi\ifblog<a id="scn_opproj_pf1"><./a><i>Proof of Theorem \ref{scn_opproj_thm1}:</i>\fi\
+As {\it X} is prelocally integrable, there exists a sequence $\tau_n$ of stopping times increasing to infinity such that (\ref{scn_opproj_eq2}) is integrable. Then, Lemma \ref{scn_opproj_lem17} says that the optional projection of $1_{[0,\tau_n)}X$ exists for each {\it n}. Finally, Lemma \ref{scn_opproj_lem12} says that the optional projection of {\it X} exists.
+\ \ifblog\end{proof}\fi\iftex$\Box$\fi
+
+\end{document}

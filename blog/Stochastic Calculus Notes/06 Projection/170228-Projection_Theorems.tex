@@ -1,0 +1,220 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Projection Theorems}\fi
+
+In this post, I introduce the concept of optional and predictable projections of \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{jointly measurable} processes. Optional projections of \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/}{right-continuous processes} and predictable projections of \href{\broot/2016/11/01/predictable-projection-for-left-continuous-processes/}{left-continuous processes} were constructed in earlier posts, with the respective continuity conditions used to define the projection. These are, however, just special cases of the general theory. For arbitrary measurable processes,  the projections cannot be expected to satisfy any such pathwise regularity conditions. Instead, we use the measurability criteria that the projections should be, respectively, \href{\broot/2016/11/15/optional-processes/}{optional} and \href{\broot/2016/11/22/predictable-processes/}{predictable}. 
+
+The projection theorems are a relatively straightforward consequence of \href{\broot/2016/11/29/the-section-theorems/}{optional and predictable section}. However, due to the difficulty of proving the section theorems, optional and predictable projection is generally considered to be an advanced or hard part of stochastic calculus. Here, I will make use of the section theorems as stated in an earlier post, but leave the proof of those until after developing the theory of projection.
+
+As usual, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}\}_{t\ge0},\P)$, and only consider real-valued processes. Any two processes are considered to be the same if they are equal \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}. The optional projection is then defined (up to evanescence) by the following.
+
+\begin{theorem}[Optional Projection]\label{scn_proj_thm1}
+Let {\it X} be a measurable process such that $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\;\vert\mathcal{F}_\tau]$ is almost surely finite for each \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time} $\tau$.
+Then, there exists a unique optional process ${}^{\rm o}\!X$, referred to as the optional projection of {\it X}, satisfying
+\begin{equation}\label{scn_proj_eq1}
+1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau=\E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_\tau]
+\end{equation}
+almost surely, for each stopping time $\tau$.
+\end{theorem}
+
+Predictable projection is defined similarly.
+
+\begin{theorem}[Predictable Projection]\label{scn_proj_thm2}
+Let {\it X} be a measurable process such that $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\;\vert\mathcal{F}_{\tau-}]$ is almost surely finite for each \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time} $\tau$.
+Then, there exists a unique predictable process ${}^{\rm p}\!X$, referred to as the predictable projection of {\it X}, satisfying
+\begin{equation}\label{scn_proj_eq2}
+1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau=\E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_{\tau-}]
+\end{equation}
+almost surely, for each predictable stopping time $\tau$.
+\end{theorem}\more
+
+When the integrability criterion of Theorem \ref{scn_proj_thm1} or Theorem \ref{scn_proj_thm2} is satisfied then I will simply say that the optional projection ${}^{\rm o}\!X$ or, respectively, the predictable projection ${}^{\rm p}\!X$ exists. I will give the proofs of these theorems in a moment but, first, state some equivalent forms.
+
+In Theorems \ref{scn_proj_thm1} and \ref{scn_proj_thm2}, we can restrict the stopping times to be bounded. This avoids having to multiply by the term $1_{\{\tau < \infty\}}$, which was required to avoid sampling the processes at time $\tau=\infty$.
+
+\begin{theorem}\label{scn_proj_thm3}
+The optional projection of a measurable process {\it X} exists if and only if $\E[\lvert X_\tau\rvert\,\vert\mathcal{F}_{\tau}]$ is almost surely finite for each bounded stopping time $\tau$. Then, ${}^{\rm o}\!X$ is the unique optional process satisfying
+\begin{equation}\label{scn_proj_eq3}
+{}^{\rm o}\!X_\tau=\E[X_\tau\,\vert\mathcal{F}_\tau]
+\end{equation}
+almost surely, for each bounded stopping time $\tau$.
+\end{theorem}
+\begin{proof}
+From the definition, if the optional projection exists then $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]$ is almost surely finite for every stopping time $\tau$ and, in particular, for every bounded stopping time. Conversely, for any fixed time {\it T}, $\mathcal{F}_\tau$ and $\mathcal{F}_{\tau\wedge T}$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem7}{agree on the event} $\{\tau \le T\}$. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\tau\le T\}}\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]
+&\displaystyle = 1_{\{\tau\le T\}}\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_{\tau\wedge T}]\smallskip\\
+&\displaystyle= \E[1_{\{\tau\le T\}}\lvert X_{\tau\wedge T}\rvert\,\vert\mathcal{F}_{\tau\wedge T}]
+\end{array}
+$$
+is almost surely finite. Letting {\it T} increase to infinity, $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]$ is almost surely finite as required.
+
+If the optional projection exists, (\ref{scn_proj_eq3}) is the same as (\ref{scn_proj_eq1}) for bounded stopping times. So, (\ref{scn_proj_eq3}) holds and, by \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm4}{optional section}, uniquely defines ${}^{\rm o}\!X$ up to evanescence.
+\end{proof}
+
+Predictable projection can be defined similarly.
+
+\begin{theorem}\label{scn_proj_thm4}
+The predictable projection of {\it X} exists if and only if $\E[\lvert X_\tau\rvert\,\vert\mathcal{F}_{\tau-}]$ is almost surely finite for each bounded predictable stopping time $\tau$. Then, ${}^{\rm p}\!X$ is the unique predictable process satisfying
+\begin{equation}\label{scn_proj_eq4}
+{}^{\rm p}\!X_\tau=\E[X_\tau\,\vert\mathcal{F}_{\tau-}]
+\end{equation}
+almost surely, for each bounded predictable stopping time $\tau$.
+\end{theorem}
+\begin{proof}
+The proof is exactly the same as that given for Theorem \ref{scn_proj_thm3}, only with `stopping time' replaced by `predictable stopping time' and $\mathcal{F}_\tau$ replaced by $\mathcal{F}_{\tau-}$.
+\end{proof}
+
+Next, restricting to processes whose values at stopping times are integrable, optional projection can be defined by taking expectations rather than conditional expectations.
+
+\begin{theorem}\label{scn_proj_thm5}
+Let {\it X} be a measurable process such that $1_{\{\tau < \infty\}}X_\tau$ is integrable for each stopping time $\tau$. Then, the optional projection, ${}^{\rm o}\!X$, exists and is the unique optional process such that, for each stopping time $\tau$, $1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau$ is integrable and satisfies
+\begin{equation}\label{scn_proj_eq5}
+\E[1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau]=\E[1_{\{\tau < \infty\}}X_\tau].
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $1_{\{\tau < \infty\}}X_\tau$ is integrable, then so is $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]$, so the optional projection exists and, taking expectations of (\ref{scn_proj_eq1}) gives (\ref{scn_proj_eq5}).
+
+Conversely, suppose that (\ref{scn_proj_eq5}) holds for every stopping time $\tau$. For any $A\in\mathcal{F}_\tau$, let $\tau_A$ denote \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem9}{the stopping time} equal to $\tau$ on the event {\it A} and $\infty$ otherwise. Using (\ref{scn_proj_eq5}),
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[1_A1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau]
+&\displaystyle = \E[1_{\{\tau_A < \infty\}}{}^{\rm o}\!X_{\tau_A}]\smallskip\\
+&=\displaystyle \E[1_{\{\tau_A < \infty\}}X_{\tau_A}]\smallskip\\
+&=\displaystyle \E[1_A1_{\{\tau < \infty\}}X_\tau].
+\end{array}
+$$
+As $1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{is $\mathcal{F}_\tau$-measurable}, by definition of conditional expectations this is equivalent to (\ref{scn_proj_eq1}).
+\end{proof}
+
+Similarly, for predictable projection.
+
+\begin{theorem}\label{scn_proj_thm6}
+Let {\it X} be a measurable process such that $1_{\{\tau < \infty\}}X_\tau$ is integrable for each predictable stopping time $\tau$. Then, the predictable projection, ${}^{\rm p}\!X$, exists and is the unique predictable process such that, for each predictable stopping time $\tau$, $1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau$ is integrable and satisfies
+\begin{equation}\label{scn_proj_eq6}
+\E[1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau]=\E[1_{\{\tau < \infty\}}X_\tau].
+\end{equation}
+\end{theorem}
+\begin{proof}
+The proof is exactly the same as that given for Theorem \ref{scn_proj_thm5}, with `stopping time' replaced by `predictable stopping time' and $\mathcal{F}_\tau$ replaced by $\mathcal{F}_{\tau-}$. The fact that $\tau_A$ \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem6}{is a predictable stopping time} when $A\in\mathcal{F}_{\tau-}$ is also required.
+\end{proof}
+
+\subsection*{Existence of optional and predictable projections}
+\label{scn_proj_sec2}
+
+If they exist, then the uniqueness of optional and predictable projections is an immediate consequence of the \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm4}{section theorems}. This is because (\ref{scn_proj_eq1}) and (\ref{scn_proj_eq2}) almost surely determine the values of the optional process ${}^{\rm o}\!X$ and predictable process ${}^{\rm p}\!X$ at every stopping time and, respectively, at every predictable stopping time, uniquely identifying them up to evanescence. In contrast, proving existence requires a bit more work, but only involves the basic theory of continuous martingales. I start with the projections of constant processes. Under the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions}, this makes use of the existence of \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag versions} of martingales. As I am not assuming right-continuity of the filtration, we need to relax the cadlag condition a bit to include martingales which are right-continuous outside of a countable set of times.
+
+\begin{lemma}\label{scn_proj_lem7}
+Let {\it X} be the constant process $X_t=U$, for an integrable random variable {\it U}. Let {\it M} be a version of the martingale
+$$
+M_t=\E[U\,\vert\mathcal{F}_t]
+$$
+which has right and left limits everywhere, and is right-continuous outside of a countable set $S\subseteq\R_+$. \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{Such versions always exist}.
+
+Then, the optional and predictable projections of {\it X} exist, and are given by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle {}^{\rm o}\!X_t=M_t,\smallskip\\
+&\displaystyle {}^{\rm p}\!X_t=M_{t-}.
+\end{array}
+$$
+\end{lemma}
+\begin{proof}
+Start by considering a simple stopping time, $\tau$, taking values in $A\cup\{\infty\}$ for a finite set $A\subset\R_+$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[1_{\{\tau < \infty\}}M_\tau] &\displaystyle= \E\left[\sum_{t\in A}M_t\right]=\E\left[\sum_{t\in A}U\right]\smallskip\\
+&\displaystyle=\E[1_{\{\tau < \infty\}}U].
+\end{array}
+$$
+As in the proof of Theorem \ref{scn_proj_thm5} above, this proves that (\ref{scn_proj_eq1}) or, equivalently,
+\begin{equation}\label{scn_proj_eq7}
+1_{\{\tau < \infty\}}M_\tau=\E\left[1_{\{\tau < \infty\}}U\,\vert\mathcal{F}_\tau\right]
+\end{equation}
+is satisfied at simple stopping times. Now, for an arbitrary stopping time $\tau$, let $\tau_n$ be a sequence of simple stopping times decreasing to $\tau$ and with $\tau_n=\tau$ eventually whenever $\tau\in S$. For example, let $S_n$ be a sequence of finite subsets of $\R_+$ increasing to a dense subset of $\R_+$ containing {\it S}, and set
+$$
+\tau_n=\inf\left\{t\in S_n\colon t\ge\tau\right\}.
+$$
+As the conditional expectations given by (\ref{scn_proj_eq7}) are uniformly integrable, and $M_{\tau_n}\to M_\tau$, we can take limits,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[1_{\{\tau < \infty\}} M_\tau] &\displaystyle= \lim_{n\to\infty}\E[1_{\{\tau_n < \infty\}}M_{\tau_n}]=\lim_{n\to\infty}\E[1_{\{\tau_n < \infty\}}U]\smallskip\\
+&\displaystyle=\E[1_{\{\tau < \infty\}}U].
+\end{array}
+$$
+So, as in the proof of Theorem \ref{scn_proj_thm5}, ${}^{\rm o}\!X=M$ as required.
+
+Next, if $\tau$ is a predictable stopping time then choose a sequence of stopping times $\tau_n$ \href{\broot/2009/11/30/predictable-stopping-times/}{announcing} $\tau$. So, $M_{\tau_n}\to M_{\tau-}$ and, for each fixed time {\it T},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[1_{\{\tau\le T\}}M_{\tau-}] &\displaystyle=\lim_{n\to\infty}\E[1_{\{\tau_n\le T\}}M_{\tau_n}]
+=\lim_{n\to\infty}\E[1_{\{\tau_n\le T\}}U]\smallskip\\
+&\displaystyle = \E[1_{\{\tau\le T\}}U].
+\end{array}
+$$
+Letting {\it T} increase to infinity gives $\E[1_{\{\tau < \infty\}}M_{\tau-}]=\E[1_{\{\tau < \infty\}}U]$, so ${}^{\rm p}\!X=M_-$ as required.
+\end{proof}
+
+The completion of the proof of existence of optional and predictable projections is now just an application of the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm4}{monotone class theorem}.
+
+\iftex{\it Proof of Theorem \ref{scn_proj_thm1}:}\fi\ifblog<i>Proof of Theorem \ref{scn_proj_thm1}:</i>\fi\
+Let $\mathcal{H}$ denote the space of measurable processes, {\it X}, such that $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]$ is almost surely finite for every stopping time $\tau$, and let $\mathcal{H}_0$ denote the set of $X\in\mathcal{H}$ such that there exists an optional process, ${}^{\rm o}\!X$, satisfying (\ref{scn_proj_eq1}). We just need to show that $\mathcal{H}_0=\mathcal{H}$. The \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm4}{monotone class theorem} implies this, so long as we can verify the following.
+\begin{enumerate}
+\item There exists a \href{https://en.wikipedia.org/wiki/Pi_system}{pi-system} $\mathcal{A}$ generating the sigma-algebra $\mathcal{B}(\R_+)\otimes\mathcal{F}$ such that $1_A\in\mathcal{H}_0$ for all $A\in\mathcal{A}$.
+\item $\mathcal{H}_0$ is closed under finite linear combinations.
+\item For any sequence of nonnegative $X^n\in\mathcal{H}_0$ increasing to a limit $X\in\mathcal{H}$, then $X\in\mathcal{H}_0$.
+\end{enumerate}
+For the first statement above, let $\mathcal{A}$ denote the products $A\times B$ for $A\in\mathcal{B}(\R_+)$ and $B\in\mathcal{F}$. By Lemma \ref{scn_proj_lem7}, the constant process $X=1_B$ has an optional projection. So, $1_{A\times B}$ has optional projection $1_A{}^{\rm o}\!X$, and is in $\mathcal{H}_0$.
+
+For the second statement above, it is clear that the optional projection of a linear combination of processes is equal to the linear combination of their optional projections.
+
+For the third statement, consider a sequence of nonnegative $X^n\in\mathcal{H}_0$ increasing to a limit $X\in\mathcal{H}$. Consider setting ${}^{\rm o}\!X=\sup_n{}^{\rm o}\!X^n$, which is optional. For a stopping time $\tau$, monotone convergence gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle  1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau
+&\displaystyle =\sup_n\E[1_{\{\tau < \infty\}}X^n_\tau\,\vert\mathcal{F}_\tau]\smallskip\\
+&\displaystyle =\E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_\tau]
+\end{array}
+$$
+almost surely. So, (\ref{scn_proj_eq1}) is satisfied. As $X\in\mathcal{H}$, this also shows that ${}^{\rm o}\!X_\tau$ is almost surely finite on $\{\tau < \infty\}$ and, therefore, (\ref{scn_proj_eq1}) will still be satisfied if ${}^{\rm o}\!X$ is replaced by the real-valued optional process $1_{\{\lvert{}^{\rm o}\!X\rvert < \infty\}}{}^{\rm o}\!X$.
+\ \ifblog\end{proof}\fi\iftex$\Box$\fi
+
+\iftex{\it Proof of Theorem \ref{scn_proj_thm2}:}\fi\ifblog<i>Proof of Theorem \ref{scn_proj_thm2}:</i>\fi\
+This follows by an identical proof to the one just given for Theorem \ref{scn_proj_thm1}, with `optional' replaced by `predictable', `stopping time' replaced by `predictable stopping time', and $\mathcal{F}_\tau$ replaced by $\mathcal{F}_{\tau-}$.
+\ \ifblog\end{proof}\fi\iftex$\Box$\fi
+
+\subsection*{Notes}
+\label{scn_proj_sec2}
+
+The approach to the projection theorems in this post is fairly standard, although there are some slight variations within the literature. For one thing, unlike many texts, I am not assuming that the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions} are satisfied. In particular, the filtration need not be right-continuous. The only complication that this leads to is that, in Lemma \ref{scn_proj_lem7} above, restricting to cadlag modifications of the martingale {\it M} is not sufficient, and it is necessary to allow it to be non-right-continuous at a countable set of times.
+
+Some texts on the subject restrict attention to bounded processes. I do not do this. Instead, for more generality, I use weak integrability requirements which are just sufficient to ensure that a real-valued projection exists. This approach is also used, for example, in the book {\it Semimartingale Theory and Stochastic Calculus}, 1992, by Shang-wu He, Jia-gang Wang and Jia-an Yan. In the other direction, for non-negative processes, the projections are often defined without any integrability requirements at all. This is because conditional expectations can be defined for all non-negative random variables, so equations (\ref{scn_proj_eq1}) and (\ref{scn_proj_eq2}) are well-defined for non-negative processes {\it X}. However, in this case, the projections can be infinite.
+\end{document}

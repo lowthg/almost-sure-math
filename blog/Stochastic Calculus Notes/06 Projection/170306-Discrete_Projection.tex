@@ -1,0 +1,449 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Projection in Discrete Time}\fi
+
+
+It has been some time since my last post, but I am continuing now with the stochastic calculus notes on optional and predictable projection.
+In this post, I will go through the ideas in the discrete-time situation.
+All of the main concepts involved in optional and predictable projection are still present in discrete time, but the theory is much simpler. It is only really in continuous time that the projection theorems really show their power, so the aim of this post is to motivate the concepts in a simple setting before generalising to the full, continuous-time situation. Ideally, this would have been published before the posts on optional and predictable projection in continuous time, so it is a bit out of sequence.
+
+We consider time running through the discrete index set $\Z^+=\{0,1,2,\ldots\}$, and work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_n\}_{n=0,1,\ldots},\P)$. Then, $\mathcal{F}_n$ is used to represent the collection of events observable up to and including time {\it n}. Stochastic processes will all be real-valued and defined up to almost-sure equivalence. That is, processes {\it X} and {\it Y} are considered to be the same if $X_n=Y_n$ almost surely for each $n\in\Z^+$. The projections of a process {\it X} are defined as follows.
+
+\begin{definition}\label{scn_disproj_def1}
+Let {\it X} be a measurable process. Then,
+\begin{enumerate}
+\item the optional projection, ${}^{\rm o}\!X$, exists if and only if $\E[\lvert X_n\rvert\,\vert\mathcal{F}_n]$ is almost surely finite for each {\it n}, in which case
+\begin{equation}\label{scn_disproj_eq1}
+{}^{\rm o}\!X_n=\E[X_n\,\vert\mathcal{F}_n].
+\end{equation}
+\item the predictable projection, ${}^{\rm p}\!X$, exists if and only if $\E[\lvert X_n\rvert\,\vert\mathcal{F}_{n-1}]$ is almost surely finite for each {\it n}, in which case
+\begin{equation}\label{scn_disproj_eq2}
+{}^{\rm p}\!X_n=\E[X_n\,\vert\mathcal{F}_{n-1}].
+\end{equation}
+\end{enumerate}
+\end{definition}\more
+
+Equation (\ref{scn_disproj_eq2}) refers to $\mathcal{F}_{-1}$ in the case $n=0$, and I take this to equal $\mathcal{F}_0$ by convention.
+The optional projection is an important concept in \href{https://en.wikipedia.org/wiki/Filtering_problem_(stochastic_processes)}{filtering theory} where {\it X} represents a process which is not directly observable. That is, it is not \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted}, so that $X_n$ is not $\mathcal{F}_n$-measurable. For example, we may only be able to estimate {\it X} through an \emph{observation process} $Z_n=X_n+\epsilon_n$ which includes some random noise $\epsilon_n$. If we only observe {\it Z}, so that it is used to generate the underlying filtration, the process {\it X} will not generally be adapted. The optional projection at any time is the expected value of the process conditional on the observable information up to and including that time, and the predictable projection is conditioned on the information observable strictly before that time.
+
+A simple, but important, example is given by the optional projection of a constant process $X_n=U$ for an integrable random variable {\it U}
+\begin{equation}\label{scn_disproj_eq3}
+{}^{\rm o}\!X_n=\E[U\,\vert\mathcal{F}_n].
+\end{equation}
+This is the \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} with value \href{\broot/2009/12/06/upcrossings-downcrossings-and-martingale-convergence/#scn_upcrossings_sec2}{converging} to ${}^{\rm o}\!X_\infty=\E[U\,\vert\mathcal{F}_\infty]$. In this example, the predictable projection is given simply by
+$$
+{}^{\rm p}\!X_n={}^{\rm o}\!X_{(n-1)_+}=\E[U\,\vert\mathcal{F}_{n-1}].
+$$
+
+In discrete time, a process {\it X} is \emph{optional} if $X_n$ is $\mathcal{F}_n$-measurable at each time {\it n}. So, `optional' is just a synonym for `adapted'. The process is \emph{predictable} if $X_n$ is $\mathcal{F}_{n-1}$-measurable. Then, the optional projection of a process is clearly optional, and the predictable projection is predictable. Furthermore, a process is optional if and only if it is equal to its optional projection, ${}^{\rm o}\!X=X$, and is predictable if and only if it equals its predictable projection.
+
+Optional and predictable projection are defined in terms of conditional expectations, and inherit their elementary properties. For example, linearity is straightforward,
+\begin{equation}\label{scn_disproj_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {}^{\rm o}(\lambda X+\mu Y)&\displaystyle=\lambda\,^{\rm o}\!X+\mu\,^{\rm o}Y,\smallskip\\
+\displaystyle {}^{\rm p}(\lambda X+\mu Y)&\displaystyle=\lambda\,^{\rm p}\!X+\mu\,^{\rm p}Y,
+\end{array}
+\end{equation}
+Here, $\lambda$ and $\mu$ are arbitrary real numbers or, more generally, $\mathcal{F}_0$-measurable random variables. Similarly,
+\begin{equation}\label{scn_disproj_eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {}^{\rm o}(ZX)&\displaystyle=Z\,^{\rm o}\!X,\smallskip\\
+\displaystyle {}^{\rm p}(ZX)&\displaystyle=Z\,^{\rm p}\!X,
+\end{array}
+\end{equation}
+with the first equality holding whenever {\it Z} is optional and the second if it is predictable.
+As optional processes are equal to their own optional projection and predictable processes equal their predictable projection, projecting twice is the same as projecting once.
+\begin{equation}\label{scn_disproj_eq6}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle {}^{\rm o}({}^{\rm o}\!X)&\displaystyle={}^{\rm o}\!X,\smallskip\\
+\displaystyle {}^{\rm p}({}^{\rm p}\!X)&\displaystyle={}^{\rm p}\!X.
+\end{array}
+\end{equation}
+This justifies the terminology \href{https://en.wikipedia.org/wiki/Projection_(linear_algebra)}{`projection'}, as linear operators which, when applied twice give the same result as applying once.
+It is also straightforward to show that, whenever the predictable projection of a process {\it X} exists then,
+\begin{equation}\label{scn_disproj_eq7}
+{}^{\rm p}({}^{\rm o}\!X)={}^{\rm o}({}^{\rm p}\!X) = {}^{\rm p}\!X.
+\end{equation}
+That ${}^{\rm p}\!X$ equals ${}^{\rm p}({}^{\rm o}\!X)$ is an immediate consequence of the \href{https://en.wikipedia.org/w/index.php?title=Law_of_total_expectation&oldid=767312943#Iterated_expectations_with_nested_conditioning_sets}{tower law} of iterated conditional expectations. That it also equals ${}^{\rm o}({}^{\rm p}\!X)$ follows from the fact that predictable processes are also optional.
+
+Equations (\ref{scn_disproj_eq1}) and (\ref{scn_disproj_eq2}) above can be generalised to arbitrary stopping times. 
+A random time $\tau\colon\Omega\to\Z^+\cup\{\infty\}$ is a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time} if $\{\tau\le n\}\in\mathcal{F}_n$ for each {\it n}, and is a \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time} if $\{\tau\le n\}\in\mathcal{F}_{n-1}$. Note that, if $\tau$ is a predictable stopping time then $(\tau-1)_+$ is a stopping time, which will be denoted by $\tau-$. For any optional process {\it X} and stopping time $\tau$, the stopped process $X^\tau_n=X_{n\wedge\tau}$ is again optional.
+
+As in the \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/}{continuous-time situation}, the filtration can be extended to stopping times $\tau$ by defining the sigma-algebra,
+$$
+\mathcal{F}_\tau=\left\{A\in\mathcal{F}_\infty\colon A\cap\{\tau\le n\}\in\mathcal{F}_n{\rm\ all\ }n=0,1,\ldots\right\}.
+$$
+A straightforward application of the definition shows that for any stopping time $\tau$ and optional process {\it X} then $1_{\{\tau < \infty\}}X_\tau$ is $\mathcal{F}_\tau$-measurable. Similarly, if {\it X} is a predictable process and $\tau$ a predictable stopping time, then $1_{\{\tau < \infty\}}X_\tau$ is $\mathcal{F}_{\tau-}$-measurable.
+%Alternatively, a random variable {\it U} is $\mathcal{F}_\tau$-measurable if and only if it is $\mathcal{F}_\infty$-measurable and there is an optional process {\it X} with $X_\tau=U$ whenever $\tau < \infty$.
+%To see this, consider any optional process {\it X}, so $1_{\{\tau\le n\}}X_\tau=1_{\{\tau\le n\}}X^\tau_n$ is $\mathcal{F}_n$-measurable. It follows that $1_{\{\tau < \infty\}}X_\tau$ is $\mathcal{F}_\tau$-measurable. Conversely, for any $\mathcal{F}_\tau$-measurable random variable {\it U}, the process $X_n=1_{\{n\ge\tau\}}U$ is optional and $X_\tau=U$ whenever $\tau < \infty$.
+
+In important property of the definitions of optional and predictable projection, is that they extend naturally to sampling the process at a stopping time. Equation (\ref{scn_disproj_eq8}) below is similar to the \href{\broot/2009/12/20/optional-sampling/}{optional sampling} theorem for martingales and, in fact, is equivalent to it when ${}^{\rm o}\!X$ is the martingale given by (\ref{scn_disproj_eq3}).
+
+\begin{theorem}\label{scn_disproj_thm2}
+Let {\it X} be a measurable process.
+\begin{enumerate}
+\item If the optional projection exists then $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]$ is almost-surely finite for each stopping time $\tau$ and, almost surely,
+\begin{equation}\label{scn_disproj_eq8}
+1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau=\E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_{\tau}].
+\end{equation}
+\item If the predictable projection exists then $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_{\tau-}]$ is almost-surely finite for each predictable stopping time $\tau$ and, almost surely,
+\begin{equation}\label{scn_disproj_eq9}
+1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau=\E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_{\tau-}].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+I make use of the fact that $\{\tau=n\}\in\mathcal{F}_\tau\cap\mathcal{F}_n$, and that the sigma-algebra $\mathcal{F}_\tau$ coincides with $\mathcal{F}_n$ on this event to derive,
+\begin{equation}\label{scn_disproj_eq6x}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\tau=n\}}\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]
+=&\displaystyle 1_{\{\tau=n\}}\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_n]\smallskip\\
+=&\displaystyle\E[1_{\{\tau=n\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_n]\smallskip\\
+=&1_{\{\tau=n\}}\E[\lvert X_n\rvert\,\vert\mathcal{F}_n].
+\end{array}
+\end{equation}
+If $\E[\lvert X_n\rvert\,\vert\mathcal{F}_n]$ is almost surely finite then summing (\ref{scn_disproj_eq6x}) over {\it n} shows that $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]$ is almost surely finite. Applying (\ref{scn_disproj_eq6x}) with {\it X} in place of $\lvert X\rvert$ gives (\ref{scn_disproj_eq8}).
+
+Moving on to the second statement, if $\tau$ is a predictable stopping time then (\ref{scn_disproj_eq6x}) holds with $\mathcal{F}_{\tau-}$ and $\mathcal{F}_{n-1}$ in place of $\mathcal{F}_\tau$ and $\mathcal{F}_n$ respectively. If the predictable projection exists then, similarly as with the optional projection, we immediately get that $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal{F}_{\tau-}]$ is almost surely finite and (\ref{scn_disproj_eq9}) holds.
+\end{proof}
+
+For processes which are dominated by an integrable random variable, the projections can be defined without using conditional expectations at all. Instead, it is only necessary to look at the expected values of the process at stopping times.
+
+\begin{theorem}\label{scn_disproj_thm3}
+If $\sup_{n\ge0}\lvert X_n\rvert$ is integrable then the optional and predictable projections of {\it X} exist. The optional projection is the unique optional process such that $1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau$ is integrable and
+\begin{equation}\label{scn_disproj_eq11}
+\E[1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau]=\E[1_{\{\tau < \infty\}}X_\tau]
+\end{equation}
+for all stopping times $\tau$. The predictable projection is the unique predictable process such that $1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau$ is integrable and
+\begin{equation}\label{scn_disproj_eq12}
+\E[1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau]=\E[1_{\{\tau < \infty\}}X_\tau]
+\end{equation}
+for all predictable stopping times $\tau$.
+\end{theorem}
+\begin{proof}
+As $\lvert X_m\rvert\le\sup_{n\ge 0}\lvert X_n\rvert$ is integrable, the optional and predictable projections exist by definition. Letting ${}^{\rm o}\!X$ and ${}^{\rm p}\!X$ be the projections, then (\ref{scn_disproj_eq11}) and (\ref{scn_disproj_eq12}) follow from taking expectations of (\ref{scn_disproj_eq8}) and (\ref{scn_disproj_eq9}). Checking that the value of ${}^{\rm o}\!X_\tau$ and ${}^{\rm p}\!X_\tau$ are integrable is similar,
+\begin{equation}\label{scn_disproj_eq13}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[1_{\{\tau < \infty\}}\lvert{}^{\rm o}\!X_\tau\rvert]&\displaystyle=
+\E[\lvert \E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_\tau]\rvert]\smallskip\\
+&\displaystyle\le\E[\sup_n\lvert X_n\rvert] < \infty\smallskip\\
+\displaystyle\E[1_{\{\tau < \infty\}}\lvert{}^{\rm p}\!X_\tau\rvert]&\displaystyle=
+\E[\lvert \E[1_{\{\tau < \infty\}}X_\tau\,\vert\mathcal{F}_{\tau-}]\rvert]\smallskip\\
+&\displaystyle\le\E[\sup_n\lvert X_n\rvert] < \infty
+\end{array}
+\end{equation}
+The first inequality applies for any stopping time $\tau$ and the second when $\tau$ is predictable.
+
+Conversely, suppose that ${}^{\rm o}\!X$ and ${}^{\rm p}\!X$ are, respectively, optional and predictable processes satisfying (\ref{scn_disproj_eq11}) and (\ref{scn_disproj_eq12}), and that integrability condition (\ref{scn_disproj_eq13}) is satisfied. For each $n=0,1,\ldots$ and $A\in\mathcal{F}_n$, let $\tau$ be the stopping time equal to $n$ on event $A$ and infinity otherwise.
+$$
+\E[1_A{}^{\rm o}\!X_n]=\E[1_{\{\tau < \infty\}}{}^{\rm o}\!X_\tau]=\E[1_{\{\tau < \infty\}}\!X_\tau]=\E[1_AX_n].
+$$
+This implies (\ref{scn_disproj_eq1}) by the definition of conditional expectations. If $A\in\mathcal{F}_{n-1}$ then $\tau$ is predictable and
+$$
+\E[1_A{}^{\rm p}\!X_n]=\E[1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau]=\E[1_{\{\tau < \infty\}}\!X_\tau]=\E[1_AX_n],
+$$
+giving (\ref{scn_disproj_eq2}).
+\end{proof}
+
+\subsection*{Dual projections}
+\label{scn_disproj_sec2}
+
+A \emph{dual projection} can be constructed by applying the optional or predictable projection, as described above, to the increments of a process. The increments of a discrete time stochastic process, {\it X}, are defined here as the backward differences,
+$$
+\Delta X_n=X_n-X_{n-1}.
+$$
+This is itself a stochastic process with time index {\it n} running over the non-negative integers. I will use the convention $X_{-1}=0$ so that $\Delta X_0=X_0$. A process can be recovered from its increments,
+\begin{equation}\label{scn_disproj_eq14}
+X_n=\sum_{k=0}^n\Delta X_k.
+\end{equation}
+It is easily seen that a process {\it X} is optional if and only $\Delta X$ is optional and is predictable if and only if $\Delta X$ is predictable.
+
+The dual projections of {\it X} are defined by applying the optional and predictable projections to $\Delta X$.
+
+\begin{definition}\label{scn_disproj_def4}
+Let {\it A} be a measurable process. Then,
+\begin{enumerate}
+\item The dual optional projection, $A^{\rm o}$, exists if and only if the optional projection of $\Delta A$ exists, in which case it is the unique process satisfying
+$$
+\Delta A^{\rm o}={}^{\rm o}(\Delta A).
+$$
+\item The dual predictable projection, $A^{\rm p}$, exists if and only if the predictable projection of $\Delta A$ exists, in which case it is the unique process satisfying
+$$
+\Delta A^{\rm p}={}^{\rm p}(\Delta A).
+$$
+\end{enumerate}
+\end{definition}
+
+Substituting in expression (\ref{scn_disproj_eq14}), the definitions of the dual projections can be expressed more directly as,
+\begin{equation}\label{scn_disproj_eq15}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle A^{\rm o}_n=\sum_{k=0}^n{}^{\rm o}(\Delta A)_k=\sum_{k=0}^n\E[\Delta A_k\,\vert\mathcal{F}_k],\smallskip\\
+&\displaystyle A^{\rm p}_n=\sum_{k=0}^n{}^{\rm p}(\Delta A)_k=\sum_{k=0}^n\E[\Delta A_k\,\vert\mathcal{F}_{k-1}].
+\end{array}
+\end{equation}
+Identities (\ref{scn_disproj_eq4},\ref{scn_disproj_eq6},\ref{scn_disproj_eq7}) for the projections can be extended to the dual projections, simply by applying them to the increments.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle (\lambda A+\mu B)^{\rm o}=\lambda A^{\rm o}+\mu B^{\rm o},\smallskip\\
+&\displaystyle (\lambda A+\mu B)^{\rm p}=\lambda A^{\rm p}+\mu B^{\rm p},\smallskip\\
+&\displaystyle (A^{\rm o})^{\rm o}= A^{\rm o},\smallskip\\
+&\displaystyle (A^{\rm p})^{\rm p}= A^{\rm p},\smallskip\\
+&\displaystyle (A^{\rm o})^{\rm p}=(A^{\rm p})^{\rm o}=A^{\rm p}.
+\end{array}
+$$
+Here {\it A} and {\it B} are any raw IV processes for which the projections on the right hand side of the respective identities exist. The terms $\lambda$ and $\mu$ are real numbers or, more generally, can be $\mathcal{F}_0$-measurable random variables.
+
+Identities (\ref{scn_disproj_eq5}) above do \emph{not} extend directly to dual processes, as multiplying a process by another is not the same as multiplying its increments. Instead, we should look at the integral $X\cdot A$ of a process {\it X} with respect to {\it A}. This is defined by multiplying the increments of {\it A} by {\it X}, $\Delta(X\cdot A)=X\Delta A$, or equivalently,
+$$
+(X\cdot A)_n\equiv\sum_{k=0}^n X_k\Delta A_k.
+$$
+Applying (\ref{scn_disproj_eq5}) to $X\Delta A$ gives the correct extension to the dual projections,
+\begin{equation}\label{scn_disproj_eq15_2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle (X\cdot A)^{\rm o}&\displaystyle=X\cdot A^{\rm o},\smallskip\\
+\displaystyle (X\cdot A)^{\rm p}&\displaystyle=X\cdot A^{\rm p},
+\end{array}
+\end{equation}
+for any optional {\it X} and raw IV process {\it A}, whenever the projections on the right hand side exist. Similarly, we can compute the dual projection of an integral $X\cdot A$ whenever {\it A} is optional (resp., predictable) by taking the projection of the integral {\it X},
+\begin{equation}\label{scn_disproj_eq15_3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle (X\cdot A)^{\rm o}&\displaystyle= {}^{\rm o}\!X\cdot A,\smallskip\\
+\displaystyle (X\cdot A)^{\rm p}&\displaystyle={}^{\rm p}\!X\cdot A.
+\end{array}
+\end{equation}
+The first equation holds whenever the optional projection of {\it X} exists and {\it A} is optional, and the second holds when the predictable projection of {\it X} exists and {\it A} is predictable. These identities follow from looking at the increments. For the optional projection, this is,
+$$
+\Delta(X\cdot A)^{\rm o}={}^{\rm o}(X\Delta A)={}^{\rm o}\!X\cdot\Delta A=\Delta({}^{\rm o}\!X\cdot A).
+$$
+
+
+As their names suggest, the dual projections can also be understood as a kind of \href{https://en.wikipedia.org/wiki/Adjoint}{adjoint} or dual of the optional and predictable projections. A process {\it A} will be said to be a \emph{raw IV process} process if its total variation $\sum_n\lvert\Delta A_n\rvert$ is integrable. The `raw' in the name is just to distinguish from the usage of `IV process' specifically for adapted processes. We are not requiring {\it A} to be adapted.
+
+There is a natural duality given by
+$$
+\langle X,A\rangle \equiv \E\left[\sum_n X_n\Delta A_n\right]=\E\left[(X\cdot A)_\infty\right]
+$$
+for any uniformly bounded {\it X} and raw IV process {\it A}. The definition of the dual projections as adjoint or dual to the optional and predictable projection is given by the following.
+
+\begin{theorem}\label{scn_disproj_thm5}
+Let {\it A} be a raw IV process.
+\begin{enumerate}
+\item The dual optional projection $A^{\rm o}$ is the unique raw IV process satisfying
+\begin{equation}\label{scn_disproj_eq18}
+\langle X,A^{\rm o}\rangle=\langle {}^{\rm o}\!X,A\rangle
+\end{equation}
+for every bounded process {\it X}.
+\item The dual predictable projection $A^{\rm p}$ is the unique raw IV process satisfying
+\begin{equation}\label{scn_disproj_eq19}
+\langle X,A^{\rm p}\rangle=\langle {}^{\rm p}\!X,A\rangle
+\end{equation}
+for every bounded process {\it X}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By countable additivity, (\ref{scn_disproj_eq18}) holds for all bounded process {\it X} if and only if it holds for processes of the for $X_n=1_{\{n=m\}}U$ for all $m\in\mathbb{Z}^+$ and bounded random variables {\it U}. However, for such processes, (\ref{scn_disproj_eq18}) reduces to
+$$
+\E\left[U\Delta A^{\rm o}_m\right]=\E\left[\E[U\,\vert\mathcal{F}_m]\Delta A_m\right].
+$$
+By standard properties of conditional expectations, the right hand side can be rearranged to give
+$$
+\E\left[U\Delta A^{\rm o}_m\right]=\E\left[U\E[\Delta A_m\,\vert\mathcal{F}_m]\right].
+$$
+As this is for arbitrary bounded random variables {\it U} and $m\in\mathbb{Z}^+$, it is equivalent to the statement that $\Delta A^{\rm o}_m=\E[\Delta A_m\,\vert\mathcal{F}_m]$. That is, (\ref{scn_disproj_eq18}) is equivalent to $\Delta A^{\rm o}$ being the optional projection of $\Delta A$ which, by definition, is equivalent to $A^{\rm o}$ being the dual optional projection of {\it A}.
+
+The equivalence of (\ref{scn_disproj_eq19}) with $A^{\rm p}$ being the dual predictable projection of {\it A} follows by the same argument, replacing optional projections with predictable projections and $\mathcal{F}_m$ with $\mathcal{F}_{m-1}$.
+\end{proof}
+
+%\begin{lemma}
+%Let {\it A} be a raw IV process.
+%\begin{enumerate}
+%\item The optional projection $A^{\rm o}$ is the unique optional raw IV process satisfying
+%$$
+%\langle X,A^{\rm o}\rangle=\langle X,A\rangle
+%$$
+%for every bounded optional process {\it X}.
+%\item The dual predictable projection $A^{\rm p}$ is the unique predictable raw IV process satisfying
+%$$
+%\langle X,A^{\rm p}\rangle=\langle X,A\rangle
+%$$
+%for every bounded predictable process {\it X}.
+%\end{enumerate}
+%\end{lemma}
+
+%\begin{lemma}
+%For a process {\it A},
+%\begin{enumerate}
+%\item the dual optional projection exists if and only if {\it A} has prelocally integrable variation.
+%\item the dual predictable projection exists if and only if {\it A} has locally integrable variation.
+%\end{enumerate}
+%\end{lemma}
+
+%\begin{lemma}
+%For a process {\it A},
+%\begin{enumerate}
+%\item if {\it A} has prelocally integrable variation then,
+%$$
+%(A^{\rm o})^{\tau-}=(A^{\tau-})^{\rm o}
+%$$
+%for all stopping times $\tau$.
+%\item if {\it A} has locally integrable variation then,
+%$$
+%(A^{\rm o})^{\tau}=(A^{\tau})^{\rm o}
+%$$
+%for all stopping times $\tau$.
+%\end{enumerate}
+%\end{lemma}
+
+%\begin{lemma}
+%For any measurable process {\it X},
+%\begin{enumerate}
+%\item the optional projection exists if and only if {\it X} is prelocally integrable.
+%\item the predictable projection exists if and only if {\it X} is locally integrable.
+%\end{enumerate}
+%\end{lemma}
+
+
+
+\subsection*{The Doob decomposition}
+\label{scn_disproj_sec3}
+
+The \href{https://en.wikipedia.org/w/index.php?title=Doob_decomposition_theorem&oldid=849634062}{Doob decomposition theorem} gives a unique decomposition of an integrable adapted process {\it X} into the sum of a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} {\it M} starting from zero ($M_0=0$) and a predictable process {\it A},
+\begin{equation}\label{scn_disproj_eq20}
+X = M + A.
+\end{equation}
+There are some variations in the precise statement of this theorem regarding whether {\it M} or {\it A} is required to start from zero. Due to the conventions adopted in this post, it is most convenient here to require {\it M} to start from zero. Then, we necessarily have $A_0=X_0$ and looking at the conditional expectations of the increments of {\it X}. Using the notation $\Delta X_n\equiv X_n-X_{n-1}$ as above,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[\Delta X_n\,\vert\mathcal{F}_{n-1}]
+&\displaystyle=\E[\Delta M_n\,\vert\mathcal{F}_{n-1}] +\E[\Delta A_n\,\vert\mathcal{F}_{n-1}],\smallskip\\
+&\displaystyle=\Delta A_n.
+\end{array}
+$$
+The final equality here is using the martingale property of {\it M}, $\E[\Delta M_n\,\vert\mathcal{F}_{n-1}] =0$, and that {\it A} is predictable so that $\E[\Delta A_n\,\vert\mathcal{F}_{n-1}]=\Delta A_n$.
+Hence we can solve for {\it A},
+\begin{equation}\label{scn_disproj_eq21}
+A_n=X_0+\sum_{k=1}^n\E[\Delta X_k\,\vert\mathcal{F}_{k-1}].
+\end{equation}
+Conversely, we can plug solution (\ref{scn_disproj_eq21}) back into (\ref{scn_disproj_eq20}) to get $M=X-A$ and,
+$$
+\E[\Delta M_n\,\vert\mathcal{F}_{n-1}]
+=\E[\Delta X_n\,\vert\mathcal{F}_{n-1}]-\E[\Delta A_n\,\vert\mathcal{F}_{n-1}]
+=0,
+$$
+so {\it M} is a martingale.
+
+The Doob decomposition is often applied in the case where {\it X} is a submartingale, in which case {\it A} is increasing. In particular, if {\it X} is a square integrable martingale, then $X^2$ \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{is a submartingale} and the Doob decomposition can be applied. This defines an increasing predictable process, denoted by $\langle X\rangle$, such that $X^2-\langle X\rangle$ is a martingale. The process $\langle X\rangle$ is called the \emph{predictable quadratic variation} of {\it X}. There is also a process known as the \emph{optional quadratic variation} (or, just, the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation}) defined by
+$$
+[ X ]_n=X_0^2+\sum_{k=1}^n (\Delta X_k)^2.
+$$
+The optional quadratic variation is defined more generally, and does not require {\it X} to be either square integrable or a martingale. However, it is increasing and, in the case where {\it X} is a square integrable martingale, then $X^2-\langle X\rangle$, $X^2-[X]$ and $\langle X\rangle-[X]$ are all martingales. One reason for defining the quadratic variation processes is that they satisfy a discrete version of the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito Isometry},
+$$
+\E\left[(H\cdot X)^2_n\right]=\E\left[(H\cdot\langle X\rangle)_n\right]=\E\left[(H\cdot[X])_n\right].
+$$
+This holds for all bounded predictable {\it H} and square integrable martingales {\it X}.
+
+The relevance of the Doob decomposition to this post is that it is closely related to dual predictable projection.
+
+\begin{lemma}\label{scn_disproj_lem6}
+Let {\it X} be an integrable adapted process. Then $X^{\rm p}$ is the unique predictable process such that $X-X^{\rm p}$ is a martingale starting from zero.
+
+Furthermore, {\it X} is a submartingale if and only if $X^{\rm p}$ is increasing.
+\end{lemma}
+\begin{proof}
+We already showed above that the unique predictable process {\it A} such that $X-A$ is a martingale starting from zero is given by (\ref{scn_disproj_eq21}). Comparing with (\ref{scn_disproj_eq15}), this is equivalent to $A=X^{\rm p}$.
+
+Finally, using
+$$
+\Delta X^{\rm p}_n=\E[\Delta X_n\,\vert\mathcal{F}_{n-1}],
+$$
+which is positive everywhere if and only if {\it X} is a submartingale, we see that {\it X} is a submartingale if and only if $X^{\rm p}$ is increasing.
+\end{proof}
+
+Lemma \ref{scn_disproj_lem6} only applies when {\it X} is adapted. If we only know that it is integrable then the lemma cannot be applied directly. Instead, we can first take the dual optional projection $X^{\rm o}$ and apply the result to this. As the dual predictable projection of $X^{\rm o}$ is $(X^{\rm o})^{\rm p}=X^{\rm p}$ we obtain the following.
+
+\begin{corollary}\label{scn_disproj_cor7}
+Let {\it X} be an integrable process. Then, $X^{\rm o}-X^{\rm p}$ is a martingale.
+\end{corollary}
+
+
+\subsection*{The transition to continuous time}
+\label{scn_disproj_sec4}
+
+The constructions given above in the discrete-time situation are rather basic, with the optional and predictable projection defined directly as conditional expectations by (\ref{scn_disproj_eq1},\ref{scn_disproj_eq2}). The properties of these projections follows from this, and the theory is not complicated. Constructing the projections of continuous-time processes is considerably more difficult, but also leads to a very powerful and interesting theory. Let us now consider how the ideas developed above can be carried over to continuous-time. This section is just to get a feel of how projections could be handled in continuous time, and is not intended to be rigorous.
+
+An obvious, but naive, thing to do is to simply modify Definition \ref{scn_disproj_def1} by allowing the time index to vary over the continuous index set $\mathbb{R}^+$. This leads to defining the optional projection ${}^{\rm o}\!X$ and predictable projection ${}^{\rm p}\!X$ by
+\begin{equation}\label{scn_disproj_eq22}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle {}^{\rm o}X_t=\E[X_t\,\vert\mathcal{F}_t],\smallskip\\
+&\displaystyle {}^{\rm p}X_t=\E[X_t\,\vert\mathcal{F}_{t-}],
+\end{array}
+\end{equation}
+for each $t\in\mathbb{R}^+$. Note that this only defines the projections at any time up to a zero probability and, unfortunately, this is not enough to determine the sample paths of ${}^{\rm o}\!X$ or ${}^{\rm p}\!X$ \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}, or to determine their values at random times. As was previously mentioned in these notes, when working in continuous time, it is important to choose a good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{version} of any stochastic processes.
+
+One approach to choosing good versions of the projection is to impose pathwise regularity conditions such as left or right continuity. Consider the case where {\it X} has constant paths equal to an integrable random variable, $X_t=U$. Then, (\ref{scn_disproj_eq22}) says that ${}^{\rm o}\!X_t=M_t$ where {\it M} is the martingale $M_t=\E[U\,\vert\mathcal{F}_t]$. As we know, assuming right-continuity of the underlying filtration, this will have a \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag modification}. Hence, the optional projection will have a cadlag modification, which is \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/#scn_procs_lem1}{uniquely determined} up to evanescence. Similarly, (\ref{scn_disproj_eq22}) gives ${}^{\rm p}\!X_t=M_{t-}$ for the predictable projection, which has a unique left-continuous modification up to evanescence. I do investigate this approach in these notes, constructing a \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/}{right-continuous optional projection} and a \href{\broot/2016/11/01/predictable-projection-for-left-continuous-processes/}{left-continuous predictable projection}, and show that this can be made rigorous.
+
+A drawback of imposing left or right continuity requirements on the projection is that it imposes rather restrictive conditions on the process {\it X}. To stand a chance that the projection has a modification with the necessary pathwise properties requires imposing these same properties on the original process. There is a much more general approach to defining the projection of any jointly measurable process satisfying mild integrability conditions.
+We impose the conditions that ${}^{\rm o}\!X$ and ${}^{\rm p}\!X$ satisfy the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{continuous-time definition} of optional and, respectively, predictable processes. This is, at least, consistent with imposing the pathwise left or right continuity condition, since right-continuous adapted processes are optional and left-continuous adapted processes are predictable. However, defining the projection at each deterministic time {\it t} by (\ref{scn_disproj_eq22}) is still not enough to uniquely determine the result up to evanescence. To get around this shortcoming we note that, in light of Theorem \ref{scn_disproj_thm2} above, the defining equation (\ref{scn_disproj_eq22}) of the optional projection ${}^{\rm o}\!X$ should hold when {\it t} is replaced by a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time}, and that for the predictable projection ${}^{\rm p}\!X$ should hold when {\it t} is a \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time}.
+
+This leads us to the following definitions in continuous time. The optional projection ${}^{\rm o}\!X$ is an optional process satisfying (\ref{scn_disproj_eq22}) at each stopping time {\it t}, and the predictable projection ${}^{\rm p}\!X$ is a predictable process satisfying (\ref{scn_disproj_eq22}) at each predictable stopping time {\it t}. As it turns out, this \emph{is} enough to uniquely define the projections up to evanescence, as a result of the \href{\broot/2016/11/29/the-section-theorems/}{section theorems}. This is the standard approach to optional and predictable projection, which is a very useful and powerful theory. However, as it relies on easy to state but surprisingly difficult to prove section theorems for its consistency, it is often considered as one of the more advanced parts of stochastic calculus.
+
+Finally, consider the dual projections. According to definition \ref{scn_disproj_def4}, they are defined so that the increments of the dual projection are the projection of the increments,
+\begin{equation}\label{scn_disproj_eq23}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\Delta A^{\rm o}={}^{\rm o}\!\Delta A,\smallskip\\
+&\displaystyle\Delta A^{\rm p}={}^{\rm p}\!\Delta A.
+\end{array}
+\end{equation}
+In the continuous time setting, the discrete increments considered above do not have any meaning. Instead, if {\it A} is cadlag then $\Delta A$ can be interpreted as the instantaneous jumps, $\Delta A_t=A_t-A_{t-}$. While this makes sense, and the dual projections do satisfy (\ref{scn_disproj_eq23}), it is too weak a condition. We cannot reconstruct a process from its jumps -- consider continuous processes, which have no jumps.
+
+If {\it A} is an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} then the infinitesimal increments {\it dA} can be understood in the sense of \href{https://en.wikipedia.org/wiki/Lebesgue?Stieltjes_integration}{Lebesgue-Stieltjes integration}.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle dA^{\rm o}={}^{\rm o}dA,\smallskip\\
+&\displaystyle dA^{\rm p}={}^{\rm p}dA.
+\end{array}
+$$
+This is still not a precise statement though, since {\it dA} is not represented as a real-valued process so does not have well-defined optional and predictable projections. It can be made precise though, by integrating over a bounded process $\xi$, taking expectations, and rearranging the optional/predictable projection slightly,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\int_0^\infty\xi\, dA^{\rm o}\right]=\E\left[\int_0^\infty{}^{\rm o}\xi\,dA\right],\smallskip\\
+&\displaystyle\E\left[\int_0^\infty\xi\, dA^{\rm p}\right]=\E\left[\int_0^\infty{}^{\rm p}\xi\,dA\right].
+\end{array}
+$$
+This is the continuous-time version of the definition of dual projections to that provided by theorem \ref{scn_disproj_thm5} above.
+
+An alternative approach to the continuous-time dual projections, is to approximate by taking the discrete projections along partitions $0=t_0 < t_1 < t_2 <\cdots$, and then take the limit as the mesh of the partition goes to zero. This can also be shown to give well-defined dual projections.
+\end{document}

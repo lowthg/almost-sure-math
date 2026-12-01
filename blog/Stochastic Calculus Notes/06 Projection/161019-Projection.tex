@@ -1,0 +1,36 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Projection Theorems}\fi
+
+Back when I \href{\broot/2009/10/31/stochastic-calculus-notes/}{first started} this series of posts on \href{\broot/stochastic-calculus/}{stochastic calculus}, the aim was to write up the notes which I began writing while learning the subject myself. The idea behind these notes was to give a more intuitive and natural, yet fully rigorous, approach to \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} and \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales} than the traditional method. The stochastic integral and related concepts were developed without requiring advanced results such as optional and predictable projection or the Doob-Meyer decomposition which are often used in traditional approaches. Then, the \href{\broot/2011/03/11/the-general-theory-of-semimartingales/}{more advanced theory} of semimartingales was developed after stochastic integration had already been established. This now complete! The \href{\broot/2009/10/31/stochastic-calculus-notes/}{list of subjects} from my original post have now all been posted. Of course, there are still many important areas of stochastic calculus which are not adequately covered in these notes, such as local times, \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{stochastic differential equations}, excursion theory, etc. I will now focus on the projection theorems and related results. Although these are not required for the development of the stochastic integral and the theory of semimartingales, as demonstrated by these notes, they are still very important and powerful results invaluable to much of the more advanced theory of continuous-time stochastic processes. Optional and predictable projection are often regarded as quite advanced topics beyond the scope of many textbooks on stochastic calculus. This is because they require some descriptive set theory and, in particular, some understanding of \href{https://en.wikipedia.org/wiki/Analytic_set}{analytic sets}. The level of knowledge required for applications to stochastic calculus is not too great though, and I aim to give complete proofs of the projection theorems in these notes. However, the proofs of these theorems do require ideas which are not particularly intuitive from the viewpoint of stochastic calculus, and hence the desire to avoid them in the initial development of the stochastic integral. The theory of semimartingales and stochastic integration will not used at all in the series of posts on the projection theorems, and all that will be required from these stochastic calculus notes are the initial posts on \href{\broot/category/stochastic-calculus-notes/filtrations-and-processes/}{filtrations and processes}. I will also mention \href{\broot/2012/04/12/quasimartingales/}{quasimartingales}, although only the definition and very basic properties will be required.
+
+The subjects related to the projection theorems which I will cover are,
+\begin{itemize}
+\item {\bf The Debut Theorem}. I have already covered the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{debut theorem} for right-continuous processes. This is a special case of the more general result which applies to arbitrary \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{progressively measurable} processes.
+\item {\bf The Optional and Predictable Section Theorems}. These very powerful results state that \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{optional} processes are determined, \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}, by their values at \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_def1}{stopping times} and, similarly, \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} processes are determined by their values at \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def1}{predictable stopping times}.
+\item {\bf Optional and Predictable Projection}. This forms the core of these sequence of posts, and follows in a straightforward way from the section theorems. As the section theorems are required to prove them, the projection theorems are also regarded as an advanced topic. However, for right-continuous and left-continuous processes it is possible to construct respectively the optional and predictable projections in a more elementary and natural way, without involving the section theorems.
+\item {\bf Dual Optional and Predictable Projection}. The dual projections are, as the name suggests, dual to the optional and predictable projections mentioned above. These apply to increasing integrable processes or, more generally, to processes with integrable variation. For a process {\it X}, the dual projections can be thought of as the optional and predictable projections applied to the differential $dX$.
+\item {\bf The Dol\'eans Measure}. The Dol\'eans measure can be defined for \href{\broot/2009/12/22/class-d-processes/}{class (D)} \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_def2}{submartingales} and, applied to the square of a martingale, can be used to construct the stochastic integral for square integrable martingales. Although this does not involve the projection theorems, the Dol\'eans measure in conjunction with dual predictable projection gives a slick proof of the \href{\broot/2011/12/30/the-doob-meyer-decomposition/}{Doob-Meyer decomposition}. The Dol\'eans measure also exists for \href{\broot/2012/04/12/quasimartingales/}{quasimartingales} and, similarly, the Doob-Meyer decomposition can be \href{\broot/2016/07/18/the-doob-meyer-decomposition-for-quasimartingales/}{extended to such processes}.
+ \end{itemize}
+
+
+\end{document}

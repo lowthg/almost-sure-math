@@ -1,0 +1,499 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Pathwise Regularity of Optional and Predictable Processes}\fi
+
+As I have mentioned before in these notes, when working with processes in continuous time, it is important to select a good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{modification}. Typically, this means that we work with processes which are left or right continuous. However, in general, it can be difficult to show that the paths of a process satisfy such pathwise regularity. In this post I show that for \href{\broot/2016/11/15/optional-processes/}{optional} and \href{\broot/2016/11/22/predictable-processes/}{predictable} processes, the \href{\broot/2016/11/29/the-section-theorems/}{section theorems} introduced in the previous post can be used to considerably simplify the situation. Although they are interesting results in their own right, the main application in these notes will be to optional and predictable projection. Once the projections are defined, the results from this post will imply that they preserve certain continuity properties of the process paths.
+
+
+Suppose, for example, that we have a continuous-time process {\it X} which we want to show to be right-continuous. It is certainly necessary that, for any sequence of times $t_n\in\R_+$ decreasing to a limit $t$, $X_{t_n}$ almost-surely tends to $X_t$. However, even if we can prove this for every possible decreasing sequence $t_n$, it does not follow that {\it X} is right-continuous. As a counterexample, if $\tau\colon\Omega\to\R$ is any continuously distributed random time, then the process $X_t=1_{\{t\le \tau\}}$ is not right-continuous. However, so long as the distribution of $\tau$ has no atoms, {\it X} is almost-surely continuous at each fixed time {\it t}. It is remarkable, then, that if we generalise to look at sequences of \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_def1}{stopping times}, then convergence in probability along decreasing sequences of stopping times \emph{is} enough to guarantee everywhere right-continuity of the process. At least, it is enough so long as we restrict consideration to \href{\broot/2016/11/15/optional-processes/}{optional} processes.
+
+As usual, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$. Two processes are considered to be the same if they are equal \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}, and any pathwise property is said to hold if it holds up to evanescence. That is, a process is right-continuous if and only is it is everywhere right-continuous on a set of probability 1. All processes will be taken to be real-valued, and a process is said to have left (or right) limits if its left (or right) limits exist everywhere, up to evanescence, and are finite.
+
+\begin{theorem}\label{scn_pathwise_thm1}
+Let {\it X} be an \href{\broot/2016/11/15/optional-processes/}{optional process}. Then,
+\begin{enumerate}
+\item {\it X} is right-continuous if and only if $X_{\tau_n}\to X_\tau$ in probability, for each uniformly bounded sequence $\tau_n$ of stopping times decreasing to a limit $\tau$.
+\item {\it X} has right limits if and only if $X_{\tau_n}$ converges in probability, for each uniformly bounded decreasing sequence $\tau_n$ of stopping times.
+\item {\it X} has left limits if and only if $X_{\tau_n}$ converges in probability, for each uniformly bounded increasing sequence $\tau_n$ of stopping times.
+\end{enumerate}
+\end{theorem}
+
+The `only if' parts of these statements is immediate, since convergence everywhere trivially implies convergence in probability. The importance of this theorem is in the `if' directions. That is, it gives sufficient conditions to guarantee that the sample paths satisfy the respective regularity properties.
+
+Note that conditions for left-continuity are absent from the statements of Theorem \ref{scn_pathwise_thm1}. In fact, left-continuity \emph{does not follow} from the corresponding property along sequences of stopping times. Consider, for example, a \href{\broot/2010/06/24/poisson-processes/}{Poisson process}, {\it X}. This is right-continuous but not left-continuous. However, its jumps occur at \href{\broot/2010/06/24/poisson-processes/#scn_pp_lem5}{totally inaccessible} times. This implies that, for any sequence $\tau_n$ of stopping times increasing to a finite limit $\tau$, it is true that $X_{\tau_n}$ converges almost surely to $X_\tau$. In light of such examples, it is even more remarkable that right-continuity and the existence of left and right limits can be determined by just looking at convergence in probability along monotonic sequences of stopping times. Theorem \ref{scn_pathwise_thm1} will be proven below, using the \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm2}{optional section theorem}.
+
+For \href{\broot/2016/11/22/predictable-processes/}{predictable processes}, we can restrict attention to \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping times}. In this case, we obtain a condition for left-continuity as well as for right-continuity.
+
+\begin{theorem}\label{scn_pathwise_thm2}
+Let {\it X} be a \href{\broot/2016/11/22/predictable-processes/}{predictable process}. Then,
+\begin{enumerate}
+\item {\it X} is right-continuous if and only if $X_{\tau_n}\to X_\tau$ in probability, for each uniformly bounded sequence $\tau_n$ of predictable stopping times decreasing to a limit $\tau$.
+\item {\it X} is left-continuous if and only if $X_{\tau_n}\to X_\tau$ in probability, for each uniformly bounded sequence $\tau_n$ of predictable stopping times increasing to a limit $\tau$.
+\item {\it X} has right limits if and only if $X_{\tau_n}$ converges in probability, for each uniformly bounded decreasing sequence $\tau_n$ of predictable stopping times.
+\item {\it X} has left limits if and only if $X_{\tau_n}$ converges in probability, for each uniformly bounded increasing sequence $\tau_n$ of predictable stopping times.
+\end{enumerate}
+\end{theorem}
+
+Again, the proof is given below, and relies on the \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm3}{predictable section theorem}.\more
+
+Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} can alternatively be stated in terms of convergence of expectations. So long as the processes satisfy sufficient integrability properties, then convergence of expectations is a significantly weaker condition than convergence in probability.
+For example, if {\it X} is a uniformly bounded process then, by \href{https://en.wikipedia.org/w/index.php?title=Dominated_convergence_theorem&oldid=751077808#Bounded_convergence_theorem}{bounded convergence}, all of the limits along sequences of stopping times stated in the results above still hold after taking expectations. More generally, using convergence of expectations for uniformly integrable sequences, requiring {\it X} to be of \href{\broot/2009/12/22/class-d-processes/#scn_ui_def2}{class (DL)} is sufficient for this to be true. In fact, at the cost of dropping the `only if' directions of the statements, we only require the even milder property that {\it X} is integrable at the necessary random times.
+
+\begin{theorem}\label{scn_pathwise_thm3}
+Let {\it X} be an optional process such that $X_\tau$ is integrable for each uniformly bounded stopping time $\tau$. Then,
+\begin{enumerate}
+\item if $X_\tau$ is integrable and $\E[X_{\tau_n}]\to\E[X_\tau]$ for each uniformly bounded sequence $\tau_n$ of stopping times decreasing to a limit $\tau$, then {\it X} is right-continuous.
+\item if $\E[X_{\tau_n}]$ converges for each uniformly bounded decreasing sequence $\tau_n$ of stopping times, then {\it X} has right limits.
+\item if $\E[X_{\tau_n}]$ converges for each uniformly bounded increasing sequence $\tau_n$ of stopping times, then {\it X} has left limits.
+\end{enumerate}
+\end{theorem}
+
+This is almost exactly the same as Theorem \ref{scn_pathwise_thm1} other than the use of the weaker condition of convergence in expectation in place of convergence in probability.
+In a similar way, Theorem \ref{scn_pathwise_thm2} can be restated using the weaker conditions of convergence in expectation.
+
+\begin{theorem}\label{scn_pathwise_thm4}
+Let {\it X} be a predictable process such that $X_\tau$ is integrable for each uniformly bounded predictable stopping time $\tau$. Then,
+\begin{enumerate}
+\item if $X_\tau$ is integrable and $\E[X_{\tau_n}]\to\E[X_\tau]$ for each uniformly bounded sequence $\tau_n$ of predictable stopping times decreasing to a limit $\tau$, then {\it X} is right-continuous.
+\item if $\E[X_{\tau_n}]\to\E[X_\tau]$ for each uniformly bounded sequence $\tau_n$ of predictable stopping times increasing to a limit $\tau$, then {\it X} is left-continuous.
+\item if $\E[X_{\tau_n}]$ converges for each uniformly bounded decreasing sequence $\tau_n$ of predictable stopping times, then {\it X} has right limits.
+\item if $\E[X_{\tau_n}]$ converges for each uniformly bounded increasing sequence $\tau_n$ of predictable stopping times, then {\it X} has left limits.
+\end{enumerate}
+\end{theorem}
+
+The proofs of the above theorems will be given soon. Note that the first statements of each of these theorems involves the limits $\tau$ of decreasing sequences of stopping times. We did not restrict to the cases where $\tau$ is itself a stopping time, which would have given slightly stronger statements. In the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual situation}, where the underlying filtration is right-continuous, \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem5}{this is automatic} in any case. For Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} it is possible to restrict to the case where $\tau$ is a stopping time, but this is just a small strengthening of the statements so, for simplicity, I do not do this. Similarly, the second statements of Theorems \ref{scn_pathwise_thm2} and \ref{scn_pathwise_thm4} involve the limits of increasing sequences of predictable stopping times. However, increasing limits of predictable stopping times \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem5}{are predictable}, regardless of whether or not the filtration satisfies the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions}. So, the restriction that $\tau$ is predictable could be stated if prefered, but it makes no real difference.
+
+The underlying ideas behind the above theorems are provided in Chapter IV of the book \ifblog<i>\fi\iftex{\it\fi Capacit\'es et processes stochastiques\ifblog</i>\fi\iftex}\fi\ (Springer-Verlag, 1972) by Claude Dellacherie. Actually, in this post, I am considering rather more than that stated in Dellacherie, although the ideas and method of proof will be similar. For one thing, Dellacherie restricts attention to uniformly bounded processes which removes any possible issues regarding integrability and ensures that all limits are finite. He also restricts attention to convergence in expectations, and does not state the versions involving convergence in probability given in Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} above, which somewhat reduces the number of statements to be proven. Furthermore, he restricts attention to the most important cases of left-continuity for predictable processes, and right-continuity and \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} paths for optional processes. For reference, the result for left-continuity of predictable processes is given by Theorem T24 of Dellacherie and the result for right-continuity and cadlag paths of optional processes is in Theorem T28.
+
+Between them, Theorems \ref{scn_pathwise_thm1} to \ref{scn_pathwise_thm4} consist of fourteen separate statements, all of which I will prove below. The large number of statements to be proven does mean that this post is rather long, but the underlying ideas are really the same for all of them. As noted above, the `only if' direction of the statements of Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} is immediate anyway, so I do not explicitly consider these below. The proofs will be organised by separately considering each regularity property in turn -- \href{#scn_pathwise_sec3}{right-continuity}, \href{#scn_pathwise_sec4}{right limits}, \href{#scn_pathwise_sec5}{left-continuity} and, finally, \href{#scn_pathwise_sec6}{left limits}.
+
+
+\subsection*{Continuity at stopping times}
+\label{scn_pathwise_sec2}
+
+The reduction of pathwise continuity to continuity along sequences of stopping times will be done in two stages. The first step is to reduce it to continuity at each stopping time, which is done by the following lemma. Note that, we do not actually require the process to be optional or predictable here. \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{Progressive measurability} is sufficient. As we are not assuming right-continuity of the filtration, we will instead look at stopping times with respect to the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{right limits}, $\{\mathcal{F}_{t+}\}_{t\ge0}$ of the filtration.
+
+\begin{lemma}\label{scn_pathwise_lem5}
+Let {\it X} be a progressively measurable process.
+\begin{enumerate}
+\item If, at each bounded $\mathcal{F}_+$ stopping time, {\it X} is almost surely right-continuous, then {\it X} is right-continuous everywhere (up to evanescence).
+\item If, at each bounded $\mathcal{F}_+$ stopping time, {\it X} almost surely has right limits, then {\it X} has right limits everywhere (up to evanescence).
+\item If, at each bounded predictable stopping time, {\it X} almost surely has left limits, then {\it X} has left limits everywhere (up to evanescence).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, note that by replacing a stopping time $\tau$ by $\tau\wedge T$ for arbitrarily large real {\it T}, we can drop the constraint that the stopping times are bounded in the statements of the lemma. Instead, we require each respective condition to hold almost surely on the event $\{\tau < \infty\}$.
+
+I previously gave a proof that \href{\broot/2016/11/15/optional-processes/#scn_opt_thm1}{right-continuous adapted processes are optional}, in the sense that they are measurable with respect to the sigma-algebra generated by sets $[\tau,\infty)$ for stopping times $\tau$. There, \href{\broot/2016/11/15/optional-processes/#scn_opt_pf3}{it was shown} that such processes can be uniformly approximated by processes which are explicitly right-continuous and generated by the required sigma-algebra. In fact, that proof only really required the weaker hypothesis that {\it X} is progressive and is almost surely right-continuous at each stopping time, which then implies the first statement of the lemma above. I now give a self-contained proof of the first statement of the lemma, although it is based on the method just mentioned.
+
+For {\it X} to be right-continuous, we need to show that the process
+$$
+Z_t=\limsup_{s\downarrow t}\lvert X_s-X_t\rvert
+$$
+is evanescent. It is enough to show that $Z\le\epsilon$ (up to evanescence) for any given $\epsilon > 0$.
+
+Without loss of generality, assume that the underlying filtration is right-continuous. Let $\mathcal{T}$ be the set of stopping times $\tau$ such that $1_{[0,\tau)}Z\le\epsilon$, up to evanescence. As $\mathcal{T}$ is closed under taking the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem5}{supremum of countable sequences}, it must contain its essential supremum $\tau={\rm ess\;sup}\mathcal{T}$. To conclude that $Z\le\epsilon$, it only needs to be shown that $\tau=\infty$ (almost surely). Consider
+$$
+\sigma = \inf\left\{t > \tau\colon \lvert X_t-X_\tau\rvert > \epsilon/2\right\}
+$$
+which, by the \href{\broot/2016/11/08/measurable-projection-and-the-debut-theorem/#scn_mp_thm9}{debut theorem} is a stopping time. On the interval $[\tau,\sigma)$, {\it X} is confined to the range $[X_\tau-\epsilon/2,X_\tau+\epsilon/2]$, which has width $\epsilon$. Hence, $Z\le\epsilon$ on this interval, showing that $\sigma\in\mathcal{T}$. Whenever $\tau < \infty$, the hypothesis of the first statement above says that {\it X} is right-continuous at $\tau$ and, hence, $\sigma > \tau$. 
+However, by definition of the essential supremum, $\sigma\le\tau$ (almost surely), showing that $\tau=\infty$ (a.s.) as required.
+
+The second statement can be proved in a very similar way, replacing the process {\it Z} above by
+$$
+Z_t=\limsup_{u,v\downarrow\downarrow t}\lvert X_u-X_v\rvert.
+$$
+Again, we assume without loss of generality that the underlying filtration is right-continuous, and need to show that $Z\le\epsilon$, up to evanescence, for any $\epsilon > 0$. As above, let $\mathcal{T}$ be the set of stopping times $\tau$ for which $1_{[0,\tau)}Z\le\epsilon$ holds up to evanescence. The essential supremum $\tau={\rm ess\;sup}\mathcal{T}$ is itself in $\mathcal{T}$. By the hypothesis of the second statement of the lemma, the limit $X_{\tau+}=\lim_{t\downarrow\downarrow\tau}X_t$ exists whenever $\tau < \infty$. Define
+$$
+\sigma=\inf\left\{t > \tau\colon \lvert X_t - X_{\tau+}\rvert > \epsilon/2\right\}
+$$
+which, by the debut theorem, is a stopping time. On the interval $(\tau, \sigma)$, {\it X} is confined to the  range $[X_{\tau+}-\epsilon/2,X_{\tau+}+\epsilon/2]$, which has width $\epsilon$. Hence, $Z\le\epsilon$ on this interval, so $\sigma\in\mathcal{T}$. Whenever $\tau < \infty$, the definition of $X_{\tau+}$ implies that $\sigma > \tau$. However, $\sigma\le\tau$ by the definition of the essential supremum, showing that $\tau=\infty$ (a.s.) as required.
+
+For the final statement, define the processes
+\begin{equation}\label{scn_pathwise_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X^+_{t-}&\displaystyle=\limsup_{s\uparrow\uparrow t}X_s,\smallskip\\
+\displaystyle X^-_{t-}&\displaystyle=\liminf_{s\uparrow\uparrow t}X_s.
+\end{array}
+\end{equation}
+\href{\broot/2016/11/22/predictable-processes/#scn_pred_lem4}{These are predictable processes} taking values in the \href{https://en.wikipedia.org/wiki/Extended_real_number_line}{extended reals} $\bar\R=\R\cup\{\pm\infty\}$. For {\it X} to have left limits, we need to show that $X^-=X^+$ is finite everywhere. From the third statement of the lemma, $X^-_{\tau-}=X^+_{\tau-}\not=\pm\infty$ (a.s.) at each finite predictable stopping time $\tau$. So, by \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm4}{predictable section}, $X^-_{\cdot-}=X^+_{\cdot-}\not=\pm\infty$ up to evanescence.
+\end{proof}
+
+I did not include left-continuity in the lemma above. I now show that almost-sure left continuity at each predictable stopping time is sufficient although, as shown by the example of a \href{\broot/2010/06/24/poisson-processes/}{Poisson process}, it does require the hypothesis that {\it X} is predictable.
+
+\begin{lemma}\label{scn_pathwise_lem6}
+Let {\it X} be a predictable process.
+If, at each bounded predictable stopping time, {\it X} is almost surely left-continuous, then {\it X} is left-continuous everywhere (up to evanescence).
+\end{lemma}
+\begin{proof}
+Letting $X^-_{t-}$ and $X^+_{t-}$ be the predictable processes defined by (\ref{scn_pathwise_eq1}), left-continuity at a finite predictable stopping time $\tau$ is equivalent to the equality $X^-_{\tau-}=X^+_{\tau-}=X_\tau$. Then, \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm4}{predictable section} implies that $X^-_{\cdot-}=X^+_{\cdot-}=X_\cdot$ up to evanescence, so {\it X} is left-continuous.
+\end{proof}
+
+\subsection*{Right-Continuity}
+\label{scn_pathwise_sec3}
+
+I now move on to proving sufficiency of the conditions in Theorems \ref{scn_pathwise_thm1} to \ref{scn_pathwise_thm4} for the respective pathwise properties to hold. Starting with right-continuity, define the right upper and lower limits of {\it X} at each time {\it t},
+\begin{equation}\label{scn_pathwise_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X^+_{t+}&\displaystyle=\limsup_{s\downarrow\downarrow t}X_s,\smallskip\\
+\displaystyle X^-_{t+}&\displaystyle=\liminf_{s\downarrow\downarrow t}X_s.
+\end{array}
+\end{equation}
+We know that \href{\broot/2016/11/08/measurable-projection-and-the-debut-theorem/#scn_mp_lem6}{these are progressively measurable} processes whenever {\it X} is progressive, so long as the underlying filtration is right-continuous. The following lemma will allow us to reduce the proof of right-continuity to an application of Lemma \ref{scn_pathwise_lem5}. Since the proofs for optional and predictable processes are almost identical, I deal with both cases simultaneously. This does entail a liberal use of the term `\href{https://en.wikipedia.org/w/index.php?title=List_of_mathematical_jargon&oldid=756663294#resp.}{respectively}'  throughout these proofs, but avoids writing out near identical duplicate statements and proofs for the optional and predictable cases.
+
+\begin{lemma}\label{scn_pathwise_lem7}
+Let {\it X} be an optional (respectively, predictable) process, $a\in\R$, and $\tau$ be an $\mathcal{F}_+$ stopping time such that $X^+_{\tau+} > a$ whenever $\tau < \infty$.
+
+Then, there exists a sequence, $\tau_n$, of stopping times (resp., predictable stopping times) decreasing to $\tau$ such that $X_{\tau_n} > a$ whenever $\tau_n < \infty$.
+\end{lemma}
+\begin{proof}
+For each {\it n}, consider the set
+$$
+S = (\tau,\tau+1/n]\cap\{X > a\}.
+$$
+Using the fact that the process $1_{(\tau,\tau+1/n]}$ is left-continuous and adapted, hence predictable, and that {\it X} is optional (resp., predictable), it follows that {\it S} is optional (resp., predictable). So, by the \href{\broot/2016/11/29/the-section-theorems/}{section theorem}, there exists a (resp., predictable) stopping time $\tau_n^0$ with $[\tau_n^0]\subseteq S$ and
+$$
+\P\left(\tau_n^0 < \infty\right) > \P(\pi_\Omega(S))-2^{-n}.
+$$
+When $\tau < \infty$, the condition that $X^+_{\tau+} > a$ implies that $X > a$ at some times in the interval $(\tau,\tau+1/n]$. Hence, $\{\tau < \infty\}\subseteq\pi_\Omega(S)$ and,
+\begin{equation}\label{scn_pathwise_eq3}
+\P\left(\tau < \infty, \tau_n^0=\infty\right)
+=\P(\tau < \infty)-\P(\tau_n^0 < \infty) < 2^{-n}.
+\end{equation}
+The \href{https://en.wikipedia.org/wiki/Borel?Cantelli_lemma}{Borel-Cantelli lemma} implies that, almost surely, $\tau_n^0 < \infty$ for large {\it n} whenever $\tau < \infty$.
+By construction, $X_{\tau_n^0} > a$ and $\tau < \tau_n^0\le\tau+1/n$ whenever $\tau^0_n < \infty$, so $\tau_n^0\to\tau$ almost surely.
+
+Finally, setting
+$$
+\tau_n=\tau_1^0\wedge\tau_2^0\wedge\cdots\wedge\tau_n^0
+$$
+gives a sequence of (resp., predictable) stopping times almost surely decreasing to $\tau$ and with $X_{\tau_n} > a$ whenever $\tau_n < \infty$. The `almost sure' restriction can be removed, if preferred, by simply setting $\tau_n=\tau$ on the zero probability event that $\tau_n$ does not tend to $\tau$.
+\end{proof}
+
+Applying Lemmas \ref{scn_pathwise_lem5} and \ref{scn_pathwise_lem7}, it is now relatively straightforward to give a proof of the first statements of Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2}. That is, continuity in probability computed along decreasing sequences of stopping times is sufficient to guarantee pathwise right-continuity.
+
+\begin{lemma}\label{scn_pathwise_lem8}
+Let {\it X} be an optional (resp., predictable) process such that, for each uniformly bounded sequence of stopping times (resp., predictable stopping times) $\tau_n$ decreasing to a limit $\tau$, $X_{\tau_n}$ tends to $X_\tau$ in probability.
+Then, {\it X} is right-continuous.
+\end{lemma}
+\begin{proof}
+Letting $\tau$ be an $\mathcal{F}_+$ stopping time, by Lemma \ref{scn_pathwise_lem5} it is enough to show that {\it X} is almost surely right-continuous at $\tau$ whenever $\tau < \infty$. To do this, it is enough to show that $X^+_{\tau+}\le X_{\tau}$ (i.e., that it is right \href{https://en.wikipedia.org/wiki/Semi-continuity}{lower semicontinuous}) as continuity follows by applying the same result to both $X$ and $-X$. I use proof by contradiction so, suppose that $X^+_{\tau+} > X_\tau$ with positive probability. Then, by countable additivity, there must be an $a\in\Q$ such that
+\begin{equation}\label{scn_pathwise_eq4}
+X^+_{\tau+} > a > X_\tau.
+\end{equation}
+holds with positive probability.
+By setting $\tau = \infty$ on the event that (\ref{scn_pathwise_eq4}) fails, we suppose that (\ref{scn_pathwise_eq4}) holds whenever $\tau$ is finite.
+
+Lemma \ref{scn_pathwise_lem7} gives a sequence of (resp., predictable) stopping times $\tau_n$ decreasing to $\tau$ such that $X_{\tau_n} > a$ whenever $\tau_n < \infty$. Now, fix a time $T > 0$ such that $\tau < T$ with positive probability. Then,
+$$
+\liminf_{n\to\infty} X_{\tau_n\wedge T}\ge a > X_{\tau\wedge T}
+$$
+whenever $\tau < T$. So, $X_{\tau_n\wedge T}$ does not converge to $X_{\tau\wedge T}$ in probability, contradicting the hypothesis of the lemma.
+\end{proof}
+
+Similarly, the proof of the first statements of Theorems \ref{scn_pathwise_thm3} and \ref{scn_pathwise_thm4} is now straightforward.
+
+\begin{lemma}\label{scn_pathwise_lem9}
+Let {\it X} be an optional (resp., predictable) process such that $X_\tau$ is integrable for each $\mathcal{F}_+$ stopping time $\tau$. Suppose that, for each uniformly bounded sequence of stopping times (resp., predictable stopping times) $\tau_n$ decreasing to a limit $\tau$, $\E[X_{\tau_n}]$ tends to $\E[X_\tau]$.
+Then, {\it X} is right-continuous.
+\end{lemma}
+\begin{proof}
+Suppose that $\tau_n\downarrow\tau$ is as in the proof of Lemma \ref{scn_pathwise_lem8}. So, (\ref{scn_pathwise_eq4}) holds whenever $\tau < \infty$ and $X_{\tau_n} > a$ when $\tau_n < \infty$. Letting $T$ be a fixed time such that $\tau < T$ with positive probability,
+$$
+X_{\tau_n\wedge T}-X_{\tau\wedge T} > a - X_\tau > 0
+$$
+when $\tau_n < T$. So,
+$$
+\E[X_{\tau_n\wedge T}-X_{\tau\wedge T}] \ge \E[1_{\{\tau_n < T\}}(a - X_\tau)]
++\E[1_{\{\tau_n\ge T > \tau\}}(X_T-X_{\tau})].
+$$
+Taking the limit as {\it n} goes to infinity, and using dominated convergence,
+$$
+\liminf_{n\to\infty}\E[X_{\tau_n\wedge T}-X_{\tau\wedge T}] \ge \E[1_{\{\tau < T\}}(a-X_\tau)] > 0
+$$
+contradicting the hypothesis of the lemma.
+\end{proof}
+
+
+\subsection*{Right Limits}
+\label{scn_pathwise_sec4}
+
+I now move on to the proofs of existence of right limits, which follows along very similar lines as the proof above for right-continuity. The main difference here is that, the construction of a sequence of stopping times at which {\it X} lies above a level $a$ is replaced by a sequence on which {\it X} oscillates between two levels $a$ and $b$. This will ensure that {\it X} does not converge to any limit along such a sequence of times, allowing a proof by contradiction similar to that used for Lemma \ref{scn_pathwise_lem8} to be applied. So, the following result will play the same role in the argument here as Lemma \ref{scn_pathwise_lem7} did for the proof of right-continuity above. The proof also follows in a very similar way to that given for Lemma \ref{scn_pathwise_lem7}.
+
+\begin{lemma}\label{scn_pathwise_lem10}
+Let {\it X} be an optional (resp., predictable) process, $a > b\in\R$, and $\tau$ be a $\mathcal{F}_+$ stopping time such that
+\begin{equation}\label{scn_pathwise_eq5}
+X^+_{\tau+} > a > b > X^-_{\tau+}
+\end{equation}
+whenever $\tau < \infty$.
+
+Then, there exists a sequence, $\tau_n$, of stopping times (resp., predictable stopping times) decreasing to $\tau$ such that, whenever $\tau_n < \infty$, $X_{\tau_n} > a$ for {\it n} even and $X_{\tau_n} < b$ for {\it n} odd.
+\end{lemma}
+\begin{proof}
+Choose a sequence $\tau_n^0$ of (resp., predictable) stopping times with $\tau_n^0 > \tau$ when $\tau < \infty$, as follows. First, set $\tau_1^0=\infty$. Then for each $n > 1$, supposing that $\tau_{n-1}^0$ has already been chosen, consider the set,
+$$
+S=\begin{cases}
+(\tau,(\tau+1/n)\wedge\tau_{n-1}^0]\cap\{X > a\},&n{\rm\ even},\\
+(\tau,(\tau+1/n)\wedge\tau_{n-1}^0]\cap\{X < b\},&n{\rm\ odd}.
+\end{cases}
+$$ 
+Using the fact that $1_{(\tau,(\tau+1/n)\wedge\tau_{n-1}^0]}$ is left-continuous and adapted, hence predictable, and that {\it X} is optional (resp., predictable), we see that {\it S} is optional (resp., predictable). Therefore, by the \href{\broot/2016/11/29/the-section-theorems/}{section theorem}, there exists a (resp., predictable) stopping time $\tau_n^0$ with $[\tau_n^0]\subseteq S$ and
+$$
+\P\left(\tau_n^0 < \infty\right) > \P(\pi_\Omega(S))-2^{-n}.
+$$
+By construction, whenever $\tau_n^0 < \infty$, we have $\tau_n^0 \le(\tau+1/n)\wedge\tau_{n-1}^0$, and $X_{\tau_n^0} > a$ or $X_{\tau_n^0} < b$ for, respectively, even and odd {\it n}. Also, when $\tau < \infty$, the condition that $X^+_{\tau+}> a > b > X^-_{\tau+}$ implies that each of the inequalities $X > a$ and $X < b$ are satisfied at some times in the interval $(\tau,(\tau+1/n)\wedge\tau_{n-1}^0]$. Hence, $\{\tau < \infty\}\subseteq\pi_\Omega(S)$ and, as in (\ref{scn_pathwise_eq3}) above,
+$$
+\P\left(\tau < \infty, \tau_n^0=\infty\right)
+=\P(\tau < \infty)-\P(\tau_n^0 < \infty) < 2^{-n}.
+$$
+So, the \href{https://en.wikipedia.org/wiki/Borel?Cantelli_lemma}{Borel-Cantelli lemma} implies that, almost surely, $\tau_n^0 < \infty$ for large {\it n}, whenever $\tau < \infty$. After the last {\it n} for which $\tau_n^0$ is infinite, the sequence $\tau_n^0$ is then decreasing to $\tau$.
+
+The sequence of stopping times required by the lemma is given by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \tau_n&\displaystyle=\sup\{\tau_n^0,\tau_{n+1}^0,\ldots\}\smallskip\\
+&\displaystyle=\begin{cases}
+\infty,& \textrm{if }\tau_m^0=\infty\textrm{ for some }m\ge n,\\
+\tau_n^0,& \textrm{otherwise}.
+\end{cases}
+\end{array}
+$$
+The class of stopping times is \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem5}{closed under taking suprema} of countable sequences (and \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem5}{similarly for predictable stopping times}), so $\tau_n$ satisfies the required properties.
+\end{proof}
+
+We now prove the second statement of Theorem \ref{scn_pathwise_thm1} and third statement of Theorem \ref{scn_pathwise_thm2}. That is, under the stated conditions, the paths of {\it X} have right limits everywhere. This is a consequence of Lemmas \ref{scn_pathwise_lem5} and \ref{scn_pathwise_lem10} above, and the proof follows in a similar way as for Lemma \ref{scn_pathwise_lem8}.
+
+\begin{lemma}\label{scn_pathwise_lem11}
+Let {\it X} be an optional (resp., predictable) process such that, for each uniformly bounded decreasing sequence of stopping times (resp., predictable stopping times) $\tau_n$, $X_{\tau_n}$ converges in probability.
+Then, {\it X} has right limits.
+\end{lemma}
+\begin{proof}
+Letting $\tau$ be an $\mathcal{F}_+$ stopping time, by Lemma \ref{scn_pathwise_lem5} it is enough to show that {\it X} almost surely has right limits at $\tau$ whenever $\tau < \infty$. To do this, it is enough to show that $X^+_{\tau+}= X^-_{\tau+}$ are both almost surely finite. I use proof by contradiction so, suppose that this is not the case. Then, either $X^+_{\tau+} > X^-_{\tau+}$ or $X^+_{\tau+}=X^-_{\tau+}=\pm\infty$ with positive probability.
+
+Consider the case where $\tau < \infty$ and $X^+_{\tau+} > X^-_{\tau+}$ with positive probability. Then, by countable additivity, there exists $a > b\in\Q$ such that $\tau < \infty$ and inequality (\ref{scn_pathwise_eq5}) holds with positive probability. We can suppose that (\ref{scn_pathwise_eq5}) holds whenever $\tau < \infty$ by setting $\tau=\infty$ whenever it fails.
+By Lemma \ref{scn_pathwise_lem10}, there exists a sequence $\tau_n$ of (resp., predictable) stopping times decreasing to $\tau$ such that $X_{\tau_n} > a$ ({\it n} even) and $X_{\tau_n} < b$ ({\it n} odd) whenever $\tau_n < \infty$. Choose a fixed time $T$ such that $\tau < T$ with positive probability. Then,
+$$
+\liminf_{n\to\infty}\left(X_{\tau_{2n}\wedge T}-X_{\tau_{2n+1}\wedge T}\right)\ge a-b > 0
+$$
+whenever $\tau < T$. So, $X_{\tau_n}$ does not converge in probability, contradicting the hypothesis of the lemma.
+
+Now consider the case where $\tau < \infty$ and $X^+_{\tau+}=X^-_{\tau+}=\infty$ with positive probability. The sequence of predictable stopping times $\tau_n=\tau+1/n$ decreases to $\tau$ and $X_{\tau_n}\to\infty$ with positive probability. Hence, $X_{\tau_n}$ does not converge in probability, contradicting the hypothesis of the lemma.
+
+The case where $X^+_{\tau+}=X^-_{\tau+}=-\infty$ follows as above with $X$ replaced by $-X$.
+\end{proof}
+
+The proof of the second statement of Theorem \ref{scn_pathwise_thm3} and the third statement of Theorem \ref{scn_pathwise_thm4} follow in a similar way.
+
+\begin{lemma}\label{scn_pathwise_lem12}
+Let {\it X} be an optional (resp., predictable) process such that $X_\tau$ is integrable for each uniformly bounded stopping time (resp., predictable stopping time) $\tau$. Suppose that, for each uniformly bounded decreasing sequence of stopping times (resp., predictable stopping times) $\tau_n$, $\E[X_{\tau_n}]$ converges to a finite limit.
+Then, {\it X} has right limits.
+\end{lemma}
+\begin{proof}
+Let $\tau_n\downarrow\tau$ be as in the proof of Lemma \ref{scn_pathwise_lem11} for the case where inequality (\ref{scn_pathwise_eq5}) holds when $\tau < \infty$. Choose a fixed time $T$ such that $\tau < T$ with positive probability. Then,
+$$
+\E\left[X_{\tau_{2n}\wedge T} - X_{\tau_{2n+1}\wedge T}\right]
+\ge \E\left[1_{\{\tau_{2n} < T\}}(a-b)\right]
++ \E\left[1_{\{\tau_{2n+1} < T \le \tau_{2n}\}}(X_T-b)\right].
+$$
+Letting {\it n} go to infinity and using dominated convergence,
+$$
+\liminf_{n\to\infty}\E\left[X_{\tau_{2n}\wedge T} - X_{\tau_{2n+1}\wedge T}\right]\ge\E[1_{\{\tau < T\}}(a-b)] > 0,
+$$
+giving the required contradiction with the hypothesis of the lemma.
+
+Again, as in the proof of Lemma \ref{scn_pathwise_lem11}, consider the case with $X^+_{\tau+} = X^-_{\tau+}=\infty$ when $\tau < \infty$. By Lemma \ref{scn_pathwise_lem7}, there exists a sequence $\tau_n$ of (resp., predictable) stopping times decreasing to $\tau$ satisfying $X_{\tau_n} > 0$ whenever $\tau_n < \infty$. Choose a fixed time $T$ such that $\tau < T$ with positive probability. Then,
+$$
+X_{\tau_n\wedge T}= 1_{\{\tau_n < T\}}X_{\tau_n} + 1_{\{\tau_n\ge T\}}X_T.
+$$
+Letting {\it n} go to infinity and using dominated convergence,
+$$
+\liminf_{n\to\infty}\E[X_{\tau_n\wedge T}]= \liminf_{n\to\infty}\E[1_{\{\tau_n < T\}}X_{\tau_n}]+\E[1_{\{\tau\ge T\}}X_T].
+$$
+The sequence of random variables $1_{\{\tau_n < T\}}X_{\tau_n}$ is nonnegative and tends to infinity. So, by \href{https://en.wikipedia.org/wiki/Fatou's_lemma}{Fatou's lemma}, $\E[X_{\tau_n\wedge T}]$ tends to infinity, contradicting the hypothesis of the lemma.
+\end{proof}
+
+
+\subsection*{Left-Continuity}
+\label{scn_pathwise_sec5}
+
+I now move on to left-continuity. The approach is very similar to that for right-continuity \href{#scn_pathwise_sec3}{above}. However, approximating stopping times from the left tends to be more difficult than from the right and, for this reason, $\tau$ will be required to be predictable, The following will play the same role for left-continuity as Lemma \ref{scn_pathwise_lem7} did for right-continuity. The predictable processes $X^+_{t-}\ge X^-_{t-}$ are defined as the left upper and lower limits of {\it X} given by (\ref{scn_pathwise_eq1}) above.
+
+\begin{lemma}\label{scn_pathwise_lem13}
+Let {\it X} be an optional (resp., predictable) process, $a\in\R$, and $\tau > 0$ be a predictable stopping time such that $X^+_{\tau-} > a$ whenever $\tau < \infty$.
+
+Then, there exists a sequence, $\tau_n$, of stopping times (resp., predictable stopping times) increasing to $\tau$ such that $X_{\tau_n} > a$ whenever $\tau_n < \infty$.
+\end{lemma}
+\begin{proof}
+Let $\sigma_n$ be a sequence of stopping times \href{\broot/2009/11/30/predictable-stopping-times/}{announcing} $\tau$. For each $n\ge1$ consider the set
+$$
+S = (\sigma_n,\tau)\cap\{X > a\}.
+$$
+As $1_{(\sigma_n,\tau)}$ is the limit of the left-continuous adapted processes $1_{(\sigma_n,\sigma_m]}$ as {\it m} goes to infinity, it is predictable. Then, since {\it X} is optional (resp., predictable), {\it S} is also optional (resp., predictable). By the \href{\broot/2016/11/29/the-section-theorems/}{section theorem}, there exists a (resp., predictable) stopping time $\tau_n^0$ with $[\tau_n^0]\subseteq S$ and
+$$
+\P\left(\tau_n^0 < \infty\right) > \P\left(\pi_\Omega(S)\right)-2^{-n}.
+$$
+By construction, $\sigma_n < \tau_n^0 < \tau$ and $X_{\tau_n^0} > a$ whenever $\tau_n^0 < \infty$. As $X^+_{\tau-} > a$, $X > a$ for some times in the interval $(\sigma_n,\tau)$ whenever $\tau < \infty$. Hence, $\{\tau < \infty\}\subseteq\pi_\Omega(S)$ and, as in (\ref{scn_pathwise_eq3}) above,
+$$
+\P\left(\tau < \infty, \tau_n^0 = \infty\right)\le\P\left(\pi_\Omega(S)\cap\{\tau_n^0=\infty\}\right) < 2^{-n}.
+$$
+By the \href{https://en.wikipedia.org/wiki/Borel?Cantelli_lemma}{Borel-Cantelli lemma}, when $\tau < \infty$ then, almost surely, $\tau_n^0 < \infty$ for large {\it n}. So, $\tau^0_n$ tends to $\tau$ from the left. The sequence of stopping times required by the lemma is now given by
+$$
+\tau_n=\tau_n^0\wedge\tau_{n+1}^0\wedge\cdots.
+$$
+As $\sigma_n < \tau_n\le\tau$, this sequence increases to $\tau$. As the sequence $\tau_n^0$ (and any subsequence) tends to $\tau$ from the left, it must attain its minimum. So, for each {\it n}, we have $\tau_n=\tau_m^0$ for some {\it m} and, hence, $X_{\tau_n} > a$ whenever $\tau_n < \infty$. Finally, for each fixed {\it n}, write $\tau_n$ as the limit of the sequence $\tau_{nm} = \tau^0_n\wedge\cdots\wedge\tau^0_m$ as {\it m} goes to infinity. As this is a sequence of (resp., predictable) stopping times and is eventually constant when $\tau_n$ is finite, it follows that $\tau_n$ \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem5}{is a stopping time} (resp., \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem5}{a predictable stopping time}).
+\end{proof}
+
+Lemma \ref{scn_pathwise_lem13} is now applied to prove the second statement of Theorem \ref{scn_pathwise_thm2}. The proof is analogous to the one for right-continuity given for Lemma \ref{scn_pathwise_lem8} above. However, as we will apply Lemma \ref{scn_pathwise_lem6}, we only prove the result in the case of predictable {\it X}.
+
+\begin{lemma}\label{scn_pathwise_lem14}
+Let {\it X} be a predictable process such that, for each uniformly bounded increasing sequence of predictable stopping times $\tau_n\to\tau$, $X_{\tau_n}$ tends to $X_\tau$ in probability.
+Then, {\it X} is left-continuous.
+\end{lemma}
+\begin{proof}
+Letting $\tau > 0$ be a finite predictable stopping time, by Lemma \ref{scn_pathwise_lem6} it is enough to show that {\it X} is almost surely left-continuous at $\tau$ or, equivalently, $X^-_{\tau-}=X^+_{\tau-}=X_\tau$. To do this, it is enough to show that $X^+_{\tau-}\le X_{\tau}$, and then the inequality $X^-_{\tau-}\ge X_\tau$ will follow in the same way (or, by applying the same argument to $-X$). I use proof by contradiction so, suppose that $X^+_{\tau-} > X_\tau$ with positive probability. By countable additivity, there must be an $a\in\Q$ such that
+\begin{equation}\label{scn_pathwise_eq6}
+X^+_{\tau-} > a > X_\tau
+\end{equation}
+holds with positive probability. The event on which (\ref{scn_pathwise_eq6}) holds is $\mathcal{F}_{\tau-}$-measurable, so if we set $\tau=\infty$ on the event  that it fails then $\tau$ will \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem6}{remain a predictable stopping time}. So, we suppose that (\ref{scn_pathwise_eq6}) holds whenever $\tau$ is finite.
+
+Lemma \ref{scn_pathwise_lem13} gives a sequence of predictable stopping times $\tau_n$ increasing to $\tau$ such that $X_{\tau_n} > a$ whenever $\tau_n < \infty$. Then, choosing any fixed time {\it T} with $\P(\tau\le T) > 0$,
+$$
+\liminf_{n\to\infty}X_{\tau_n\wedge T}\ge a > X_{\tau\wedge T},
+$$
+whenever $\tau\le T$. This contradicts the hypothesis that $X_{\tau_n\wedge T}\to X_{\tau\wedge T}$ in probability.
+\end{proof}
+
+The proof of the second statement of Theorem \ref{scn_pathwise_thm4} follows similarly, and is analogous to the one given for Lemma \ref{scn_pathwise_lem9} above.
+ 
+\begin{lemma}\label{scn_pathwise_lem15}
+Let {\it X} be a predictable process such that $X_\tau$ is integrable for each uniformly bounded predictable stopping time $\tau$. Suppose that, for each uniformly bounded sequence of predictable stopping times $\tau_n$ increasing to a limit $\tau$, $\E[X_{\tau_n}]$ tends to $\E[X_\tau]$.
+Then, {\it X} is left-continuous.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma \ref{scn_pathwise_lem14}, we just need to consider a predictable stopping time $\tau$ satisfying (\ref{scn_pathwise_eq6}) whenever $\tau < \infty$, and show that $\P(\tau < \infty)=0$. By Lemma \ref{scn_pathwise_lem13}, there exists a sequence $\tau_n$ of predictable stopping times increasing to $\tau$ satisfying $X_{\tau_n} > a$ whenever $\tau_n < \infty$.
+
+Supposing that $\tau < \infty$ with positive probability, consider a fixed time {\it T} such that $\tau\le T$ with positive probability.
+Then,
+$$
+\E[X_{\tau_n\wedge T}-X_{\tau\wedge T}]\ge\E\left[1_{\{\tau_n \le T\}}(a-X_{\tau\wedge T})\right].
+$$
+Applying dominated convergence,
+$$
+\liminf_{n\to\infty}\E[X_{\tau_n\wedge T}-X_{\tau\wedge T}]\ge\E\left[1_{\{\tau \le T\}}(a-X_\tau)\right] > 0,
+$$
+giving the required contradiction.
+\end{proof}
+
+
+\subsection*{Left Limits}
+\label{scn_pathwise_sec6}
+
+I finally prove that the paths of {\it X} have left limits under the appropriate hypotheses. This extends the argument above for the case of left-continuity in a similar way to how we extended the argument above for right-continuity to prove the existence of right limits. Start with the following, which is analogous to Lemma \ref{scn_pathwise_lem10} above.
+
+\begin{lemma}\label{scn_pathwise_lem16}
+Let {\it X} be an optional (resp., predictable) process, $a > b\in\R$, and $\tau > 0$ be a predictable stopping time satisfying
+\begin{equation}\label{scn_pathwise_eq7}
+X^+_{\tau-} > a > b > X^-_{\tau-}
+\end{equation}
+whenever $\tau < \infty$.
+
+Then, there exists a sequence, $\tau_n$, of stopping times (resp., predictable stopping times) increasing to $\tau$ such that whenever $\tau_n < \infty$, $X_{\tau_n} > a$ for {\it n} even and $X_{\tau_n} < b$ for {\it n} odd.
+\end{lemma}
+\begin{proof}
+By Lemma \ref{scn_pathwise_lem13}, there exists sequences, $\tau_n^+$ and $\tau_n^-$, of (resp., predictable) stopping times increasing to $\tau$ such that, $X_{\tau_n^+} > a$ whenever $\tau_n^+ < \infty$ and $X_{\tau_n^-} < b$ whenever $\tau_n^- < \infty$.
+
+Inductively define the sequence $\tau_n$ as follows. Set $\tau_0=0$ and, for each $n > 0$, set
+$$
+\tau_n=\inf\left\{\tau^+_m\colon m\ge n, \tau^+_m > \tau_{n-1}\right\}
+$$
+for {\it n} even and,
+$$
+\tau_n=\inf\left\{\tau^-_m\colon m\ge n, \tau^-_m > \tau_{n-1}\right\}
+$$
+for {\it n} odd. By construction, $\tau_n$ is increasing to $\tau$. Also, whenever $\tau_n < \infty$ and {\it n} is even, then $\tau_n=\tau^+_m$ for some {\it m}, so $X_\tau > a$. Similarly, $X_\tau < b$ when $\tau_n < \infty$ and {\it n} is odd.
+
+It only remains to be shown that $\tau_n$ are (resp., predictable) stopping times, which we do by induction. Assuming that $\tau_{n-1}$ is a stopping time, the event $A_m=\{\tau_m^+ > \tau_{n-1}\}$ is in $\mathcal{F}_{\tau^+_m-}$ for each {\it m}. This is seen by noting that $1_{A_m}$ is the value of the left-continuous and adapted process $1_{(\tau_{n-1},\infty)}$ at time $\tau_m^+$. Then, let $(\tau_m)_{A_m}$ denote the time equal to $\tau_m$ on the event $A_m$ and $\infty$ otherwise. This \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem9}{is a stopping time} (resp., \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem6}{is a predictable stopping time}).
+Considering, without loss of generality, the case where {\it n} is even, then $\tau_n$ is the limit of the eventually constant sequence
+$$
+(\tau^+_n)_{A_n}\wedge(\tau^+_{n+1})_{A_{n+1}}\wedge\cdots\wedge(\tau^+_m)_{A_m}
+$$
+as {\it m} goes to infinity. Hence, $\tau_n$ \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem5}{is a stopping time} (resp., \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem5}{is a predictable stopping time}).
+\end{proof}
+
+We apply Lemma \ref{scn_pathwise_lem16} to prove the third statement of Theorem \ref{scn_pathwise_thm1} and the fourth statement of Theorem \ref{scn_pathwise_thm2}.
+
+\begin{lemma}\label{scn_pathwise_lem17}
+Let {\it X} be an optional (resp., predictable) process such that, for each uniformly bounded increasing sequence of stopping times (resp., predictable stopping times) $\tau_n$, $X_{\tau_n}$ converges in probability.
+Then, {\it X} has left limits.
+\end{lemma}
+\begin{proof}
+Letting $\tau$ be a finite predictable stopping time, by Lemma \ref{scn_pathwise_lem5} it is enough to show that {\it X} almost surely has left limits at $\tau$. To do this, it is enough to show that $X^+_{\tau-}= X^-_{\tau-}$ are both almost surely finite. I use proof by contradiction so, suppose that this is not the case. Then, either $X^+_{\tau-} > X^-_{\tau-}$ or $X^+_{\tau-}=X^-_{\tau-}=\pm\infty$ with positive probability.
+
+Consider the case where $X^+_{\tau-} > X^-_{\tau-}$ with positive probability. By countable additivity, there exists $a > b\in\Q$ such that $\tau < \infty$ and inequality (\ref{scn_pathwise_eq7}) holds with positive probability. We can suppose that (\ref{scn_pathwise_eq7}) holds whenever $\tau < \infty$ by setting $\tau=\infty$ whenever it fails. Doing this preserves the property that $\tau$ \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem6}{is a predictable stopping time}.
+
+By Lemma \ref{scn_pathwise_lem16}, there exists a sequence $\tau_n$ of (predictable) stopping times increasing to $\tau$ such that $X_{\tau_{2n}} > a$ and $X_{\tau_{2n+1}} < b$ whenever these times are finite. Then, for any fixed time {\it T} with $\P(\tau\le T) > 0$,
+$$
+\liminf_{n\to\infty}\left(X_{\tau_{2n}\wedge T}-X_{\tau_{2n+1}\wedge T}\right)\ge 1_{\{\tau\le T\}}(a-b),
+$$
+which is positive with positive probability. So, $X_{\tau_n}$ does not converge in probability, contradicting the hypothesis of the lemma.
+
+Now consider the case where $X^+_{\tau-}=X^-_{\tau-}=\infty$ with positive probability. Setting $\tau=\infty$ when this equality fails, we suppose that $X^+_{\tau-}=X^-_{\tau-}=\infty$ whenever $\tau < \infty$. Lemma \ref{scn_pathwise_lem13} gives a sequence, $\tau_n$, of predictable stopping times increasing to $\tau$ such that $X_{\tau_n} > 0$ whenever $\tau_n < \infty$ (we do not actually require this property of $X_{\tau_n}$ here). Then, $X_{\tau_n}\to\infty$ with positive probability, contradicting the condition that $X_{\tau_n}$ converges in probability.
+
+The case where $X^+_{\tau-}=X^-_{\tau-}=-\infty$ follows as above with $X$ replaced by $-X$.
+\end{proof}
+
+Finally, the proofs of the third statement of Theorem \ref{scn_pathwise_thm3} and the fourth statement of Theorem \ref{scn_pathwise_thm4} follow in a similar way.
+
+\begin{lemma}\label{scn_pathwise_lem18}
+Let {\it X} be an optional (resp., predictable) process such that $X_\tau$ is integrable for each uniformly bounded stopping time (resp., predictable stopping time) $\tau$. Suppose that, for each uniformly bounded increasing sequence of stopping times (resp., predictable stopping times) $\tau_n$, $\E[X_{\tau_n}]$ converges to a finite limit.
+Then, {\it X} has left limits.
+\end{lemma}
+\begin{proof}
+Let $\tau_n\uparrow\tau$ be as in the proof of Lemma \ref{scn_pathwise_lem17} for the case where inequality (\ref{scn_pathwise_eq7}) holds when $\tau < \infty$. Then, choosing a fixed time {\it T} with $\P(\tau\le T) > 0$,
+$$
+X_{\tau_{2n}\wedge T} - X_{\tau_{2n+1}\wedge T}
+\ge 1_{\{\tau_{2n+1} \le T\}}(a-b)
++ 1_{\{\tau_{2n} \le T < \tau_{2n+1}\}}(a-X_T).
+$$
+Taking expectations and letting {\it n} go to infinity, using dominated convergence,
+$$
+\liminf_{n\to\infty}\E\left[X_{\tau_{2n}\wedge T} - X_{\tau_{2n+1}\wedge T}\right]\ge\E[1_{\{\tau\le T\}}(a-b)] > 0,
+$$
+giving the required contradiction with the hypothesis of the lemma.
+
+Again, as in the proof of Lemma \ref{scn_pathwise_lem17}, consider the case with $X^+_{\tau-} = X^-_{\tau-}=\infty$ whenever $\tau < \infty$ and let $\tau_n\uparrow\tau$ be (resp., predictable) stopping times with $X_{\tau_n} > 0$ whenever $\tau_n < \infty$. Let {\it T} be a fixed time with $\P(\tau\le T) > 0$. The sequence $X_{\tau_n\wedge T}$ is bounded below by the integrable random variable $X_T\wedge 0$ and tends to $\infty$ on the event $\{\tau\le T\}$ so, by \href{https://en.wikipedia.org/wiki/Fatou's_lemma}{Fatou's lemma},
+$$
+\liminf_{n\to\infty}\E\left[X_{\tau_n\wedge T}\right]=\infty
+$$
+contradicting the condition of the lemma.
+\end{proof}
+
+\subsection*{Notes}
+\label{scn_pathwise_sec7}
+
+Note that Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} are \emph{almost} immediate consequences of Theorems \ref{scn_pathwise_thm3} and \ref{scn_pathwise_thm4}. In the case where {\it X} is a uniformly bounded process then this is indeed the case. For example, suppose that {\it X} is optional and that $X_{\tau_n}\to X_{\tau}$ in probability for any bounded sequence $\tau_n$ of stopping times decreasing to a limit $\tau$. Using \href{https://en.wikipedia.org/w/index.php?title=Dominated_convergence_theorem&oldid=751077808#Bounded_convergence_theorem}{bounded convergence}, $\E[X_{\tau_n}]$ tends to $\E[X_\tau]$, and the first statement of Theorem \ref{scn_pathwise_thm3} implies that {\it X} is right-continuous. For bounded processes, this proves the first statement of Theorem \ref{scn_pathwise_thm1} as a corollary of Theorem \ref{scn_pathwise_thm3}. 
+This argument can be extended to unbounded processes by applying a continuous, bounded and strictly increasing function $\varphi\colon\R\to\R$ to {\it X}. For example, $\varphi(x)=x/(1+\lvert x\rvert)$. If we set $Y=\varphi(X)$ and {\it X} satisfies the property that $X_{\tau_n}\to X_\tau$ for all bounded sequences $\tau_n$ of stopping times decreasing to a limit $\tau$, then {\it Y} satisfies the same property. So, $\E[Y_{\tau_n}]\to\E[Y_\tau]$ and, assuming that {\it X} is optional, the first statement of Theorem \ref{scn_pathwise_thm3} says that {\it Y} is right-continuous. Then, $X=\varphi^{-1}(Y)$ is also right-continuous. So, the first statement of Theorem \ref{scn_pathwise_thm1} does indeed follow immediately from the corresponding statement of Theorem \ref{scn_pathwise_thm3}. Precisely the same argument applies for each of the statements of Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} which involving left and right continuity. So, it is not strictly necessary to provide proofs of these. For the statements involving left and right limits, however, it is not quite so straightforward. Even if we show that {\it Y} has right limits, for example, it does not follow that {\it X} has right limits. It could be the case that the right limits of {\it Y} are outside of the range of $\varphi$. Then, the right limits of $\varphi^{-1}(Y)$ can go to plus or minus infinity, and it can only be concluded that {\it X} has right limits in the \href{https://en.wikipedia.org/wiki/Extended_real_number_line}{extended reals}. I did not use such ideas above, and instead gave proofs of all statements, as it worked out easier to prove the statements of Theorems \ref{scn_pathwise_thm1} and \ref{scn_pathwise_thm2} first and then extend the arguments to Theorems \ref{scn_pathwise_thm3} and \ref{scn_pathwise_thm4} and, in any case, the idea mentioned does not simplify things much.
+
+\end{document}

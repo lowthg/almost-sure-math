@@ -1,0 +1,546 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Dual Projections}\fi
+
+The \href{\broot/2017/03/06/the-projection-theorems-2/}{optional and predictable projections} of stochastic processes have corresponding dual projections, which are the subject of this post. I will be concerned with their initial construction here, and show that they are well-defined. The study of their properties will be left until later. In the \href{\broot/2018/12/23/projection-in-discrete-time/}{discrete time} setting, the dual projections are relatively straightforward, and can be constructed by applying the optional and predictable projection to the increments of the process. In continuous time, we no longer have discrete time increments along which we can define the dual projections. In some sense, they can still be thought of as projections of the infinitesimal increments so that, for a process {\it A}, the increments of the dual projections $A^{\rm o}$ and $A^{\rm p}$ are determined from the increments $dA$ of {\it A} as
+\begin{equation}\label{scn_dualproj_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle dA^{\rm o}={}^{\rm o}(dA),\smallskip\\
+&\displaystyle dA^{\rm p}={}^{\rm p}(dA).
+\end{array}
+\end{equation}
+Unfortunately, these expressions are difficult to make sense of in general. In specific cases, (\ref{scn_dualproj_eq1}) can be interpreted in a simple way. For example, when {\it A} is differentiable with derivative $\xi$, so that $dA=\xi dt$, then the dual projections are given by $dA^{\rm o}={}^{\rm o}\xi dt$ and $dA^{\rm p}={}^{\rm p}\xi dt$. More generally, if {\it A} is right-continuous with finite variation, then the infinitesimal increments $dA$ can be interpreted in terms of \href{https://en.wikipedia.org/wiki/Lebesgue?Stieltjes_integration}{Lebesgue-Stieltjes} integrals. However, as the optional and predictable projections are defined for real valued processes, and $dA$ is viewed as a stochastic measure, the right-hand-side of (\ref{scn_dualproj_eq1}) is still problematic. This can be rectified by multiplying by an arbitrary process $\xi$, and making use of the transitivity property $\E[\xi\,{}^{\rm o}(dA)]=\E[({}^{\rm o}\xi)dA]$. Integrating over time gives the more meaningful expressions
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \E\left[\int_0^\infty \xi\,dA^{\rm o}\right]=\E\left[\int_0^\infty{}^{\rm o}\xi\,dA\right],\smallskip\\
+&\displaystyle\E\left[\int_0^\infty \xi\,dA^{\rm p}\right]=\E\left[\int_0^\infty{}^{\rm p}\xi\,dA\right].
+\end{array}
+$$
+In contrast to (\ref{scn_dualproj_eq1}), these equalities can be used to give mathematically rigorous definitions of the dual projections. As usual, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$, and processes are identified whenever they are equal \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+The terminology `\emph{raw IV process}' will be used to refer to any right-continuous integrable process whose variation on the whole of $\R^+$ has finite expectation. The use of the word `raw' here is just to signify that we are not requiring the process to be \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted}. Next, to simplify the expressions, I will use the notation $\xi\cdot A$ for the integral of a process $\xi$ with respect to another process {\it A},
+$$
+\xi\cdot A_t\equiv\xi_0A_0+\int_0^t\xi\,dA.
+$$
+Note that, whereas the integral $\int_0^t\xi\,dA$ is implicitly taken over the range $(0,t]$ and does not involve the time-zero value of $\xi$, I have included the time-zero values of the processes in the definition of $\xi\cdot A$. This is not essential, and could be excluded, so long as we were to restrict to processes starting from zero. The existence and uniqueness (up to evanescence) of the dual projections is given by the following result.
+
+\begin{theorem}[Dual Projections]\label{scn_dualproj_thm1}
+Let {\it A} be a raw IV process. Then,
+\begin{itemize}
+\item There exists a unique raw IV process $A^{\rm o}$ satisfying
+\begin{equation}\label{scn_dual_eq2}
+\E\left[\xi\cdot A^{\rm o}_\infty\right]=\E\left[{}^{\rm o}\xi\cdot A_\infty\right]
+\end{equation}
+for all bounded measurable processes $\xi$. We refer to $A^{\rm o}$ as the \emph{dual optional projection} of {\it A}.
+\item There exists a unique raw IV process $A^{\rm p}$ satisfying
+\begin{equation}\label{scn_dual_eq3}
+\E\left[\xi\cdot A^{\rm p}_\infty\right]=\E\left[{}^{\rm p}\xi\cdot A_\infty\right]
+\end{equation}
+for all bounded measurable processes $\xi$. We refer to $A^{\rm p}$ as the \emph{dual predictable projection} of {\it A}.
+\end{itemize}
+Furthermore, if {\it A} is nonnegative and increasing then so are $A^{\rm o}$ and $A^{\rm p}$.
+\end{theorem}\more
+
+The proof will be given \href{#scn_dualproj_pf1}{further down} in this post. For now, note that nowhere in the statement of theorem \ref{scn_dualproj_thm1} did we require the dual optional projection to be an \href{\broot/2016/11/15/optional-processes/}{optional process} or the dual predictable projection to be \href{\broot/2016/11/22/predictable-processes/}{predictable}. In fact, these properties are automatically satisfied.
+
+\begin{theorem}\label{scn_dualproj_thm2}
+Let {\it A} be a raw IV process. Then,
+\begin{itemize}
+\item $A^{\rm o}$ is the unique optional IV process satisfying
+\begin{equation}\label{scn_dual_eq4}
+\E\left[\xi\cdot A^{\rm o}_\infty\right]=\E\left[\xi\cdot A_\infty\right]
+\end{equation}
+for all bounded optional processes $\xi$.
+\item $A^{\rm p}$ is the unique predictable IV process satisfying
+\begin{equation}\label{scn_dual_eq5}
+\E\left[\xi\cdot A^{\rm p}_\infty\right]=\E\left[\xi\cdot A_\infty\right]
+\end{equation}
+for all bounded predictable processes $\xi$.
+\end{itemize}
+\end{theorem}
+
+This can be used as an alternative definition of the dual projections, rather than theorem \ref{scn_dualproj_thm1}, which may be preferred as it explicitly makes clear that the dual projections are, respectively, optional and predictable. The proof of theorem \ref{scn_dualproj_thm2} is a bit tricky, so will again be left until \href{#scn_dualproj_pf2}{further down} in this post. For now, we will show how \href{\broot/2009/12/23/localization/}{localization} can be used to relax the rather stringent condition that {\it A} has integrable variation.
+
+Recall that for a cadlag process {\it A} and \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping time} $\tau$, the \emph{stopped} process $A^\tau$ is defined by $A^\tau_t=A_{t\wedge\tau}$, and the \emph{pre-stopped} process $A^{\tau-}$ is defined by $A^{\tau-}_t=A_t$ for $t < \tau$ and $A^{\tau-}_t=A_{\tau-}$ for $t\ge\tau$. We say that {\it A} is \emph{locally (raw) IV} if there exists a sequence of stopping times $\tau_n$ increasing to infinity such that $1_{\{\tau_n > 0\}}A^{\tau_n}$ are raw IV processes, and is \emph{prelocally (raw) IV} if there exists a sequence $\tau_n$ of stopping times tending to infinity such that $1_{\{\tau_n > 0\}}A^{\tau_n-}$ are raw IV processs. It should be clear that every raw IV process is locally IV, and that every locally IV process is also prelocally IV.
+
+The dual optional projection can be extended to prelocally IV processes using a similar definition to that given for IV processes by Theorems \ref{scn_dualproj_thm1} and \ref{scn_dualproj_thm2}. The difference is that we do not know, a-priori, that integrals of the form $\xi\cdot A_\infty$ are well-defined and integral. Instead, we must impose this as a condition. In the following, when we state that $\xi\cdot A$ is IV then we are saying both that $\xi$ is {\it A} integrable and that $\xi\cdot A$ is a raw IV process. That is,
+$$
+\E\left[\lvert\xi_0A_0\rvert+\int_0^\infty\lvert\xi\rvert\,\lvert dA\rvert\right] < \infty.
+$$
+Also, as used elsewhere in these notes, a process will be said to be \href{\broot/2010/01/11/properties-of-the-stochastic-integral/}{FV} if it is cadlag, adapted, and of finite variation on all finite time intervals so that, in particular, adapted locally IV and prelocally IV processes are FV. When we say that a process $\xi$ has optional projection ${}^{\rm o}\xi$ or predictable projection ${}^{\rm p}\xi$, we are implicitly including the condition that $\xi$ satisfies the necessary \href{\broot/2017/03/06/the-projection-theorems-2/#scn_proj_thm1}{integrability properties} for these projections to exist.
+
+\begin{theorem}[Dual Optional Projection]\label{scn_dualproj_thm3}
+Let {\it A} be prelocally a raw IV process.
+Then there exists a unique prelocally IV process $A^{\rm o}$ satisfying
+\begin{equation}\label{eq_dualproj_eq6}
+\E\left[\xi\cdot A^{\rm o}_\infty\right]=\E\left[{}^{\rm o}\xi\cdot A_\infty\right]
+\end{equation}
+for all processes $\xi$ with optional projection ${}^{\rm o}\xi$ such that ${}^{\rm o}\xi\cdot A$ and $\xi\cdot A^{\rm o}$ are both IV.
+Equivalently, $A^{\rm o}$ is the unique optional FV process such that, if $\xi$ is an optional process such that $\xi\cdot A$ is IV, then $\xi\cdot A^{\rm o}$ is also IV and,
+\begin{equation}\label{eq_dualproj_eq7}
+\E\left[\xi\cdot A^{\rm o}_\infty\right]=\E\left[\xi\cdot A_\infty\right].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Letting {\it V} be the variation process of {\it A},
+\begin{equation}\label{scn_dualproj_eq8}
+V_t=\lvert A_0\rvert + \int_0^t\,\lvert dA\rvert
+\end{equation}
+then, as {\it A} is prelocally a raw IV process, there exists a sequence $\tau_n$ of stopping times increasing to infinity such that $1_{\{\tau_n > 0\}}V_{\tau_n-}$ are integrable. Choose a sequence $\epsilon_n > 0$ of positive reals such that $\sum_n\epsilon_n\E[1_{\{\tau_n > 0\}}V_{\tau_n-}]$ is finite. Then, we can construct a positive optional process
+$$
+\alpha\equiv\sum_{n=1}^\infty \epsilon_n1_{[0,\tau_n)}
+$$
+such that
+$$
+\alpha\cdot V_\infty=\sum_{n=1}^\infty\epsilon_n1_{[0,\tau_n)}\cdot V_\infty=\sum_{n=1}^\infty\epsilon_n1_{\{\tau_n > 0\}}V_{\tau_n-}
+$$
+is integrable. This implies that $\alpha\cdot A$ is an IV process and, by theorem \ref{scn_dualproj_thm1}, has a dual optional projection $(\alpha\cdot A)^{\rm o}$. Define
+$$
+A^{\rm o}\equiv\alpha^{-1}\cdot(\alpha\cdot A)^{\rm o}.
+$$
+As $\alpha^{-1}$ is bounded by $\epsilon_n^{-1}$ over the interval $[0,\tau_n)$, this integral is well-defined and $(A^{\rm o})^{\tau_n-}=(1_{[0,\tau_n)}\alpha_n^{-1})\cdot(\alpha\cdot A)^{\rm o}$ is an IV process, so $A^{\rm o}$ is prelocally IV. Also, as $\alpha$ is optional and $(\alpha\cdot A)^{\rm o}$ is optional, hence adapted, it follows that $A^{\rm o}$ is adapted or, equivalently, is optional.
+We show that $A^{\rm o}$ satisfies (\ref{eq_dualproj_eq6}) and (\ref{eq_dualproj_eq7}).
+
+Suppose that $\xi$ is a process with optional projection ${}^{\rm o}\xi$ such that $\xi\cdot A^{\rm o}$ and ${}^{\rm o}\xi\cdot A$ are IV. We start by assuming that ${}^{\rm o}\lvert\xi\rvert\alpha^{-1}$ is bounded. Then, there exists a sequence of processes $\xi^n\to\xi$ with $\lvert \xi^n\rvert\le\lvert\xi\rvert$ and such that $\xi^n\alpha^{-1}$ is bounded. For example, take $\xi^n=(\xi\wedge(n\alpha))\vee(-n\alpha)$. So $\lvert{}^{\rm o}\xi^n\rvert\le{}^{\rm o}\lvert\xi\rvert$ and by \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem4}{dominated convergence for optional projections}, ${}^{\rm o}\xi^n\to{}^{\rm o}\xi$. Therefore,
+\begin{equation}\label{scn_dualproj_eq9}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\xi\cdot A^{\rm o}_\infty]
+&\displaystyle=\lim_{n\to\infty}\E[\xi^n\cdot A^{\rm o}_\infty]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[(\xi^n\alpha^{-1})\cdot (\alpha\cdot A)^{\rm o}_\infty]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[({}^{\rm o}\xi^n\alpha^{-1})\cdot (\alpha\cdot A)_\infty]\smallskip\\
+&\displaystyle=\E[({}^{\rm o}\xi\alpha^{-1})\cdot (\alpha\cdot A)_\infty]
+=\E[{}^{\rm o}\xi\cdot A_\infty].
+\end{array}
+\end{equation}
+Dominated convergence was applied in the first and fourth equalities, and the definition of the dual optional projection $(\alpha\cdot A)^{\rm o}$ was used in the third. The condition that ${}^{\rm o}\lvert\xi\rvert\alpha^{-1}$ is bounded can be removed by, instead, choosing a sequence of optional processes $\beta^n\to1$ such that $\lvert\beta^n\rvert\le1$ and $\beta^n\,{}^{\rm o}\lvert\xi\rvert\alpha^{-1}$ are bounded. For example, we can take $\beta^n=1\wedge(n\alpha/{}^{\rm o}\lvert\xi\rvert)$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\xi\cdot A^{\rm o}_\infty]
+&\displaystyle=\lim_{n\to\infty}\E[(\beta^n\xi)\cdot A^{\rm o}_\infty]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[(\beta^n\,{}^{\rm o}\xi)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[{}^{\rm o}\xi\cdot A_\infty].
+\end{array}
+$$
+The first and third equalities here are applications of dominated convergence, and the second is using (\ref{scn_dualproj_eq9}). This shows that (\ref{eq_dualproj_eq6}) holds.
+
+Next, suppose that $\xi$ is an optional process such that $\xi\cdot A$ is IV. Using the fact that ${}^{\rm o}\xi=\xi$, (\ref{eq_dualproj_eq7}) would follow immediately from (\ref{eq_dualproj_eq6}) if it was known that $\xi\cdot A^{\rm o}$ is also IV. To show this, choose an optional $0 < \beta\le1$ such that $(\beta\xi)\cdot A^{\rm o}$ is IV. For example, we can choose $\beta=1/(1+\lvert\xi\alpha^{-1}\rvert)$ so that $\beta\xi\alpha^{-1}$ is bounded. Then, for any bounded process $\zeta$, applying (\ref{eq_dualproj_eq6}) gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E[(\zeta\beta\xi)\cdot A^{\rm o}]
+=\E[({}^{\rm o}\zeta\beta\xi)\cdot A]\smallskip\\
+&\displaystyle\quad =\E[({}^{\rm o}\zeta\beta)\cdot(\xi\cdot A)]
+=\E[(\zeta\beta)\cdot(\xi\cdot A)^{\rm o}]
+\end{array}
+$$
+As this holds for all bounded processes $\zeta$,
+$$
+(\beta\xi)\cdot A^{\rm o}=\beta\cdot(\xi\cdot A)^{\rm o}
+$$
+Then, as $\beta > 0$ we can cancel it from both sides of the equality (i.e., integrate $\beta^{-1}$ wrt both sides) to see that $\xi$ is $A^{\rm o}$-integrable and
+$$
+\xi\cdot A^{\rm o}=(\xi\cdot A)^{\rm o}
+$$
+is IV, as required.
+
+Only the two uniqueness statements of the theorem remain to be established. Suppose that {\it B} is prelocally an IV process satisfying $\E[\xi\cdot B_\infty]=\E[{}^{\rm o}\xi\cdot A_\infty]$ for all processes $\xi$ such that $\xi\cdot B$ and ${}^{\rm o}\xi\cdot A$ are IV. As in the construction of $\alpha$ above, we can find an optional process $\beta > 0$ such that $\beta\cdot B$ is IV. Replacing $\beta$ by $\alpha\wedge\beta$ if necessary, we can assume that $\beta\cdot A$ is also IV.
+Then, for bounded processes $\zeta$,
+$$
+\E[\zeta\cdot\beta\cdot B_\infty]
+=\E[{}^{\rm o}\zeta\cdot\beta\cdot A_\infty]
+$$
+so, by Theorem \ref{scn_dualproj_thm1}, $\beta\cdot B=(\beta\cdot A)^{\rm o}$, and $B=\beta^{-1}\cdot(\beta\cdot A)^{\rm o}$ is uniquely determined.
+
+Finally, suppose that {\it B} is an optional FV process such that $\xi\cdot B$ is IV and $\E[\xi\cdot B_\infty]=\E[\xi\cdot A_\infty]$ for all optional processes $\xi$ such that $\xi\cdot A$ is IV. In particular, with $\alpha$ as above, $\alpha\cdot A$ and $\alpha\cdot B$ are IV. Furthermore, as {\it B} is adapted and $\alpha$ is optional, it follows that $\alpha\cdot B$ is adapted and, hence, optional. For bounded optional $\xi$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E[\xi\cdot(\alpha\cdot B)_\infty]=\E[(\xi\alpha)\cdot B_\infty]\smallskip\\
+&\displaystyle\quad=\E[(\xi\alpha)\cdot A_\infty]
+=\E[\xi\cdot(\alpha\cdot A)_\infty].
+\end{array}
+$$
+Theorem \ref{scn_dualproj_thm2} then says that $\alpha\cdot B=(\alpha\cdot A)^{\rm o}$ and, hence, $B=\alpha^{-1}\cdot(\alpha\cdot A)^{\rm o}$ is uniquely determined.
+\end{proof}
+
+In a similar way, the dual predictable projection can be defined for all locally IV processes.
+
+\begin{theorem}[Dual Predictable Projection]\label{scn_dualproj_thm4}
+Let {\it A} be locally a raw IV process.
+Then there exists a unique locally IV process $A^{\rm p}$ satisfying
+\begin{equation}\label{scn_dualproj_eq10}
+\E\left[\xi\cdot A^{\rm p}_\infty\right]=\E\left[{}^{\rm p}\xi\cdot A_\infty\right]
+\end{equation}
+for all processes $\xi$ with predictable projection ${}^{\rm p}\xi$ such that ${}^{\rm p}\xi\cdot A$ and $\xi\cdot A^{\rm p}$ are both IV.
+Equivalently, $A^{\rm p}$ is the unique predictable FV process such that, if $\xi$ is a predictable process such that $\xi\cdot A$ is IV, then $\xi\cdot A^{\rm p}$ is also IV and,
+\begin{equation}\label{scn_dualproj_eq11}
+\E\left[\xi\cdot A^{\rm p}_\infty\right]=\E\left[\xi\cdot A_\infty\right].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Letting {\it V} be the variation of {\it A}, given by (\ref{scn_dualproj_eq8}), the condition that {\it A} is locally IV means that there is a sequence of stopping times $\tau_n$ increasing to infinity such that $1_{\{\tau_n > 0\}}V_{\tau_n}$ are integrable. As in the proof of theorem \ref{scn_dualproj_thm3}, we choose a sequence of positive reals $\epsilon_n > 0$ such that $\sum_n\epsilon_n\E[1_{\{\tau_n > 0\}}V_{\tau_n}]$ is finite, and define the predictable process
+$$
+\alpha\equiv\sum_{n=1}^\infty\epsilon_n1_{\{\tau_n > 0\}}1_{[0,\tau_n]}.
+$$
+The remainder of the proof follows exactly as for theorem \ref{scn_dualproj_thm3}, replacing `optional' by `predictable', `prelocally IV' by `locally IV', and the indicator processes $1_{[0,\tau_n)}$ by $1_{\{\tau_n > 0\}}1_{[0,\tau_n]}$. One point to mention is that the proof of theorem \ref{scn_dualproj_thm3} made use of the simple fact that an integral $\alpha\cdot A$ is optional (i.e.,  adapted) whenever $\alpha$ and {\it A} are optional. Then, the current proof, requires the fact that $\alpha\cdot A$ \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_cor9}{is predictable} whenever $\alpha$ and {\it A} are predictable, which is only slightly less obvious. In fact, this statement reduces to showing that $\alpha\cdot A$ is adapted and that $\Delta(\alpha\cdot A)=\alpha\Delta A$ is predictable, which follows from the fact that it is the product of predictable processes.
+\end{proof}
+
+\subsection*{$\P$-measures}
+\label{scn_dualproj_sec2}
+
+It is possible to construct the dual projections satisfying the conclusions of theorem \ref{scn_dualproj_thm1} is a relatively direct fashion. For a bounded random variable {\it U}, let {\it M} be the martingale given by $M_t=\E[U\,\vert\mathcal F_t]$ and with \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{right-continuous paths} (at least, outside of a countable subset of $\R^+$). The \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{process with constant paths} equal to {\it U} has optional projection {\it M} and predictable projection $M_-$. From this, we obtain
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E[UA^{\rm o}_t]=\E[(1_{[0,t]}U)\cdot A^{\rm o}]=\E[M\cdot A_t],\smallskip\\
+&\displaystyle\E[UA^{\rm p}_t]=\E[(1_{[0,t]}U)\cdot A^{\rm p}]=\E[M_-\cdot A_t].
+\end{array}
+$$
+This is sufficient to uniquely determine both $A^{\rm o}_t$ and $A^{\rm p}_t$ up to almost-sure equivalent and, \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/#scn_procs_lem1}{by right-continuity}, determines $A^{\rm o}$ and $A^{\rm p}$ up to evanescence. Furthermore, $A^{\rm o}_t$ and $A^{\rm p}_t$ can be constructed from the expressions above for $\E[UA^{\rm o}_t]$ and $\E[UA^{\rm p}_t]$ by taking \href{https://en.wikipedia.org/wiki/Radon?Nikodym_theorem}{Radon-Nikodym derivatives}. However, I will use a more structured approach applying $\P$-measures, although the underlying ideas are the same as just described. This has some benefits as $\P$-measures are also useful in related areas such as with Dol\'eans measures and the Doob-Meyer decomposition.
+
+Use $\mathcal M$ to denote the product sigma-algebra $\mathcal B(\R^+)\otimes\mathcal F$ on $\R^+\times\Omega$. In relation to the optional and predictable sigma-algebras, we have the inclusions
+$$
+\mathcal P\subseteq\mathcal O\subseteq\mathcal M.
+$$
+
+\begin{definition}\label{scn_dualproj_def5}
+A $\P$-measure is a finite signed measure on $\mathcal M$  (respectively, $\mathcal O$, $\mathcal P$) which vanishes on evanescent sets. Furthermore, a $\P$-measure $\mu$ on $\mathcal M$ is called
+\begin{itemize}
+\item\emph{optional} if $\mu({}^{\rm o}\xi)=\mu(\xi)$ for all bounded processes $\xi$.
+\item\emph{predictable} if $\mu({}^{\rm p}\xi)=\mu(\xi)$ for all bounded processes $\xi$.
+\end{itemize}
+\end{definition}
+
+Note that the requirement for $\mu$ to vanish on evanescent sets is necessary for expressions such as $\mu({}^{\rm o}\xi)$ and $\mu({}^{\rm p}\xi)$ to make sense, as the projections are only defined up to evanescence. The following is the main result on $\P$-measures, and relates them to IV processes. Unless explicitly stated otherwise, any $\P$-measures will be assumed to be defined on $\mathcal M$.
+
+\begin{theorem}\label{scn_dualproj_thm6}
+A raw IV process, {\it A}, uniquely defines a $\P$-measure, $\mu_A$, given by
+\begin{equation}\label{scn_dualproj_eq12}
+\mu_A(\xi)=\E\left[\xi\cdot A_\infty\right]
+\end{equation}
+for all bounded measurable processes $\xi$. Furthermore, $\mu_A$ is a positive measure if and only if {\it A} is nonnegative and increasing.
+
+Conversely, for any $\P$-measure $\mu$, there exists a raw IV process {\it A}, uniquely defined up to evanescence, such that $\mu=\mu_A$.
+\end{theorem}
+\begin{proof}
+If {\it A} is a raw IV process then, to show that $\mu_A$ defined by (\ref{scn_dualproj_eq12}) is a measure, we just need to verify that it is linear and satisfies monotone convergence. However, these follow immediately from linearity and monotone convergence for the integral with respect to {\it A} and for the expectation. Next, if $\xi$ is evanescent, then it is zero outside of a set $S\in\mathcal F$ of zero probability. So, $\xi\cdot A$ is zero outside of {\it S}, and its expectation is zero. So, $\mu_A$ vanishes on evanescent processes as required. Furthermore, for any time $t\ge 0$ and bounded random variable {\it U},
+$$
+\E[UA_t]=\mu_A(U1_{[0,t]}),
+$$
+which defines $A_t$ uniquely up to almost-sure equivalence. As {\it A} is right-continuous, this \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/#scn_procs_lem1}{uniquely specifies} {\it A} up to evanescence. It is clear that $\mu_A$ is a positive measure whenever {\it A} is nonnegative and increasing.
+
+Conversely, suppose that $\mu$ is a nonnegative $\P$-measure and, for each $t\ge0$, define a measure $\mu_t$ on $(\Omega,\mathcal F,\P)$ by
+$$
+\mu_t(U)=\mu(1_{[0,t]}U)
+$$
+for bounded random variables {\it U}. This is clearly nonnegative for $U\ge0$, is linear, and satisfies monotone convergence. So $\mu_t$ is indeed a positive measure.
+Also, as $\mu$ is a $\P$-measure, we have $\mu_t(U)=0$ whenever $U=0$ almost surely. So, $\mu_t$ is absolutely continuous with respect to $\P$. We can define a process {\it A} by the \href{https://en.wikipedia.org/wiki/Radon?Nikodym_theorem}{Radon-Nikodym derivative}
+$$
+A_t=\frac{d\mu_t}{d\P},
+$$
+so that $A_t$ is a nonnegative integrable random variable.
+For any nonnegative {\it U} and times $s\le t$, we have
+$$
+\E[U(A_t-A_s)]=\mu_t(U)-\mu_s(U)=\mu(1_{(s,t]}U)\ge0.
+$$
+So, $A_s\le A_t$ almost surely. By countable additivity of probability measures, this means that $A_t$ is almost-surely increasing as {\it t} runs over the nonnegative rationals. Define the nonnegative, right-continuous and increasing process
+$$
+\tilde A_t=\inf\left\{A_s\colon s\in\Q, s > t\right\}.
+$$
+As $\tilde A_t$ is the infimum of a countable set of random variables, it is measurable. Also, as {\it A} is almost surely increasing on the rationals, for any fixed $t\ge0$ we can choose a sequence of rationals $t_n > t$ tending to {\it t}, and, $\tilde A_t=\lim_nA_{t_n}$ almost surely. Then, for any bounded random variable {\it U},
+$$
+\E[U(\tilde A_t-A_t)]=\lim_{n\to\infty}\E[U(A_{t_n}-A_t)]=\lim_{n\to\infty}\mu(U1_{(t,t_n]})=0.
+$$
+This shows that $\tilde A_t=A_t$ almost surely, showing that {\it A} has a right-continuous and increasing modification. We suppose that we have chosen such a modification -- that is, $A=\tilde A$. Next, for a bounded random variable {\it U} and $t\ge0$, let $\xi$ be the measurable process $U1_{[0,t]}$,
+$$
+\E[\xi\cdot A_\infty]=\E[U A_t]=\mu(U1_{[0,t]}).
+$$
+As this is bounded for all $\lvert U\rvert\le1$ and for all $t\ge0$, this shows that {\it A} is a nonnegative increasing raw IV process and
+$$
+\mu_A(\xi)=\mu(\xi).
+$$
+The \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{functional monotone class theorem} extends this to all bounded measurable $\xi$, so that $\mu=\mu_A$.
+
+Next, suppose that $\mu$ is a $\P$-measure, not assumed to be positive. By the \href{https://en.wikipedia.org/w/index.php?title=Hahn_decomposition_theorem&oldid=822461569#Jordan_measure_decomposition}{Jordan decomposition}, we can write $\mu=\mu^+-\mu^-$ for positive $\P$-measures $\mu^+$ and $\mu^-$. By the argument above, there are increasing raw IV processes $A^+$ and $A^-$ with $\mu^+=\mu_{A^+}$ and $\mu^-=\mu_{A^-}$. So, $A=A^+-A^-$ is a raw IV process satisfying $\mu=\mu_A$.
+\end{proof}
+
+
+In the following, $\mu^{\rm o}$ and $\mu^{\rm p}$ are referred to, respectively, as the optional and predictable projections of $\mu$.
+
+\begin{theorem}\label{scn_dualproj_thm7}
+Any $\mathcal P$-measure $\mu$ on $\mathcal O$ extends uniquely to an optional $\P$-measure, $\mu^{\rm o}$, on $\mathcal M$. Furthermore, $\mu^{\rm o}$ is the unique $\P$-measure satisfying
+\begin{equation}\label{scn_dualproj_eq13}
+\mu^{\rm o}(\xi)=\mu({}^{\rm o}\xi)
+\end{equation}
+for bounded measurable $\xi$.
+Similarly, any $\P$-measure $\mu$ on $\mathcal P$ extends uniquely to a predictable $\P$-measure, $\mu^{\rm p}$, on $\mathcal M$. This is the unique $\P$-measure satisfying
+\begin{equation}\label{scn_dualproj_eq14}
+\mu^{\rm p}(\xi)=\mu({}^{\rm p}\xi)
+\end{equation}
+for bounded measurable $\xi$.
+\end{theorem}
+\begin{proof}
+We start with the first statement, where $\mu$ is a $\P$-measure on $\mathcal O$. Define $\mu^{\rm o}$ by (\ref{scn_dualproj_eq13}). Recall that the optional projection is uniquely defined up to evanescence. As $\P$-measures vanish on evanescent sets, this implies that $\mu({}^{\rm o}\xi)$ does not depend on the particular modification of the projection used and, so, is uniquely defined by (\ref{scn_dualproj_eq13}). It just needs to be shown that it is a $\mathcal P$-measure. If $\xi$ is evanescent then, the projection is also evanescent and, so, $\mu({}^{\rm o}\xi)$ vanishes. It only remains to demonstrate that $\mu^{\rm o}$ is a (signed) measure. For this we need to show that linearity and \href{https://en.wikipedia.org/wiki/Dominated_convergence_theorem}{dominated convergence} hold.
+
+Linearity follows immediately from linearity of the optional projection of $\xi$. For monotone convergence, suppose that $\xi^n$ is a sequence of bounded measurable processes increasing to a bounded limit $\xi$. By \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem4}{dominated convergence for the projection}, ${}^{\rm o}\xi^n$ increases to ${}^{\rm o}\xi$. By dominated convergence for the measure $\mu$,
+$$
+\mu^{\rm o}(\xi^n)=\mu({}^{\rm o}\xi^n)\to\mu({}^{\rm o}\xi)=\mu^{\rm o}(\xi)
+$$
+as required.
+
+Finally, it needs to be shown that $\mu^{\rm o}$ is the unique extension of $\mu$ to an optional $\P$-measure. Clearly, as $\xi^{\rm o}=\xi$ for optional $\xi$, we have $\mu^{\rm o}=\mu$ on the optional sigma-algebra. So, $\mu^{\rm o}$ is an extension of $\mu$ to a $\P$-measure on $\mathcal M$. From (\ref{scn_dualproj_eq13}),
+$$
+\mu^{\rm o}({}^{\rm o}\xi)=\mu({}^{\rm o}({}^{\rm o}\xi))=\mu({}^{\rm o}\xi)=\mu^{\rm o}(\xi).
+$$
+showing that $\mu^{\rm o}$ is optional.
+Conversely, suppose that $\mu^{\rm o}$ is an extension of $\mu$ to an optional $\P$-measure on $\mathcal M$. From the definitions,
+$$
+\mu^{\rm o}(\xi)=\mu^{\rm o}({}^{\rm o}\xi)=\mu({}^{\rm o}\xi),
+$$
+verifying that (\ref{scn_dualproj_eq13}) holds.
+
+For the second statement, where $\mu$ is a $\P$-measure on $\mathcal P$, the same argument holds replacing `optional' by `predictable'.
+\end{proof}
+
+The existence of the optional and predictable projections of a $\P$-measure $\mu$ on $\mathcal M$ is an immediate consequence of Theorem \ref{scn_dualproj_thm7}. Equations (\ref{scn_dualproj_eq15}) below are just restatements of (\ref{scn_dualproj_eq13}) and (\ref{scn_dualproj_eq14}).
+
+\begin{definition}\label{scn_dualproj_def8}
+Let $\mu$ be a $\P$-measure $\mu$ (on $\mathcal M$). We define its optional projection $\mu^{\rm o}$ to be the unique optional $\P$-measure agreeing with $\mu$ on $\mathcal O$, and its predictable projection, $\mu^{\rm p}$, to be the unique predictable $\P$-measure agreeing with $\mu$ on $\mathcal P$.
+
+Equivalently, $\mu^{\rm o}$ and $\mu^{\rm p}$ are the unique $\P$-measures satisfying
+\begin{equation}\label{scn_dualproj_eq15}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\mu^{\rm o}(\xi)=\mu({}^{\rm o}\xi),\smallskip\\
+&\displaystyle\mu^{\rm p}(\xi)=\mu({}^{\rm p}\xi)
+\end{array}
+\end{equation}
+for all bounded measurable $\xi$.
+\end{definition}
+
+Using Theorem \ref{scn_dualproj_thm6} to translate the definition of the optional and predictable projections of $\P$-measures into corresponding projections of raw IV processes immediately gives Theorem \ref{scn_dualproj_thm1}.
+
+\iftex{\it Proof of Theorem \ref{scn_dualproj_thm1}:}\fi\ifblog<a id="scn_dualproj_pf1"><./a><i>Proof of Theorem \ref{scn_dualproj_thm1}:</i>\fi\
+Let $\mu_A$ be the measure defined by theorem \ref{scn_dualproj_thm6}, and $\mu_A^{\rm o}$, $\mu_A^{\rm p}$ be its optional and predictable projections, which are well-defined by theorem \ref{scn_dualproj_thm7}. Again, applying theorem \ref{scn_dualproj_thm6}, there exist unique IV processes $A^{\rm o}$ and $A^{\rm p}$ such that
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\mu_{A^{\rm o}}=\mu_A^{\rm o},\smallskip\\
+&\displaystyle\mu_{A^{\rm p}}=\mu_A^{\rm p}.
+\end{array}
+$$
+Identities (\ref{scn_dual_eq2}) and (\ref{scn_dual_eq3}) are equivalent to (\ref{scn_dualproj_eq15}) applied to $\mu_A$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E[\xi\cdot A^{\rm o}_\infty]=\mu_{A^{\rm o}}(\xi)=\mu_A({}^{\rm o}\xi)=\E[{}^{\rm o}\xi\cdot A_\infty],\smallskip\\
+&\displaystyle\E[\xi\cdot A^{\rm p}_\infty]=\mu_{A^{\rm p}}(\xi)=\mu_A({}^{\rm p}\xi)=\E[{}^{\rm p}\xi\cdot A_\infty],
+\end{array}
+$$
+for all bounded measurable processes $\xi$. Furthermore, if {\it A} is nonnegative and increasing then $\mu_{A^{\rm o}}$ and $\mu_{A^{\rm p}}$ are positive measures, so $A^{\rm o}$ and $A^{\rm p}$ are nonnegative and increasing.
+\iftex$\Box$\fi\ifblog&#x2b1c;\fi
+
+We still need to prove theorem \ref{scn_dualproj_thm2} and, in particular, show that dual optional projections are optional and that dual predictable projections are predictable. Starting with the dual optional projection, we prove the following result which relates optionality of a process with optionality of its associated $\P$-measure. This is simplified a bit by the observation that, for right-continuous processes, being optional is equivalent to being adapted.
+
+\begin{theorem}\label{scn_dualproj_thm9}
+Let {\it A} be a raw IV process. Then, the following are equivalent,
+\begin{enumerate}
+\item $A$ is optional.
+\item $A$ is adapted.
+\item For any bounded measurable random variable {\it U} and $t\in\R^+$,
+$$
+\E\left[UA_t\right]=\E\left[M\cdot A_t\right]
+$$
+where {\it M} is the martingale $M_t=\E[U\,\vert\mathcal F_t]$ with \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{right-continuous paths} (outside of a countable subset of $\R^+$).
+\item $\E[\xi\cdot A_\infty]=\E[{}^{\rm o}\xi\cdot A_\infty]$ for all bounded measurable $\xi$.
+\item $\mu_A$ is an optional $\P$-measure.
+\end{enumerate}
+\end{theorem}
+\begin{proof}\\
+\iftex{\it 1 $\Leftrightarrow$ 2:}\fi\ifblog <i>1&nbsp;&hArr;&nbsp;2:</i>\fi\
+We already know that \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_lem4}{optional processes are adapted} and, conversely, that \href{\broot/2016/11/15/optional-processes/#scn_opt_thm1}{cadlag adapted processes are optional}.
+
+\iftex{\it 2 $\Rightarrow$ 4:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;4:</i>\fi\
+We use a little change of variables trick to prove this implication. Suppose, first, that {\it A} is nonnegative and increasing. If, for each $u\ge 0$, we let $C_u$ be the first time {\it t} at which $A_t\ge u$,
+\begin{equation}\label{scn_dualproj_eq16}
+C_u=\inf\left\{t\in\R^+\colon A_t\ge u\right\},
+\end{equation}
+This is increasing and is a stopping time as, for each $t\ge0$, the event $\{C_u\le t\}$ is equal to $\{A_t\ge u\}\in\mathcal F_t$. By a change of variables,
+$$
+\xi\cdot A_\infty=\int_0^\infty\xi_{C_t}\,dt.
+$$
+for all bounded measurable $\xi$. Here, we are adopting the convention that $\xi$ is equal to zero at time $t=\infty$. From the definition of the optional projection, $\E[{}^{\rm o}\xi_{C_u}]$ is equal to $\E[\xi_{C_u}]$ and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[{}^{\rm o}\xi\cdot A_\infty\right]&\displaystyle=\int_0^\infty\E\left[{}^{\rm o}\xi_{C_t}\right]\,dt\smallskip\\
+&\displaystyle=\int_0^\infty\E\left[\xi_{C_t}\right]\,dt\smallskip\\
+&\displaystyle=\E\left[\xi\cdot A_\infty\right]
+\end{array}
+$$
+as required. Now suppose that {\it A} is any adapted IV process. The idea is that the variation {\it V} of {\it A} can be expressed as the limit as {\it n} goes to infinity of the approximations,
+\begin{equation}\label{scn_dualproj_eq17}
+V^n_t=\lvert A_0\rvert + \sum_{k=1}^\infty\lvert A_{t^n_k\wedge t}-A_{t^n_{k-1}\wedge t}\rvert.
+\end{equation}
+Here, $0=t^n_0\le t^n_1\le\cdots$ is an increasing sequence of times with mesh $\sup_k(t^n_k-t^n_{k-1})$ going to zero as {\it n} goes to infinity. As the $V^n$ are clearly adapted, {\it V} is adapted. Decomposing $A=A^+-A^-$ for nonnegative adapted and increasing IV processes $A^\pm=(V\pm A)/2$, and applying the argument above to $A^\pm$, proves the implication for {\it A}.
+
+\iftex{\it 4 $\Rightarrow$ 3:}\fi\ifblog <i>4&nbsp;&rArr;&nbsp;3:</i>\fi\
+Using the fact that {\it M} \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{is the optional projection} of the constant process equal to {\it U} at all times,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[UA_t]&\displaystyle=\E[(1_{[0,t]}U)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[(1_{[0,t]}M)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[M\cdot A_t]
+\end{array}
+$$
+as required.
+
+\iftex{\it 3 $\Rightarrow$ 2:}\fi\ifblog <i>3&nbsp;&rArr;&nbsp;2:</i>\fi\
+Letting $V=\E[U\,\vert\mathcal F_t]$, the martingale {\it M} defined by $M_s=\E[U\,\vert\mathcal F_s]$ also satisfies $M_s=\E[V\,\vert\mathcal F_s]$ at times $s\le t$. So,
+$$
+\E[UA_t]=\E[M\cdot A_t]=\E[VA_t]
+$$
+from which it follows that {\it A} is adapted.
+
+\iftex{\it 4 $\Leftrightarrow$ 5:}\fi\ifblog <i>4&nbsp;&hArr;&nbsp;5:</i>\fi\
+This is immediate from the definition (\ref{scn_dualproj_eq12}) of $\mu_A$.
+\end{proof}
+
+We can similarly relate predictability of a process to predictability of its associated $\P$-measure. This is a bit more difficult than for optionality, as we do not have the simple equivalence of predictability of a process with being adapted. Instead of being adapted, we have the second statement of the theorem below. Recall that \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_lem4}{we have seen this same condition for a cadlag process to be predictable} before in these notes although, there, some use was made of stochastic integration with respect to martingale integrators. In keeping with the current topic, I give an independent proof here which does not make use of advanced methods of stochastic calculus other than predictable projection.
+
+\begin{theorem}\label{scn_dualproj_thm10}
+Let {\it A} be a raw IV process. Then, the following are equivalent,
+\begin{enumerate}
+\item $A$ is predictable.
+\item $A_\tau$ is $\mathcal F_{\tau-}$-measurable for every \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time} $\tau$, and $A_\tau=A_{\tau-}$ (a.s.) for every \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def9}{totally inaccessible stopping time} $\tau$.
+\item For any bounded measurable random variable {\it U} and $t\in\R^+$,
+$$
+\E\left[UA_t\right]=\E\left[M_-\cdot A_t\right]
+$$
+where {\it M} is the martingale $M_t=\E[U\,\vert\mathcal F_t]$ with  \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{right-continuous paths} (outside of a countable subset of $\R^+$).
+\item $\E[\xi\cdot A_\infty]=\E[{}^{\rm p}\xi\cdot A_\infty]$ for all bounded measurable $\xi$.
+\item $\mu_A$ is a predictable $\P$-measure.
+\end{enumerate}
+\end{theorem}
+\begin{proof}\\
+\iftex{\it 1 $\Rightarrow$ 4:}\fi\ifblog <i>1&nbsp;&rArr;&nbsp;4:</i>\fi\
+We use the same change of variables trick as in the proof of theorem \ref{scn_dualproj_thm9}. Supposing that {\it A} is increasing then, for each $u\ge 0$, we let $C_u$ be the first time {\it t} at which $A_t\ge u$, as defined by (\ref{scn_dualproj_eq16}). As {\it A} is increasing, the stochastic interval $[\tau,\infty)$ is equal to $\{A\ge u\}$ and, so, is predictable. Hence, $C_u$ \href{\broot/2016/11/29/the-section-theorems/#scn_sec_lem5}{is a predictable stopping time}. From the definition of predictable projection, $\E[{}^{\rm p}\xi_{C_u}]$ is equal to $\E[\xi_{C_u}]$ and, using a change of variables,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[{}^{\rm p}\xi\cdot A_\infty\right]&\displaystyle=\int_0^\infty\E\left[{}^{\rm p}\xi_{C_t}\right]\,dt\smallskip\\
+&\displaystyle=\int_0^\infty\E\left[\xi_{C_t}\right]\,dt\smallskip\\
+&\displaystyle=\E\left[\xi\cdot A_\infty\right]
+\end{array}
+$$
+as required. Now suppose that {\it A} is any predictable IV process. It is trivial that {\it A} stopped at a fixed time {\it s} is predictable. Then, expression (\ref{scn_dualproj_eq17}) for the approximations $V^n$ to the variation {\it V} of {\it A} gives predictable processes and, hence, {\it V} is predictable. Decomposing $A=A^+-A^-$ for nonnegative predictable and increasing IV processes $A^\pm=(V\pm A)/2$, and applying the argument above to $A^\pm$, proves the implication for {\it A}.
+
+\iftex{\it 4 $\Rightarrow$ 3:}\fi\ifblog <i>4&nbsp;&rArr;&nbsp;3:</i>\fi\
+Using the fact that $M_-$ \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{is the predictable projection} of the constant process equal to {\it U} at all times,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[UA_t]&\displaystyle=\E[(1_{[0,t]}U)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[(1_{[0,t]}M_-)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[M_-\cdot A_t]
+\end{array}
+$$
+as required.
+
+\iftex{\it 3 $\Rightarrow$ 4:}\fi\ifblog <i>3&nbsp;&rArr;&nbsp;4:</i>\fi\
+If $\xi$ is of the form $1_{[0,t]}U$ for a time $t\in\R^+$ and bounded random variable {\it U}, then, $M_-$ defined as above \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem5}{is the predictable projection} of the constant process equal to {\it U} at all times. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\xi\cdot A_\infty]&\displaystyle=\E[UA_t]=\E[M_-\cdot A_t]\smallskip\\
+&\displaystyle=\E[(1_{[0,t]}M_-)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[{}^{\rm p}\xi\cdot A_\infty].
+\end{array}
+$$
+This extends to all bounded measurable $\xi$ by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{functional monotone class theorem}.
+
+\iftex{\it 4 $\Rightarrow$ 2:}\fi\ifblog <i>4&nbsp;&rArr;&nbsp;2:</i>\fi\
+First, the argument used to show that {\it A} is adapted in theorem \ref{scn_dualproj_thm10} also applies here, so {\it A} is adapted. In particular, for a predictable stopping time $\tau$, \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{this implies that} $A_{\tau-}$ is $\mathcal F_{\tau-}$-measurable. Then, for a bounded random variable {\it U}, the predictable projection of $U1_{[\tau]}$ \href{\broot/2019/01/20/properties-of-optional-and-predictable-projections/#scn_projprop_lem11}{is equal to} $\E[U\,\vert\mathcal F_{\tau-}]1_{[\tau]}$. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[U\Delta A_\tau]&\displaystyle=\E[U1_{[\tau]}\cdot A_\infty]=\E[{}^{\rm p}(U1_{[\tau]})\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[\E[U\,\vert\mathcal F_{\tau-}]\Delta A_\tau],
+\end{array}
+$$
+showing that $\Delta A_\tau$ is $\mathcal F_{\tau-}$-measurable and, hence, $A_\tau=A_{\tau-}+\Delta A_\tau$ is $\mathcal F_{\tau-}$-measurable.
+
+Now let $\tau$ be a totally inaccessible stopping time so, by definition, $\P(\sigma=\tau < \infty)=0$ for all predictable stopping times $\sigma$. Therefore, $U1_{[\tau]}$ is almost surely zero at each predictable stopping time and, so, has predictable projection equal to zero. That is,
+$$
+\E[U\Delta A_\tau]=\E[U1_{[\tau]}\cdot A_\infty]=\E[{}^{\rm p}(U1_{[\tau]})\cdot A_\infty]=0
+$$
+and, hence, $\Delta A_\tau=0$ almost surely.
+
+\iftex{\it 2 $\Rightarrow$ 1:}\fi\ifblog <i>2&nbsp;&rArr;&nbsp;1:</i>\fi\
+As $A_t$ is $\mathcal F_{t-}$-measurable at each fixed time {\it t}, {\it A} is adapted. Then, $\Delta A$ is a \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem13}{thin process} and, \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_thm15}{hence}, $\{\Delta A\not=0\}\subseteq\bigcup_n[\tau_n]$ for a sequence $\tau_n$ of stopping times satisfying the properties that each $\tau_n$ is either predictable or totally inaccessible and that $\P(\tau_m=\tau_n < \infty)=0$ whenever $m\not=n$. Then, for any {\it n} where $\tau_n$ is totally inaccessible, by assumption we have $\Delta A_{\tau_n}=0$ almost surely. So, without loss of generality, we can suppose that $\tau_n$ is predictable. As {\it A} is adapted, $A_{\tau_n-}$ is $\mathcal F_{\tau_n-}$-measurable. By assumption, $A_{\tau_n}$ is also $\mathcal F_{\tau_n-}$-measurable. This implies that the process $\Delta A_{\tau_n}1_{[\tau_n]}$ is predictable. Furthermore, being adapted and left-continuous, $A_-$ is predictable. Hence,
+$$
+A=A_- + \sum_{n=1}^\infty\Delta A_{\tau_n}1_{[\tau_n]}
+$$
+decomposes {\it A} as the sum of predictable processes, showing that {\it A} is predictable.
+
+\iftex{\it 4 $\Leftrightarrow$ 5:}\fi\ifblog <i>4&nbsp;&hArr;&nbsp;5:</i>\fi\
+This is immediate from the definition (\ref{scn_dualproj_eq12}) of $\mu_A$.
+\end{proof}
+
+Theorems \ref{scn_dualproj_thm9} and \ref{scn_dualproj_thm10} can be used to prove Theorem \ref{scn_dualproj_thm2} showing, in particular, that optional projections are optional and predictable projections are predictable.
+
+\iftex{\it Proof of Theorem \ref{scn_dualproj_thm2}:}\fi\ifblog<a id="scn_dualproj_pf2"><./a><i>Proof of Theorem \ref{scn_dualproj_thm2}:</i>\fi\
+For a raw IV process {\it A}, by the definition given in theorem \ref{scn_dualproj_thm1}, the dual optional projection satisfies,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[{}^{\rm o}\xi\cdot A^{\rm o}_\infty]
+&\displaystyle=\E[{}^{\rm o}({}^{\rm o}\xi)\cdot A_\infty]\smallskip\\
+&\displaystyle=\E[{}^{\rm o}\xi\cdot A_\infty]
+=\E[\xi\cdot A^{\rm o}_\infty]
+\end{array}
+$$
+for all bounded measurable processes $\xi$. The equivalence of the first and fourth statements of Theorem \ref{scn_dualproj_thm9} implies that $A^{\rm o}$ is optional and, for any bounded optional $\xi$,
+$$
+\E[\xi\cdot A^{\rm o}_\infty]=\E[{}^{\rm o}\xi\cdot A_\infty]=\E[\xi\cdot A_\infty],
+$$
+showing that (\ref{scn_dual_eq4}) holds. Conversely, suppose that {\it B} is an optional IV process satisfying
+$$
+\E[\xi\cdot B_\infty]=\E[\xi\cdot A_\infty]
+$$
+for all bounded optional $\xi$. The equivalence of the first and fourth statements of Theorem \ref{scn_dualproj_thm9} gives
+$$
+\E[\xi\cdot B_\infty]=
+\E[{}^{\rm o}\xi\cdot B_\infty]=
+\E[{}^{\rm o}\xi\cdot A_\infty]
+$$
+showing that $B=A^{\rm o}$.
+
+Finally, the statements of the theorem regarding the dual predictable projection follow by the same argument as above, replacing `optional' by `predictable', $A^{\rm o}$ by $A^{\rm p}$, ${}^{\rm o}\xi$ by ${}^{\rm p}\xi$, and by invoking Theorem \ref{scn_dualproj_thm10} instead of \ref{scn_dualproj_thm9}.
+\iftex$\Box$\fi\ifblog&#x2b1c;\fi
+
+
+\end{document}

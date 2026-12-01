@@ -1,0 +1,136 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Section Theorems}\fi
+
+Consider a probability space $(\Omega,\mathcal{F},\P)$ and a subset {\it S} of $\R_+\times\Omega$. The projection $\pi_\Omega(S)$ is the set of $\omega\in\Omega$ such that there exists a $t\in\R_+$ with $(t,\omega)\in S$. We can ask whether there exists a map
+$$
+\tau\colon\pi_\Omega(S)\to\R_+
+$$
+such that $(\tau(\omega),\omega)\in S$. From the definition of the projection, values of $\tau(\omega)$ satisfying this exist for each individual $\omega$. By invoking the \href{https://en.wikipedia.org/wiki/Axiom_of_choice}{axiom of choice}, then, we see that functions $\tau$ with the required property do exist. However, to be of use for probability theory, it is important that $\tau$ should be measurable. Whether or not there are measurable functions with the required properties is a much more difficult problem, and is answered affirmatively by the \emph{measurable selection} theorem. For the question to have any hope of having a positive answer, we require {\it S} to be measurable, so that it lies in the product sigma-algebra $\mathcal{B}(\R_+)\otimes\mathcal{F}$, with $\mathcal{B}(\R_+)$ denoting the \href{https://en.wikipedia.org/wiki/Borel_set}{Borel sigma-algebra} on $\R_+$. Also, less obviously, the underlying probability space should be \href{https://en.wikipedia.org/wiki/Complete_measure}{complete}. Throughout this post, $(\Omega,\mathcal{F},\P)$ will be assumed to be a complete probability space.
+
+It is convenient to extend $\tau$ to the whole of $\Omega$ by setting $\tau(\omega)=\infty$ for $\omega$ outside of $\pi_\Omega(S)$. Then, $\tau$ is a map to the extended nonnegative reals $\bar\R_+=\R_+\cup\{\infty\}$ for which $\tau(\omega) < \infty$ precisely when $\omega$ is in $\pi_\Omega(S)$. Next, the \emph{graph} of $\tau$, denoted by $[\tau]$, is defined to be the set of $(t,\omega)\in\R_+\times\Omega$ with $t=\tau(\omega)$. The property that $(\tau(\omega),\omega)\in S$ whenever $\tau(\omega) < \infty$ is expressed succinctly by the inclusion $[\tau]\subseteq S$. With this notation, the measurable selection theorem is as follows.
+
+\begin{theorem}[Measurable Selection]\label{scn_sec_thm1}
+For any $S\in\mathcal{B}(\R_+)\otimes\mathcal{F}$, there exists a measurable $\tau\colon\Omega\to\bar\R_+$ such that $[\tau]\subseteq S$ and
+\begin{equation}\label{scn_sec_eq1}
+\left\{\tau < \infty\right\}=\pi_\Omega(S).
+\end{equation}
+\end{theorem}
+
+As noted above, if it wasn't for the measurability requirement then this theorem would just be a simple application of the axiom of choice. Requiring $\tau$ to be measurable, on the other hand, makes the theorem much more difficult to prove. For instance, it would not hold if the underlying probability space was not required to be complete. Note also that, stated as above, measurable selection implies that the projection of {\it S} is equal to a measurable set $\{\tau < \infty\}$, so the \href{\broot/2016/11/08/measurable-projection-and-the-debut-theorem/}{measurable projection theorem} is an immediate corollary. I will leave the proof of Theorem \ref{scn_sec_thm1} for a later post, together with the proofs of the section theorems stated below.
+
+A closely related problem is the following. Given a measurable space $(X,\mathcal{E})$ and a measurable function, $f\colon X\to\Omega$, does there exist a measurable right-inverse on the image of $f$? This is asking for a measurable function, $g$, from $f(X)$ to $X$ such that $f(g(\omega))=\omega$. In the case where $(X,\mathcal{E})$ is the Borel space $(\R_+,\mathcal{B}(\R_+))$, Theorem \ref{scn_sec_thm1} says that it does exist. If {\it S} is the graph $\{(t,f(t))\colon t\in\R_+\}$ then $\tau$ will be the required right-inverse. In fact, as all uncountable \href{https://en.wikipedia.org/wiki/Polish_space}{Polish spaces} are Borel-isomorphic to each other and, hence, to $\R_+$, this result applies whenever $(X,\mathcal{E})$ is a Polish space together with its Borel sigma-algebra.\more
+
+Continuous-time stochastic calculus is generally applied under the setting of a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\R_+},\P)$ which, as usual, I am assuming to be complete. It can be important to choose the random time $\tau$ given by Theorem \ref{scn_sec_thm1} to be a \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_def1}{stopping time}. For this to be possible, the stronger measurability criterion that {\it S} is in the \href{\broot/2016/11/15/optional-processes/}{optional sigma-algebra} $\mathcal{O}$ is required.
+
+\begin{theorem}[Optional Section]\label{scn_sec_thm2}
+For any $S\in\mathcal{O}$ and $\epsilon > 0$, there exists a stopping time $\tau$ such that $[\tau]\subseteq S$ and
+\begin{equation}\label{scn_sec_eq2}
+\P\left(\tau < \infty\right) > \P\left(\pi_\Omega(S)\right)-\epsilon.
+\end{equation}
+\end{theorem}
+
+In the statement of the optional section theorem, the equality (\ref{scn_sec_eq1}) has been replaced by an inequality (\ref{scn_sec_eq2}). The condition $[\tau]\subseteq S$ ensures that $\{\tau < \infty\}$ is a subset of $\pi_\Omega(S)$, and the measure of the difference of these events is
+$$
+\P\left(\pi_\Omega(S)\setminus\{\tau < \infty\}\right)
+=\P\left(\pi_\Omega(S)\right)-\P\left(\tau < \infty\right).
+$$
+Inequality (\ref{scn_sec_eq2}) states that this can be made as small as we like and, so, is an approximate form of equality (\ref{scn_sec_eq1}).
+
+In fact, it is not generally possible to choose the stopping time $\tau$ to satisfy (\ref{scn_sec_eq1}). To see this, consider the following example. Let $\sigma$ be a random variable taking values in $(0,
+\infty)$ and such that $\P(\sigma < t) > 0$ for each positive {\it t}. For example, take $\sigma$ to be uniformly distributed on $(0,1)$. Let $\{\mathcal{F}_t\}_{t\in\R_+}$ be the (completed) natural filtration of $1_{[\sigma,\infty)}$, so that $\sigma$ is a stopping time, and set $S=(0,\sigma)$. It can be seen that $\mathcal{F}_t$ is generated by the sets $\{\sigma\le s\}$ over $s\le t$ and, hence, is trivial when restricted to $\sigma > t$. So, every $\mathcal{F}_t$-measurable random variable is almost-surely constant on the event $\{\sigma > t\}$. Now, any stopping time $\tau$ can be seen to be deterministic on the event $\tau < \sigma$. So, if $[\tau]\subseteq S$, we have
+$$
+\tau = \begin{cases}
+s,&\textrm{if }\sigma > s,\\
+\infty,&\textrm{if }\sigma\le s.
+\end{cases}
+$$
+almost surely, for some fixed positive {\it s}. Then,
+$$
+\P(\tau < \infty)=\P(\sigma > s) < 1=\P(\pi_\Omega(S)).
+$$
+
+Next, for a \href{\broot/2016/11/22/predictable-processes/}{predictable set}, $S\in\mathcal{P}$, it is possible to do better than the optional section theorem. The stopping time $\tau$ can be chosen to be \href{\broot/2009/11/30/predictable-stopping-times/}{predictable}.
+
+\begin{theorem}[Predictable Section]\label{scn_sec_thm3}
+For any $S\in\mathcal{P}$ and $\epsilon > 0$, there exists a predictable stopping time $\tau$ such that $[\tau]\subseteq S$ and
+$$
+\P\left(\tau < \infty\right) > \P\left(\pi_\Omega(S)\right)-\epsilon.
+$$
+\end{theorem}
+
+Again, it is not generally possible to choose $\tau$ to satisfy (\ref{scn_sec_eq1}). With the stopping time $\sigma$ and filtration $\{\mathcal{F}_t\}_{t\in\R_+}$ as in the example above, consider taking $S=(0,\sigma]\in\mathcal{P}$. Let $\tau$ be a predictable stopping time with $[\tau]\subseteq S$. If $\{\tau_n\}_{n=1,2,\ldots}$ is a sequence of stopping times \href{\broot/2009/11/30/predictable-stopping-times/}{announcing} $\tau$ then, without loss of generality, we can set $\tau_n=\infty$ whenever $\tau_n\ge\sigma$. Using the argument above, there are deterministic times $s_n\ge0$ such that $\tau_n=s_n$ (a.s.) whenever $\sigma  > s_n$. Taking the limit as {\it n} goes to infinity, there exists a deterministic time {\it s} with
+$$
+\tau = \begin{cases}
+s,&\textrm{if }\sigma \ge s,\\
+\infty,&\textrm{if }\sigma < s.
+\end{cases}
+$$
+almost surely. Then, again,
+$$
+\P(\tau < \infty)=\P(\sigma \ge s) < 1=\P(\pi_\Omega(S)).
+$$
+
+A straightforward consequence of the measurable selection and section theorems is that, to test whether two processes are equal, it is enough to compare them at each random time, up to zero probability sets. Throughout, I am considering processes to be equal if they are equal \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+
+\begin{theorem}\label{scn_sec_thm4}
+Let {\it X} and {\it Y} be stochastic processes.
+\begin{itemize}
+\item {\bf Measurable Selection}: If {\it X},{\it Y} are jointly measurable and $X_\tau=Y_\tau$ (a.s.) for each $\mathcal{F}$-measurable random time $\tau$, then $X=Y$.
+\item {\bf Optional Section}: If {\it X},{\it Y} are optional and $X_\tau=Y_\tau$ (a.s.) for each stopping time $\tau$, then $X=Y$.
+\item {\bf Predictable Section}: If {\it X},{\it Y} are predictable and $X_\tau=Y_\tau$ (a.s.) for each predictable stopping time $\tau$, then $X=Y$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let $S=\{X\not=Y\}$. That is, {\it S} is the set of $(t,\omega)$ for which $X_t(\omega)\not=Y_t(\omega)$, and lies in the sigma-algebra generated by {\it X} and {\it Y}. Any random time $\tau$ with graph contained in {\it S} satisfies $X_\tau\not=Y_\tau$ whenever $\tau < \infty$. I will argue by contradiction, so suppose that $X\not=Y$. Then, {\it S} is not evanescent, hence $\P(\pi_\Omega(S)) > 0$.
+
+If {\it X},{\it Y} are jointly measurable then so is {\it S} and, by Theorem \ref{scn_sec_thm1}, there exists a random time $\tau$ with graph contained in {\it S} and,
+$$
+\P(X_\tau\not=Y_\tau)=\P(\tau < \infty) > 0,
+$$
+contradicting the condition of the first statement.
+
+Next, if {\it X},{\it Y} are optional then so is {\it S} and, by Theorem \ref{scn_sec_thm2}, there exists a stopping time $\tau$ with graph contained in {\it S} and,
+\begin{equation}\label{scn_pred_eq3}
+\P(X_\tau\not=Y_\tau)=\P(\tau < \infty) > \P(\pi_\Omega(S))-\epsilon.
+\end{equation}
+Taking $\epsilon$ small enough that the right hand side is non-negative contradicts the condition of the second statement.
+
+Finally, if {\it X},{\it Y} are predictable then so is {\it S}. Theorem \ref{scn_sec_thm3} states that there exists a predictable stopping time $\tau$ with graph contained in {\it S}, and such that (\ref{scn_pred_eq3}) holds. This contradicts the condition of the third statement.
+\end{proof}
+
+We \href{\broot/2016/11/08/measurable-projection-and-the-debut-theorem/#scn_mp_lem7}{previously showed} that a map $\tau\colon\Omega\to\bar\R_+$ is measurable if and only if $[\tau]$ is jointly measurable, and is a stopping time if $[\tau]$ is progressive or, equivalently, \href{\broot/2016/11/15/optional-processes/#scn_opt_lem5}{is optional}. In the previous post, \href{\broot/2016/11/22/predictable-processes/}{it was also mentioned} that $\tau$ is a predictable stopping time if and only if $[\tau]$ is a predictable set. However, advanced techniques are required to prove this statement, so no proof was given at the time. With the aid of the predictable section theorem, I will now give a proof.
+
+\begin{lemma}\label{scn_sec_lem5}
+A map $\tau\colon\Omega\to\bar\R_+$ is a predictable stopping time if and only if $[\tau]\in\mathcal{P}$.
+\end{lemma}
+\begin{proof}
+By predictable section, Theorem \ref{scn_sec_thm3}, there are predictable stopping times $\{\tau_n\}_{n=1,2,\ldots}$ such that $[\tau_n]\subseteq[\tau]$ and
+$$
+\P(\tau_n\not=\tau) = \P(\tau < \infty)-\P(\tau_n < \infty) < 2^{-n}.
+$$
+By the \href{https://en.wikipedia.org/wiki/Borel-Cantelli_lemma}{Borel-Cantelli lemma}, $\tau_n=\tau$ for all large enough {\it n}, almost surely. Hence, $\tau$ \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem5}{is a predictable stopping time}.
+\end{proof}
+
+Compare this to the \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_thm1}{classification of predictable stopping times} previously proven in these notes. There, a stopping time was shown to be predictable if and only if its graph is predictable. The proof used there relied on some advanced properties of the stochastic integral in order to show that $[\tau]\in\mathcal{P}$ implies that $\tau$ is \emph{fair}. This required constructing the paths of stochastic integrals of $1_{[\tau]}$ with respect to bounded martingales. Although it requires predictable section, the proof given in this post is more direct, and is also much stronger, since it does not require $\tau$ to already be known to be a stopping time.
+
+\end{document}

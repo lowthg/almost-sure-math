@@ -1,0 +1,411 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Properties of Optional and Predictable Projections}\fi
+
+
+Having defined \href{\broot/2017/03/06/the-projection-theorems-2/}{optional and predictable projections} in an earlier post, I now look at their basic properties. The first nontrivial property is that they are well-defined in the first place. Recall that \href{\broot/2017/03/06/the-projection-theorems-2/#scn_proj_sec2}{existence of the projections} made use of the existence of \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag modifications} of martingales, and uniqueness relied on the \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm4}{section theorems}. By contrast, once we accept that optional and predictable projections are well-defined, everything in this post follows easily.
+Nothing here requires any further advanced results of stochastic process theory.
+
+Optional and predictable projections are similar in nature to conditional expectations. Given a probability space $(\Omega,\mathcal F,\P)$ and a sub-sigma-algebra $\mathcal G\subseteq\mathcal F$, the conditional expectation of an ($\mathcal F$-measurable) random variable {\it X} is a $\mathcal G$-measurable random variable $Y=\E[X\,\vert\mathcal G]$. This is defined whenever the integrability condition $\E[\lvert X\rvert\,\vert\mathcal G] < \infty$ (a.s.) is satisfied, only depends on {\it X} up to almost-sure equivalence, and {\it Y} is defined up to almost-sure equivalence. That is, a random variable $X^\prime$ almost surely equal to {\it X} has the same conditional expectation as {\it X}. Similarly, a random variable $Y^\prime$ almost-surely equal to {\it Y} is also a version of the conditional expectation $\E[X\,\vert\mathcal G]$.
+
+The setup with projections of stochastic processes is similar. We start with a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$, and a (real-valued) stochastic process is a map
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle X\colon\R^+\times\Omega\to\R,\smallskip\\
+&\displaystyle (t,\omega)\mapsto X_t(\omega)
+\end{array}
+$$
+which we assume to be jointly-measurable. That is, it is measurable with respect to the Borel sigma-algebra $\mathcal B(\R)$ on the image, and the product sigma-algebra $\mathcal B(\R)\otimes\mathcal F$ on the domain. The optional and predictable sigma-algebras are contained in the product,
+$$
+\mathcal P\subseteq\mathcal O\subseteq \mathcal B(\R)\otimes\mathcal F.
+$$
+We do not have a reference measure on $(\R^+\times\Omega,\mathcal B(\R)\otimes\mathcal F)$ in order to define conditional expectations with respect to $\mathcal O$ and $\mathcal P$. However, the optional projection ${}^{\rm o}\!X$ and predictable projection ${}^{\rm p}\!X$ play similar roles. Assuming that the necessary integrability properties are satisfied, then the projections exist. Furthermore, the projection only depends on the process {\it X} \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence} (i.e., up to a zero probability set), and ${}^{\rm o}\!X$ and ${}^{\rm p}\!X$ are uniquely defined up to evanescence.
+
+In what follows, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space}. Processes are always only considered up to evanescence, so statements involving equalities, inequalities, and limits of processes are only required to hold outside of a zero probability set. When we say that the optional projection of a process exists, we mean that the integrability condition in the definition of the projection is satisfied. Specifically, that $\E[1_{\{\tau < \infty\}}\lvert X_\tau\rvert\,\vert\mathcal F_\tau]$ is almost surely finite. Similarly for the predictable projection.
+
+The following lemma gives a list of initial properties of the optional projection. Other than the statement involving stopping times, they all correspond to properties of conditional expectations.
+
+\begin{lemma}\label{scn_projprop_lem1}\
+\begin{enumerate}
+\item {\it X} is optional if and only if ${}^{\rm o}\!X$ exists and is equal to {\it X}.
+\item If the optional projection of {\it X} exists then,
+\begin{equation}\label{scn_projprop_eq1}
+{}^{\rm o}({}^{\rm o}\!X)={}^{\rm o}\!X.
+\end{equation}
+\item If the optional projections of {\it X} and {\it Y} exist, and $\lambda,\mu$ are $\mathcal{F}_0$-measurable random variables, then,
+\begin{equation}\label{scn_projprop_eq2}
+{}^{\rm o}(\lambda X+\mu Y) = \lambda\,^{\rm o}\!X + \mu\,^{\rm o}Y.
+\end{equation}
+\item If the optional projection of {\it X} exists and {\it U} is an optional process then,
+\begin{equation}\label{scn_projprop_eq3}
+{}^{\rm o}(UX) = U\,^{\rm o}\!X
+\end{equation}
+\item If the optional projection of {\it X} exists and $\tau$ is a stopping time then, the optional projection of the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopped process} $X^\tau$ exists and,
+\begin{equation}\label{scn_projprop_eq4}
+1_{[0,\tau]}{}^{\rm o}(X^\tau)=1_{[0,\tau]}{}^{\rm o}\!X.
+\end{equation}
+\item If $X\le Y$ and the optional projections of {\it X} and {\it Y} exist then, ${}^{\rm o}\!X\le{}^{\rm o}Y$.
+\end{enumerate}
+\end{lemma}\more
+
+Before proceeding with the proof of the lemma, I briefly note that, throughout this post, stochastic processes will be assumed to take the value 0 at time $\infty$. This merely saves a bit of writing, as we can write $X_\tau$ in place of $1_{\{\tau < \infty\}}X_\tau$.
+
+\begin{proof}
+For the first statement, ${}^{\rm o}\!X$ is optional by definition, so {\it X} is optional if $X={}^{\rm o}\!X$. Conversely, if {\it X} is optional then $X_\tau$ is $\mathcal{F}_\tau$-measurable \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{for each stopping time} $\tau$. So, $\E[\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]=\lvert X_\tau\rvert$ is finite, and the optional projection of {\it X} exists. Similarly, $\E[X_\tau\,\vert\mathcal{F}_\tau]=X_\tau$, so the optional projection of {\it X} is equal to itself.
+
+For the second statement, ${}^{\rm o}\!X$ is optional, so (\ref{scn_projprop_eq1}) follows from the first statement with ${}^{\rm o}\!X$ in place of {\it X}.
+
+Moving on to the third statement, linearity of conditional expectations gives
+$$
+\E[\lvert\lambda X_\tau+\mu Y_\tau\rvert\,\vert\mathcal{F}_\tau]
+\le\lvert\lambda\rvert\E[\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]+\lvert\mu\rvert\E[ \lvert Y_\tau\rvert\,\vert\mathcal{F}_\tau]
+$$
+which is finite, if the optional projections of {\it X} and {\it Y} exist. So, the optional projection of $\lambda X+\mu Y$ exists. Similarly,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[\lambda X_\tau+\mu Y_\tau\,\vert\mathcal{F}_\tau]
+&\displaystyle =\lambda\E[X_\tau\,\vert\mathcal{F}_\tau]+\mu\E[Y_\tau\,\vert\mathcal{F}_\tau]\smallskip\\
+&\displaystyle =\lambda{}^{\rm o}\!X_\tau+\mu{}^{\rm o}Y_\tau.
+\end{array}
+$$
+As $\lambda{}^{\rm o}\!X+\mu{}^{\rm o}Y$ is optional, this shows that it is the optional projection of $\lambda X + \mu Y$.
+
+For the fourth statement, as {\it U} is optional, $U_\tau$ is $\mathcal{F}_\tau$-measurable. So,
+$$
+\E[\lvert U_\tau X_\tau\rvert\,\vert\mathcal{F}_\tau]=\lvert U_\tau\rvert\E[\lvert X_\tau\rvert\,\vert\mathcal{F}_\tau]
+$$
+is almost surely finite, and the optional projection of $UX$ exists.
+$$
+\E[U_\tau X_\tau\,\vert\mathcal{F}_\tau]=U_\tau\E[X_\tau\,\vert\mathcal{F}_\tau]=U_\tau{}^{\rm o}\!X_\tau.
+$$
+As $U\,{}^{\rm o}\!X$ is optional, this shows that it is the optional projection of $UX$.
+
+For the fifth statement, consider a stopping time $\sigma$. As the optional projection of {\it X} exists,
+$$
+\E[\E[\lvert X^\tau_\sigma\rvert\,\vert\mathcal{F}_\sigma]\,\vert\mathcal{F}_{\tau\wedge\sigma}]
+=\E[\lvert X_{\tau\wedge\sigma}\rvert\,\vert\mathcal{F}_{\tau\wedge\sigma}]
+$$
+is almost surely finite. So, $\E[\lvert X^\tau_\sigma\rvert\,\vert\mathcal{F}_\sigma]$ is almost surely finite, and the optional projection of $X^\tau$ exists. As $1_{[0,\tau]}$ is left-continuous and adapted, it is predictable and, in particular, is optional. Applying (\ref{scn_projprop_eq3})
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{[0,\tau]}{}^{\rm o}(X^\tau) &\displaystyle ={}^{\rm o}(1_{[0,\tau]}X^\tau)={}^{\rm o}(1_{[0,\tau]}X)\smallskip\\
+&\displaystyle =1_{[0,\tau]}{}^{\rm o}\!X.
+\end{array}
+$$
+By optional section, this proves (\ref{scn_projprop_eq4}).
+
+For the final statement, if $X \le Y$ then, by monotonicity of conditional expectations,
+$$
+{}^{\rm o}\!X_\tau=\E[X_\tau\,\vert\mathcal{F}_\tau]\le\E[Y_\tau\,\vert\mathcal{F}_\tau]={}^{\rm o}Y_\tau
+$$
+almost surely. By \href{\broot/2016/11/29/the-section-theorems/#scn_sec_thm4}{optional section}, ${}^{\rm o}\!X \le {}^{\rm o}Y$.
+\end{proof}
+
+Unsurprisingly, the list of properties above also apply to predictable projections.
+
+\begin{lemma}\label{scn_projprop_lem2}\
+\begin{enumerate}
+\item {\it X} is predictable if and only if ${}^{\rm p}\!X$ exists and is equal to {\it X}.
+\item If the predictable projection of {\it X} exists then,
+$$
+{}^{\rm p}({}^{\rm p}\!X)={}^{\rm p}\!X.
+$$
+\item If the predictable projections of {\it X} and {\it Y} exist, and $\lambda,\mu$ are $\mathcal{F}_0$-measurable random variables, then,
+$$
+{}^{\rm p}(\lambda X+\mu Y) = \lambda\,^{\rm p}\!X + \mu\,^{\rm p}Y.
+$$
+\item If the predictable projection of {\it X} exists and {\it U} is a predictable process then,
+$$
+{}^{\rm p}(UX) = U\,^{\rm p}\!X
+$$
+\item If the predictable projection of {\it X} exists and $\tau$ is a stopping time then, the predictable projection of $X^\tau$ exists and,
+$$
+1_{[0,\tau]}{}^{\rm p}(X^\tau)=1_{[0,\tau]}{}^{\rm p}\!X.
+$$
+\item If $X\le Y$ and the predictable projections of {\it X} and {\it Y} exist then, ${}^{\rm p}\!X\le{}^{\rm p}Y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each statement follows in exactly the same way as for Lemma \ref{scn_projprop_lem1}, replacing `optional' by `predictable' and sigma algebras $\mathcal{F}_\tau$ by $\mathcal{F}_{\tau-}$.
+\end{proof}
+
+Next, for sigma-algebras $\mathcal G\subseteq\mathcal H\subseteq\mathcal F$, the tower rule for conditional expectations states that
+$$
+\E[X\,\vert\mathcal G]
+=\E[\E[X\,\vert\mathcal H]\,\vert\mathcal G]
+=\E[\E[X\,\vert\mathcal G]\,\vert\mathcal H].
+$$
+Similarly for the projections of a stochastic process, we have the following.
+
+\begin{lemma}\label{scn_projprop_lem3}
+If the predictable and optional projections of {\it X} exist then,
+$$
+{}^{\rm p}\!X = {}^{\rm p}({}^{\rm o}\!X) = {}^{\rm o}({}^{\rm p}\!X)
+$$
+\end{lemma}
+\begin{proof}
+As ${}^{\rm p}\!X$ is predictable, it is optional, so the equality ${}^{\rm p}\!X={}^{\rm o}({}^{\rm p}\!X)$ is immediate. For a predictable stopping time $\tau$
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[\lvert{}^{\rm o}\!X_\tau\rvert\,\vert\mathcal{F}_{\tau-}]
+&\displaystyle =
+\E\left[\left\lvert\E[X_\tau\,\vert\mathcal{F}_\tau]\right\rvert\,\vert\mathcal{F}_{\tau-}\right]\smallskip\\
+&\displaystyle \le\E[\lvert X_\tau\rvert\,\vert\mathcal{F}_{\tau-}].
+\end{array}
+$$
+As the predictable projection exists, this is almost surely finite. So, the predictable projection of ${}^{\rm o}\!X$ exists and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[{}^{\rm o}\!X_\tau\,\vert\mathcal{F}_{\tau-}]
+&\displaystyle =
+\E\left[\E[X_\tau\,\vert\mathcal{F}_\tau]\,\vert\mathcal{F}_{\tau-}\right]\smallskip\\
+&\displaystyle =\E[ X_\tau\,\vert\mathcal{F}_{\tau-}].
+\end{array}
+$$
+So, ${}^{\rm p}({}^{\rm o}\!X)={}^{\rm p}\!X$.
+\end{proof}
+
+As with expectations and conditional expectations, the projections satisfy dominated convergence.
+
+\begin{lemma}[Dominated Convergence]\label{scn_projprop_lem4}
+Let $\{X^n\}_{n=1,2,\ldots}$ be a sequence of processes such that $X^n\to X$ as {\it n} goes to infinity, and {\it Y} be a process with $\lvert X^n\rvert\le Y$ for all {\it n}.
+\begin{itemize}
+\item If the optional projection of {\it Y} exists, then ${}^{\rm o}\!X^n\to{}^{\rm o}\!X$.
+\item If the predictable projection of {\it Y} exists, then ${}^{\rm p}\!X^n\to{}^{\rm p}\!X$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+It is standard that the set on which a sequence of random variables converges to a given limit is measurable. Specifically, a sequence $X^n$ converges to a limit {\it X} whenever, for each $\epsilon > 0$ there exists positive {\it m} such that $\lvert X^n-X\rvert < \epsilon$ for all $n\ge m$. It is enough to consider $\epsilon = 1/r$ so that,
+$$
+\left\{X^n\to X\right\}
+=\bigcap_{r=1}^\infty\bigcup_{m=1}^\infty\bigcap_{n=m}^\infty\left\{\lvert X^n-X\rvert < 1/r\right\}.
+$$
+Applying this to the optional projections, $S\equiv\{{}^{\rm o}\!X^n\to{}^{\rm o}\!X\}$ is optional. For any stopping time $\tau$, applying dominated convergence to the conditional expectations,
+$$
+{}^{\rm o}\!X^n_\tau=\E[X^n_\tau\,\vert\mathcal F_\tau]\to\E[X_\tau\,\vert\mathcal F_\tau]={}^{\rm o}\!X_\tau
+$$
+almost surely. So $\tau\in S$ whenever $\tau < \infty$ (a.s.). This means that $1_S{}^{\rm o}\!X^n$ and $1_S{}^{\rm o}\!X$ are optional projections of $X^n$ and {\it X} respectively. Hence, by uniqueness of optional projections,
+$$
+{}^{\rm o}\!X^n=1_S{}^{\rm o}\!X^n\to1_S{}^{\rm o}\!X=X
+$$
+up to evanescence.
+
+The same argument applies to predictable projections, replacing `optional' by `predictable', `stopping time' by `predictable stopping time', and $\mathcal F_\tau$ by $\mathcal F_{\tau-}$.
+\end{proof}
+
+We now look at special cases where the projections can be described explicitly. We use $M_-$ to denote the left-limits of a process $M_{t-}=\lim_{s\uparrow\uparrow t}M_s$.
+
+\begin{lemma}\label{scn_projprop_lem5}
+Suppose that {\it X} is the constant process $X_t=U$, for some integrable random variable {\it U}. Then, the optional and predictable projections of {\it X} exist and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle {}^{\rm o}\!X=M,\smallskip\\
+&\displaystyle {}^{\rm p}\!X=M_-.
+\end{array}
+$$
+Here, {\it M} is the \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_def1}{martingale} defined by $M_t=\E[U\,\vert\mathcal F_t]$. In the case where the underlying filtration is right-continuous, we choose the \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag version} of {\it M}. More generally, if a cadlag version does not exist, we can take {\it M} to be \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{the version} with left and right limits everywhere, and right-continuous outside a countable subset of $\R^+$.
+\end{lemma}
+\begin{proof}
+This is just a restatement of \href{\broot/2017/03/06/the-projection-theorems-2/#scn_proj_lem7}{lemma 7} of the post on the projection theorems, where it was used to prove the existence of optional and predictable projections.
+\end{proof}
+
+The predictable projection of a \href{\broot/2009/12/24/local-martingales/}{local martingale} is given by its left limits.
+
+\begin{lemma}\label{scn_projprop_lem6}
+If {\it M} is a local martingale then its predictable projection exists and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle {}^{\rm p}\!M=M_-,\smallskip\\
+&\displaystyle {}^{\rm p}\!\Delta M=0.
+\end{array}
+$$
+\end{lemma}
+\begin{proof}
+We \href{\broot/2016/07/25/constructing-martingales-with-prescribed-jumps/#scn_mj_lem8}{proved this previously} in the post on constructing martingales with prescribed jumps. However, the result was established there by an application of a \href{\broot/2011/05/26/predictable-stopping-times-2/#scn_pst2_thm1}{much stronger statement}. As the result is really quite elementary, I will give a more direct proof here.
+
+First, as $M_-$ is left-continuous and adapted, it is predictable and, so, ${}^{\rm p}\!M_-=M_-$.
+Next, as {\it M} \href{\broot/2009/12/23/localization/#scn_local_lem10}{is locally integrable}, the conditional expectation $\E[M_\tau\,\vert\mathcal F_{\tau-}]$ \href{\broot/2009/12/23/localization/#scn_local_lem11}{is almost-surely finite} for each predictable stopping time $\tau$. So, the predictable projections of {\it M} and $\Delta M=M-M_-$ exist.
+
+Suppose now that {\it M} is a proper martingale, $\tau$ is a bounded predictable stopping time, and $\tau_n$ are stopping times announcing $\tau$. For any $m\ge1$ and $A\in\mathcal F_{\tau_m}$,
+\begin{equation}\label{scn_projprop_eq5}
+\E[1_A\Delta M_\tau]=\lim_{n\to\infty}\E[1_A(M_\tau-M_{\tau_n})]=0.
+\end{equation}
+The first equality uses the fact that $M_{\tau_n}$ \href{\broot/2009/12/22/class-d-processes/#scn_ui_lem1}{is uniformly integrable} and, the second equality is an application of \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling}, which applies for $n\ge m$ (so that $A\in\mathcal F_{\tau_n}$) and, hence, holds for the limit $n\to\infty$. As (\ref{scn_projprop_eq5}) holds for all {\it A} in $\bigcup_m\mathcal F_{\tau_m}$, \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem5}{which generates} $\mathcal F_{\tau-}$ as a sigma-algebra, the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm7}{monotone class theorem} implies that (\ref{scn_projprop_eq5}) holds for all $A\in\mathcal F_{\tau-}$. By definition, this means that $\E[\Delta M_\tau\,\vert\mathcal F_{\tau-}]=0$ almost surely.
+
+If {\it M} is a local martingale, let $\tau_n\uparrow\infty$ be a localizing sequence of stopping times, so that $M^{\tau_n}$ are proper martingales. Then, using dominated convergence for the conditional expectations, for a bounded predictable stopping time $\tau$,
+$$
+\E\left[\Delta M_{\tau}\,\vert\mathcal F_{\tau-}\right]
+=\lim_{n\to\infty}
+\E\left[\Delta M^{\tau_n}_{\tau}\,\vert\mathcal F_{\tau-}\right]=0.
+$$
+Hence, ${}^{\rm p}\Delta M=0$. Finally,
+$$
+{}^{\rm p}\!M={}^{\rm p}(M_-+\Delta M)=M_-.
+$$
+
+\end{proof}
+
+Optional projections of \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{progressively measurable} processes are particularly simple, and always exist, without requiring any integrability conditions.
+
+\begin{lemma}\label{scn_projprop_lem7}
+If {\it X} is progressive then its optional projection exists and is the unique optional process satisfying ${}^{\rm o}\!X_\tau=X_\tau$ whenever $\tau < \infty$ (almost surely) for every stopping time $\tau$.
+\end{lemma}
+\begin{proof}
+For any stopping time $\tau$, $X_\tau$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{is measurable w.r.t.} $\mathcal F_\tau$. Then, $\E[\lvert X_\tau\rvert\,\vert\mathcal F_\tau]=\lvert X_\tau\rvert$ is finite. So, from the definition, the optional projection exists and is the unique process satisfying
+$$
+{}^{\rm o}\!X_\tau = \E[X_\tau\,\vert\mathcal F_\tau]=X_\tau
+$$
+almost surely, for all stopping times $\tau$.
+\end{proof}
+
+
+\subsection*{Thin Processes}
+\label{scn_projprop_sec2}
+
+Recall that a subset of $\R\times\Omega$ is \hrefnosnap{\broot/2009/11/30/predictable-stopping-times/#scn_pst_sec3}{thin} if it is equal to the union of the graphs of a countable sequence of stopping times, and that a process {\it X} is thin if it is optional and $\{X\not=0\}$ is a thin set.
+For example, for a cadlag adapted process, \hrefnosnap{\broot/2009/11/30/predictable-stopping-times/#scn_pst_lem13}{its jump process} $\Delta X$ is thin.
+Lemma \ref{scn_projprop_lem6} above looked at one special case of the predictable projection of a thin process, specifically that the jumps of a local martingale has predictable projection equal to zero.
+
+For the theory of optional and predictable processes, we are concerned with processes which are not necessarily adapted to the underlying filtration. So, we generalise the concept a bit. A subset {\it S} of $\R^+\times\Omega$ will be called a \emph{raw thin set} if it is the union of the graphs of a sequence of $\mathcal F$-measurable times $\tau_n\colon\Omega\to\bar\R^+$,
+\begin{equation}\label{eq_projprop_eq6}
+S=\bigcup_{n=1}^\infty[\tau_n].
+\end{equation}
+A \emph{raw thin process} {\it X} will refer to any jointly measurable process such that $\{X\not=0\}$ is a raw thin set. We note that, in the definition of raw thin sets, it is enough for (\ref{eq_projprop_eq6}) to hold with the inequality $\subseteq$ in place of equality, and for {\it S} to be jointly measurable. In that case, we can replace the random times $\tau_n$ by $\tilde\tau_n$ defined such that $\tilde\tau_n(\omega)=\tau_n(\omega)$ whenever $(\tau_n(\omega),\omega)\in S$ and equal to $\infty$ elsewhere. These will be measurable, so long as {\it S} is jointly measurable, and we recover equality in (\ref{eq_projprop_eq6}).
+
+In the current situation, the relevant property is that optional and predictable projection preserves thinness.
+
+\begin{theorem}\label{scn_projprop_thm8}
+The optional and predictable projections of a raw thin process are thin, whenever they exist.
+\end{theorem}
+
+I do not prove this immediately. Instead, in a moment, we will give constructions of the projection of a raw thin process, which will demonstrate that it is thin. For now, we note the following corollary.
+
+\begin{corollary}\label{scn_projprop_cor9}
+If the optional and predictable projections of {\it X} exists then ${}^{\rm o}\!X-{}^{\rm p}\!X$ is thin.
+\end{corollary}
+\begin{proof}
+As ${}^{\rm o}\!X$ is optional, \href{\broot/2016/11/22/predictable-processes/#scn_pred_lem5}{it can be expressed} as a sum $Y+H$ of a predictable process {\it Y} and a thin process {\it H}. Then, the predictable process {\it Y} has predictable projection equal to itself. Using the identity ${}^{\rm p}\!X={}^{\rm p}({}^{\rm o}\!X)$,
+$$
+{}^{\rm o}\!X-{}^{\rm p}\!X={}^{\rm o}\!X-Y-{}^{\rm p}\!H=H-{}^{\rm p}\!H.
+$$
+Theorem \ref{scn_projprop_thm8} says that this is thin.
+\end{proof}
+
+The first step in showing that the optional projection of a raw thin process {\it X} is thin is to find a sequence of stopping times $\tau_n$ such that $\P(X_\tau\not=0,\tau\not=\tau_n\,\forall n)=0$ for all stopping times $\tau$. It would then follow that $\{{}^{\rm o}\!X\not=0\}$ is contained in $\bigcup_n[\tau_n]$ and that ${}^{\rm o}\!X$ is thin. For the predictable projection, we need to do the same thing but with `predictable stopping time' replacing `stopping time'. Consider a collection $\mathcal T$ of measurable times $\tau\colon\Omega\to\bar\R^+$. We will say that a jointly measurable subset {\it S} of $\R\times\Omega$ is \emph{inaccessible} by $\mathcal T$ if $\P(\tau\in S)=0$ for all $\tau\in\mathcal T$. The following simple result will be applied in the cases where $\mathcal T$ is the collection of all stopping times, and when it is the collection of all predictable stopping times.
+
+\begin{lemma}\label{scn_projprop_lem10}
+Let $S\subseteq\R\times\Omega$ be a raw thin set and $\mathcal T$ be any collection of measurable times $\tau\colon\Omega\to\bar\R^+$. Then, there exists a sequence $\tau_n\in\mathcal T$ such that $S\setminus\bigcup_n[\tau_n]$ is inaccessible by $\mathcal T$.
+\end{lemma}
+\begin{proof}
+As {\it S} is equal to $\bigcup_n[\sigma_n]$ for a sequence $\sigma_n$ of random times, we can define a finite measure $\mu$ on $(\R^+\times\Omega,\mathcal B(\R^+)\otimes\mathcal F)$ by
+$$
+\mu(A)=\sum_{n=1}^\infty2^{-n}\P(\sigma_n\in A).
+$$
+Define
+$$
+\alpha = \sup\left\{\mu\left(\bigcup\nolimits_n[\tau_n]\right)\colon\tau_1,\tau_n,\ldots\in\mathcal T\right\}.
+$$
+This supremum can be attained as follows. Choose sequences $\tau_{mn}\in\mathcal T$ with $\mu(\bigcup_n[\tau_{mn}])$ approaching $\alpha$ as {\it m} goes to infinity. It follows that $\mu(\bigcup_{m,n}[\tau_{m,n}])=\alpha$. Rearranging the doubly indexed sequence $\tau_{mn}$ into a singly indexed one, $\tau_{m_1n_1},\tau_{m_2n_2},\ldots$, we can write $\tau_r=\tau_{m_rn_r}$. Then, $\tau_r$ is in $\mathcal T$ and,
+$$
+\mu\left(\bigcup\nolimits_r[\tau_r]\right)=\alpha.
+$$
+Writing $T=\bigcup_r[\tau_r]$, it remains to be shown that $S\setminus T$ is inaccessible by $\mathcal T$.
+So, consider any $\tau\in\mathcal T$. By construction, we have $\mu(T\cup[\tau])=\alpha=\mu(T)$ and, hence,
+$$
+\P(\sigma_n\in[\tau]\setminus T)=\P(\sigma_n\in T\cup[\tau])-\P(\sigma_n\in T)=0
+$$
+for all {\it n}. Therefore,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(\tau\in S\setminus T)&\displaystyle\le\sum_{n=1}^\infty\P(\tau\in[\sigma_n]\setminus T)\smallskip\\
+&\displaystyle=\sum_{n=1}^\infty \P(\sigma_n\in[\tau]\setminus T)=0
+\end{array}
+$$
+as required.
+\end{proof}
+
+We now compute the optional projection of a raw thin process. Note that the existence of the sequence, $\tau_n$, of stopping times, is guaranteed by lemma \ref{scn_projprop_lem10}.
+
+\begin{lemma}\label{scn_projprop_lem11}
+Let {\it X} be a raw thin process and $\tau_n$ be a sequence of stopping times such that $\{X\not=0\}\setminus\bigcup_n[\tau_n]$ is inaccessible by stopping times.
+
+The optional projection of {\it X} exists if and only if $\E[\lvert X_{\tau_n}\rvert\,\vert\mathcal F_{\tau_n}]$ is almost surely finite for each {\it n}. In that case, ${}^{\rm o}\!X$ is the unique process with
+\begin{itemize}
+\item $\left\{{}^{\rm o}\!X\not=0\right\}\subseteq\bigcup_{n=1}^\infty[\tau_n]$.
+\item
+${}^{\rm o}\!X_{\tau_n}=\E[X_{\tau_n}\,\vert\mathcal F_{\tau_n}]$
+almost surely, for each {\it n}.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+First, from the definition, the condition that $\E[\lvert X_{\tau_n}\rvert\,\vert\mathcal F_{\tau_n}]$ is almost surely finite is necessary for the optional projection to exist. We show that it is also sufficient. Consider any stopping time $\tau$.
+Using the fact that $\{\tau=\tau_n\}$ is in both $\mathcal F_\tau$ and $\mathcal F_{\tau_n}$, and that \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem7}{the sigma-algebras agree on this set},
+$$
+1_{\{\tau=\tau_n\}}\E[\lvert X_\tau\rvert\,\vert\mathcal F_\tau]=
+1_{\{\tau=\tau_n\}}\E[\lvert X_{\tau_n}\rvert\,\vert\mathcal F_{\tau_n}] < \infty
+$$
+almost surely.
+Also, letting $S=\bigcup_n[\tau_n]$, the condition that $\{X\not=0\}\setminus S$ is inaccessible by stopping times gives
+$$
+1_{\{\tau\not\in S\}}\E[\lvert X_\tau\rvert\,\vert\mathcal F_\tau]=
+\E[1_{\{\tau\not\in S\}}\lvert X_\tau\rvert\,\vert\mathcal F_\tau]=0
+$$
+almost surely. In any case, this shows that $\E[\lvert X_\tau\rvert\,\vert\mathcal F_\tau]$ is almost surely finite, so the optional projection of {\it X} exists.
+
+Now, for any stopping time $\tau$ then, as shown above for $\lvert X\rvert$,
+$$
+1_{\{\tau\not\in S\}}{}^{\rm o}\!X_\tau=1_{\{\tau\not\in S\}}\E[X_\tau\,\vert\mathcal F_\tau]=0
+$$
+so, by optional section, $1_{S^c}{}^{\rm o}\!X=0$ or, equivalently, $\{X\not=0\}\subseteq S$. The final property stated for ${}^{\rm o}\!X$ is immediate from the definition of the optional projection.
+
+Finally, it is clear that the two statements of the lemma uniquely determine ${}^{\rm o}\!X$ (up to evanescence). The first statement defines ${}^{\rm o}\!X$ outside of {\it S} and the second defines it on {\it S}.
+\end{proof}
+
+Next, we can compute the predictable projection of a raw thin process in a similar fashion as for the optional projection in lemma \ref{scn_projprop_lem11}. Again, the existence of the sequence, $\tau_n$, of predictable stopping times, is guaranteed by lemma \ref{scn_projprop_lem10}.
+
+\begin{lemma}\label{scn_projprop_lem12}
+Let {\it X} be a raw thin process and $\tau_n$ be a sequence of predictable stopping times such that $\{X\not=0\}\setminus\bigcup_n[\tau_n]$ is inaccessible by predictable stopping times.
+
+The predictable projection of {\it X} exists if and only if $\E[\lvert X_{\tau_n}\rvert\,\vert\mathcal F_{\tau_n-}]$ is almost surely finite for each {\it n}. In that case, ${}^{\rm p}\!X$ is the unique process with
+\begin{itemize}
+\item
+$\left\{{}^{\rm p}\!X\not=0\right\}\subseteq\bigcup_{n=1}^\infty[\tau_n]$.
+\item
+${}^{\rm p}\!X_{\tau_n}=\E[X_{\tau_n}\,\vert\mathcal F_{\tau_n-}]$
+almost surely, for each {\it n}.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+This follows using the same argument as for lemma \ref{scn_projprop_lem11}, replacing `optional' by `predictable', `stopping time' by `predictable stopping time', and sigma-algebras $\mathcal F_\tau$ by $\mathcal F_{\tau-}$.
+\end{proof}
+
+Finally, theorem \ref{scn_projprop_thm8} is an immediate consequence of lemmas \ref{scn_projprop_lem11} and \ref{scn_projprop_lem12}.
+
+\end{document}

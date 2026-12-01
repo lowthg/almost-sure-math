@@ -1,0 +1,368 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Predictable Projection For Left-Continuous Processes}\fi
+
+In the \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/}{previous post}, I looked at optional projection. Given a non-\href{\broot/2009/11/08/filtrations-and-adapted-processes/}{adapted} process {\it X} we construct a new, adapted, process {\it Y} by taking the expected value of $X_t$ conditional on the information available up until time {\it t}. I will now concentrate on \emph{predictable} projection. This is a very similar concept, except that we now condition on the information available strictly before time {\it t}.
+
+It will be assumed, throughout this post, that the underlying \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\R_+},\P)$ satisfies the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{usual conditions}, meaning that it is complete and right-continuous. This is just for convenience, as most of the results stated here extend easily to non-right-continuous filtrations. The sigma-algebra
+$$
+\mathcal{F}_{t-} = \sigma\left(\mathcal{F}_s\colon s < t\right)
+$$
+represents the collection of events which are observable before time {\it t} and, by convention, we take $\mathcal{F}_{0-}=\mathcal{F}_0$. Then, the conditional expectation of {\it X} is written as,
+\begin{equation}\label{scn_predproj_eq1}
+Y_t=\E[X_t\;\vert\mathcal{F}_{t-}]{\rm\ \ (a.s.)}
+\end{equation}
+By definition, {\it Y} is adapted. However, at each time, (\ref{scn_predproj_eq1}) only defines {\it Y} up to a zero probability set. It does not determine the paths of {\it Y}, which requires specifying its values simultaneously at the uncountable set of times in $\R_+$. So, (\ref{scn_predproj_eq1}) does not tell us the distribution of {\it Y} at random times, and it is necessary to specify an appropriate \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{version} for {\it Y}.
+Predictable projection gives a uniquely defined modification satisfying (\ref{scn_predproj_eq1}). The full theory of predictable projection for \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{jointly measurable} processes requires the predictable section theorem. However, as I demonstrate here, in the case where {\it X} is left-continuous, predictable projection can be done by more elementary methods. The statements and most of the proofs in this post will follow very closely those given previously for \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/}{optional projection}. The main difference is that left and right limits are exchanged, predictable stopping times are used in place of general stopping times, and the sigma algebra $\mathcal{F}_{t-}$ is used in place of $\mathcal{F}_t$.
+
+ Stochastic processes will be defined \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}, so two processes are considered to be the same if they are equal up to evanescence. In order to apply (\ref{scn_predproj_eq1}), some integrability requirements need to imposed. I will use \href{\broot/2009/12/23/localization/#scn_local_def4}{local integrability}. Recall that, in these notes, a process {\it X} is locally integrable if there exists a sequence of stopping times $\tau_n$ increasing to infinity and such that
+\begin{equation}\label{scn_predproj_eq2}
+1_{\{\tau_n > 0\}}\sup_{t \le \tau_n}\lvert X_t\rvert
+\end{equation}
+is integrable. This is a \href{\broot/2009/12/23/localization/#scn_local_lem11}{strong enough condition} for the conditional expectation (\ref{scn_predproj_eq1}) to exist, not just at each fixed time, but also whenever {\it t} is a stopping time. The main result of this post can now be stated.
+
+\begin{theorem}[Predictable Projection]\label{scn_predproj_thm1}
+Let {\it X} be a left-continuous and locally integrable process. Then, there exists a unique left-continuous process {\it Y} satisfying (\ref{scn_predproj_eq1}).
+\end{theorem}
+
+As it is left-continuous, the fact that {\it Y} is specified, almost surely, at any time {\it t} by (\ref{scn_predproj_eq1}) means that it is \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/#scn_procs_lem1}{uniquely determined} up to evanescence. The main content of Theorem \ref{scn_predproj_thm1} is the existence of {\it Y}, and the proof of this is left until \href{\broot/2016/11/01/predictable-projection-for-left-continuous-processes/#scn_predproj_pf1}{later in this post}.
+
+The process defined by Theorem \ref{scn_predproj_thm1} is called the \emph{predictable projection} of {\it X}, and is denoted by ${}^{\rm p}\!X$. So, ${}^{\rm p}\!X$ is the unique left-continuous process satisfying
+\begin{equation}\label{scn_predproj_eq3}
+{}^{\rm p}\!X_t=\E[X_t\;\vert\mathcal{F}_{t-}]{\rm\ \ (a.s.)}
+\end{equation}
+for all times {\it t}. In practice, {\it X} will usually not just be left-continuous, but will also have right limits everywhere. That is, it is \emph{caglad} (``continu \`a gauche, limites \`a droite'').
+
+\begin{theorem}\label{scn_predproj_thm2}
+Let {\it X} be a caglad and locally integrable process. Then, its predictable projection is caglad.
+\end{theorem}
+
+The simplest non-trivial example of predictable projection is where $X_t$ is constant in {\it t} and equal to an integrable random variable {\it U}. Then, ${}^{\rm p}\!X_t=M_{t-}$ is the left-limits of the cadlag martingale $M_t=\E[U\;\vert\mathcal{F}_t]$, so ${}^{\rm p}\!X$ is easily seen to be a caglad process.\more
+
+Existence of the predictable projection for caglad processes is much simpler than the general left-continuous case, and follows from the existence of the optional projection of cadlag processes. See Lemma \ref{scn_predproj_lem7} below. First, I prove the basic properties of the predictable projection under the assumption that it exists. Linearity of the projection is almost immediate.
+
+\begin{lemma}\label{scn_predproj_lem3}
+Let {\it X} and {\it Y} be left-continuous and locally integrable processes. Then, for $\mathcal{F}_0$-measurable random variables $\lambda$, $\mu$,
+$$
+{}^{\rm p}(\lambda X+\mu Y)=\lambda\,^{\rm p}\!X+\mu\,^{\rm p}Y.
+$$
+\end{lemma}
+\begin{proof}
+It is clear that $\lambda X+\mu Y$ is left-continuous and locally integrable. Setting $Z=\lambda\,^{\rm p}\!X+\mu\,^{\rm p}Y$ we have,
+$$
+Z_t=\lambda\E[X_t\;\vert\mathcal{F}_{t-}]+\mu\E[Y_t\;\vert\mathcal{F}_{t-}]
+=\E[\lambda X_t+\mu Y_t\;\vert\mathcal{F}_{t-}]
+$$
+almost surely. So, by definition, {\it Z} is the predictable projection of $\lambda X+\mu Y$.
+\end{proof}
+
+Predictable projection commutes with multiplication by an adapted process.
+
+\begin{lemma}\label{scn_predproj_lem4}
+Let {\it U} and {\it X} be left-continuous processes such that {\it U} is adapted and {\it X} and {\it UX} are locally integrable. Then,
+\begin{equation}\label{scn_predproj_eq4}
+{}^{\rm p}(UX)=U\,^{\rm p}\!X.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The process $Z=U\,^{\rm p}\!X$ is left-continuous. As {\it U} is adapted and left-continuous, $U_t$ is $\mathcal{F}_{t-}$-measurable, and
+$$
+Z_t=U_t\E[X_t\;\vert\mathcal{F}_{t-}]=\E[U_tX_t\;\vert\mathcal{F}_{t-}]
+$$
+almost surely. So, by definition, {\it Z} is the predictable projection of {\it UX}.
+\end{proof}
+
+An important property of predictable projection is the fact that equation (\ref{scn_predproj_eq3}) still holds when {\it t} is generalized to be any \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time}. Compare with \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_thm5}{Theorem 5} from the post on optional projection. The main difference for predictable projection, other than the use of the sigma algebra $\mathcal{F}_{\tau-}$ of events observable strictly before $\tau$, is that we restrict to predictable stopping times.
+
+\begin{theorem}\label{scn_predproj_thm5}
+If {\it X} is a left-continuous and locally integrable process then, for all predictable stopping times $\tau$,
+\begin{equation}\label{scn_predproj_eq5}
+1_{\{\tau < \infty\}}{}^{\rm p}\!X_\tau=\E\left[1_{\{\tau < \infty\}}X_\tau\;\vert\mathcal{F}_{\tau-}\right]{\rm\ \ (a.s.)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+In order to avoid having to keep multiplying by the term $1_{\{\tau < \infty\}}$ in expressions such as (\ref{scn_predproj_eq5}), I will take all processes to be zero at infinity.
+Suppose, first, that $\sup_t\lvert X_t\rvert$ is integrable. Letting {\it U} be an adapted, bounded and left-continuous process, we need to prove
+\begin{equation}\label{scn_predproj_eq6}
+\E\left[U_\tau\,^{\rm p}\!X_\tau\right]=\E\left[U_\tau X_\tau\right].
+\end{equation}
+As ${}^{\rm p}\!X_\tau$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem1}{is $\mathcal{F}_{\tau-}$-measurable}, and the sigma algebra $\mathcal{F}_{\tau-}$ \href{\broot/2009/11/23/sigma-algebras-at-a-stopping-time/#scn_sast_lem2}{is generated by} $U_\tau$ as {\it U} ranges over the left-continuous and adapted processes, (\ref{scn_predproj_eq6}) will imply (\ref{scn_predproj_eq5}).
+
+If $\tau$ is a simple predictable stopping time, taking values in a finite set {\it S}, then ${\{\tau=t\}}$ is in $\mathcal{F}_{t-}$ for each $t\in S$. Using the fact that $1_{\{\tau=t\}}U_t$ is $\mathcal{F}_{t-}$-measurable,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[U_\tau\,^{\rm p}\!X_\tau]&\displaystyle=\sum_{t\in S}\E[1_{\{\tau = t\}}U_t\,^{\rm p}\!X_t]\smallskip\\
+&\displaystyle=\sum_{t\in S}\E[1_{\{\tau = t\}}U_tX_t]
+=\E[U_\tau X_\tau].
+\end{array}
+$$
+This proves (\ref{scn_predproj_eq5}) for simple predictable stopping times. In particular, the set of random variables
+$$
+\lvert{}^{\rm p}\!X_\tau\rvert=\lvert\E[X_\tau\;\vert\mathcal{F}_{\tau-}]\rvert\le\E[\sup_t\lvert X_t\rvert\;\vert\mathcal{F}_{\tau-}],
+$$
+over simple predictable stopping times $\tau$ is uniformly integrable.
+
+Next, let $\tau$ be an arbitrary predictable stopping time.
+In the \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_thm5}{corresponding result} for optional projection, we approximated $\tau$ from the right by simple stopping times. For the current proof, we can proceed similarly if $\tau$ is approximated from the left in the same way. However, this is not possible in general. Instead, we will construct simple stopping times approximating $\tau$ and, almost surely, are eventually less than $\tau$.
+
+Let $\{\tau_n\}_{n=1,2,\ldots}$ be a sequence of stopping times announcing $\tau$. That is, $\tau_n$ are stopping times increasing to $\tau$, and strictly less than $\tau$ whenever $\tau > 0$. Then, for each {\it n}, there will be a sequence of simple stopping times, $\tau_{nm}$, decreasing to $\tau_n$ as {\it m} goes to infinity. Replacing $\tau_{nm}$ by $\tau_{nm}+1/m$ if necessary, we can suppose that it is predictable. So, setting $\sigma_n=\tau_{nm}$ for large enough {\it m} gives a simple predictable stopping time greater than $\tau_n$ and satisfying
+$$
+\P({\sigma_n}\ge\tau > 0) \le 2^{-n}.
+$$
+By the Borel-Cantelli lemma, this implies that, almost surely, $\sigma_n < \tau$ for large {\it n} whenever $\tau > 0$. We also set $\sigma_n=0$ when $\tau=0$. Then, by left-continuity, $U_{\sigma_n}$, $X_{\sigma_n}$ and ${}^{\rm p}\!X_{\sigma_n}$ converge, almost surely, to $U_\tau$, $X_\tau$ and ${}^{\rm p}\!X_\tau$ respectively, as {\it n} goes to infinity.
+
+So, using the above proof of (\ref{scn_predproj_eq6}) for simple predictable stopping times,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[U_\tau\,^{\rm p}\!X_\tau]&\displaystyle=\lim_{n\to\infty}\E[U_{\sigma_n}\,^{\rm p}\!X_{\sigma_n}]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[U_{\sigma_n}X_{\sigma_n}]=\E[U_\tau X_\tau].
+\end{array}
+$$
+This proves (\ref{scn_predproj_eq5}) in the case where $\sup_t\lvert X_t\rvert$ is integrable.
+
+If {\it X} is locally integrable, then let $\tau_n$ be stopping times increasing to infinity such that (\ref{scn_predproj_eq2}) is integrable. From Lemma \ref{scn_predproj_lem4},
+$$
+{}^{\rm p}(1_{[0,\tau_n]}X)=1_{[0,\tau_n]}\,^{\rm p}\!X
+$$
+and the above shows that
+$$
+1_{\{\tau \le \tau_n\}}{}^{\rm p}\!X_\tau = \E[1_{\{\tau \le \tau_n\}}X_\tau\;\vert\mathcal{F}_{\tau-}]
+=1_{\{\tau \le \tau_n\}}\E[X_\tau\;\vert\mathcal{F}_{\tau-}]
+$$
+(almost surely). Letting {\it n} go to infinity gives the result.
+\end{proof}
+
+The restriction to predictable stopping times in Theorem \ref{scn_predproj_thm5} is necessary. For example, consider a \href{\broot/2010/06/24/poisson-processes/}{compensated Poisson process} {\it M}. This is a martingale with discrete jumps of size 1 and, if we let $\tau$ be the time of its first jump then the predictable projection of the constant process $X_t=M_{\tau}$ (all {\it t}) is seen to be
+$$
+{}^{\rm p}\!X_t=1_{\{t \le \tau\}}M_{t-}+1_{\{t > \tau\}}M_{\tau}.
+$$
+As $X_\tau=M_{\tau-}+1$ is $\mathcal{F}_{\tau-}$-measurable,
+$$
+{}^{\rm p}\!X_\tau=M_{\tau-}\not=M_{\tau-}+1=\E[X_\tau\;\vert\mathcal{F}_{\tau-}].
+$$
+This contradicts (\ref{scn_predproj_eq5}). The reason is that $\tau$ is not a predictable stopping time and, in fact, is \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def9}{totally inaccessible}.
+
+I now show that predictable projection is a true \href{https://en.wikipedia.org/wiki/Projection_(linear_algebra)}{projection operator}. So, applying it twice gives the same result as applying it once.
+
+\begin{lemma}\label{scn_predproj_lem6}
+If {\it X} is a left-continuous and locally integrable process, then so is its predictable projection ${}^{\rm p}\!X$ and,
+$$
+{}^{\rm p}({}^{\rm p}\!X)={}^{\rm p}\!X.
+$$
+\end{lemma}
+\begin{proof}
+The fact that ${}^{\rm p}\!X$ is adapted and left-continuous means that it is equal to its own predictable projection, just so long as we can show that it satisfies the requirement of local integrability. Supposing first that $\sup_t\lvert X_t\rvert$ is integrable, we have the bound,
+$$
+\lvert{}^{\rm p}\!X_t\rvert=\lvert\E[X_t\;\vert\mathcal{F}_{t-}]\rvert\le M_{t-}
+$$
+where $M_t=\E[\sup_s\lvert X_s\rvert\;\vert\mathcal{F}_t]$. As {\it M} is a martingale, its cadlag version is \href{\broot/2009/12/23/localization/#scn_local_lem10}{is locally integrable}. So, $M_-$ is left-continuous and locally integrable, showing that ${}^{\rm p}\!X$ is locally integrable.
+
+Now, for arbitrary locally integrable {\it X}, let $\tau_n$ be a sequence of stopping times increasing to infinity such that (\ref{scn_predproj_eq2}) is integrable. Then, using Lemma (\ref{scn_predproj_lem4}),
+$$
+1_{[0,\tau_n]}{}^{\rm p}\!X={}^{\rm p}(1_{[0,\tau_n]}X)
+$$
+is locally integrable for each {\it n}. So, ${}^{\rm p}\!X$ is locally integrable as required.
+\end{proof}
+
+
+\subsection*{Predictable Projection of Caglad Processes}
+\label{scn_predproj_sec2}
+
+I will now show that the predictable projection of a caglad process, {\it X}, exists and is itself caglad, proving Theorem \ref{scn_predproj_thm2} above. Taking the right limits $X_{t+}=\lim_{s\downarrow\downarrow t}X_s$ gives a cadlag process and, using the \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_thm2}{results of the previous post}, its optional projection exists. The predictable projection of {\it X} can be constructed from this simply by taking left limits.
+
+\begin{lemma}\label{scn_predproj_lem7}
+Suppose that {\it X} is a caglad locally integrable process. Then, $Y=X_+$ is a cadlag and prelocally integrable process. Furthermore, the predictable projection of {\it X} exists, is caglad, and satisfies
+$$
+{}^{\rm p}\!X_t={}^{\rm o}Y_{t-}
+$$
+over $t > 0$.
+\end{lemma}
+\begin{proof}
+If $\tau_n$ is a sequence of stopping times increasing to infinity such that (\ref{scn_predproj_eq2}) is integrable then
+$$
+1_{\{\tau_n > 0\}}\sup_{t <\tau_n}\lvert X_{t+}\rvert
+=1_{\{\tau_n > 0\}}\sup_{0 < t <\tau_n}\lvert X_t\rvert
+$$
+is integrable. So, $Y=X_+$ is prelocally integrable. Then, the optional projection of {\it Y} \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_thm2}{exists and is cadlag}. So, the process
+$$
+Z_t=\begin{cases}
+{}^{\rm o}Y_{t-},&t > 0,\\
+\E[X_0\;\vert\mathcal{F}_0],&t=0,
+\end{cases}
+$$
+is caglad and adapted. It just needs to be shown that {\it Z} is the predictable projection of {\it X}. That is, the identity
+\begin{equation}\label{scn_predproj_eq7}
+Z_t=\E[X_t\;\vert\mathcal{F}_{t-}]{\rm\ \ (a.s.)}
+\end{equation}
+needs to be verified. This holds for $t=0$ by the definition of {\it Z}, so we suppose that {\it t} is strictly positive.
+
+Let us first suppose that $\sup_t\lvert X_t\rvert$ is integrable. Choosing any time $s < t$ and bounded $\mathcal{F}_s$-measurable random variable {\it U}, let $t_n\ge s$ be a sequence of times increasing strictly to {\it t}.
+\begin{equation}\label{scn_predproj_eq8}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[UZ_t]&\displaystyle=\E[U\,^{\rm o}Y_{t-}]=\lim_{n\to\infty}\E[U\,^{\rm o}Y_{t_n}]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[U X_{t_n}]=\E[UX_t].
+\end{array}
+\end{equation}
+The second equality here uses the fact that
+$$
+{}^{\rm o}Y_{t_n}=\E[X_{t_n}\;\vert\mathcal{F}_{t_n}]\le\E[\sup_s\lvert X_s\rvert\;\vert\mathcal{F}_{t_n}]
+$$
+is a uniformly integrable sequence of random variables tending to ${}^{\rm o}Y_{t-}$. The third equality uses the fact that {\it U} is $\mathcal{F}_{t_n}$-measurable, and the final equality uses dominated convergence.
+As the sigma algebras $\mathcal{F}_s$ over $s < t$ generate $\mathcal{F}_{t-}$, (\ref{scn_predproj_eq8}) holds whenever {\it U} is bounded and $\mathcal{F}_{t-}$ measurable, proving (\ref{scn_predproj_eq7}).
+\end{proof}
+
+\subsection*{Predictable Projection of Left-Continuous Processes}
+\label{scn_predproj_sec3}
+
+I now give a proof that the predictable projection of left-continuous processes exists, proving Theorem \ref{scn_predproj_thm1}. This is considerably more difficult to prove than the caglad case, and it is not possible to construct ${}^{\rm p}\!X$ directly from the optional projection as we did above in Lemma \ref{scn_predproj_lem7}. However, the proof does follow in a very similar way as for the \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_sec3}{optional projection of right-continuous processes}. First, we show that it is possible to approximate {\it X} from above by caglad processes.
+As in the previous post, for processes {\it X} and {\it Y}, the inequality $X\ge Y$ is taken to mean that {\it X} is greater than {\it Y} up to evanescence. So, outside of a zero probability set, $X_t\ge Y_t$ for all {\it t}. Convergence of a sequence of processes $X^n$ to a limit {\it X} is taken as pointwise convergence up to evanescence -- outside of a zero probability set, $X^n_t\to X_t$ for all times {\it t}.
+
+
+\begin{lemma}\label{scn_predproj_lem8}
+Let {\it X} be a locally integrable left-continuous process. Then, there exists a sequence, $\{X^n\}_{n=1,2,\ldots}$, of locally integrable caglad processes $X^n$ which are decreasing in {\it n} and tending to {\it X} as {\it n} goes to infinity.
+\end{lemma}
+\begin{proof}
+Choose a sequence of finite sets $S_n\subseteq(0,\infty)$ such that $S_n\subseteq S_{n+1}$ for each {\it n}, and $\bigcup_nS_n$ is dense in $\R_+$. For any given {\it n} we write $S_n$ as $\{t_1 < t_2 < \cdots < t_r\}$. Setting $t_0=0$ and $t_{r+1}=\infty$, define the process $X^n$ by
+$$
+X^n_t=\sup\left\{X_s\colon s\in(t_{k-1},t]\right\}
+$$
+for all {\it t} in $(t_{k-1},t_k]$. We also set $X^n_0$ equal to $X_0$. This is almost surely finite at all times, since {\it X} is locally integrable, and satisfies inequality
+$$
+\sup_{s\le t}\lvert X^n_t\rvert\le\sup_{s\le t}\lvert X_s\rvert.
+$$
+In particular, this implies that $X^n$ is locally integrable.
+
+As $S_m$ is a refinement of $S_n$ for $m\ge n$, the supremum in the definition of $X^m_t$ is taken over a subinterval of $(t_{k-1},t]$ and, hence, $X^m\le X^n$. Also, as $\bigcup_nS_n$ is dense in $\R_+$, left-continuity ensures that $X^n_t$ tends to $X_t$ as {\it n} goes to infinity.
+
+It is straightforward to see that $X^n_t$ is left-continuous and increasing across each interval $(t_{k-1},t_k]$, so it is caglad.
+\end{proof}
+
+The idea, then, is to construct the predictable projection of {\it X} by taking the limit of predictable projections of a sequence of caglad processes tending monotonically to {\it X}. This requires first proving that predictable projection commutes with taking limits of monotonic sequences of processes. To prove that, the following result will be used. This involves a rather tricky argument, and is very similar to \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_lem15}{Lemma 15} from the post on optional projection. The proof here is actually a bit more difficult, and makes use of the result for right-continuous processes. I will take all processes to be equal to 0 at time $t=\infty$, in order to avoid having to keep multiplying by expressions such as $1_{\{\tau < \infty\}}$.
+
+\begin{lemma}\label{scn_predproj_lem9}
+Let $\{X^n\}_{n=1,2,\ldots}$ be a sequence of non-negative left-continuous adapted processes, and suppose that it is decreasing in {\it n}.
+If, for all predictable stopping times $\tau$,
+$$
+X^n_\tau\to0{\rm\ \ (a.s.)}
+$$
+as $n\to\infty$, then $X^n\to0$.
+\end{lemma}
+\begin{proof}
+Given a random time $\sigma\colon\Omega\to\R_+$, I will show that $X^n_\sigma$ tends to zero almost surely. Note that it is not required that $\sigma$ is a stopping time, much less a predictable stopping time.
+Fixing $\epsilon > 0$, it is enough to show that $\lim_n X^n_\sigma\le\epsilon$.
+
+Letting $\delta_n$ be a sequence of strictly positive reals, define the times $\tau_1,\tau_2,\ldots$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\tau_1&\displaystyle=0,\smallskip\\
+\displaystyle\tau_{n+1}&\displaystyle=\inf\left\{t\ge\tau_n+\delta_n\colon X^n_t > \epsilon\right\}.
+\end{array}
+$$
+It can be seen that these are stopping times. In fact, from left-continuity, if $\tau_n$ is a stopping time then
+$$
+\{\tau_{n+1} < t\}=\left\{\sup_{s\in\Q_+\cap[0,t)}1_{\{s\ge\tau_n\}}X^n_s > \epsilon\right\},
+$$
+is $\mathcal{F}_t$-measurable, so $\tau_{n+1}$ is \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem4}{also a stopping time}. Furthermore, as $\tau_{n+1}$ is strictly greater than $\tau_n$ whenever it is finite, the limit $\tau=\lim_n\tau_n$ is a predictable stopping time and, by the hypothesis, $X^n_{\tau}\to0$ almost-surely as {\it n} goes to infinity.
+Fixing an {\it m} then, whenever $n > m$ and $\tau_n$ is finite, the construction of $\tau_n$ implies that there exists times in the interval $[\tau_n,\tau_n+\delta_n)$ where $X^{n-1}$ and, hence, $X^m$ exceeds $\epsilon$. So, whenever $\tau$ is finite, left-continuity of {\it X} gives $X^m_\tau\ge\epsilon$. As this contradicts the limit $X^m_\tau\to0$, we have shown that $\tau=\infty$ and $\tau_n$ increase to infinity with probability one.
+
+So far, I have not stated how $\delta_n$ are chosen. Fixing $\alpha > 0$, the real numbers $\delta_n$ are taken small enough so that
+$$
+\P\left(\sigma\in(\tau_n,\tau_n+\delta_n]\right) < 2^{-n}\alpha.
+$$
+Summing over {\it n}, the probability that $\sigma$ lies in the union of the intervals $(\tau_n,\tau_n+\delta_n]$ is less than $\alpha$. 
+
+Next, note that $\lim_n X^n$ is bounded above by $\epsilon$ on the intervals $(\tau_n+\delta_n, \tau_{n+1}]$. On the event $\lim_nX^n_\sigma > \epsilon$, $\sigma$ cannot lie in any of these intervals, so must be equal to 0 or lie in an interval $(\tau_n,\tau_n+\delta_n]$. Furthermore, $\sigma > 0$ on this event since, by the hypothesis, $X_0$ tends to 0 (a.s.). Hence,
+$$
+\P\left(\lim_nX^n_\sigma > \epsilon\right)\le\P\left(\sigma\in\bigcup_n(\tau_n,\tau_n+\delta_n]\right) < \alpha
+$$
+So, as $\alpha$ and $\epsilon$ are arbitrary positive reals, $X^n_\sigma$ almost surely tends to 0.
+
+Finally, for any positive real {\it T}, define the right-continuous processes
+$$
+Y^n_t=X^n_{(T-t)_+}.
+$$
+These are not adapted but, as they are measurable, they will be adapted with respect to the constant filtration $\mathcal{G}_t=\mathcal{F}$. Then, for any $\{\mathcal{G}_t\}_{t\in\R_+}$ stopping time $\tau$, $Y^n_\tau=X^n_{(T-\tau)_+}$ and, as we have shown above, this tends almost surely to zero. By \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_lem15}{Lemma 15} from the previous post, $Y^n\to0$ and, by taking {\it T} arbitrarily large, $X^n\to0$.
+\end{proof}
+
+Monotone convergence of the predictable projection follows easily from Lemma \ref{scn_predproj_lem9}.
+
+\begin{lemma}[Monotone Convergence]\label{scn_predproj_lem10}
+Let $\{X^n\}_{n=1,2,\ldots}$ be a sequence of locally integrable left-continuous processes decreasing to 0 as {\it n} goes to infinity.
+
+Then, supposing that their predictable projections ${}^{\rm p}\!X^n$ exist, they also decrease to 0.
+\end{lemma}
+\begin{proof}
+For $m\ge n$ we have
+$$
+{}^{\rm p}\!X^m_t=\E[X^m_t\;\vert\mathcal{F}_{t-}]\le\E[X^n_t\;\vert\mathcal{F}_{t-}]={}\!X^n_t
+$$
+almost surely. By left-continuity this implies that, outside of a zero probability set, ${}^{\rm p}\!X^n_t$ is decreasing in {\it n} for all {\it t}.
+For any predictable stopping time $\tau$, Theorem \ref{scn_predproj_thm5} together with monotone convergence for the conditional expectation gives
+$$
+{}^{\rm p}\!X^n_\tau=\E[X^n_\tau\;\vert\mathcal{F}_{\tau-}]
+\to0
+$$
+almost surely. Lemma \ref{scn_predproj_lem9} then gives ${}^{\rm p}\!X^n\to0$ as required.
+\end{proof}
+
+Finally, I give the proof of Theorem \ref{scn_predproj_thm1} and show that the predictable projection of all locally integrable and left-continuous processes exists.
+The predictable projection is constructed by taking limits of the predictable projections of caglad processes and applying monotone convergence.
+We follow along the same lines as the proof given for \href{\broot/2016/10/25/optional-projection-for-right-continuous-processes/#scn_opproj_lem17}{Lemma 17} in the post on optional projection.
+
+\iftex{\it Proof of Theorem \ref{scn_predproj_thm1}:}\fi\ifblog<a id="scn_predproj_pf1"><./a><i>Proof of Theorem \ref{scn_predproj_thm1}:</i>\fi\
+Applying Lemma \ref{scn_predproj_lem8} to both $X$ and $-X$ gives sequences of locally integrable caglad processes $Y^n$ decreasing in {\it n}, and $Z^n$ increasing in {\it n}, both tending to {\it X} as {\it n} goes to infinity. By Lemma \ref{scn_predproj_lem7}, the predictable projections
+$$
+{}^{\rm p}(Y^n-Z^n)={}^{\rm p}Y^n-{}^{\rm p}\!Z^n
+$$
+exist. As $Y^n$ and $Z^n$ are respectively decreasing and increasing in {\it n}, the same holds for their predictable projections. Lemma \ref{scn_predproj_lem10} says that ${}^{\rm p}Y^n-{}^{\rm p}\!Z^n$ is decreasing to zero. So, we can define a process {\it W} up to evanescence by
+$$
+W_t=\lim_{n\to\infty}{}^{\rm p}Y^n_t=\lim_{n\to\infty}{}^{\rm p}\!Z^n_t.
+$$
+By dominated convergence,
+$$
+W_t=\lim_{n\to\infty}\E[Y^n_t\;\vert\mathcal{F}_{t-}]=\E[X_t\;\vert\mathcal{F}_{t-}]
+$$
+almost surely. To show that {\it W} is the predictable projection of {\it X}, only left-continuity remains. If $t_m$ is a sequence increasing to {\it t} then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle W_{t_m}&\displaystyle\le{}^{\rm p}Y^n_{t_m}\to {}^{\rm p}Y^n_t.\smallskip\\
+\displaystyle W_{t_m}&\displaystyle\ge{}^{\rm p}Z^n_{t_m}\to {}^{\rm p}Z^n_t.
+\end{array}
+$$
+as {\it m} goes to infinity, for each fixed {\it n}. Then letting {\it n} go to infinity gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\limsup_{m\to\infty}W_{t_m}\le W_t,\smallskip\\
+\displaystyle\liminf_{m\to\infty}W_{t_m}\ge W_t.
+\end{array}
+$$
+Therefore, $W_{t_m}\to W_t$ as required.
+\ \ifblog\end{proof}\fi\iftex$\Box$\fi
+
+
+\end{document}
