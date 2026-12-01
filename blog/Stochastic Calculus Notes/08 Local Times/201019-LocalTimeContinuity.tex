@@ -1,0 +1,418 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{ltc_}
+
+\begin{document}
+
+\iftex\subsection*{Local Time Continuity}\fi
+
+\ifblog
+<p>
+[caption id="" align="aligncenter" width="800" caption="Figure 1: Brownian motion and its local time surface"]<a href="https://almostsure.files.wordpress.com/2020/10/localtime2d.jpg"><img class="size-full wp-image-3328 aligncenter" style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2020/10/localtime2d.jpg" alt="Local time surface" width="800"></a>[/caption]
+<p>
+\fi
+\iftex
+\begin{figure}[H]
+\centering\includegraphics[width=400pt]{../../images/2010_localtime2d.png}
+\caption{Brownian motion and its local time surface}
+\end{figure}
+\fi
+
+The \href{\broot/2020/05/03/semimartingale-local-times/}{local time} of a semimartingale at a level {\it x} is a continuous increasing process, giving a measure of the amount of time that the process spends at the given level.
+As the definition involves stochastic integrals, it was only defined up to probability one.
+This can cause issues if we want to simultaneously consider local times at all levels.
+As {\it x} can be any real number, it can take uncountably many values and, as a union of uncountably many zero probability sets can have positive measure or, even, be unmeasurable, this is not sufficient to determine the entire local time 'surface'
+$$
+(t,x)\mapsto L^x_t(\omega)
+$$
+for almost all $\omega\in\Omega$.
+This is the common issue of choosing good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{versions} of processes. In this case, we already have a continuous version in the time index but, as yet, have not constructed a good version jointly in the time and level.
+This issue arose in the post on the \href{\broot/2020/10/12/the-ito-tanaka-meyer-formula/}{Ito--Tanaka--Meyer formula}, for which we needed to choose a version which is jointly measurable.
+Although that was sufficient there, joint measurability is still not enough to uniquely determine the full set of local times, up to probability one.
+The ideal situation is when a version exists which is jointly continuous in both time and level, in which case we should work with this choice.
+This is always possible for continuous local martingales.
+
+\begin{theorem}\label{thm1}
+Let X be a continuous local martingale.
+Then, the local times
+$$
+(t,x)\mapsto L^x_t
+$$
+have a modification which is jointly continuous in x and t.
+Furthermore, this is almost surely $\gamma$-H\"older continuous w.r.t. x, for all $\gamma < 1/2$ and over all bounded regions for t.
+\end{theorem}\more
+
+A proof will be given further down.
+Theorem \ref{thm1} applies, in particular, to Brownian motion although, in this case, the continuous modification also satisfies the stronger property of joint H\"older continuity.
+
+\begin{theorem}\label{thm2}
+Let X be a Brownian motion with arbitrary starting value. Then, the jointly continuous version of the local times $L^x_t$ are almost surely jointly $\gamma$-H\"older continuous in x and t, for all $\gamma < 1/2$ and bounded intervals for t.
+\end{theorem}
+
+Again, the proof will be given further down.
+In fact, theorem \ref{thm2} can be used to determine the joint continuity properties for the local times of any continuous local martingale, giving an improvement over the previous result.
+We know that any local martingale {\it X} can be written as a \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{time-change} of a standard Brownian motion {\it B} started from $X_0$.
+Specifically, $X_t=B_{[X]_t}$, where $[X]$ is the quadratic variation.
+Also, local times \href{\broot/2020/05/03/semimartingale-local-times/#lt_lem14}{transform in the expected way} under continuous time changes.
+If we write $\tilde L^x_t$ for the local times of {\it B} which, by theorem \ref{thm2}, is locally H\"older continuous in {\it x} and {\it t}, then the local time of {\it X} is
+$$
+L^x_t=\tilde L^x_{[X]_t}.
+$$
+This shows that $L^x_t$ has a version which is a locally $\gamma$-H\"older continuous function of $[X]_t$ and {\it x} for all $\gamma < 1/2$.
+
+Next, consider more general continuous semimartingales.
+It turns out that, now, the local times need not have a jointly continuous version.
+For example, if {\it B} is a Brownian motion, then $X=\lvert B\rvert$ is a \emph{reflected Brownian motion}.
+Writing $\tilde L^x_t$ for the local times of {\it B}, then the local times of {\it X} are given by,
+$$
+L^x_t=1_{\{x\ge0\}}\left(\tilde L^x_t+\tilde L^{-x}_t\right).
+$$
+This is jointly continuous when {\it x} is away from 0 but, as {\it x} passes through 0, then $L^x_t$ jumps by twice the local time of {\it B}.
+The best that we can hope for is that $L^x_t$ is jointly continuous in {\it t} and cadlag in {\it x}.
+This means that for each $(t,x)\in\R_+\times\R$ then there exists a left-limit $L^{x-}_t=\lim_{y\uparrow\uparrow x}L^y_t$ such that, for sequences $t_n\to t$ and $x_n\to x$,
+$$
+L^{x_n}_{t_n}\to\begin{cases}
+L^x_t,&{\rm if\ }x_n\ge x{\rm\ for\ all\ }n,\\
+L^{x-}_t&{\rm if\ }x_n < x{\rm\ for\ all\ }n.
+\end{cases}
+$$
+Equivalently, considered as a set of continuous functions $t\mapsto L^x_t$, one for each {\it x}, then $x\mapsto L^x$ is cadlag under the topology of uniform convergence on compacts.
+
+\begin{theorem}\label{thm3}
+Let X be a continuous semimartingale.
+Then, its local times $L^x_t$ have a version which is jointly continuous in t and cadlag in x.
+
+Furthermore, if $X=M+V$ is the decomposition into a continuous local martingale and FV process V then, with probability one,
+$$
+L^x_t-L^{x-}_t = 2\int_0^t1_{\{X=x\}}dV
+$$
+for all times t and levels x.
+\end{theorem}
+
+We can further ask whether the semimartingale {\it X} needs to be continuous in order that the local times have a modification as in the theorem above.
+In fact, it is possible to extend to a class of non-continuous processes but, unfortunately, not to all semimartingales.
+This will be stated in a moment, and theorem \ref{thm3} will follow from this more general result.
+We need to restrict to a class of semimartingales whict have only a finite variation coming from the jumps, which can be expressed in a couple of different ways.
+
+\begin{lemma}\label{lem4}
+Let X be a semimartingale. Then, the following are equivalent,
+\begin{enumerate}
+\item $\sum_{s\le t}\lvert\Delta X_s\rvert < \infty$, almost surely for all times t.
+\item {\it X} decomposes as the sum of a continuous local martingale and an FV process.
+\end{enumerate}
+Furthermore, in this case, {\it X} decomposes as
+\begin{equation}\label{eq1a}
+X_t = M_t + V_t + \sum_{s\le t}\Delta X_s
+\end{equation}
+for a continuous local martingale {\it M} and continuous FV process {\it V}.
+\end{lemma}
+\begin{proof}
+If the first condition holds, then we can define the pure jump process $J_t=\sum_{s\le t}\Delta X_s$.
+So, $X-J$ is a continuous semimartingale and, therefore, \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_thm1}{decomposes} into the sum of a continuous local martingale {\it M} and continuous FV process {\it V}.
+This gives decomposition (\ref{eq1a}) and, as $V+J$ is an FV process, also implies the second condition.
+
+Conversely, if the second condition holds, then write $X=M+V$ for continuous local martingale {\it M} and FV process {\it V}.
+As $\Delta X=\Delta V$, the sum $\sum_{s\le t}\lvert\Delta X_s\rvert$ is equal to $\sum_{s\le t}\lvert\Delta V_s\rvert$.
+As this is bounded by the variation of {\it V}, it is almost surely finite.
+\end{proof}
+
+We will restrict to the class of processes identified by the equivalent conditions above.
+I am not aware of any standard terminology for referring to such semimartingales other than the following definition as used by Protter, although it is a rather unimaginative name.
+
+\begin{definition}\label{def5}
+A semimartingale satisfies \emph{Hypothesis A} iff the equivalent conditions of lemma \ref{lem4} hold.
+\end{definition}
+
+This captures many types of processes that we would like to handle, although there are semimartingales which do not satisfy Hypothesis A.
+For example, it is not satisfied by \href{\broot/2010/11/23/levy-processes/#scn_levy_eq1}{Cauchy processes}.
+Theorem \ref{thm3} can now be generalised.
+
+\begin{theorem}\label{thm6}
+Let X be a semimartingale satisfying Hypothesis A.
+Then, its local times have a version which is jointly continuous in t and cadlag in x.
+
+Furthermore, if V is the process in decomposition (\ref{eq1a}) then, with probability one,
+the jump with respect to {\it x} is
+$$
+L^x_t-L^{x-}_t=2\int_0^t1_{\{X=x\}}dV
+$$
+for all times t and levels x.
+\end{theorem}
+
+As continuous semimartingales trivially satisfy Hypothesis A, theorem \ref{thm3} is an immediate consequence of this result.
+
+
+\subsection*{Proof of Continuity}
+\label{sec2}
+
+I now give proofs of the local time continuity results above, for which the main tool will be the \href{\broot/2020/10/20/the-kolmogorov-continuity-theorem/}{Kolmogorov continuity theorem}.
+Other than that, the \href{\broot/2010/04/06/the-burkholder-davis-gundy-inequality/}{Burkholder-Davis--Gundy (BDG) inequality} will play an important part in the proof that the hypotheses of Kolmogorov's theorem is satisfied, although I will only require the \href{\broot/2020/06/22/pathwise-burkholder-davis-gundy-inequalities/#pbdg_thm3}{simple case} of the right-hand inequality for large exponents.
+As the first and main step, we show that certain stochastic integrals with respect to a continuous martingale have a jointly continuous modification.
+
+\begin{lemma}\label{lem7}
+Let X be a semimartingale decomposing as $X=M+A$ for a continuous martingale {\it M} and FV process A.
+We suppose that $[M]_\infty$ and the variation of {\it A} over $\R_+$ are $L^p$-integrable for all positive p.
+Then,
+\begin{equation}\label{eq3a}
+U^x_t\equiv\int_0^t 1_{\{X > x\}}dM
+\end{equation}
+has a version which is jointly continuous in x and t.
+Furthermore, with probability one, this version is $\gamma$-H\"older continuous in x for all $\gamma < 1/2$.
+\end{lemma}
+\begin{proof}
+First note that $U^x_t$ is a continuous local martingale starting at zero.
+Although it is not essential for the proof, it simplifies things a bit to use the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm5}{Ito isometry},
+$$
+\E\left[(U_t^x)^2\right]=\E\left[\int_0^t1_{\{X > x\}}d[M]\right]\le\E\left[[M]_\infty\right],
+$$
+showing that $U^x_t$ is an $L^2$ bounded martingale and, by \href{\broot/2009/12/20/martingale-convergence/}{martingale convergence}, the limit $U^x_\infty=\lim_{t\to\infty} U^x_t$ exists.
+We will let {\it E} denote the space of continuous functions $[0,\infty]\to\R$, with the topology of uniform convergence.
+So, for each {\it x}, the paths $t\mapsto U^x_t$ can be considered as a random variable taking values in {\it E}.
+Using {\it d} for the supremum metric then, for any $y > x$ and positive $\alpha$,
+\begin{equation}\label{eq2a}
+\begin{aligned}
+\E\left[d(U^x,U^y)^\alpha\right]
+&=\E\left[\sup_{t\ge0}\left\lvert U^y_t-U^x_t\right\rvert^\alpha\right]\\
+&\le C_\alpha\E\left[[U^y-U^x]_t^{\alpha/2}\right].
+\end{aligned}
+\end{equation}
+This used the BDG inequality, so that $C_\alpha$ is a fixed positive constant.
+Next, we will apply \href{\broot/2010/01/25/the-generalized-ito-formula/}{Ito's formula} to the convex function,
+$$
+\begin{aligned}
+&f(X)=(X\wedge y-x)_+^2+2(y-x)(X-y)_+,\\
+&f^\prime(X)=2(X\wedge y - x)_+,\\
+&f^{\prime\prime}(X)=2 1_{\{y\ge X > x\}}.
+\end{aligned}
+$$
+Although this is not twice \emph{continuously} differentiable, Ito's formula still applies by approximating with smooth functions giving,
+$$
+\begin{aligned}
+f(X_t)
+=&f(X_0)+\int_0^t f^\prime(X_-)dX+\frac12\int_0^t f^{\prime\prime}(X)d[M]\\
+&\quad+\sum_{s\le t}(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s).
+\end{aligned}
+$$
+By convexity of $f$, the final summation is positive. Also, noting that
+$$
+\frac12\int_0^t f^{\prime\prime}(X)d[M]=\int_0^t1_{\{y\ge X > x\}}d[M]=[U^y-U^x]_t,
+$$
+we obtain the inequality
+$$
+[U^y-U^x]_t\le f(X_t)-f(X_0)-\int_0^t f^\prime(X_-)dX.
+$$
+Let {\it V} be the variation process of {\it A}.
+Using the fact that $f^\prime(X)$ is bounded by $2(y-x)$, this gives
+$$
+\begin{aligned}
+{}[U^y-U^x]_t
+&\le2(y-x)\left(\lvert X_t-X_0\rvert+\left\lvert\int_0^t\xi dM\right\rvert+V_t\right)\\
+&\le2(y-x)\left(\lvert M_t-M_0\rvert+\left\lvert\int_0^t\xi dM\right\rvert+2V_t\right)
+\end{aligned}
+$$
+for some process $\xi$ bounded by 1.
+Raising to the power of $\alpha/2$ and taking expectations,
+$$
+\E\left[[U^y-U^x]_t^{\alpha/2}\right]\le 6^{\alpha/2}(y-x)^{\alpha/2}\E\left[2C_{\alpha/2}[M]_t^{\alpha/4}+2^{\alpha/2}V^{\alpha/2}_t\right]
+$$
+Once again, the BDG inequality was used for the expectation of the first two terms in the parantheses on the right hand side.
+So, $C_{\alpha/2}$ is a positive constant.
+Combining with (\ref{eq2a}) gives,
+\begin{equation}\label{eq4a}
+\E\left[d(U^x,U^y)^\alpha\right]
+\le\tilde C_\alpha(y-x)^{\alpha/2}
+\end{equation}
+for the positive constant
+$$
+\tilde C_\alpha=C_\alpha6^{\alpha/2}\E\left[2C_{\alpha/2}[M]^{\alpha/4}_\infty+2^{\alpha/2}V_\infty^{\alpha/2}\right].
+$$
+
+Now, Kolmogorov's continuity theorem can be applied with $\beta=\alpha/2-1$, so long as $\alpha > 2$.
+This guarantees the existence of a modification of $U^x$ which, for all $\gamma < 1/2-1/\alpha$, is locally $\gamma$-H\"older continuous  .
+Finally, note that from the definition, $U^x_t$ can be chosen constant in {\it x} over the range $x < \min_tX_t$ and, similarly, over $x > \max_t X_t$.
+So, it is constant for {\it x} outside of the range $[\min_tX_t,\max_tX_t]$ and, hence, is globally $\gamma$-H\"older continuous.
+Letting $\alpha$ increase to infinity, this holds for all $\gamma < 1/2$.
+\end{proof}
+
+Localization extends the result above extends to all semimartingales satisfying Hypothesis A.
+
+\begin{lemma}\label{lem8}
+Let X be a semimartingale satisfying Hypothesis A, and M be as in decomposition (\ref{eq1a}).
+Then, $U^x_t$, defined by (\ref{eq3a}) has a version which is jointly continuous in {\it t} and {\it x}.
+Furthermore, over any bounded range for {\it t}, this version is almost surely $\gamma$-H\"older continuous in {\it x} for all $\gamma < 1/2$.
+\end{lemma}
+\begin{proof}
+As it satisfies Hypothesis {\it A}, we can decompose $X=M+A$ for a continuous local martingale {\it M} and FV process {\it A}.
+Next, choose a sequence of stopping times, $\tau_n$, increasing to infinity and such that $[M]^{\tau_n}$ and the variation of the pre-stopped processes $A^{\tau_n-}$ are all bounded.
+For example, letting {\it V} be the variation process of {\it A}, we can take
+$$
+\tau_n=\inf\left\{t\ge0\colon[M]_t+V_t\ge n\right\}.
+$$
+Then, we can decompose
+$$
+X^{\tau_n-}=M^{\tau_n}+A^{\tau_n-}.
+$$
+These pre-stopped processes satisfy the conditions of lemma \ref{lem7} and, hence, there exists jointly continuous versions of the processes
+$$
+U^{n,x}_t=\int_0^t1_{\{X^{\tau_n-} > x\}}dM^{\tau_n}.
+$$
+However, if we define $U^x_t$ by (\ref{eq3a}) then, by optional stopping of stochastic integrals, $U^x_t=U^{n,x}_t$ almost surely, whenever $\tau_n > t$.
+In particular, this means that $U^{n,x}_t=U^{m,x}_t$ almost surely, whenever $\tau_n > t$ and $\tau_m > t$.
+By continuity, this holds simultaneously for all {\it x} and all $t < \tau_m\wedge\tau_n$, with probability one.
+Restricting to the event where this holds, we can therefore define the modification
+$$
+U^x_t=U^{n,x}_t
+$$
+for all {\it n} such that $\tau_n > t$.
+For any positive time {\it T} then, almost surely, we can choose {\it n} such that $\tau_n > T$, in which case $U^x_t=U^{n,x}_t$ is $\gamma$-H\"older continuous in {\it x}, over $t\le T$.
+\end{proof}
+
+Applying lemma \ref{lem8} to the definition of the local time for a continuous local martingale immediately provides a jointly continuous modification.
+
+
+\begin{proof}[of Theorem \ref{thm1}]
+By definition, the local times of a continuous semimartingale are given by,
+\begin{equation}\label{eq5a}
+\frac12L^x_t=(X_t-x)_+-(X_0-x)_+-\int_0^t1_{\{X > x\}}dX.
+\end{equation}
+As {\it X} is a continuous local martingale, we can take $M=X$ in lemma \ref{lem8}, so that the integral above as a version which is jointly continuous in {\it t} and {\it x}, and which is $\gamma$-H\"older continuous in {\it x} for all $\gamma < 1/2$ and over all bounded intervals for {\it t}.
+We use this version to define the local times $L^x_t$.
+As all the terms on the right hand side of the above equality satisfy these continuity conditions, the same is true for $L^x_t$.  
+\end{proof}
+
+In the case of Brownian motion, the proof of lemma \ref{lem7} can be extended to give joint H\"older continuity.
+
+\begin{lemma}\label{lem9}
+Let {\it X} be a standard Brownian motion with arbitrary starting value.
+Then,
+$$
+U^x_t=\int_0^t1_{\{X > x\}}dX
+$$
+has a version which is jointly continuous in {\it x} and {\it t}.
+Furthermore, with probability 1, this is jointly $\gamma$-H\"older continuous over all finite time intervals for {\it t}.
+\end{lemma}
+\begin{proof}
+For any $s < t$ and $x\in\R$, the BDG inequality gives,
+$$
+\begin{aligned}
+\E\left[\left\lvert U^x_t-U^x_s\right\rvert^\alpha\right]
+&\le C_\alpha\E\left[\left\lvert[U^x]_t-[U^x]_s\right\rvert^{\alpha/2}\right]\\
+&\le C_\alpha\E\left[\left(\int_s^t1_{\{X_u > x\}}du\right)^{\alpha/2}\right]\\
+&\le C_\alpha(t-s)^{\alpha/2}
+\end{aligned}
+$$
+for a positive constant $C_\alpha$.
+For any fixed time $T\ge0$, the stopped process $X^T$ satisfies the conditions of lemma \ref{lem7}.
+So, by (\ref{eq4a}), there exists a positive constant $\tilde C$ such that, for all $x,y\in\R$ and $s,t\in[0,T]$,
+$$
+\begin{aligned}
+\E\left[\lvert U^x_t-U^y_s\rvert^\alpha\right]
+&\le2^\alpha\E\left[\lvert U^x_t-U^x_s\rvert^\alpha+\lvert U^y_s-U^x_s\rvert^\alpha\right]\\
+&\le2^\alpha C_\alpha\lvert t-s\rvert^{\alpha/2}+2^\alpha\tilde C\lvert y-x\rvert^{\alpha/2}.
+\end{aligned}
+$$
+Choosing $\alpha > 4$ and $\beta=\alpha/2-2$, the Kolmogorov continuity theorem provides a jointly continuous version of $U^x_t$ over $t\le T$, which is locally $\gamma$-H\"older continuous for all $\gamma < 1/2-2/\alpha$.
+Letting $\alpha$ go to infinity, this holds for all $\gamma < 1/2$.
+Also, as argued in the proof of lemma \ref{lem7}, the fact that $U^x_t$ is constant in {\it x} for large positive, and large negative, values of {\it x} means that it will be globally $\gamma$-H\"older continuous.
+Finally, the result follows by letting {\it T} go to infinity.
+\end{proof}
+
+The proof of theorem \ref{thm2} follows from the lemma above in a very similar way that the proof of theorem \ref{thm1} followed from lemma \ref{lem8}.
+
+\begin{proof}[of Theorem \ref{thm2}]
+We again express the local time using (\ref{eq5a}).
+Since we know that the path of a Brownian motion is locally almost surely $\gamma$-H\"older continuous for all $\gamma < 1/2$, it follows that $(X_t-x)_+$ is jointly $\gamma$-H\"older continuous in {\it t} and {\it x}, over bounded time intervals.
+By lemma \ref{lem9}, the same is true of $U^x_t$ and, hence, of $L^x_t$.
+\end{proof}
+
+I finally complete the proof of theorem \ref{thm6}, showing that Hypothesis A is sufficient for local times to have a modification that is jointly continuous in time and cadlag in the level.
+The idea is similar to that given above for continuous local martingales but, now, we have additional terms to account for the jumps of the process and the drift {\it V}.
+In particular, the drift can introduce discontinuities, explaining why we only obtain cadlag versions in {\it x}.
+
+\begin{proof}[of Theorem \ref{thm6}]
+Let us define $f_x(X)=(X-x)_+$.
+By definition, the local times are given by
+$$
+\frac12L^x_t=f_x(X_t)-f_x(X_s)-\int_0^t1_{\{X_- > x\}}dX-\sum_{s\le t}\left(\Delta f_x(X_s)-1_{\{X_- > x\}}\Delta X_s\right).
+$$
+We let {\it M} and {\it V} be as in decomposition (\ref{eq1a}).
+$$
+\begin{aligned}
+\frac12L^x_t&=A^x_t-U^x_t-B^x_t,\\
+A^x_t&=f_x(X_t)-f_x(X_0)-\sum_{s\le t}\Delta f_x(X_s),\\
+U^x_t&=\int_0^t1_{\{X > x\}}dM,\\
+B^x_t&=\int_0^t1_{\{X > x\}}dV.
+\end{aligned}
+$$
+Each of the terms on the right hand side can be defined pathwise, except for the stochastic integral $U^x_t$ which, by lemma \ref{lem8}, has a jointly continuous version.
+So, it only remains to check joint continuity for {\it A} and {\it B}.
+
+Starting with {\it A}, for each fixed {\it x}, this is a cadlag process with jump $\Delta f_x(X_t)-\Delta f_x(X_t)$, so is continuous.
+Joint continuity will follow if we can prove uniform continuity in {\it x} for {\it t} restricted to any bounded interval $[0,T]$.
+Choosing $y > x$, then the function $g(X)=f_x(X)-f_y(X)$ is bounded by $y-x$ and has derivative bounded by 1.
+Hence,
+$$
+A^x_t-A^y_t=g(X_t)-g(X_0)-\sum_{s\le t}\Delta g(X_s)
+$$
+gives the bound
+$$
+\sup_{t\le T}\lvert A^y_t-A^x_t\rvert\le\vert y-x\rvert+\sum_{t\le T}\lvert y-x\rvert\wedge\lvert\Delta X_t\rvert.
+$$
+By Hypothesis A, $\sum_{t\le T}\lvert\Delta X_t\rvert$ is almost surely bounded and then, by dominated convergence, $\sup_{t\le T}\lvert A^y_t-A^x_t\rvert$ tends uniformly to zero as $y-x\to0$.
+So $A^x_t$ is almost surely uniformly continuous in {\it x} over the range $t\le T$, as required.
+
+Finally, we look at $B^x_t$, which we consider to be defined in a pathwise sense.
+That is, for each fixed $\omega\in\Omega$ define it as the pathwise Lebesgue-Stieltjes integral with respect to the locally finite variation path $t\mapsto V_t(\omega)$.
+For each {\it x}, it is an integral with respect to a continuous FV process, so is continuous in {\it t}.
+To complete the proof, we need to show that it is \emph{jointly} continuous in {\it t} and cadlag in {\it x}.
+For this, it is sufficient to show that, over each bounded time interval $[0,T]$, the paths $t\mapsto B^x_t$ are cadlag in {\it x} under uniform convergence.
+Fix $x\in\R$ and choose $y > x$.
+Then,
+$$
+B^x_t-B^y_t=\int_0^t1_{\{y\ge X > x\}}dV
+$$
+and, hence,
+$$
+\sup_{t\le T}\lvert B^x_t-B^y_t\rvert\le\int_0^T1_{\{y\ge X > x\}}\lvert dV\rvert.
+$$
+The integrand tends to zero as {\it y} decreases to {\it x} so, by bounded convergence, $\lvert B^x_t-B^y_t\rvert$ tends uniformly to zero over $t\le T$.
+This gives right-continuity in {\it x}.
+To show that the left limits exist, define
+$$
+B^{x-}_t=\int_0^t1_{\{X\ge x\}}dV.
+$$
+Then, for $y < x$ we similarly obtain,
+$$
+\sup_{t\le T}\lvert B^{x-}_t-B^y_t\rvert\le\int_0^T1_{\{x > X > y\}}\lvert dV\rvert.
+$$
+Again, as {\it y} increases to {\it x}, bounded convergence shows that $\lvert B^{x-}_t-B^y_t\rvert$ tends to zero uniformly over $t\le T$.
+Hence, $B^x_t$ is almost surely jointly continuous in {\it t} and cadlag in {\it x}, so the same holds for $L^x_t$.
+Finally, using the expression above for $B^{x-}_t$ we obtain that the jump w.r.t. {\it x} is,
+$$
+\begin{aligned}
+\frac12(L^x_t-L^{x-}_t)
+&=B^{x-}_t-B^x_t\\
+&=\int_0^t1_{\{X\ge x\}}dV-\int_0^t1_{\{X > x\}}dV\\
+&=\int_0^t1_{\{X=x\}}dV
+\end{aligned}
+$$
+as required.
+\end{proof}
+\end{document}

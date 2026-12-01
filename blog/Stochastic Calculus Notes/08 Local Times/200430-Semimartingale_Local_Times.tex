@@ -1,0 +1,443 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Semimartingale Local Times}\fi
+
+% paste the following directly into wordpress
+\ifblog
+[caption id="" align="aligncenter" width="395" caption="Figure 1: Brownian motion B with local time L and auxiliary Brownian motion W"]<img style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2020/05/local_time.png" border="0" width="395">[/caption]
+\fi
+\iftex
+\begin{figure}[h]
+\image{width = 300}{}{../../images/2005_Local_Time.png}
+\caption{Brownian motion {\it B} with local time {\it L} and auxiliary Brownian motion {\it W}}
+\end{figure}
+\fi
+
+For a stochastic process {\it X} taking values in a state space {\it E}, its \emph{local time} at a point $x\in E$ is a measure of the time spent at {\it x}. For a continuous time stochastic process, we could try and simply compute the Lebesgue measure of the time at the level,
+\begin{equation}\label{lt_eq1}
+L^x_t=\int_0^t1_{\{X_s=x\}}ds.
+\end{equation}
+For processes which hit the level $x$ and stick there for some time, this makes some sense. However, if {\it X} is a standard \href{https://en.wikipedia.org/wiki/Wiener_process}{Brownian motion}, it will always give zero, so is not helpful. Even though {\it X} will hit every real value infinitely often, continuity of the normal distribution gives $\P(X_s=x)=0$ at each positive time, so that that $L^x_t$ defined by (\ref{lt_eq1}) will have zero expectation.
+
+Rather than the indicator function of $\{X=x\}$ as in (\ref{lt_eq1}), an alternative is to use the \href{https://en.wikipedia.org/wiki/Dirac_delta_function}{Dirac delta function},
+\begin{equation}\label{lt_eq2}
+L^x_t=\int_0^t\delta(X_s-x)\,ds.
+\end{equation}
+Unfortunately, the Dirac delta is not a true function, it is a \href{https://en.wikipedia.org/wiki/Distribution_(mathematics)}{distribution}, so (\ref{lt_eq2}) is not a well-defined expression. However, if it can be made rigorous, then it does seem to have some of the properties we would want. For example, the expectation $\E[\delta(X_s-x)]$ can be interpreted as the probability density of $X_s$ evaluated at $x$, which has a positive and finite value, so it should lead to positive and finite local times. Equation (\ref{lt_eq2}) still relies on the Lebesgue measure over the time index, so will not behave as we may expect under time changes, and will not make sense for processes without a continuous probability density. A better approach is to integrate with respect to the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation},
+\begin{equation}\label{lt_eq3}
+L^x_t=\int_0^t\delta(X_s-x)d[X]_s
+\end{equation}
+which, for Brownian motion, \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_eq8}{amounts to the same thing}. Although (\ref{lt_eq3}) is still not a well-defined expression, since it still involves the Dirac delta, the idea is to come up with a definition which amounts to the same thing in spirit. Important properties that it should satisfy are that it is an adapted, continuous and increasing process with increments supported on the set $\{X=x\}$,
+$$
+L^x_t=\int_0^t1_{\{X_s=x\}}dL^x_s.
+$$
+
+Local times are a very useful and interesting part of stochastic calculus, and finds important applications to excursion theory, stochastic integration and stochastic differential equations. However, I have not covered this subject in my notes, so do this now. Recalling \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} for a function $f(X)$ of a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} {\it X}, this involves a term of the form $\int f^{\prime\prime}(X)d[X]$ and, hence, requires $f$ to be twice differentiable. If we were to try to apply the Ito formula for functions which are not twice differentiable, then $f^{\prime\prime}$ can be understood in terms of distributions, and delta functions can appear, which brings local times into the picture. In the opposite direction, which I take in this post, we can try to generalise Ito's formula and invert this to give a meaning to (\ref{lt_eq3}).\more
+
+There are two main approaches to local times. One method, which is used in Markov process theory, makes use of \href{\broot/2019/02/08/dual-projections/}{dual projections} to construct the continuous increasing process $L^x$. The other method uses stochastic integration of real-valued semimartingales. This post is concerned only with the semimartingale approach and, throughout, all semimartingales will be assumed to be real-valued. As usual, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$, and the starting point is the simple result below. Every convex function $f\colon\R\to\R$ has well-defined left and right-hand derivatives, and I use $f^\prime(x)$ for the left-hand derivative, although this is just convention and there would not be any significant change to any of the arguments of this post if the right-hand derivatives were used instead.
+
+\begin{lemma}\label{lt_lem1}
+Let {\it X} be a semimartingale and $f\colon\R\to\R$ be convex. Then,
+\begin{equation}\label{lt_eq4}
+f(X)=\int f^\prime(X_-)\,dX+V
+\end{equation}
+for a cadlag increasing process {\it V}.
+\end{lemma}
+\begin{proof}
+First, in the case where $f$ is convex and twice continuously differentiable, then (\ref{lt_eq4}) is immediately given by \href{\broot/2010/01/20/itos-lemma/}{Ito's formula} with
+$$
+V_t = f(X_0)+\frac12\int_0^tf^{\prime\prime}(X)d[X]^c+\sum_{s\le t}\left(\Delta f(X)-f^\prime(X_{s-})\Delta X_s\right).
+$$
+By convexity, $f^{\prime\prime}$ and $\Delta f(X)-f^\prime(X_-)\Delta X$ are nonnegative, so that {\it V} is increasing as required.
+
+We extend to the non-twice-differentiable case by approximating with smooth functions. So, suppose that $f\colon\R\to\R$ is convex. We convolve this with any twice continuously differentiable nonnegative function $\theta\colon(0,\infty)\to\R$ with compact support and unit integral, $\int\theta(x)dx=1$, to obtain a sequence of smooth approximations,
+$$
+f_n(x)=\int_0^\infty f(x-y/n)\theta(y)dy.
+$$
+Convexity and twice continuous differentiability of $f_n$ follows from the corresponding properties of, respectively, $f$ and $\theta$. So, (\ref{lt_eq4}) applies to $f_n$ giving
+$$
+f_n(X)=\int f_n^\prime(X_-)dX+V^n
+$$
+for increasing processes $V^n$. By continuity of $f$ and left-continuity of its left-handed derivative, $f(x-y/n)$ and $f^\prime(x-y/n)$ converge respectively to $f(x)$ and $f^\prime(x)$ as $n$ goes to infinity. So, by bounded convergence, $f_n$ and $f_n^\prime$ converge to $f$ and $f^\prime$ respectively. Furthermore, as $f$ and its derivative are locally bounded, applying \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{locally bounded convergence} shows that $\int_0^t f_n^\prime(X_-)dX$ converges in probability to $\int_0^t f^\prime(X_-)dX$. Hence, if we define {\it V} by (\ref{lt_eq4}) then $V^n_t\to V_t$ in probability and, in particular, $V_s\le V_t$ (almost surely) whenever $s < t$. As \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def6}{the stochastic integral is cadlag}, {\it V} must also have cadlag sample paths, so is increasing \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+\end{proof}
+
+Before applying lemma \ref{lt_lem1} to construct local times, I first note some straightforward consequences.
+In the case where {\it X} is a continuous \href{\broot/2009/12/24/local-martingales/}{local martingale}, then $f(X)$ is a local \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{submartingale}, and $\int f(X)dX$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{is a local martingale}. So, (\ref{lt_eq4}) is the \href{\broot/2011/12/30/the-doob-meyer-decomposition/#scn_dm_thm1}{Doob-Meyer decomposition}. More generally, for any semimartingale {\it X}, using the fact that \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{stochastic integrals} and \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV processes} are semimartingales, (\ref{lt_eq4}) shows that $f(X)$ \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem10}{is also a semimartingale}.
+
+\begin{corollary}\label{lt_cor2}
+Let {\it X} be a semimartingale and $f\colon\R\to\R$ be convex. Then, $f(X)$ is a semimartingale.
+\end{corollary}
+
+Lemma \ref{lt_lem1} also has the following simple consequence.
+
+\begin{corollary}\label{lt_cor3}
+If {\it X} is a semimartingale, then $\int1_{\{X_-=x\}}dX$ is an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/}{FV process} for any $x\in\R$.
+\end{corollary}
+\begin{proof}
+Set $Y=-X$ and, for a convex function $f\colon\R\to\R$, set $g(x)=f(-x)$. Then, $g$ is convex satisfying $g(Y)=f(X)$ and $g^\prime(Y)=f^\prime_+(X)$, using $f^\prime_+$ for the right-hand derivative. So, applying (\ref{lt_eq4}) to $g(Y)$ gives
+$$
+f(X_t)=f(X_0)+\int_0^tf^\prime_+(X_-)\,dX+V^\prime_t
+$$
+for some cadlag increasing process $V^\prime$. In particular, taking the difference with (\ref{lt_eq4}) gives
+$$
+\int(f^\prime_+(X_-)-f^\prime_-(X_-))\,dX=V-V^\prime,
+$$
+which is an FV process. In particular, for any fixed $x\in\R$, if we define $f(y)=(y-x)_+$ then $f^\prime_+(y)-f^\prime_-(y)=1_{\{y=x\}}$, giving the result.
+\end{proof}
+ 
+Corollary \ref{lt_cor3} can be significantly strengthened for continuous \href{\broot/2009/12/24/local-martingales/}{local martingales}.
+
+\begin{corollary}\label{lt_cor4}
+Let {\it X} be a continuous local martingale. Then, $\int 1_{\{X=x\}}dX=0$ for any $x\in\R$.
+\end{corollary}
+\begin{proof}
+By corollary \ref{lt_cor3}, $\int1_{\{X=x\}}dX$ is an FV process and, as \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{it is also a continuous local martingale} then \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_cor4}{it must be constant}.
+\end{proof}
+
+I note that corollary \ref{lt_cor4} can be shown directly in the case where {\it X} is Brownian motion. Since $X_t$ has a continuous probability distribution at all positive times, and applying the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm5}{Ito isometry},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\E\left[\left(\int_0^\infty1_{\{X_t=x\}}\,dX\right)^2\right]
+&\displaystyle
+=\E\left[\int_0^\infty1_{\{X_t=x\}}d[X]_t\right]\smallskip\\
+&\displaystyle
+=\int_0^\infty\P(X_t=x)\,dt=0.
+\end{array}
+$$
+An alternative proof of the corollary follows by representing the local martingale as a \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{time-changed Brownian motion}.
+
+Moving on, we want use Lemma \ref{lt_lem1} to construct the local times of a semimartingale. If {\it X} is continuous, then \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_cor9}{so is the process} {\it V}. However, if {\it X} is discontinuous then, since local times are defined to be continuous, we decompose {\it V} into its continuous and pure-jump components. Recall that the jumps of a cadlag process {\it V} are denoted by $\Delta V_t=V_t-V_{t-}$ which, for an increasing process, are nonnegative. The following can be viewed as a generalisation of \href{\broot/2010/01/20/itos-lemma/}{Ito's formula} where the term $\frac12\int f^{\prime\prime}(X)d[X]^c$ has been replaced by a continuous increasing process {\it A}.
+
+\begin{lemma}\label{lt_lem5}
+Let {\it X} be a semimartingale and $f\colon\R\to\R$ be convex. Then,
+$$
+f(X_t)=f(X_0)+\int_0^t f^\prime(X_-)dX+A_t+\sum_{s\le t}\left(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s\right).
+$$
+for a continuous increasing process {\it A} starting from zero.
+\end{lemma}
+\begin{proof}
+Defining the increasing cadlag process {\it V} by (\ref{lt_eq4}), it can be decomposed as
+$$
+V_t=V_0+A_t+\sum_{s\le t}\Delta V_s
+$$
+where {\it A} is continuous and increasing. Clearly $V_0=f(X_0)$ and, by \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_cor8}{properties of the stochastic integral}, we have
+$$
+\Delta V_s=\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s
+$$
+as required.
+\end{proof}
+
+By \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma}, if $f$ is twice continuously differentiable then the process {\it A} is equal to $\frac12\int f^{\prime\prime}(X_-)\,d[X]^c$. If we try applying this equality for the (not twice differentiable) function $f(x)=\lvert x\rvert$ then we obtain
+$$
+A_t=\int_0^t\delta(X_-)d[X]^{\rm c}
+$$
+where $\delta(\cdot)$ is the \href{https://en.wikipedia.org/wiki/Dirac_delta_function}{Dirac delta} function, although this is clearly not rigorous and is not a well defined expression.
+However, lemma \ref{lt_lem5} still applies and gives a continuous increasing process which is called the local time of {\it X} at zero. I use ${\rm sgn}(x)$ to denote the function equal to -1 for $x\le0$ and equal to 1 for $x > 0$. Note the lack of symmetry at $x=0$ where it takes the value -1, but this convention is convenient as it is equal to the left derivative of $\lvert x\rvert$. I also use $x_+=x\vee0$ and $x_-=(-x)\vee0$ for, respectively, the positive and negative parts of the real number $x$.
+
+\begin{definition}[Tanaka's Formula]\label{lt_def6}
+The local time of a semimartingale {\it X} at zero, denoted by $L_t$, is the unique process satisfying either (and then, all) of the following identities,
+\begin{equation}\label{lt_eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\lvert X_t\rvert=\lvert X_0\rvert + \int_0^t{\rm sgn}(X_-)dX+L_t+J_t,\smallskip\\
+&\displaystyle
+(X_t)_+=(X_0)_++\int_0^t1_{\{X_- > 0\}}dX+\frac12L_t+\frac12J_t,\smallskip\\
+&\displaystyle
+(X_t)_-=(X_0)_--\int_0^t1_{\{X_- \le 0\}}dX+\frac12L_t+\frac12J_t,
+\end{array}
+\end{equation}
+where {\it J} is the pure jump process $\sum_{s\le t}\left(\Delta\lvert X_s\rvert-{\rm sgn}_-(X_{s-})\Delta X_s\right)$.
+
+Then, the local time at $x\in\R$, denoted by $L^x_t$, is defined to be the local time of $X-x$ at zero.
+\end{definition}
+
+The equivalence of the three statements (\ref{lt_eq5}) is straightforward. Note that taking the sum of the first identity with the following and halving gives the second identity.
+$$
+X_t=X_0+\int_0^t dX
+$$
+Similarly, taking this away from the second identity gives the third, and adding it to twice the third identity gives the first. So, all three identities of (\ref{lt_eq5}) are equivalent. The first of these identities is sometimes referred to as the \emph{Meyer-Tanaka formula}.
+
+By lemma \ref{lt_lem5}, the local time $L^x_\cdot$ is a continuous increasing process starting from zero and, we can show that it only increases when $X=x$.
+
+\begin{lemma}\label{lt_lem7}
+Let {\it X} be a semimartingale and $x\in\R$. Then, $L^x_t$ is a continuous increasing process starting from zero such that $dL^x_t$ is supported on the set $\{X=X_-=x\}$.
+\end{lemma}
+\begin{proof}
+It is sufficient to prove this for $x=0$, so we just consider the local time at zero.
+Consider the process
+$$
+V_t=\lvert X_t\rvert-\int_0^t{\rm sgn}(X_-)\,dX.
+$$
+By definition, the local time {\it L} is the continuous part of {\it V}. The idea is simple enough -- over intervals where {\it X} does not hit zero or change sign then {\it V} is constant. To make this rigorous, fix a time $u\ge0$ and define the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_thm2}{stopping time}
+$$
+\tau_u=\inf\left\{t\ge u\colon {\rm sgn}(X_u)X_t\le 0\right\}.
+$$
+As ${\rm sgn}(X_-)={\rm sgn}(X_u)$ is constant on the interval $(u,\tau_u]$ we obtain,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\int_u^{t\wedge\tau_u}{\rm sgn}(X_-)\,dX
+&\displaystyle=\int_0^t1_{(u,\tau_u]}{\rm sgn}(X_u)\,dX\smallskip\\
+&\displaystyle={\rm sgn}(X_u)(X_{t\wedge\tau_u}-X_{t\wedge u}).
+\end{array}
+$$
+For $t\in[u,\tau_u)$, the right hand side is equal to $\lvert X_t\rvert-\lvert X_u\rvert$ and, hence, $V_t=V_u$, showing that {\it V} is almost surely constant on $[u,\tau_u)$. Hence, {\it L} is also constant on this interval and, by continuity, is almost surely constant on $[u,\tau_u]$.
+
+Now, choose a sequence $u_1,u_2,\ldots$ which is dense in $[0,\infty)$. For example, enumerate the positive rational numbers. As {\it X} is cadlag, for any $t > 0$ with $X_{t-}\not=0$ then the sign of {\it X} will not change sign on a sufficiently small interval $[t-\epsilon,t)$, so $\tau_{u_n}\ge t$ whenever $u_n$ is in this interval, giving
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\int1_{\{X_-\not=0\}}dL
+&\displaystyle\le\int1_{\bigcup_n[u_n,\tau_{u_n}]}dL\smallskip\\
+&\displaystyle\le\sum_n\int1_{[u_n,\tau_{u_n}]}dL=0
+\end{array}
+$$
+almost surely. Finally, as {\it X} is cadlag, $\Delta X=0$ everywhere except for a countable set. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\int1_{\{X_-\not=0\}\cup\{X\not=0\}}dL
+&\displaystyle=\int1_{\{X_-\not=0\}\cup\{\Delta X\not=0\}}dL\smallskip\\
+&\displaystyle\le\int1_{\{X_-\not=0\}}dL+\int1_{\{\Delta X\not=0\}}dL\smallskip\\
+&\displaystyle=0
+\end{array}
+$$
+almost surely, as required.
+\end{proof}
+
+The local time of a continuous semimartingale can be expressed compactly as an integral with respect to $(X)_+$, which also makes clear that its increments are supported by the set $\{X=0\}$.
+
+\begin{lemma}\label{lt_lem8}
+Let {\it X} be a continuous semimartingale. Then, its local time at zero satisfies
+\begin{equation}\label{lt_eq6}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+L
+&\displaystyle
+=2\int1_{\{X=0\}}d(X)_+\smallskip\\
+&\displaystyle=2\int1_{\{X=0\}}d(X)_-+2\int1_{\{X=0\}}dX\smallskip\\
+&\displaystyle
+=\int1_{\{X=0\}}d\lvert X\rvert + \int1_{\{X=0\}}dX.
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrating $1_{\{X=0\}}$ with respect to the second of identities (\ref{lt_eq5}),
+$$
+\int1_{\{X=0\}}d(X)_+=\frac12\int1_{\{X=0\}}dL=\frac12L,
+$$
+with the second equality from lemma \ref{lt_lem7}. This is the first equality of (\ref{lt_eq6}). The second and third equalities then follow from $2(X)_-+2X=\lvert X\rvert+X=2(X)_+$.
+\end{proof}
+
+We obtain particularly simple expressions for the the local time of a continuous local martingale.
+
+\begin{lemma}\label{lt_lem9}
+Let {\it X} be a continuous local martingale. Then, its local time at zero satisfies
+\begin{equation}\label{lt_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+L
+&\displaystyle
+=\int1_{\{X=0\}}d\lvert X\rvert\smallskip\\
+&\displaystyle
+=2\int1_{\{X=0\}}d(X)_+\smallskip\\
+&\displaystyle
+=2\int1_{\{X=0\}}d(X)_-.
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Combine lemma \ref{lt_lem8} with corollary \ref{lt_cor4}.
+\end{proof}
+
+The local time of a continuous semimartingale can also be constructed as a running maximum. I use the notation $X^*_t=\sup_{s\le t}X_s$ for the running maximum of process {\it X}, which is automatically increasing and is continuous whenever {\it X} is.
+
+\begin{lemma}\label{lt_lem10}
+Let {\it X} be a continuous semimartingale. Then, $\lvert X\rvert=L-Y$, where {\it Y} is a continuous semimartingale and {\it L} is the both the local time at zero of {\it X} and is equal to $Y^*\vee0$.
+
+Specifically, $Y=-\lvert X_0\rvert-\int{\rm sgn}(X)dX$.
+\end{lemma}
+\begin{proof}
+First, if {\it L} is the local time then, from the definition, $Y=-\lvert X_0\rvert-\int{\rm sgn}(X)dX$, which is a \href{\broot/2010/01/11/properties-of-the-stochastic-integral/}{continuous semimartingale}.
+
+Now, consider a fixed time $t\ge0$.
+On the event that $X_s\not=0$ for all $s\le t$ then, for $s\le t$, lemma \ref{lt_lem7} states that $L_s=0$ and, so, $Y_s=-\lvert X_s\rvert$. This gives $L_t=0=Y^*_t\vee0$.
+
+On the other hand, on the event that $X_s=0$ for some $s\le t$, we can let $\sigma$ be the last time in the interval $[0,t]$ at which $X_\sigma=0$. Then, $L_\sigma=Y_\sigma$ and lemma \ref{lt_lem7} states that $L_s=L_\sigma$ for all $\sigma\le s\le t$. As {\it L} is increasing, $L_s\le L_\sigma$ for all $s\le t$ so,
+$$
+Y_s=L_s-\lvert X_s\rvert\le L_\sigma=Y_\sigma.
+$$
+This shows that $L_\sigma=Y_\sigma=Y^*_t$. Therefore, $L_t=L_\sigma=Y^*_t=Y^*_t\vee0$ as required.
+\end{proof}
+
+Lemma \ref{lt_lem10} is particularly helpful when applied to Brownian motion as, in that case, it can be shown that the semimartingale {\it Y} is itself a Brownian motion. Recall that {\it B} is a Brownian motion with respect to a filtration $\mathcal F_t$ if it is a continuous process such that $B_t-B_s$ has a centered normal distribution with variance $t-s$ and is independent of $\mathcal F_s$, for all times $s < t$. For standard Brownian motion, it is common to also require that it starts from zero, although that will not be required here. An example plot demonstrating theorem \ref{lt_thm11} is shown in figure 1 above.
+
+\begin{theorem}\label{lt_thm11}
+Let {\it B} be a Brownian motion. Then, $\lvert B\rvert=L-W$ for a Brownian motion {\it W} with $W_0=-\lvert B_0\rvert$, where {\it L} is both the local time at zero of {\it B} and is equal to $W^*\vee0$.
+\end{theorem}
+\begin{proof}
+We can apply lemma \ref{lt_lem10}, so that it just needs to be shown that {\it W} is a Brownian motion. Since we know that $W=-\lvert B_0\rvert-\int{\rm sgn}(B)dB$, which is a \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{local martingale},
+$$
+[W]_t=\int_0^t{\rm sgn}(B)^2d[B]=\int_0^t{\rm sgn}(B_s)^2ds=t.
+$$
+The first equality is applying the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_eq7}{quadratic variation of stochastic integrals}, the second is plugging in the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_eq8}{quadratic variation of Brownian motion} $[B]_s=s$, and the third is using ${\rm sgn}(X)^2=1$. So, by \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{L\'evy's characterisation}, {\it W} is a Brownian motion.
+\end{proof}
+
+Theorem \ref{lt_thm11} has the following immediate consequence, which allows us to completely determine the distribution of Brownian local times.
+
+\begin{theorem}\label{lt_thm12}
+Let {\it B} and {\it W} be standard Brownian motions such that $\lvert B_0\rvert$ and $-W_0$ have the same distribution. If {\it L} is the local time of {\it B} at zero, then $(\lvert B\rvert,L)$ and $((W^*)_+-W,(W^*)_+)$ have the same joint distribution.
+\end{theorem}
+\begin{proof}
+Theorem \ref{lt_thm11} says that $(\lvert B\rvert,L)=((W^*)_+-W,(W^*)_+)$ for some Brownian motion {\it W} with $W_0=-\lvert B_0\rvert$. As the distribution of a Brownian motion only depends on its starting distribution, we can replace {\it W} by any Brownian motion such that $W_0$ has the same distribution as $-\lvert B_0\rvert$.
+\end{proof}
+
+For example, if {\it B} is a Brownian motion starting from zero, then it is well-known that $B^*_t$ has the same distribution as $\lvert B_t\rvert$. This is commonly shown as an application of the \href{https://en.wikipedia.org/wiki/Reflection_principle_(Wiener_process)}{reflection principle}. Theorem \ref{lt_thm12} then states that the local time of {\it B} at zero, $L_t$, also has the same distribution as $\lvert B_t\rvert$. That is, it is distributed as the absolute value of a centred normal of variance {\it t}.
+
+Continuing our investigation of local times of general semimartingales, we show that they behave as expected under optional stopping. As usual, for a random time $\tau$, $X^\tau_t=X_{t\wedge\tau}$ represents the process {\it X} stopped at time $\tau$. We also use $X^{\tau-}_t$ for the pre-stopped process, defined to be $X_t$ for $t < \tau$ and $X_{\tau-}$ for $t\ge\tau$. I also use the notation $L^x_t(X)$ to denote the local time of a semimartingale {\it X} at level $x\in\R$ and time $t > 0$.
+
+\begin{lemma}\label{lt_lem13}
+Let {\it X} be a semimartingale and $x\in\R$. Then,
+$$
+L^x(X^\tau)=L^x(X^{\tau-})=L^x(X)^\tau
+$$
+for all stopping times $\tau$.
+\end{lemma}
+\begin{proof}
+It is sufficient to prove the result for $x=0$. Stopping (\ref{lt_eq4}) at time $\tau$, with $f(x)=\lvert x\rvert$, gives
+$$
+\lvert X^\tau\rvert=\int{\rm sgn}(X_-)dX^\tau+V^\tau,
+$$
+where we have used the fact that \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_int2_lem4}{stopping the stochastic integral} at time $\tau$ gives the integral with respect to $X^\tau$. As the continuous part of {\it V} is just $L^0(X)$, the continuous part of $V^\tau$ is $L^0(X)^\tau$, from which we obtain $L^0(X^\tau)=L^0(X)^\tau$. Similarly, stopping just before time $\tau$ gives
+$$
+\lvert X^{\tau-}\rvert=\int{\rm sgn}(X_-)dX^{\tau-}+V^{\tau-},
+$$
+from which we obtain $L^0(X^{\tau-})=L^0(X)^{\tau-}$ which, by continuity of the local time, is equal to $L^0(X)^\tau$.
+\end{proof}
+
+Local times are also stable under continuous time changes which, in particular, allows us to compute local times of any \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_thm1}{continuous local martingale} in terms of Brownian local times.
+
+\begin{lemma}\label{lt_lem14}
+Let {\it X} be a semimartingale with local time $L^x_t$ at $x\in\R$, and $\{\tau_t\}_{t\in\R^+}$ be a collection of stopping times which are continuous and increasing in {\it t}. Then, $\tilde X_t=X_{\tau_t}$ is a semimartingale with respect to the filtration $\tilde{\mathcal F}_t=\mathcal F_{\tau_t}$, and has local time at $x$ given by
+\begin{equation}\label{lt_eq8}
+\tilde L^x_t=L^x_{\tau_t}-L^x_{\tau_0}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+From the \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_lem4}{post on time changes}, we know that $\tilde X$ is a semimartingale with respect to the time-changed filtration. We just need to prove the time-change property for the local time at $x=0$, and the general case follows from applying this to $X-x$. Let us define the cadlag increasing processes {\it V} and $\tilde V$ by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle
+\lvert X_t\rvert = \lvert X_0\rvert + \int_0^t{\rm sgn}(X_-)dX+V_t,\smallskip\\
+&\displaystyle
+\lvert \tilde X_t\rvert = \lvert \tilde X_0\rvert + \int_0^t{\rm sgn}(\tilde X_-)d\tilde X+\tilde V_t.
+\end{array}
+$$
+Again, applying lemma \href{\broot/2010/04/20/time-changed-brownian-motion/#scn_tc_lem4}{4} of the post on time changes,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\tilde V_t
+&\displaystyle=\lvert X_{\tau_t}\rvert-\lvert X_{\tau_0}\rvert-\int_{\tau_0}^{\tau_t}{\rm sgn}(X_-)dX\smallskip\\
+&= V_{\tau_t}-V_{\tau_0}.
+\end{array}
+$$
+So, $\tilde V$ is the time change of {\it V}, shifted to start from zero. It follows that the same holds for the continuous and pure jump components of $\tilde V$ and {\it V} and, in particular, taking the continuous component gives (\ref{lt_eq8}).
+\end{proof}
+
+I finish by looking at an important property of local times of continuous local martingales. That is, whenever the process hits a level {\it x} then, unless it remains constant at that level, the local time $L^x$ has to increase. This is similar to the property of the quadratic variation $[X]$ which, \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{as we saw in a previous post}, must always increase whenever {\it X} moves. The difference here is that we are localising to a level $x$. I start by looking at time zero.
+
+\begin{lemma}\label{lt_lem15}
+Let {\it X} be a continuous local martingale with $X_0=0$. Then, with probability one, $L_t > 0$ for all times $t > 0$ at which $X_t\not=0$.
+\end{lemma}
+\begin{proof}
+By continuity of {\it X} and {\it L}, it is sufficient to prove the result for {\it t} restricted to a countable dense subset of the positive reals. Then, by countable additivity, it is enough to prove the result for each fixed positive time {\it t}. Now, fix $\epsilon > 0$ and define the stopping time
+$$
+\tau=\inf\left\{s\ge0\colon L_s\ge\epsilon\right\}.
+$$
+We use the fact that $\lvert X\rvert-L=\lvert X_0\rvert+\int{\rm sgn}(X)dX$ is a local martingale.
+then $X^\tau-L^\tau$ is a local martingale bounded below by $-\epsilon$ and, hence, \href{\broot/2009/12/24/local-martingales/#scn_locmart_lem2}{is a supermartingale}. So,
+$$
+\E[\lvert X_{t\wedge\tau}\rvert]\le\E[L_{t\wedge\tau}]\le\epsilon
+$$
+at each positive time {\it t}.
+We then compute
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle
+\P(L_t < \epsilon, \lvert X_t\rvert > \delta)
+&\displaystyle
+\le\P(\lvert X_{t\wedge\tau}\rvert > \delta)\smallskip\\
+&\displaystyle
+\le\delta^{-1}\E[\lvert X_{t\wedge\tau}\rvert]\le\delta^{-1}\epsilon.
+\end{array}
+$$
+Letting $\epsilon$ decrease to zero gives $\P(L_t=0,\lvert X_t\rvert > \delta)=0$ and, then, letting $\delta$ go to zero gives $\P(L_t=0,X_t\not=0)=0$.
+\end{proof}
+
+We extend the previous result to all positive times.
+
+\begin{lemma}\label{lt_lem16}
+Let {\it X} be a continuous local martingale and $x\in\R$. Then, with probability one, the local time $L^x$ strictly increases whenever {\it X} hits level $x$ without remaining there.
+
+More precisely, with probability one, for all times $s < t < u$ for which $X_t=x\not=X_u$ then $L^x_s < L^x_u$.
+
+\end{lemma}
+\begin{proof}
+Without loss of generality, we take $x=0$. Then, for any time {\it t} define the stopping time
+$$
+\tau_t=\inf\left\{s\ge t\colon X_s=0\right\}.
+$$
+Then, $\tilde X_s=1_{\{\tau_t < \infty\}}X_{\tau_t+s}$ is a continuous local martingale starting from zero, and its local time at zero satisfies $\tilde L_s=1_{\{\tau_t < \infty\}}(L_{\tau_t+s}-L_{\tau_t})$. This is straightforward, and follows from lemma \ref{lt_lem14} restricted to $\tau < \infty$. Applying lemma \ref{lt_lem15} gives $L_s > L_{\tau_t}$ for any time $s > \tau_t$ at which $X_s\not=0$.
+
+Now choose a sequence of times $t_1,t_2,\cdots$ which are dense in $\R^+$. With probability one, we have $L_s > L_{\tau_n}$ at all times $s > \tau_n$ for which $X_s\not=0$. Now, for any such sample path, consider times $s < t < u$ for which $X_t=0\not=X_u$. As the sequence is dense, we have $t_n\in(s,t)$ for some {\it n} and, then, $s\le\tau_{t_n}\le t$. As $X_u\not=0$, this gives $L_u > L_{\tau_{t_n}}\ge L_s$ as required.
+\end{proof}
+
+
+
+\end{document}
+
+
+\begin{theorem}[Tanaka]
+Let {\it X} be a semimartingale and $f\colon\R\to\R$ be convex. If $L^x_t$ is a jointly measurable version of the local times then,
+$$
+f(X_t)=f(X_0)+\int_0^t f(X_-)dX+\int_{-\infty}^\infty L^x_t\,df^\prime(x)+\sum_{s\le t}\left(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s\right).
+$$
+\end{theorem}
+
+\begin{theorem}
+Let {\it X} be a semimartingale and $f\colon\R\to\R$ be locally integrable. If $L^x_t$ is a jointly measurable version of the local times then,
+$$
+\int_0^t f(X)\,d[X]^c=\int_{-\infty}^\infty f(x) L^x_t dx.
+$$
+\end{theorem}

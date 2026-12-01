@@ -1,0 +1,263 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{itm_}
+
+\begin{document}
+
+\iftex\subsection*{The Ito-Tanaka-Meyer Formula}\fi
+
+\href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} is one of the most important and useful results in the theory of stochastic calculus.
+This is a stochastic generalization of the chain rule, or change of variables formula, and differs from the classical deterministic formulas by the presence of a \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variation} term.
+One drawback which can limit the applicability of Ito's lemma in some situations, is that it only applies for twice continuously differentiable functions.
+However, the quadratic variation term can alternatively be expressed using \emph{local times}, which relaxes the differentiability requirement.
+This generalization of Ito's lemma was derived by Tanaka and Meyer, and applies to one dimensional semimartingales.
+
+The local time of a stochastic process {\it X} at a fixed level {\it x} can be written, very informally, as an integral of a Dirac delta function with respect to the continuous part of the quadratic variation $[X]^{c}$,
+\begin{equation}\label{eq1}
+L^x_t=\int_0^t\delta(X-x)d[X]^c.
+\end{equation}
+This was \href{\broot/2020/05/03/semimartingale-local-times/#lt_eq3}{explained in an earlier} post.
+As the Dirac delta is only a distribution, and not a true function, equation (\ref{eq1}) is not really a well-defined mathematical expression.
+However, as we saw, with some manipulation a valid expression can be obtained which defines the local time whenever {\it X} is a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale}.
+
+Going in a slightly different direction, we can try multiplying (\ref{eq1}) by a bounded measurable function $f(x)$ and integrating over {\it x}.
+Commuting the order of integration on the right hand side, and applying the defining property of the delta function, that $\int f(X-x)\delta(x)dx$ is equal to $f(X)$, gives
+\begin{equation}\label{eq2}
+\int_{-\infty}^{\infty} L^x_t f(x)dx=\int_0^tf(X)d[X]^c.
+\end{equation}
+By eliminating the delta function, the right hand side has been transformed into a well-defined expression.
+In fact, it is now the \emph{left} side of the identity that is a problem, since the local time was only defined up to probability one at each level {\it x}.
+Ignoring this issue for the moment, recall the version of \href{\broot/2010/01/25/the-generalized-ito-formula/}{Ito's lemma for general non-continuous semimartingales},
+\begin{equation}\label{eq3}
+\begin{aligned}
+f(X_t)=& f(X_0)+\int_0^t f^{\prime}(X_-)dX+\frac12A_t\\
+&\quad+\sum_{s\le t}\left(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s\right).
+\end{aligned}
+\end{equation}
+where $A_t=\int_0^t f^{\prime\prime}(X)d[X]^c$.
+Equation (\ref{eq2}) allows us to express this quadratic variation term using local times,
+$$
+A_t=\int_{-\infty}^{\infty} L^x_t f^{\prime\prime}(x)dx.
+$$
+The benefit of this form is that, even though it still uses the second derivative of $f$, it is only really necessary for this to exist in a weaker, measure theoretic, sense.
+Suppose that $f$ is convex, or a linear combination of convex functions.
+Then, its right-hand derivative $f^\prime(x+)$ exists, and is itself of locally finite variation.
+Hence, the Stieltjes integral $\int L^xdf^\prime(x+)$ exists.
+The infinitesimal $df^\prime(x+)$ is alternatively written $f^{\prime\prime}(dx)$ and, in the twice continuously differentiable case, equals $f^{\prime\prime}(x)dx$.
+Then,
+\begin{equation}\label{eq4}
+A_t=\int _{-\infty}^{\infty} L^x_t f^{\prime\prime}(dx).
+\end{equation}
+Using this expression in (\ref{eq3}) gives the Ito-Tanaka-Meyer formula.\more
+
+The derivation above is clearly far from being rigorous.
+For one thing, we started with the informal identity (\ref{eq1}), which did not even have a well-defined meaning.
+For another, the local time $L^x_t$ is only defined up to almost sure equivalence.
+That is, only up to probability one.
+However, (\ref{eq4}) involves the value simultaneously at all real {\it x}.
+The arbitrary choice of $L^x_t$ on an uncountable collection of zero probability events, one for each {\it x}, could affect the value of the integral. So, we still do not have a well-defined expression. In fact, it is not even clear if $L^x_t$ is measurable in {\it x}.
+This is the old problem of choosing good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{versions} of stochastic processes except, now, we are concerned with the path as the level {\it x} varies, rather than the time index {\it t}.
+
+Before giving a rigorous statement of the Ito-Tanaka-Meyer formula, we first need a jointly measurable version of the local times. As usual, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$.
+
+\begin{lemma}\label{lem1}
+Let {\it X} be a semimartingale and $t\ge0$. Then, the local times $L^x_t$ have a version which is jointly measurable.
+That is,
+$$
+\begin{aligned}
+& \R^+\times\Omega\times\R\to\R,\\
+& (t,\omega,x)\mapsto L^x_t(\omega)
+\end{aligned}
+$$
+is continuous and increasing in t and $\mathcal B(\R^+)\otimes\mathcal F\otimes\mathcal B(\R)$-measurable.
+\end{lemma}
+
+%We know that certain pathwise properties of stochastic processes, such as continuity, are sufficient to prove that the version is \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{unique up to evanescence}.
+%Joint measurability is not sufficient, so there will generally be many measurable versions of the local times which are not equivalent.
+So long as a jointly measurable version of the local times is chosen, the Ito-Tanaka-Meyer formula holds.
+
+\begin{theorem}[Ito-Tanaka-Meyer]\label{thm2}
+Let {\it X} be a semimartingale, $f\colon\R\to\R$ be convex, and $L^x_t$ be a jointly measurable version of the local times.
+Then,
+\begin{equation}\label{eq5}
+\begin{aligned}
+f(X_t)=& f(X_0)+\int_0^t f^\prime(X_-)dX+\frac12\int_{-\infty}^\infty L^x_t\,f^{\prime\prime}(dx)\\
+&\quad+\sum_{s\le t}\left(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s\right)
+\end{aligned}
+\end{equation}
+almost surely, for each $t\ge0$.
+\end{theorem}
+
+This result clearly extends to any $f$ which is a linear combination of convex functions.
+In the earlier post defining local times, we already showed that the final summation in (\ref{eq5}) is almost surely finite and, hence, the integral $\int L^x_t f^{\prime\prime}(dx)$ is also finite.
+In fact, it is equal to the term {\it A} in \href{\broot/2020/05/03/semimartingale-local-times/#lt_lem5}{lemma 5} of that post.
+We can always choose a version of $L^x_t$ equal to zero over $\lvert x\rvert > \sup_{s\le t}\lvert X_s\rvert$.
+It is also usually possible to choose $L^x_t$ to be almost surely bounded as {\it x} varies, which would explain why the integral is finite, but this is not always possible.
+
+The proofs of lemma \ref{lem1} and theorem \ref{thm2} will be given further down. For now, we look at some immediate consequences, starting with the following more rigorous version of identity (\ref{eq2}).
+Note that this was used in the informal derivation of the Ito-Tanaka-Meyer formula above.
+The more rigorous argument is in the opposite direction, using theorem \ref{thm2} to prove (\ref{eq2}).
+
+\begin{theorem}\label{thm3}
+Let {\it X} be a semimartingale and $L^x_t$ be a jointly measurable version of the local times.
+Then,
+\begin{equation}\label{eq6}
+\int_0^t f(X)\,d[X]^c=\int_{-\infty}^\infty L^x_t f(x) dx
+\end{equation}
+almost surely, for all $t\ge0$ and measurable $f\colon\R\to\R$ which is either nonnegative or bounded.
+\end{theorem}
+\begin{proof}
+Implicit in equation (\ref{eq6}) is the statement that $L^x_tf(x)$ is almost surely Lebesgue integrable w.r.t. {\it x}, when $f$ is bounded.
+This is equivalent to $\int L^x_t dx$ being almost surely finite, which is implied by (\ref{eq5}) with $f(x)=x^2$.
+
+First, consider nonnegative continuous $\theta\colon\R\to\R$. Then, we can define convex and twice continuously differentiable $f\colon\R\to\R$ with $f^{\prime\prime}=\theta$. For example, take $f(x)=\int_0^x(x-y)\theta(y)dy$. Comparing Ito's formula (\ref{eq3}) with (\ref{eq5}) immediately gives
+$$
+\int_0^t\theta(X)\,d[X]^c=\int_{-\infty}^\infty L^x_t\theta(x)\,dx
+$$
+almost surely.
+
+We have shown that (\ref{eq6}) holds for all nonnegative and continuous $f\colon\R\to\R$. Furthermore, if $f_n\colon\R\to\R$ is a sequence of bounded nonnegative measurable functions satisfying (\ref{eq6}) and, if $f_n$ increases to a limit $f\colon\R\to\R$ then, by monotone convergence, $f$ also satisfies (\ref{eq6}). So, the result follows from the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/}{monotone class theorem}.
+\end{proof}
+
+Applying theorem \ref{thm3} for the special case $f(x)=1$ expresses the continuous quadratic variation as an integral over the local times.
+
+\begin{corollary}\label{cor4}
+Let {\it X} be a semimartingale and $L^x_t$ be a jointly measurable version of the local times.
+Then,
+$$
+[X]^c_t=\int_{-\infty}^\infty L^x_t\,dx
+$$
+almost surely, for each $t\ge0$.
+\end{corollary}
+
+\subsection*{Proof Of The Ito-Tanaka-Meyer Formula}
+
+The proof of the Ito-Tanaka-Meyer formula is not really difficult.
+In fact, for the most part, it is straightforward.
+However, there are some technical obstacles to be overcome, so I will give a brief outline of the idea before diving into the details.
+
+Recall the \href{/2020/05/03/semimartingale-local-times/#lt_eq5}{definition of local times},
+\begin{equation}\label{eq7}
+\begin{aligned}
+(X_t-x)_+=
+&{}(X_0-x)_++
+\int_0^t 1_{\{X_- > x\}}dX
++\frac12L^x_t\\
+&+\sum_{s\le t}\left(\Delta(X_s-x)_+-1_{\{X_{s-} > x\}}\Delta X_s\right).
+\end{aligned}
+\end{equation}
+The terms in this expression correspond one-to-one with the terms in the target equality (\ref{eq5}).
+
+Let $f(x)$ be a convex function.
+For the moment, I assume that it has a bounded derivative and that $f(x)\to0$ as {\it x} tends to minus infinity, which simplifies things a bit, and will generalize to arbitrary convex functions afterwards.
+Then, integrate both sides of (\ref{eq7}) w.r.t. $f^{\prime\prime}(dx)$.
+We will show that each of the terms of (\ref{eq7}) has a jointly measurable version, which is integrable over {\it x}, and the integral is equal to the corresponding term of (\ref{eq5}), which will imply that (\ref{eq7}) holds for the given choice of $f$.
+
+The left hand side and the first term on the right are jointly measurable and the integral is easily evaluated,
+$$
+\begin{aligned}
+&\int_{-\infty}^\infty (X_t-x)_+ f^{\prime\prime}(dx)= f(X_t),\\
+&\int_{-\infty}^\infty (X_0-x)_+ f^{\prime\prime}(dx)= f(X_0).
+\end{aligned}
+$$
+
+The \href{\broot/2020/10/07/the-stochastic-fubini-theorem/#sfub_thm5}{stochastic Fubini theorem} can be applied to the second term on the right.
+This states that it has a jointly measurable version, which is cadlag in {\it t} and integrable over {\it x}, and we can commute the order of integration,
+$$
+\begin{aligned}
+\int_{-\infty}^\infty
+\int_0^t 1_{\{X_- > x\}}dX
+f^{\prime\prime}(dx)
+&=
+\int_0^t \int_{-\infty}^\infty 1_{\{X_- > x\}}
+f^{\prime\prime}(dx)dX\\
+&=\int_0^t f^\prime(X_-)dX.
+\end{aligned}
+$$
+This equals the second term on the right of (\ref{eq5}).
+
+
+The third term on the right hand side of (\ref{eq7}) is just the local time.
+It will automatically have a version which is cadlag in {\it t}, jointly measurable, and integrable over {\it x}, so long as each of the other terms do, by linearity.
+Then, the third term on the right of (\ref{eq5}) is explicitly equal to the integral of this over {\it x}, so we have nothing to prove here.
+
+Now, look at the final term of (\ref{eq7}), which accounts for the jumps of {\it X}.
+As it stands, the sum is over the uncountable set of times $s\le t$.
+To fix this issue, choose a countable sequence, $\tau_n$, of stopping times with disjoint graphs, whose union almost surely contain the jump times of {\it X} with probability one.
+That this is always possible was shown \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_lem6}{was shown earlier in my notes}.
+Then, the term can be rewritten as
+$$
+\sum_{n=1}^\infty1_{\{\tau_n\le t\}}\left(\Delta(X_{\tau_n}-x)_+-1_{\{X_{\tau_n-} > x\}}\Delta X_{\tau_n}\right)
+$$
+for all {\it x}, almost surely.
+The summand here is nonnegative, so we can integrate with respect to $f^{\prime\prime}(dx)$ and apply the standard Fubini theorem to obtain,
+$$
+\begin{aligned}
+&\sum_{n=1}^\infty1_{\{\tau_n\le t\}}\int\left(\Delta(X_{\tau_n}-x)_+-1_{\{X_{\tau_n-} > x\}}\Delta X_{\tau_n}\right)f^{\prime\prime}(dx)\\
+&=\sum_{n=1}^\infty1_{\{\tau_n\le t\}}\left(\Delta f(X_{\tau_n})-f^\prime(X_{\tau_n-})\Delta X_{\tau_n}\right)\\
+&=\sum_{s\le t}\left(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s\right)
+\end{aligned}
+$$
+almost surely.
+This completes the proof of theorem \ref{thm2} for the current choice of $f$.
+
+Note that if the function is linear, of the form $f(x)=ax+b$ for constants {\it a} and {\it b}, then (\ref{eq5}) is straightforward. As $f^{\prime\prime}=0$ it reduces to
+$$
+aX_t+b=aX_0+b+\int_0^t a dX,
+$$
+which is immediate.
+
+Now consider the case where $f^{\prime\prime}(x)=0$ for $\lvert x\rvert > K$, for some constant {\it K}.
+As it is linear over $x < -K$, we can write
+$$
+f(x)=\tilde f(x)+ax+b
+$$
+for constants {\it a} and {\it b}, and convex function $\tilde f(x)$ which is equal to zero over $x < -K$.
+By the argument above, (\ref{eq5}) holds with $f(x)$ replaced by either $\tilde f(x)$ or $ax+b$ and, by linearity, it holds for $f$.
+
+Finally, consider arbitrary convex $f$.
+Fixing positive real $K\ge0$, define the function 
+$$
+\tilde f(x)=\begin{cases}
+f(x),&{\rm for\ }\lvert x\rvert\le K,\\
+f(K)+f^\prime(K+)(x-K),&{\rm for\ }x > K,\\
+f(-K)+f^\prime(K-)(x-K),&{\rm for\ }x < -K,
+\end{cases}
+$$
+which is convex and satisfies $\tilde f(x)=f(x)$ for $\lvert x\rvert\le K$ and $\tilde f^{\prime\prime}(x)=0$ otherwise.
+So, by the argument above, (\ref{eq5}) holds for $f$ replaced by $\tilde f$.
+Also, on the event that $\sup_{s\le t}\lvert X_s\rvert < K$, each of the terms of (\ref{eq2}) is unchanged under replacing $f$ by $\tilde f$.
+Hence, (\ref{eq5}) holds on this event.
+Letting {\it K} increase to infinity completes the proof of theorem \ref{thm2}.
+
+The argument above not only proved the Ito-Tanaka-Meyer formula, it also established the existence of local times which are jointly measurable as stated in lemma \ref{lem1}, and cadlag in {\it t}.
+To complete the proof of lemma \ref{lem1}, it only remains to show that the local times can simultaneously be chosen to be \emph{continuous and increasing} in {\it t}.
+Consider the set,
+$$
+A=\left\{(\omega,x)\in\Omega\times\R\colon t\mapsto L^x_t(\omega){\rm\ is\ continuous\ and\ increasing}\right\}.
+$$
+For general processes, this need not be measurable.
+In our case, we already know that $t\mapsto L^x_t(\omega)$ is cadlag, implying that to be continuous and increasing in {\it t} is equivalent to it being locally uniformly continuous and increasing for {\it t} restricted to the rational numbers.
+As the rationals are countable, this gives an $\mathcal F\otimes\mathcal E$-measurable set.
+So,
+$$
+\tilde L^x_t(\omega)=1_{\{(\omega,x)\in A\}}L^x_t(\omega)
+$$
+gives a jointly measurable version of the local times which is also continuous and increasing in {\it t}.
+\end{document}
