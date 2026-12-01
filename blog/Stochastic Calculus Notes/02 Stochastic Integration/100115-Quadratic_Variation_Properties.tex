@@ -1,0 +1,322 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Properties of Quadratic Variations}\fi
+
+Being able to handle \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variations} and covariations of processes is very important in stochastic calculus. Apart from appearing in the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm3}{integration by parts} formula, they are required for the stochastic change of variables formula, known as \emph{Ito's lemma}, which will be the subject of the next post. Quadratic covariations satisfy several simple relations which make them easy to handle, especially in conjunction with the stochastic integral.
+
+Recall from the previous post that the covariation $[X,Y]$ is a cadlag adapted process, so that its jumps $\Delta [X,Y]_t\equiv [X,Y]_t-[X,Y]_{t-}$ are well defined.
+
+\begin{lemma}\label{scn_qvprop_lem1}
+If $X,Y$ are semimartingales then
+\begin{equation}\label{scn_qvprop_eq1}
+\Delta [X,Y]=\Delta X\Delta Y.
+\end{equation}
+In particular, $\Delta [X]=\Delta X^2$.
+\end{lemma}
+\begin{proof}
+Taking the jumps of the integration by parts formula for $XY$ gives
+$$
+\Delta XY = X_{-}\Delta Y + Y_{-}\Delta X + \Delta [X,Y],
+$$
+and rearranging this gives the result.
+\end{proof}
+
+An immediate consequence is that quadratic variations and covariations involving continuous processes are continuous.
+Another consequence is that the sum of the squares of the jumps of a semimartingale over any bounded interval must be finite.
+\begin{corollary}\label{scn_qvprop_cor2}
+Every semimartingale $X$ satisfies
+$$
+\sum_{s\le t}\Delta X^2_s\le [X]_t<\infty.
+$$
+\end{corollary}
+\begin{proof}
+As $[X]$ is increasing, the inequality
+$[X]_t\ge \sum_{s\le t}\Delta [X]_s$
+holds. Substituting in $\Delta[X]=\Delta X^2$ gives the result.
+\end{proof}
+
+Next, the following result shows that covariations involving continuous finite variation processes are zero. As \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue-Stieltjes integration} is only defined for finite variation processes, this shows why quadratic variations do not play an important role in standard calculus. For noncontinuous finite variation processes, the covariation must have jumps satisfying (\ref{scn_qvprop_eq1}), so will generally be nonzero. In this case, the covariation is just given by the sum over these jumps.
+Integration with respect to any \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} $V$ can be defined as the Lebesgue-Stieltjes integral on the sample paths, which is well defined for locally bounded measurable integrands and, when the integrand is predictable, agrees with the stochastic integral.
+
+\begin{lemma}\label{scn_qvprop_lem3}
+Let $X$ be a semimartingale and $V$ be an FV process. Their covariation is
+\begin{equation}\label{scn_qvprop_eq2}
+[X,V]_t = \int_0^t \Delta X\,dV = \sum_{s\le t}\Delta X_s\Delta V_s.
+\end{equation}
+In particular, if either of $X$ or $V$ is continuous then $[X,V]=0$.
+\end{lemma}\more
+\begin{proof}
+Expressing the covariation as the limit along equally spaced partitions of $[0,t]$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X,V]_t &\displaystyle= \lim_{n\to\infty}\sum_{k=1}^n (X_{kt/n}-X_{(k-1)t/n})(V_{kt/n}-V_{(k-1)t/n})\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\sum_{k=1}^n\int_0^t 1_{\{(k-1)t/n<s\le kt/n\}}(X_{kt/n}-X_{(k-1)t/n})\,dV_s\smallskip\\
+&\displaystyle=\int_0^t\lim_{n\to\infty}\sum_{k=1}^n 1_{\{(k-1)t/n<s\le kt/n\}}(X_{kt/n}-X_{(k-1)t/n})\,dV_s\smallskip\\
+&\displaystyle=\int_0^t\Delta X_s\,dV_s.
+\end{array}
+$$
+The third equality here makes use of the \href{http://en.wikipedia.org/wiki/Dominated_convergence_theorem#Bounded_convergence_theorem}{bounded convergence theorem} to commute the limit with the integral sign. Then, as $X$ is cadlag, on each sample path there is only a countable set of times $S$ at which $\Delta X\not=0$. Bounded convergence can again be used to evaluate the integral,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t\Delta X\,dV &\displaystyle= \int_0^t \sum_{s\in S}\Delta X_s1_{\{s=u\}}\,dV_u\smallskip\\
+&\displaystyle=\sum_{s\in S}\Delta X_s\int_0^t 1_{\{s=u\}}\,dV_u\smallskip\\
+&\displaystyle=\sum_{s\in S, s\le t} \Delta X_s\Delta V_s
+\end{array}
+$$
+as required.
+\end{proof}
+
+If $X,Y$ are semimartingales and $V,W$ are continuous FV processes then,
+$$
+[X+V,Y+W]=[X,Y].
+$$
+That is, when calculating covariations, we can disregard any continuous FV terms added to the processes.
+A consequence of Lemma \ref{scn_qvprop_lem3} is that the standard integration by parts formula, with no covariation term, applies whenever either of the two processes has finite variation. The integral with respect to the FV process $V$ in the following is the Lebesgue-Stieltjes integral on the sample paths. As $X$ need not be predictable, it is not always defined as a stochastic integral.
+
+\begin{corollary}\label{scn_qvprop_cor4}
+Let $X$ be a semimartingale and $V$ be an FV process. Then,
+$$
+XV = X_0V_0+\int X\,dV + \int V_-\,dX.
+$$
+\end{corollary}
+\begin{proof}
+Substitute (\ref{scn_qvprop_eq2}) for the covariation term in the integration by parts formula to get the following
+$$
+XV = X_0V_0 +\int V_-\,dX + \int X_-\,dV + \int \Delta X\,dV.
+$$
+The final two integrals on the right hand side can be combined into a single integral of $X_-+\Delta X=X$, giving the result.
+\end{proof}
+
+A d-dimensional process $X=(X^1,\ldots,X^d)$ is said to be a semimartingale if each of its components $X^i$ are semimartingales. The quadratic variation $[X]$ is defined as the dxd matrix-valued process
+$$
+[X]^{ij}\equiv [X^i,X^j].
+$$
+This will also be increasing, in the sense that $[X]_t-[X]_s$ is almost surely positive semidefinite for all times $t>s$. That is,
+$$
+\lambda^{\rm t}[X]\lambda = \lambda^i\lambda^j[X^i,X^j]=\left[\lambda\cdot X\right]
+$$
+is increasing for all vectors $\lambda\in\R^n$. Here, I am using the summation convention, where the indices appearing twice in a single term are summed over. This gives the following result for the integral with respect to $[X]$.
+
+\begin{lemma}\label{scn_qvprop_lem5}
+Let $X^1,\ldots,X^d$ be semimartingales and $\xi^1,\ldots,\xi^d$ be bounded and measurable processes. Then,
+\begin{equation}\label{scn_qvprop_eq3}
+\int \xi^i\xi^j\,d[X^i,X^j]
+\end{equation}
+is an increasing process.
+\end{lemma}
+\begin{proof}
+Almost surely, $[X]$ is an increasing matrix valued process, as mentioned above. Restricting to any fixed sample path satisfying this property, consider a process of the form
+\begin{equation}\label{scn_qvprop_eq4}
+\xi_t = c_01_{\{t=0\}} +\sum_{k=1}^n c_k 1_{\{t_{k-1}<t\le t_k\}}
+\end{equation}
+for $c_0,\ldots,c_n\in\R^d$ and times $0=t_0\le\cdots\le t_n$. This has integral
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t \xi^i\xi^j\,d[X^i,X^j] &\displaystyle= \sum_{k=1}^n \int_0^t 1_{\{t_{k-1}<s\le t_{k-1}\}}c^i_kc^j_k\,d[X^i,X^j]_s\smallskip\\
+&\displaystyle=\sum_{k=1}^n c^{\rm t}_k([X]_{t\wedge t_k}-[X]_{t\wedge t_{k-1}})c_k
+\end{array}
+$$
+which is increasing. The idea is to apply the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{functional monotone class theorem} to extend this to all bounded and measurable processes. So, let $V$ be the set of bounded measurable functions for which (\ref{scn_qvprop_eq3}) gives an increasing process. By the argument above, this includes all step functions of the form (\ref{scn_qvprop_eq4}). By the monotone class theorem, to show that $V$ contains all bounded measurable functions it is enough to show that if $\xi^n\in V$ is a uniformly bounded sequence tending to the limit $\xi$, then $\xi\in V$. However, this follows from the bounded convergence theorem for the Lebesgue-Stieltjes integrals with respect to $[X]$ and the fact that a limit of increasing functions is increasing.
+\end{proof}
+
+The quadratic covariation considered as a bilinear map $(X,Y)\mapsto [X,Y]_t$ is symmetric and positive semidefinite. The \href{http://en.wikipedia.org/wiki/Cauchy\%E2\%80\%93Schwarz_inequality}{Cauchy-Schwarz} inequality gives the following bound for the covariation,
+$$
+\vert [X,Y]\vert \le\sqrt{[X][Y]}
+$$
+More generally, the previous result can be used to obtain the \emph{Kunita-Watanabe inequality}.
+
+\begin{theorem}[Kunita-Watanabe Inequality]\label{scn_qvprop_thm6}
+Let $X,Y$ be semimartingales and $\alpha,\beta$ be measurable processes. Then,
+$$
+\int_0^t\vert\alpha\beta\vert\,\vert d[X,Y]\vert\le\sqrt{\int_0^t\alpha^2\,d[X]\,\int_0^t\beta^2\,d[Y]}.
+$$
+\end{theorem}
+\begin{proof}
+First, suppose that $\alpha,\beta$ are bounded. Considering the 2-dimensional semimartingale $Z=(X,Y)$ and $\xi=(\lambda\alpha,\pm\beta)$ for a fixed $\lambda>0$, the previous result says that
+$$
+\lambda^2\int\alpha^2\,d[X]+\int\beta^2\,d[Y]\pm 2\lambda\int\alpha\beta\,d[X,Y]
+$$
+is an increasing process. As the first two terms are increasing, and the variation of the third term is $2\lambda\int\vert\alpha\beta\vert\,\vert d[X,Y]\vert$ this gives the following inequality,
+$$
+2\lambda\int_0^t\vert\alpha\beta\vert\,\vert d[X,Y]\vert\le \lambda^2\int_0^t\alpha^2\,d[X]+\int_0^t\beta^2\,d[Y].
+$$
+The result follows by setting $\lambda=(\int_0^t\alpha^2\,d[X])^{-1/2}(\int_0^t\beta^2\,d[Y])^{1/2}$. Finally, this extends to unbounded integrands by \href{http://en.wikipedia.org/wiki/Monotone_convergence#Lebesgue_monotone_convergence_theorem}{monotone convergence}.
+\end{proof}
+
+For example, consider standard Brownian motions $B^1,B^2$. These have \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_sec2}{quadratic variation} $[B^1]_t=[B^2]_t=t$ and the Kunita-Watanabe inequality says that
+$$
+\int\xi^2\,\vert d[B^1,B^2]\vert \le \int\xi^2\,dt.
+$$
+The \href{http://en.wikipedia.org/wiki/Radon\%E2\%80\%93Nikodym_theorem}{Radon-Nikodym theorem} can then be used to imply the existence of a predictable process $\vert\rho_t\vert\le 1$ with $d[B^1,B^2]=\rho\,dt$. This is the \emph{instantaneous correlation} of the Brownian motions. Recall from the previous post that this is consistent with the quadratic covariations where the correlation is a fixed number.
+
+We now arrive at the following result allowing us to commute the order in which stochastic integrals and quadratic covariations are calculated. This is a very useful result which is often required when manipulating stochastic integrals. Note that equations (\ref{scn_qvprop_eq6}) and (\ref{scn_qvprop_eq7}) can be written in differential form as follows,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle (\xi\,dX)dY &\displaystyle= \xi\,(dXdY),\smallskip\\
+\displaystyle (\xi\,dX)^2 &\displaystyle= \xi^2\,dX^2.
+\end{array}
+$$
+\begin{theorem}\label{scn_qvprop_thm7}
+Let $X,Y$ be semimartingales and $\xi$ be an $X$-integrable process. Then, $\xi$ is $[X,Y]$-integrable in the Lebesgue-Stieltjes sense,
+\begin{equation}\label{scn_qvprop_eq5}
+\int_0^t\vert\xi\vert\,\vert d[X,Y]\vert<\infty
+\end{equation}
+and,
+\begin{equation}\label{scn_qvprop_eq6}
+\left[\int\xi\,dX,Y\right] = \int\xi\,d[X,Y].
+\end{equation}
+Furthermore, the quadratic variation of $\int\xi\,dX$ is given by,
+\begin{equation}\label{scn_qvprop_eq7}
+\left[\int\xi\,dX\right]=\int\xi^2\,d[X].
+\end{equation}
+\end{theorem}
+As an example, consider \emph{Ito processes} $X,Y$,
+$$
+dX_t = \alpha\,dB^1_t+\mu\,dt,\ dY_t = \beta\,dB^2_t+\nu\,dt
+$$
+where $B^1,B^2$ are Brownian motions with correlation $\rho$, so $dB^1dB^2=\rho dt$. As mentioned above, the continuous finite variation parts $\mu\,dt$ and $\nu\,dt$ do not contribute to the covariation. Theorem \ref{scn_qvprop_thm7} gives,
+$$
+d[X,Y] = (\alpha\,dB^1)(\beta\,dB^2)=\alpha\beta\,dB^1dB^2 = \alpha\beta\rho\,dt.
+$$
+The proof of Theorem \ref{scn_qvprop_thm7} is as follows.
+
+\begin{proof}
+First, consider the case where $\xi$ is an \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_eq1}{elementary predictable} process, so that it is left-continuous and piecewise constant, with discontinuities at some finite set of times $S$. Setting $Z\equiv\int\xi\,dX$ then $Z_t-Z_s=\xi_t(X_t-X_s)$ for any interval $(s,t]$ over which $\xi$ is constant. Then, the covariation calculated along a partition $P=\{0=\tau_0\le\tau_1\le\cdots\uparrow\infty\}$ containing $S$ satisfies,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [Z,Y]^P_t &\displaystyle= \sum_{n=1}^\infty (Z_{\tau_n\wedge t}-Z_{\tau_{n-1}\wedge t})(Y_{\tau_n\wedge t}-Y_{\tau_{n-1}\wedge t})\smallskip\\
+&\displaystyle=\sum_{n=1}^\infty \xi_{\tau_n}(X_{\tau_n\wedge t}-X_{\tau_{n-1}\wedge t})(Y_{\tau_n\wedge t}-Y_{\tau_{n-1}\wedge t})\smallskip\\
+&\displaystyle=\int_0^t\xi\,d[X,Y]^P.
+\end{array}
+$$
+Taking the limit of such partitions gives (\ref{scn_qvprop_eq6}).
+
+Now, let $V$ be the set of processes $\xi\in L^1(X)\cap L^1([X,Y])$ such that (\ref{scn_qvprop_eq6}) is satisfied. As just shown, this includes the elementary predictable processes.
+The idea is to apply the functional monotone class theorem to prove that $V=L^1(X)$.
+
+Let $\xi^n\in V$ be a sequence converging to a limit $\xi\in L^1([X,Y])$, and dominated by some $\alpha\in L^1(X)$.
+Setting $Z^n=\int\xi^n\,dX$, integration by parts gives
+\begin{equation}\label{scn_qvprop_eq8}
+\int\xi^n\,d[X,Y]=[Z^n,Y]
+=Z^nY - \int_0^tY_-\xi^n\,dX-\int Z^n_-\,dY.
+\end{equation}
+By the \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence theorem}, the first two terms on the right \href{\broot/2009/12/22/u-c-p-convergence/}{converge ucp} to the limit with $\xi$ and $Z\equiv\int\xi\,dX$ in place of $\xi^n$ and $Z^n$. Furthermore, as $Z^n\xrightarrow{ucp}Z$, we may pass to a subsequence such that this almost surely converges uniformly on compacts. Then, the dominated convergence theorem shows that the final term on the right hand side of (\ref{scn_qvprop_eq8}) also converges to the limit with $Z$ in place of $Z^n$. Taking the limit $n\to\infty$ and applying integration by parts a second time gives,
+\begin{equation}\label{scn_qvprop_eq9}
+\int\xi^n\,d[X,Y] \xrightarrow{ucp} ZY-\int_0^t Y_-\xi\,dX-\int Z_-\,dY = \left[\int\xi\,dX,Y\right].
+\end{equation}
+In particular, if $\xi^n$ is a uniformly bounded sequence then applying bounded convergence to the left hand side gives (\ref{scn_qvprop_eq6}), so that $\xi\in V$. The \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{monotone class theorem} then says that $V$ contains all bounded predictable processes.
+
+Next, suppose that $\xi^n\to 0$ are bounded predictable processes dominated by $\alpha\in L^1(X)$. Then, (\ref{scn_qvprop_eq9}) says that $\int\xi^n\,d[X,Y]\to 0$ and, by definition, $\alpha$ is $[X,Y]$-integrable in the sense of stochastic integration. Therefore, $L^1(X)\subseteq L^1([X,Y])$.
+
+Any $X$-integrable process $\xi$ is the limit of a sequence of bounded predictable processes $\vert\xi^n\vert\le\vert\xi\vert$. As $\xi\in L^1([X,Y])$, dominated convergence implies that left hand side of (\ref{scn_qvprop_eq9}) tends to $\int\xi\,d[X,Y]$, giving (\ref{scn_qvprop_eq6}) as required.
+
+So far, we have shown that every $X$-integrable process $\xi$ is also $[X,Y]$-integrable, and equation (\ref{scn_qvprop_eq6}) is satisfied.
+
+Setting $Z\equiv\int\xi\,dX$, we have shown that $\xi$ is $[X,Z]$-integrable and $[Z]=\int\xi\,d[X,Z]$. Similarly, $\xi$ is $[X]$-integrable satisfying $[X,Z]=\int\xi\,d[X]$. So, by \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{associativity of stochastic integration}, $\xi^2$ is $X$-integrable and equation (\ref{scn_qvprop_eq7}) follows,
+$$
+\int_0^t\xi^2\,d[X]=\int_0^t\xi\,d[X,Z]=[Z]_t<\infty.
+$$
+Finally, equation (\ref{scn_qvprop_eq5}) follows from the Kunita-Watanabe inequality,
+$$
+\int_0^t\vert\xi\vert\,\vert d[X,Y]\vert\le\sqrt{\int_0^t\xi^2\,d[X]_t\, [Y]_t}<\infty.
+$$
+\end{proof}
+
+A simple consequence of Theorem \ref{scn_qvprop_thm7} is that stopping the covariation of two semimartingales at a stopping time is the same as stopping either of the individual processes.
+
+\begin{corollary}\label{scn_qvprop_cor8}
+If $X,Y$ are semimartingales and $\tau$ is a stopping time then,
+$$
+[X,Y]^\tau = \left[X^\tau,Y\right] = \left[ X, Y^\tau\right].
+$$
+In particular, $[X^\tau]=[X]^\tau$.
+\end{corollary}
+\begin{proof}
+The result follows by integrating $1_{(0,\tau]}$,
+$$
+[X,Y]^\tau=\int 1_{(0,\tau]}\,d[X,Y] = \left[\int 1_{(0,\tau]}\,dX,Y\right]=[X^\tau,Y].
+$$
+\end{proof}
+
+A semimartingale which is small in absolute value does not necessarily have a small quadratic variation or, to state this another way, quadratic variation is not a continuous map under \href{\broot/2009/12/22/u-c-p-convergence/}{ucp convergence}. For example, consider solutions to the stochastic differential equation $dX=dB-\lambda X dt$ for a Brownian motion {\it B}, constant $\lambda > 0$, and initial condition $X_0=0$. This is an \href{http://en.wikipedia.org/wiki/Ornstein\%E2\%80\%93Uhlenbeck_process}{Ornstein-Uhlenbeck process} with mean reversion rate $\lambda$. It can be shown that, as a function of $\lambda$, the solution {\it X} will converge ucp to zero in the limit as $\lambda\to\infty$, but, the quadratic variation $[X]_t=t$ does not depend on $\lambda$ at all.
+Continuity of quadratic variation and covariation can be recovered by, instead, using the stronger \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_sec2}{semimartingale topology}. In the following, $\mathcal{S}$ denotes the space of semimartingales and $X^n\xrightarrow{\rm sm}X$ denotes convergence of a sequence $X^n$ to $X$ in the semimartingale topology.
+
+\begin{lemma}\label{scn_qvprop_lem9}
+Quadratic covariation defines a jointly continuous map
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \mathcal{S}\times\mathcal{S}\to\mathcal{S},\smallskip\\
+&\displaystyle (X,Y)\mapsto[X,Y]
+\end{array}
+$$
+under the semimartingale topology.
+
+That is, if $\{X^n\}_{n\in\N}$, $\{Y^n\}_{n\in\N}$, {\it X}, {\it Y} are semimartingales with $X^n\xrightarrow{\rm sm}X$ and $Y^n\xrightarrow{\rm sm}Y$, then $[X^n,Y^n]\xrightarrow{\rm sm}[X,Y]$ and, furthermore, the variation of $[X^n,Y^n]-[X,Y]$ on any bounded interval tends to zero in probability.
+\end{lemma}
+\begin{proof}
+We start by showing that if $X^n\xrightarrow{\rm sm}0$ then $[X^n]_t\to0$ in probability for a fixed time {\it t}. As \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm2}{semimartingale convergence implies ucp convergence}, the stopping times
+$$
+\tau_n=\inf\left\{s\ge0\colon\vert X^n_s\vert\ge1\right\}
+$$
+tend to infinity in probability. So, it is enough to show that $[X^n]_{\tau_n\wedge t}$ tends to zero in probability. Using integration by parts,
+$$
+[X^n]_{\tau_n\wedge t}=(X^n_{\tau_n\wedge t})^2-(X^n_0)^2-2\int_0^t1_{(0,\tau_n]}X^n_-\,dX^n.
+$$
+The first two terms on the right hand side tend to zero in probability, by ucp convergence. For the final term, for any fixed {\it n}, note that $1_{(0,\tau_n]}X^n_-$ is left-continuous, adapted, and bounded by 1 and, hence, can be written as the limit of a sequence of elementary predictable processes $\vert\xi^m\vert\le1$. For example, we  can take $\xi^m_s=1_{\{k/m < \tau_n\}}X^n_{k/m}$ over $k < ms\le k+1$. Recalling that $D^{\rm sm}_t(X)$ denotes the supremum of $\E[\vert\xi_0X_0+\int_0^t\xi\,dX\vert\wedge1]$ over bounded elementary processes $\vert\xi\vert\le1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left\vert\int_0^t1_{(0,\tau_n]}X^n_-\,dX^n\right\vert\wedge1\right]&\displaystyle=\lim_{m\to\infty}\E\left[\left\vert\int_0^t\xi^m\,dX^n\right\vert\wedge1\right]\smallskip\\&\displaystyle\le D^{\rm sm}_t(X^n).
+\end{array}
+$$
+Here, bounded convergence has been used to write the integral as a limit of integrals over $\xi^m$.
+By definition of the semimartingale topology, $D^{\rm sm}_t(X^n)\to0$ as {\it n} tends to infinity and, therefore, we have shown that $\int_0^t1_{(0,\tau_n]}X^n_-\,dX^n$ tends to zero in probability. So, $[X^n]_t\to0$ in probability as claimed.
+
+Now suppose that $X^n\xrightarrow{\rm sm}X$ and $Y^n\xrightarrow{\rm sm}Y$. By the bilinearity of quadratic covariations,
+$$
+[X^n,Y^n]-[X,Y]=[X^n-X,Y^n-Y]+[X^n-X,Y]+[X,Y^n-Y].
+$$
+Applying the Kunita-Watanabe inequality (Theorem \ref{scn_qvprop_thm6})  to each of the three terms on the right hand side shows that this has variation bounded by
+$$
+\sqrt{[X^n-X]_t[Y^n-Y]_t}+\sqrt{[X^n-X]_t[Y]_t}+\sqrt{[X]_t[Y^n-Y]_t}
+$$
+on an interval $[0,t]$. However, by what was shown above, this tends to zero in probability as {\it n} goes to infinity. So, we have proved the `furthermore' part of the statement.
+
+Finally, letting $V^n_t$ denote the variation of $[X^n,Y^n]-[X,Y]$ over the interval $[0,t]$ and letting $\vert\xi^n\vert\le1$ be a sequence of elementary processes,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\left\vert\int_0^t\xi^n\,d[X^n,Y^n]-\int_0^t\xi^n\,d[X,Y]\right\vert&\displaystyle\le\int_0^t\vert\xi^n\vert\,dV^n\smallskip\\&\displaystyle\le V^n_t\to 0
+\end{array}
+$$
+in probability as {\it n} tends to infinity. So $[X^n,Y^n]$ tends to $[X,Y]$ in the semimartingale topology.
+\end{proof}
+
+
+
+\end{document}

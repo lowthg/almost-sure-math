@@ -1,0 +1,171 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Extending the Stochastic Integral}\fi
+
+In the previous post, I used the property of bounded convergence in probability to define \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} for bounded predictable integrands.
+For most applications, this is rather too restrictive, and in this post the integral will be extended to unbounded integrands. As bounded convergence is not much use in this case, the dominated convergence theorem will be used instead.
+
+The first thing to do is to define a class of integrable processes for which the integral with respect to $X$ is well-defined. Suppose that $\xi^n$ is a sequence of predictable processes dominated by any such $X$-integrable process $\alpha$, so that $\vert\xi^n\vert\le\vert\alpha\vert$ for each $n$. If this sequence converges to a limit $\xi$, then \emph{dominated convergence in probability} states that the integrals converge in probability,
+\begin{equation}\label{scn_int2_eq1}
+\int_0^t\xi^n\,dX\to\int_0^t\xi\,dX\ \ \text{(in probability)}
+\end{equation}
+as $n\to\infty$.
+\more
+
+We can now define the $X$-integrable processes as the largest class of predictable processes for which dominated convergence can possibly hold. That is, they are `good dominators'. This ensures that we include all possible integrands, and it is easy to show that stochastic integration is indeed well defined for such integrands.
+The definition necessarily only involves integration with respect to bounded predictable integrands, as that is all we have defined so far.
+
+\begin{definition}\label{scn_int2_def1}
+Let $X$ be a semimartingale. Then, $L^1(X)$ consists of the set of predictable processes $\alpha$ such that, for each $t\ge 0$ and sequence of bounded predictable processes $\xi^n\to 0$ with $\vert\xi^n\vert\le \vert\alpha\vert$, then $\int_0^t\xi^n\,dX\to 0$ in probability as $n\to \infty$.
+
+Alternatively, processes in $L^1(X)$ are called $X$-integrable.
+\end{definition}
+
+Alternative approaches to stochastic integration often define the class of $X$-integrable processes with regard to specific decompositions of $X$. Alternatively, as I shall show in a later post, a predictable process $\xi$ is $X$-integrable if and only if
+$$
+\left\{\int_0^t\alpha\,dX\colon\vert\alpha\vert\le\vert\xi\vert\text{ is bounded and predictable}\right\}
+$$
+is bounded in probability for each $t\ge 0$.
+However, I prefer the definition above, as it seems to be much more direct and it is clear that all integrands should satisfy this definition. Furthermore, the properties of stochastic integrals follow easily from this.
+Note that, by bounded convergence, $L^1(X)$ includes all bounded predictable processes. As we would hope, it is closed under taking linear combinations.
+
+\begin{lemma}\label{scn_int2_lem2}
+Let $X$ be a semimartingale. Then, the class of $X$-integrable processes is a vector space.
+Furthermore, if $\vert\alpha\vert\le\vert\beta\vert$ for any predictable process $\alpha$ and $X$-integrable process $\beta$, then $\alpha$ is also $X$-integrable.
+\end{lemma}
+\begin{proof}
+First, the `furthermore' statement is a trivial consequence of the definition. 
+To prove the result, it is enough to show that $\alpha+\beta\in L^1(X)$ for all $\alpha,\beta\in L^1(X)$. Then, suppose that $\vert\xi^n\vert\le\vert\alpha+\beta\vert$ is a sequence of bounded predictable processes tending to zero. Setting
+$$
+\alpha^n=\max\left(\min\left(\xi^n,\vert\alpha\vert\right),-\vert\alpha\vert\right),\ \beta^n=\xi^n-\alpha^n
+$$
+gives $\vert\alpha^n\vert\le\vert\alpha\vert$ and $\vert\beta^n\vert\le\vert\beta\vert$ and $\alpha^n,\beta^n\to 0$. So, applying dominated convergence to $\alpha^n,\beta^n$ individually gives
+$$
+\int_0^t\xi^n\,dX=\int_0^t\alpha^n\,dX+\int_0^t\beta^n\,dX\to 0
+$$
+in probability as $n\to 0$. By definition, this shows that $\alpha+\beta\in L^1(X)$.
+\end{proof}
+
+Now that we have chosen the largest possible class of predictable processes which can work as integrands, stochastic integration is defined in a similar way as for bounded integrands. That is, it agrees with the explicit expression for the elementary integrands, and satisfies dominated convergence.
+
+\begin{definition}\label{scn_int2_def3}
+Let $X$ be a semimartingale and $t\ge 0$. Then, the stochastic integral up to $t$ is a map
+$$
+L^1(X)\to L^0,\ \ \xi\mapsto\int_0^t\xi\,dX
+$$
+\begin{itemize}
+\item agrees with the \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_eq1}{explicit expression for elementary integrands}.
+\item satisfies dominated convergence in probability (\ref{scn_int2_eq1}).
+\end{itemize}
+\end{definition}
+
+As we would hope, this definition is indeed enough to uniquely specify the stochastic integral.
+
+\begin{lemma}\label{scn_int2_lem4}
+Let $X$ be a semimartingale. Then, the stochastic integral given by Definition \ref{scn_int2_def3} is uniquely defined, is linear in the integrand, and agrees with the previous \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def1}{definition for bounded predictable integrands}.
+\end{lemma}
+\begin{proof}
+As $L^1(X)$ contains the bounded predictable processes, bounded convergence in probability is just a special case of dominated convergence. So, if it exists, the integral must coincide with that given by the previous definition for bounded integrands.
+
+Conversely, as $X$ is a semimartingale, the integral is defined for bounded integrands. It just needs to be extended to all $X$-integrable processes. For any $\xi\in L^1(X)$ choose a sequence $\xi^n\to\xi$ of bounded predictable processes which is dominated by some process $\alpha\in L^1(X)$. For example, this can be achieved by setting $\xi^n=\max(\min(\xi,n),-n)$, so $\vert\xi^n\vert\le\vert\xi\vert$.
+Given such a sequence it follows that $\xi^m-\xi^n$ is dominated by $2\alpha\in L^1(X)$ and tends to zero as $m,n\to\infty$. So,
+$$
+\int_0^t\xi^m\,dX-\int_0^t\xi^n\,dX = \int_0^t(\xi^m-\xi^n)\,dX\to 0
+$$
+in probability as $m,n\to\infty$. By completeness under convergence in probability, this allows us to define
+\begin{equation}\label{scn_int2_eq2}
+\int_0^t\xi\,dX\equiv\lim_{n\to\infty}\int_0^t\xi^n\,dX
+\end{equation}
+under convergence in probability. It needs to be shown that this definition is independent of the sequence $\xi^n$ chosen. So, suppose that $\zeta^n\to\xi$ is any other sequence of bounded predictable processes dominated by some $\beta\in L^1(X)$. Then, $\xi^n-\zeta^n$ is dominated by $\vert\alpha\vert+\vert\beta\vert\in L^1(X)$ and
+$$
+\lim_{n\to\infty}\int_0^t\xi^n\,dX-\lim_{n\to\infty}\int_0^t\zeta^n\,dX=\lim_{n\to\infty}\int_0^t(\xi^n-\zeta^n)\,dX= 0,
+$$
+so equation (\ref{scn_int2_eq2}) uniquely defines the integral. Furthermore, if $\xi$ is bounded, taking $\xi^n=\xi$ shows that the integral is consistent with the definition for bounded integrands.
+
+Now, let us prove linearity. If $\alpha,\beta\in L^1(X)$ and $\lambda,\mu$ are real numbers, then choose sequences of bounded predictable processes $\alpha^n\to\alpha$, $\beta^n\to\beta$ which are dominated by some $X$-integrable process. As $L^1(X)$ is a vector space, $\lambda\alpha^n+\mu\beta^n$ will also be dominated by an element of $L^1(X)$. Linearity for bounded integrands gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t(\lambda\alpha+\mu\beta)\,dX &\displaystyle =\lim_{n\to\infty}\int_0^t(\lambda\alpha^n+\mu\beta^n)\,dX\smallskip\\
+&\displaystyle=\lambda\lim_{n\to\infty}\int_0^t\alpha^n\,dX+\mu\int_0^t\beta^n\,dX\smallskip\\
+&\displaystyle =\lambda\int_0^t\alpha\,dX+\mu\int_0^t\beta\,dX
+\end{array}
+$$
+as required.
+
+Finally, we can prove that dominated convergence in probability holds. Let $\xi^n\to\xi$ be predictable processes dominated by some $\alpha\in L^1(X)$. Then, by equation (\ref{scn_int2_eq2}), there exist bounded predictable processes $\vert\alpha^n\vert\le\vert\xi^n-\xi\vert$ satisfying
+$$
+\P\left(\left\vert\int_0^t\alpha^n\,dX-\int_0^t(\xi^n-\xi)\,dX\right\vert>1/n\right)<1/n.
+$$
+Then, $\alpha^n$ tends to zero and is dominated by $2\alpha$ giving,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t\xi^n\,dX - \int_0^t\xi\,dX &\displaystyle =\left(\int_0^t(\xi^n-\xi)\,dX-\int_0^t\alpha^n\,dX\right)+\int_0^t\alpha^n\,dX\smallskip\\
+&\displaystyle \to 0
+\end{array}
+$$
+in probability as $n\to\infty$, as required.
+\end{proof}
+
+\subsection*{Choosing a good version}
+\label{scn_int2_sec2}
+
+As stochastic integration of an integrand $\xi$ with respect to a semimartingale $X$ exists up to all times $t\ge 0$, it defines a new stochastic process $Y_t\equiv\int_0^t\xi\,dX$.
+Note, however, that the integral takes values in the space $L^0$, of random variables defined up to almost sure equivalence. Therefore, the value of the process $Y$ at each time is only defined up to probability one. As discussed in a previous post, this means that the sample paths $t\mapsto Y_t$ are not well defined (even up to a set of zero probability), and it is important to choose a good \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{version} of the process.
+In fact, it is always possible to choose \href{\broot/2009/12/18/cadlag-modifications/}{cadlag versions} of stochastic integrals, which are then \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{uniquely defined up to evanescence}. The following result shows that stochastic integrals do indeed have cadlag modifications and, in fact, are semimartingales.
+
+\begin{lemma}\label{scn_int2_lem5}
+Let $X$ be a semimartingale, $\xi$ be an $X$-integrable process, and set $Y_t=\int_0^t\xi\,dX$ for each time $t\ge 0$.
+
+Then, $Y$ is an adapted process with respect to which the stochastic integral is well defined for all bounded predictable processes, satisfying
+\begin{equation}\label{scn_int2_eq3}
+\int_0^t\alpha\,dY=\int_0^t\alpha\xi\,dX.
+\end{equation}
+Furthermore, $Y$ has a cadlag version.
+\end{lemma}
+\begin{proof}
+For elementary predictable processes $\xi,\alpha$, equality (\ref{scn_int2_eq3}) follows directly from the explicit expression for the integrals. It needs to be shown that this extends to all $X$-integrable processes $\xi$, which can be done using the functional monotone class theorem.
+
+Fixing an elementary process $\alpha$, let $V$ consist of the set of all $X$-integrable processes $\xi$ for which $Y_t\equiv\int_0^t\xi\,dX$ is adapted and (\ref{scn_int2_eq3}) is satisfied. This includes all elementary predictable processes and, by bounded convergence in probability, is closed under limits of uniformly bounded sequences. Hence, the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{functional monotone class theorem} implies that $V$ contains all bounded predictable processes. Then, applying dominated convergence, $V$ contains all $X$-integrable processes.
+
+This shows that $Y$ is adapted and that equation (\ref{scn_int2_eq3}) is satisfied for elementary processes $\alpha$. This needs to be extended to all bounded predictable processes. However, in that case (\ref{scn_int2_eq3}) can be used to define the integral with respect to $Y$. Then, dominated convergence applied to integrals with respect to $X$ shows that this definition of the integral $\int_0^t\alpha\,dY$ does indeed satisfy the bounded convergence theorem, as required. So, by uniqueness of the definition of the stochastic integral, (\ref{scn_int2_eq3}) is satisfied.
+
+Finally, as we have shown previously, existence of stochastic integrals with respect to $Y$ is enough to imply the \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_lem2}{existence of a cadlag version}.
+\end{proof}
+
+Finally, then, the full definition of the stochastic integral is as follows.
+
+\begin{definition}\label{scn_int2_def6}
+Let $X$ be a semimartingale. Then, for $\xi\in L^1(X)$, the stochastic integral $t\mapsto\int_0^t\xi\,dX$ is a cadlag process satisfying Definition \ref{scn_int2_def3} for each fixed time $t\ge 0$.
+\end{definition}
+
+\subsection*{Notation}
+\label{scn_int2_sec3}
+
+I now mention some notation which will be used for the stochastic integral in these notes. When the integral is written without explicitly putting in the limits, then it will refer to the cadlag process rather than the value at any fixed time. E.g., $Y=\int\xi\,dX$ is equivalent to $Y_t=\int_0^t\xi\,dX$ for each $t$.
+
+Often, the briefer \emph{differential notation} will be used which, in many situations, can be considerably easier to read. In this notation a differential $dX$ just represents a process $X$, up to addition of a constant. Left-multiplication, $\xi\,dX$, represents stochastic integration,
+$$
+dY = \xi\,dX\ \Leftrightarrow\ Y=Y_0+\int\xi\,dX.
+$$
+\end{document}

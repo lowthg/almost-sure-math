@@ -1,0 +1,196 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Quadratic Variations and Integration by Parts}\fi
+
+
+A major difference between standard integral calculus and stochastic calculus is the existence of \emph{quadratic variations} and \emph{covariations}. Such terms show up, for example, in the stochastic version of the integration by parts formula.
+
+For motivation, let us start by considering a standard argument for differentiable processes. The increment of a process $X$ over a time step $\delta t>0$ can be written as $\delta X_t\equiv X_{t+\delta t}-X_t$. The following identity is easily verified,
+\begin{equation}\label{scn_ibp_eq1}
+\delta XY = X\delta Y + Y\delta X + \delta X \delta Y.
+\end{equation}
+Now, divide the time interval $[0,t]$ into $n$ equal parts. That is, set $t_k=kt/n$ for $k=0,1,\ldots,n$. Then, using $\delta t=1/n$ and summing equation (\ref{scn_ibp_eq1}) over these times,
+\begin{equation}\label{scn_ibp_eq2}
+X_tY_t -X_0Y_0=\sum_{k=0}^{n-1} X_{t_k}\delta Y_{t_k} +\sum_{k=0}^{n-1}Y_{t_k}\delta X_{t_k}+\sum_{k=0}^{n-1}\delta X_{t_k}\delta Y_{t_k}.
+\end{equation}
+If the processes are continuously differentiable, then the final term on the right hand side is a sum of $n$ terms, each of order $1/n^2$, and therefore is of order $1/n$. This vanishes in the limit $n\to\infty$, leading to the integration by parts formula
+$$
+X_tY_t-X_0Y_0 = \int_0^t X\,dY + \int_0^t Y\,dX.
+$$
+
+Now, suppose that $X,Y$ are \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motions}. Then, $\delta X,\delta Y$ are normal random variables with standard deviation $\sqrt{\delta t}$. It follows that the final term on the right hand side of (\ref{scn_ibp_eq2}) is a sum of $n$ terms each of which is, on average, of order $1/n$. So, even in the limit as $n$ goes to infinity, it does not vanish. Consequently, in stochastic calculus, the integration by parts formula requires an additional term, which is called the \emph{quadratic covariation} (or, just covariation) of $X$ and $Y$.\more
+
+There are several methods of defining quadratic variations, but my preferred approach is to use limits along partitions. A stochastic partition $P$ of the nonnegative real numbers $\R_+$ is taken to mean a sequence of stopping times, starting at zero and increasing to infinity in the limit,
+\begin{equation}\label{scn_ibp_eq3}
+P = \left\{0=\tau_0\le\tau_1\le\tau_2\le\cdots\uparrow\infty\right\}.
+\end{equation}
+Along such a partition, the approximation $[X]^P$ to the quadratic variation of $X$ and the approximation $[X,Y]^P$ to the covariation of $X$ and $Y$ is,
+\begin{equation}\label{scn_ibp_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X]^P_t &\displaystyle= \sum_{n=1}^\infty\left(X_{\tau_n\wedge t}-X_{\tau_{n-1}\wedge t}\right)^2,\smallskip\\
+\displaystyle [X,Y]^P_t &\displaystyle = \sum_{n=1}^\infty\left(X_{\tau_n\wedge t}-X_{\tau_{n-1}\wedge t}\right)\left(Y_{\tau_n\wedge t}-Y_{\tau_{n-1}\wedge t}\right).
+\end{array}
+\end{equation}
+Note that the times $\tau_n\wedge t$ are eventually constant and equal to $t$, so the sums above only contain finitely many nonzero terms.
+If $P$ is a stochastic partition of $\R_+$ then $P^t\equiv\{\tau_0\wedge t,\tau_1\wedge t,\ldots\}$ is a partition of the interval $[0,t]$. Its \emph{mesh} is the longest subinterval
+$$
+\vert P^t\vert  = \max_n\left(\tau_n\wedge t-\tau_{n-1}\wedge t\right).
+$$
+For stochastic partitions, this is a random variable. The quadratic variation and covariation are then equal to the limit of the approximations (\ref{scn_ibp_eq4}) as the mesh goes to zero. At any fixed time, this limit converges in probability. However, looking at the paths of the processes, the stronger property of \href{\broot/2009/12/22/u-c-p-convergence/}{uniform convergence on compacts in probability} (ucp) is obtained. The proof is given further below.
+
+\begin{theorem}[Quadratic Variations and Covariations]\label{scn_ibp_thm1}
+Let $X,Y$ be \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}. Then, there exist cadlag adapted processes $[X]$ and $[X,Y]$ satisfying the following.
+
+For any sequence $P_n$ of stochastic partitions of $\R_+$ such that, for each $t\ge 0$, the mesh $\vert P_n^t\vert$ tends to zero in probability as $n\to\infty$, the following limits hold
+\begin{equation}\label{scn_ibp_eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X]^{P_n}&\displaystyle\xrightarrow{\rm ucp}[X],\smallskip\\
+\displaystyle [X,Y]^{P_n}&\displaystyle\xrightarrow{\rm ucp}[X,Y],
+\end{array}
+\end{equation}
+as $n\to\infty$. Furthermore, convergence also holds in the semimartingale topology.
+\end{theorem}
+
+The process $[X]$ is called the quadratic variation of $X$ and $[X,Y]$ is the (quadratic) covariation of $X$ and $Y$.
+Note that, as $[X,Y]^P$ is symmetric and bilinear in $X,Y$ with $[X,X]^P=[X]^P$, then the same holds for $[X,Y]$. That is,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \left[ \lambda X+\mu Y,Z\right ] = \lambda [X,Z] + \mu [Y,Z],\smallskip\\
+&\displaystyle \left[ X, \lambda Y+\mu Z\right ] = \lambda [X,Y] + \mu [X,Z],\smallskip\\
+&\displaystyle [X,Y] = [Y,X],\ [X] = [X,X],
+\end{array}
+$$
+for semimartingales $X,Y,Z$ and real numbers $\lambda,\mu$. It is clear that $[X]_0=[X,Y]_0=0$.
+The following properties also follow easily from the definition. Recall that an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} is a cadlag adapted process with almost surely finite variation over all bounded time intervals, and such processes are semimartingales.
+
+\begin{lemma}\label{scn_ibp_lem2}\
+\begin{itemize}
+\item If $X$ is a semimartingale then $[X]$ is a cadlag adapted and increasing processes.
+\item If $X,Y$ are semimartingales then $[X,Y]$ is an FV process.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Choose times $s<t$. If $P$ is any stochastic partition as in (\ref{scn_ibp_eq3}) with $\tau_m=s$ for some $m$ then,
+$$
+[X]^P_t-[X]^P_s = \sum_{n=m+1}^\infty\left(X_{\tau_n\wedge t}-X_{\tau_{n-1}\wedge t}\right)^2\ge 0.
+$$
+Taking limits of such partitions gives $[X]_t-[X]_s\ge 0$ as required.
+Then, the \href{http://en.wikipedia.org/wiki/Polarization_identity}{polarization identity} expresses $[X,Y]=([X+Y]-[X-Y])/4$ as the difference of increasing processes and, as such, is an FV process.
+\end{proof}
+
+In particular, quadratic variations variations and covariations are semimartingales. The following differential notation is sometimes used,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dX^2 &\displaystyle\equiv d[X],\smallskip\\
+\displaystyle dXdY &\displaystyle\equiv d[X,Y].
+\end{array}
+$$
+
+The stochastic version of the integration by parts formula is as follows. Sometimes, this result is used as the definition of quadratic covariations instead of using partitions as above.
+
+\begin{theorem}[Integration by Parts]\label{scn_ibp_thm3}
+If $X,Y$ are semimartingales then
+\begin{equation}\label{scn_ibp_eq6}
+XY = X_0Y_0+\int X_{-}\,dY + \int Y_{-}\,dX+[X,Y].
+\end{equation}
+\end{theorem}
+
+The proof of this is given along with the existence of quadratic variations below. The special case with $X=Y$ is often useful,
+\begin{equation}\label{scn_ibp_eq7}
+X^2 = X_0^2 + 2\int X_{-}\,dX + [X].
+\end{equation}
+Note that, in differential notation (\ref{scn_ibp_eq6}) is simply
+$$
+dXY = X_{-}dY + Y_{-}dX + dXdY,
+$$
+which is the stochastic differential version of equation (\ref{scn_ibp_eq1}). As $[X,Y]$ is a semimartingale, the following corollary of the integration by parts formula is obtained.
+
+\begin{corollary}\label{scn_ibp_cor4}
+If $X,Y$ are semimartingales, then so is $XY$.
+\end{corollary}
+
+
+\subsection*{Quadratic Variation of Brownian motion}
+\label{scn_ibp_sec2}
+
+As standard Brownian motion, $B$, is a semimartingale, Theorem \ref{scn_ibp_thm1} guarantees the existence of the quadratic variation. To calculate $[B]_t$, any sequence of partitions whose mesh goes to zero can be used. For each $n$, the quadratic variation on a partition of $n$ equally spaced subintervals of $[0,t]$ is
+$$
+V^n\equiv \sum_{k=1}^n (B_{kt/n}-B_{(k-1)t/n})^2.
+$$
+The terms $B_{kt/n}-B_{(k-1)t/n}$ are normal with zero mean and variance $t/n$. So, their squares have mean $t/n$ and variance $2t^2/n^2$, giving the following for $V^n$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \E[V^n] &\displaystyle = \sum_{k=1}^n\E\left[(B_{kt/n}-B_{(k-1)t/n})^2\right]=\sum_{k=1}^nt/n=t,\smallskip\\
+\displaystyle {\rm Var}[V^n] &\displaystyle = \sum_{k=1}^n {\rm Var}\left[(B_{kt/n}-B_{(k-1)t/n})^2\right]=\sum_{k=1}^n2t^2/n^2=2t^2/n.
+\end{array}
+$$
+The variance vanishes as $n$ goes to infinity, $\E[(V^n-t)^2]\to 0$. This gives the quadratic variation as simply
+\begin{equation}\label{scn_ibp_eq8}
+[B]_t = t.
+\end{equation}
+Using bilinearity of quadratic covariations, this result can be generalized to obtain the quadratic covariations of correlated Brownian motions.
+Two Brownian motions $B^1,B^2$ have correlation $\rho$ if, for each $t>s$, $\delta B^1\equiv B^1_t-B^1_s$ and $\delta B^2\equiv B^2_t-B^2_s$ are independent of $\mathcal{F}_s$ and jointly normal with correlation $\rho$. That is, their covariance is $\rho(t-s)$. If $X=\lambda(B^1 + B^2)$ for a constant $\lambda$ then it follows that $\delta X\equiv X_t-X_s$ is normal with variance
+$$
+\E[(\delta X)^2]=\lambda^2\E[(\delta B^1)^2+(\delta B^2)^2+2\delta B^1\delta B^2]=\lambda^2(2+2\rho)(t-s).
+$$
+If we choose $\lambda^2=1/(2+2\rho)$ then this shows that $X$ is a standard Brownian motion, with quadratic variation given by (\ref{scn_ibp_eq8}). Bilinearity of covariations can be applied,
+$$
+t=[X]_t=\lambda^2([B^1]_t+2[B^2]_t+2[B^1,B^2]_t)=2\lambda^2(t+[B^1,B^2]_t).
+$$
+Substituting back in $\lambda^2=1/(2+2\rho)$, rearranging this expression gives the following for the covariation of the correlated Brownian motions,
+$$
+[B^1,B^2]_t=\rho t.
+$$
+In particular, independent Brownian motions have zero covariation.
+
+\subsection*{Existence of Quadratic Variations}
+
+It remains to prove that the quadratic variations and covariations defined by Theorem \ref{scn_ibp_thm1}  do indeed exist, and then that the integration by parts formula is satisfied. In fact, it is easier to first define $[X,Y]$ to be the unique process satisfying equation (\ref{scn_ibp_eq6}), and then show that the limit stated by Theorem \ref{scn_ibp_thm1} holds.
+It follows directly from this definition that $[X,Y]$ is a cadlag adapted process. Taking $[X]\equiv [X,X]$ then it is enough to prove the limit $[X]^{P_n}\to [X]$. The corresponding limit for the covariation will follow from the polarization identities $4[X,Y]^P=[X+Y]^P-[X-Y]^P$ and $4[X,Y]=[X+Y]-[X-Y]$.
+
+The method of proof will be to express $[X]^P-[X]$ as a stochastic integral, so that the \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence theorem} can be used to show that this tends to zero as the mesh of the partition vanishes.
+Fixing a time $t$ and partition $P$, as in equation (\ref{scn_ibp_eq3}), the square of the change in $X$ across an interval, $\delta X_n\equiv X_{\tau_n\wedge t}-X_{\tau_{n-1}\wedge t}$, can be rearranged as
+$$
+\delta X_n^2 = X_{\tau_n\wedge t}^2-X_{\tau_{n-1}\wedge t}^2-2X_{\tau_{n-1}\wedge t}\delta X_n.
+$$
+The last term on the right can be expressed as the integral of $2X_{\tau_{n-1}}$ with respect to $X_s$ between the limits $\tau_{n-1}\wedge t$ and $\tau_n\wedge t$. Also substituting in the integration by parts formula (\ref{scn_ibp_eq7}) for the first two terms,
+$$
+\delta X_n^2 = [X]_{\tau_n\wedge t}-[X]_{\tau_{n-1}\wedge t}+2\int_0^t (X_{s-}-X_{\tau_{n-1}})1_{\{\tau_{n-1}<s\le \tau_n\}}\,dX_s.
+$$
+If we sum this expression over $n$, then the integrand in the final term becomes
+$$
+\alpha^P_s\equiv\sum_{n=1}^\infty (X_{s-}-X_{\tau_{n-1}})1_{\{\tau_{n-1}< s\le \tau_n\}}
+$$
+giving the following expression for the quadratic variation along a partition
+\begin{equation}\label{scn_ibp_eq9}
+[X]^P_t = [X]_t + 2\int_0^t \alpha^P \,dX.
+\end{equation}
+Now, let $P_k$ be a sequence of such partitions whose mesh $\vert P^t_k\vert$ goes to zero as $k\to\infty$. It is clear from the left continuity of $X_{s-}$ that $\alpha^{P_k}_s\to 0$. Furthermore, $\vert \alpha^{P_k}_s\vert\le 2\sup_{u < s}\vert X_u\vert$, which is locally bounded. Then, the dominated convergence theorem says that $\int\alpha^{P_k}\,dX\to 0$, converging ucp and in the semimartingale topology.  Putting this into (\ref{scn_ibp_eq9}) gives $[X]^{P_k}\to [X]$ as required.
+
+This proves the result in the case where $\vert P^t_k\vert\to 0$ everywhere for all $t$. The final thing to do is to generalize to the case where $\vert P^t_k\vert$ only goes to zero in probability. However, in that case it is possible to pass to a subsequence $\tilde P_k$ satisfying $\P(\vert\tilde P_k^{t}\vert>1/k)<2^{-k}$ for all $t\le k$. The \href{http://en.wikipedia.org/wiki/Borel\%E2\%80\%93Cantelli_lemma}{Borel-Cantelli lemma} guarantees that $\vert \tilde P_k^t\vert\to 0$ almost everywhere for all $t$. The above proof then shows that $[X]^{\tilde P_k}\to [X]$, converging ucp and in the semimartingale topology.
+Then, by this same argument, every subsequence of $[X]^{P_k}$ itself has a subsequence converging to  $[X]$. As the cadlag processes under the ucp and semimartingale topologies is a metric space, this is enough to guarantee convergence of the original sequence.
+\end{document}

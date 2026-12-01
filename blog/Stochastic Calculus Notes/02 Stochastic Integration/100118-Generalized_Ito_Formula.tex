@@ -1,0 +1,221 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Generalized Ito Formula}\fi
+
+Recall that \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} expresses a twice differentiable function $f$ applied to a continuous \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} $X$ in terms of stochastic integrals, according to the following formula
+\begin{equation}\label{scn_genito_eq1}
+f(X) = f(X_0)+\int f^\prime(X)\,dX + \frac{1}{2}\int f^{\prime\prime}(X)\,d[X].
+\end{equation}
+In this form, the result only applies to continuous processes but, as I will show in this post, it is possible to generalize to arbitrary noncontinuous semimartingales. The result is also referred to as Ito's lemma or, to distinguish it from the special case for continuous processes, it is known as the \emph{generalized Ito formula} or generalized Ito's lemma.
+
+If equation (\ref{scn_genito_eq1}) is to be extended to noncontinuous processes then, there are two immediate points to be considered. The first is that if the process $X$ is not continuous then it need not be a \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} process, so $f^\prime(X),f^{\prime\prime}(X)$ need not be predictable either. So, the integrands in (\ref{scn_genito_eq1}) will not be $X$-integrable. To remedy this, we should instead use the left limits $X_{t-}$ in the integrands, which is left-continuous and adapted and therefore is predictable. The second point is that the jumps of the left hand side of (\ref{scn_genito_eq1}) are equal to $\Delta f(X)$ and, on the right, they are $f^\prime(X_-)\Delta X+\frac{1}{2}f^{\prime\prime}(X_-)\Delta X^2$. There is no reason that these should be equal, and (\ref{scn_genito_eq1}) cannot possibly hold in general. To fix this, we can simply add on the correction to the jump terms on the right hand side,
+\begin{equation}\label{scn_genito_eq2}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle f(X_t) =&\displaystyle f(X_0)+\int_0^t f^\prime(X_-)\,dX + \frac{1}{2}\int_0^t f^{\prime\prime}(X_-)\,d[X]\smallskip\\
+&\displaystyle +\sum_{s\le t}\left(\Delta f(X_s)-f^\prime(X_{s-})\Delta X_s-\frac{1}{2}f^{\prime\prime}(X_{s-})\Delta X_s^2\right).
+\end{array}
+\end{equation}
+\more
+By using a second order Taylor expansion of $f$, the term inside the summation is almost surely bounded by a multiple of $\Delta X^2$. As it was previously shown that the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor2}{jumps of a semimartingale} satisfy $\sum_{s\le t}\Delta X^2_s<\infty$, the summation above is guaranteed to be absolutely convergent. So, equation (\ref{scn_genito_eq2}) makes sense, and the jump sizes on both sides agree. In fact, (\ref{scn_genito_eq2}) is true for for all semimartingales, and this is precisely the generalized Ito formula for one dimensional processes.
+
+Before giving the full statement, it helps to introduce a bit of notation to simplify things a bit. Any \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} $V$ can be split into two parts. Its purely discontinuous part is the sum of its jumps, $V^d_t=\sum_{s\le t}\Delta V_s$, and its purely continuous part is $V^c=V-V^d$. In particular, I will make use of the purely continuous parts of the quadratic variation and covariations of semimartingales $X,Y$
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [X]^c_t&\displaystyle\equiv [X]_t-\sum_{s\le t}\Delta X_s^2,\smallskip\\
+\displaystyle [X,Y]^c_t&\displaystyle\equiv [X,Y]_t-\sum_{s\le t}\Delta X_s\Delta Y_s.
+\end{array}
+$$
+Note that, by canceling with the quadratic term $\frac{1}{2}f^{\prime\prime}(X_-)\Delta X^2_s$ in the summation, the quadratic variation $[X]$ in equation (\ref{scn_genito_eq2}) can be replaced by its continuous part. This simplifies the equations a bit.
+
+Next, any jointly measurable process $H_t$, which is only ever nonzero on a countable set of times and satisfies $\sum_{s\le t}\vert H_s\vert<\infty$, can be alternatively be considered as a differential. This is done by simply replacing integration with summation. That is,
+$$
+dY = H\ \iff\ Y_t = Y_0+\sum_{s\le t}H_s.
+$$
+This notation enables equation (\ref{scn_genito_eq2}) to be expressed in differential notation. Also, the continuous part of the quadratic covariation $[X,Y]$ can be written as $d[X,Y]^c=d[X,Y]-\Delta X\Delta Y$.
+
+A d-dimensional process $X=(X^1,\ldots,X^d)$ is said to be a semimartingale if each of its components $X^i$ are semimartingales and finally, as in the previous post, I am using the summation convention where indices which occur twice in a single term are summed over. The full statement of the generalized Ito formula using differential notation is then as follows.
+
+\begin{theorem}[Generalized Ito Formula]\label{scn_genito_thm1}
+Let $X=(X^1,\ldots,X^d)$ be a d-dimensional semimartingale such that $X_t,X_{t-}$ take values in an open subset $U\subseteq\R^d$. Then, for any twice continuously differentiable function $f\colon U\to\R$, $f(X)$ is a semimartingale and,
+\begin{equation}\label{scn_genito_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle df(X) =&\displaystyle D_if(X_-)\,dX^i + \frac{1}{2}D_{ij}f(X)\,d[X^i,X^j]^c\smallskip\\
+&\displaystyle + \left(\Delta f(X) - D_if(X_-)\Delta X^i\right).
+\end{array}
+\end{equation}
+\end{theorem}
+
+The final two terms on the right hand side of (\ref{scn_genito_eq3}) are FV processes. Sometimes, we are only concerned about describing a process up to a finite variation term, in which case the following much simplified version of Ito's formula can be useful.
+
+\begin{corollary}\label{scn_genito_cor2}
+Let $X=(X^1,\ldots,X^d)$ be a d-dimensional semimartingale and $f\colon\R^d\to\R$ be twice continuously differentiable. Then,
+$$
+f(X)=\int D_if(X_-)\,dX^i + V
+$$
+for some FV process $V$.
+\end{corollary}
+
+For example, FV processes \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{only contribute pure jump terms} to quadratic covariations and therefore do not contribute at all to the continuous part. So, Corollary \ref{scn_genito_cor2} has the following consequence.
+
+\begin{corollary}\label{scn_genito_cor3}
+Let $X=(X^1,\ldots,X^d)$ be a d-dimensional semimartingale and $f\colon\R^d\to\R$ be twice continuously differentiable. Then,
+$$
+\left[f(X),Y\right]^c=\int D_if(X)\,d[X^i,Y]^c.
+$$
+for any semimartingale $Y$.
+\end{corollary}
+
+\subsection*{Example: The Dol\'eans exponential}
+\label{scn_genito_sec2}
+
+As previously mentioned, the \href{\broot/2010/01/20/itos-lemma/#scn_ito_sec2}{Dol\'eans exponential} of a semimartingale $X$ is the solution to the integral equation
+$$
+U=1+\int U_-\,dX,
+$$
+and is denoted by $\mathcal{E}(X)$. This can be solved with the help of the generalized Ito formula.
+The continuous part of the quadratic variation satisfies $d[U]^c=U_-\,d[X]^c$ and the jumps are $\Delta U=U_-\Delta X$. Assuming that $U$ remains positive, the generalized Ito formula gives,
+\begin{equation}\label{scn_genito_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle d\log(U) &\displaystyle= U_-^{-1}\,dU-\frac{1}{2}U_-^{-2}\,d[U]^c+(\Delta \log(U)-U_{-}^{-1}\Delta U)\smallskip\\
+&\displaystyle=dX-\frac{1}{2}\,d[X]^c+(\log(1+\Delta X)-\Delta X).
+\end{array}
+\end{equation}
+Here, I have applied the identity
+$$
+\Delta\log(U)=\log(1+U_-^{-1}\Delta U)=\log(1+\Delta X).
+$$
+Integrating (\ref{scn_genito_eq4}) gives,
+$$
+\log(U_t) =X_t-X_0-\frac{1}{2}[X]^c _t+\sum_{s\le t}(\log(1+\Delta X_s)-\Delta X_s).
+$$
+Exponentiating gives the following formula for the Dol\'eans exponential of a general semimartingale
+\begin{equation}\label{scn_genito_eq5}
+\mathcal{E}(X)_t = \exp\left(X_t-X_0-\frac{1}{2}[X]^c_t\right)\prod_{s\le t}e^{-\Delta X_s}(1+\Delta X_s).
+\end{equation}
+
+This gives the general form for the Dol\'eans exponential, but, a brief comment on the derivation above is in order. In order to apply the logarithm, it was assumed that the process remains positive. However, from (\ref{scn_genito_eq5}) it can be seen that it goes negative or zero if there is a jump $\Delta X\le -1$. This problem is not difficult to fix by splitting the process $X$ into two terms, one with the jumps less than -1 removed and the other only containing such jumps. Then, the argument above holds when applied to the first term, and it is easily verified that equation (\ref{scn_genito_eq5}) remains true after adding in the second, piecewise constant, term.
+
+\subsection*{Proof of Ito's Formula}
+\label{scn_genito_sec}
+
+Writing out equation (\ref{scn_genito_eq3}) in integral form, and substituting in the quadratic covariation rather than just its continuous part gives the following,
+\begin{equation}\label{scn_genito_eq6}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle f(X_T) =&\displaystyle f(X_0)+\int_0^TD_if(X_-)\,dX^i + \frac{1}{2}\int_0^T D_{ij}f(X_-)\,d[X^i,X^j]\smallskip\\
+&\displaystyle + \sum_{t\le T}\left(\Delta f(X_t) - D_if(X_{t-})\Delta X^i_t-\frac{1}{2}D_{ij}f(X_{t-})\Delta X^i_t\Delta X^j_t\right).
+\end{array}
+\end{equation}
+We now prove this formula. As the terms on the right hand side are all FV processes or stochastic integrals, this also shows that $f(X)$ is a semimartingale.
+
+For any times $s\le t$, writing $\delta X\equiv X_t-X_s$, a Taylor expansion to second order gives
+\begin{equation}\label{scn_genito_eq7}
+f(X_t) = f(X_s) + D_if(X_s)\delta X^i+\frac{1}{2}D_{ij}f(X_s)\delta X^i\delta X^j + R_{s,t}.
+\end{equation}
+The set $\{X_{t-},X_t\colon t\le T\}$ is almost surely a closed and bounded subset of $U$, for each time $T$. It follows that the remainder term $R_{s,t}$ is almost surely of size $o(\Vert X_t-X_s\Vert^2)$ uniformly over the interval $[0,T]$. So, $\Vert X_t-X_s\Vert^{-2}R_{s,t}\to 0$ whenever $\Vert X_t-X_s\Vert\to 0$ over $s,t\in[0,T]$.
+
+Now, for a given integer n, partition the interval $[0,T]$ into n equal segments. That is, set $t^n_k=kT/n$ for $k=0,1,\ldots,n$. Using the notation $\delta_{n,k}X\equiv X_{t^n_k}-X_{t^n_{k-1}}$, sum (\ref{scn_genito_eq7}) over the intervals $(t^n_{k-1},t^n_k)$,
+\begin{equation}\label{scn_genito_eq8}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle f(X_T) = &\displaystyle f(X_0) + \sum_{k=1}^n D_if(X_{t^n_{k-1}})\delta_{n,k}X^i\smallskip\\
+&\displaystyle+ \frac{1}{2}\sum_{k=1}^nD_{ij}f(X_{t^n_{k-1}})\delta_{n,k}X^i\delta_{n,k}X^j + \sum_{k=1}^n R_{t^n_{k-1},t^n_k}.
+\end{array}
+\end{equation}
+The aim is to show that this converges to equation (\ref{scn_genito_eq6}) in the limit as n goes to infinity. The first two summations have already been dealt with in the previous post, where it was shown that the \href{\broot/2010/01/20/itos-lemma/#scn_ito_lem3}{following limits hold in probability} as $n\to\infty$.
+$$
+\begin{array}{rl}
+&\displaystyle\sum_{k=1}^n D_if(X_{t^n_{k-1}})\delta_{n,k}X^i\to \int_0^T D_if(X_-)\,dX^i,\smallskip\\
+&\displaystyle\sum_{k=1}^nD_{ij}f(X_{t^n_{k-1}})\delta_{n,k}X^i\delta_{n,k}X^j\to\int_0^TD_{ij}f(X_-)\,d[X^i,X^j].
+\end{array}
+$$
+So, the first three terms on the right hand side of equation (\ref{scn_genito_eq8}) do indeed converge to the first three terms on the right hand side of (\ref{scn_genito_eq6}). It only remains to show that the remainder term $\sum_kR_{t^n_{k-1},t^n_k}$ converges to the summation in (\ref{scn_genito_eq6}).
+Note that the remainders $R_{s,t}$ satisfy
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle R_{s,t} &\displaystyle= f(X_t)-f(X_s)-D_{i}f(X_s)\delta X^i
+-\frac{1}{2}D_{ij}f(X_s)\delta X^i\delta X^j\smallskip\\
+&\displaystyle\to\Delta f(X_u)-D_if(X_{u-})\Delta X^i_u - \frac{1}{2}D_{ij}f(X_{u-})\Delta X^i_u\Delta X^j_u
+\end{array}
+$$
+as $s,t\to u$ with $s<u\le t$.
+The result is then given by the following.
+
+\begin{lemma}
+Let $X$ be a d-dimensional semimartingale and $R_{s,t}$ be of size $o(\Vert X_t-X_s\Vert^2)$ uniformly over the interval $[0,T]$. Suppose, furthermore, that there is a process $r_u$ satisfying
+\begin{equation}\label{scn_genito_eq9}
+R_{s,t}\to r_u
+\end{equation}
+as $s,t\to u$ over $s<u\le t$ for all times $u$.
+
+Then $\sum_{t\le T}\vert r_t\vert$ is almost surely finite and,
+\begin{equation}\label{scn_genito_eq10}
+\sum_{k=1}^n R_{t^n_{k-1},t^n_k}\to\sum_{t\le T}r_t
+\end{equation}
+in probability as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+The condition that $R_{s,t}$ is of size $o(\Vert X_t-X_s\Vert^2)$ means that, for $\epsilon>0$, the random variables
+$$
+U(\epsilon)\equiv\sup\left\{\Vert X_t-X_s\Vert^{-2}R_{s,t}\colon s,t\in[0,T],\ 0<\Vert X_t-X_s\Vert\le \epsilon\right\}
+$$
+tend to zero in the limit $\epsilon\to 0$.
+In particular, $\vert R_{s,t}\vert \le V \Vert X_t-X_s\Vert^2$ for some random variable V and, by taking limits, $\vert r_u\vert\le V\Vert\Delta X_u\Vert^2$ giving,
+$$
+\sum_{t\le T}\vert r_t\vert \le V\sum_{t\le T}\Vert\Delta X_t\Vert^2\le V [X^i,X^i]_T<\infty.
+$$
+I now split the proof up into two cases. First, where $R_{s,t}$ is zero for small values of $X_t-X_s$, and then when it is zero for large values of $X_t-X_s$.
+
+So, suppose that $R_{s,t}=0$ whenever $\Vert X_t-X_s\Vert < \epsilon$, for some positive $\epsilon$. Then, limit (\ref{scn_genito_eq10}) holds almost surely. In fact, for large enough n, the terms $R_{t^n_{k-1},t^n_k}$ will all be zero except for those intervals $(t^n_{k-1},t^n_k]$ in which $X$ has a jump of magnitude at least $\epsilon$. So it reduces to a finite sum, and the limit follows from applying (\ref{scn_genito_eq9}) to each term.
+
+Now, suppose that $R_{s,t}=0$ whenever $\Vert X_t-X_s\Vert \ge \epsilon$. Then,
+\begin{equation}\label{scn_genito_eq11}
+\left\vert\sum_{k=1}^nR_{t^n_{k-1},t^n_k}\right\vert\le U(\epsilon)\sum_{k=1}^n\Vert\delta_{n,k}X\Vert^2
+\to U(\epsilon)[X^i,X^i]_T
+\end{equation}
+in probability as $n\to \infty$.
+
+We can now piece these cases together. For any $\epsilon>0$, choose a continuous function $\theta\colon\R_+\to[0,1]$ such that $\theta(x)$ is equal to 1 for $x\ge\epsilon$ and equal to zero for $x<\epsilon/2$.
+
+Applying limit (\ref{scn_genito_eq10}) to the terms $\theta(\Vert X_t-X_s\Vert)R_{s,t}$ and (\ref{scn_genito_eq11}) to $(1-\theta(\Vert X_t-X_s\Vert))R_{s,t}$ gives the following,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\left\vert \sum_{k=1}^n R_{t^n_{k-1},t^n_k}-\sum_{t\le T}r_t\right\vert
+&\displaystyle\le &\displaystyle\left\vert \sum_{k=1}^n \theta(\Vert \delta_{n,k}X\Vert)R_{t^n_{k-1},t^n_k}-\sum_{t\le T}\theta(\Vert\Delta X_t\Vert)r_t\right\vert\smallskip\\
+&&\displaystyle+ U(\epsilon)\sum_{k=1}^n\Vert\delta_{n,k}X\Vert^2+\sum_{t\le T}1_{\{\Vert\Delta X_t\Vert<\epsilon\}}\vert r_t\vert\smallskip\\
+&\displaystyle\to &\displaystyle U(\epsilon)[X^i,X^i]_T + \sum_{t\le T}1_{\{\Vert \Delta X_t\Vert<\epsilon\}}\vert r_t\vert.
+\end{array}
+$$
+in probability as $n\to \infty$. By choosing $\epsilon$ small, the right hand side can be made as small as we like, showing that
+$$
+\left\vert \sum_{k=1}^n R_{t^n_{k-1},t^n_k}-\sum_{t\le T}r_t\right\vert\to 0
+$$
+in probability as $n\to\infty$.
+\end{proof}
+
+\end{document}

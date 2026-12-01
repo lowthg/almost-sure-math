@@ -1,0 +1,201 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Ito's Lemma}\fi
+
+\emph{Ito's lemma}, otherwise known as the \emph{Ito formula}, expresses functions of stochastic processes in terms of stochastic integrals. In standard calculus, the differential of the composition of functions $f(x), x(t)$ satisfies $df(x(t))=f^\prime(x(t))dx(t)$. This is just the \href{http://en.wikipedia.org/wiki/Chain_rule}{chain rule} for differentiation or, in integral form, it becomes the \href{http://en.wikipedia.org/wiki/Integration_by_substitution}{change of variables formula}.
+
+In stochastic calculus, Ito's lemma should be used instead. For a twice differentiable function $f$ applied to a continuous \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} $X$, it states the following,
+$$
+df(X) = f^\prime(X)\,dX + \frac{1}{2}f^{\prime\prime}(X)\,dX^2.
+$$
+This can be understood as a Taylor expansion up to second order in $dX$, where the quadratic term $dX^2\equiv d[X]$ is the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variation} of the process $X$.
+
+A d-dimensional process $X=(X^1,\ldots,X^d)$ is said to be a semimartingale if each of its components, $X^i$, are semimartingales. The first and second order partial derivatives of a function are denoted by $D_if$ and $D_{ij}f$, and I make use of the \href{http://en.wikipedia.org/wiki/Einstein_notation}{summation convention} where indices $i,j$ which occur twice in a single term are summed over.
+Then, the statement of Ito's lemma is as follows.
+
+\begin{theorem}[Ito's Lemma]
+Let $X=(X^1,\ldots,X^d)$ be a continuous d-dimensional semimartingale taking values in an open subset $U\subseteq\R^d$. Then, for any twice continuously differentiable function $f\colon U\to\R$, $f(X)$ is a semimartingale and,
+\begin{equation}\label{scn_ito_eq1}
+df(X) = D_if(X)\,dX^i + \frac{1}{2}D_{ij}f(X)\,d[X^i,X^j].
+\end{equation}
+\end{theorem}\more
+
+To be clear, written out in integral form and explicitly summing over all indices, this is equivalent to the following,
+\begin{equation}\label{scn_ito_eq2}
+f(X) = f(X_0)+\sum_{i=1}^d \int D_if(X)\,dX^i + \frac{1}{2}\sum_{i,j=1}^d\int D_{ij}f(X)\,d[X^i,X^j].
+\end{equation}
+The proof of the result is given below. Ito's lemma has the following consequence for the covariation $[f(X),Y]$ with a semimartingale $Y$.
+The quadratic covariation terms in (\ref{scn_ito_eq2}) are FV processes and, by the \href{\broot/2010/01/19/properties-of-quadratic-variations/}{properties of covariations}, do not contribute, giving
+$$
+\left[f(X),Y\right]=\sum_{i=1}^d \int D_if(X)\,d[X^i,Y].
+$$
+
+\subsection*{Example: The Dol\'eans exponential}
+\label{scn_ito_sec2}
+
+The \emph{Dol\'eans exponential} of a semimartingale $X$ is defined as a process $U$ solving the integral equation
+\begin{equation}\label{scn_ito_eq3}
+U = 1 + \int U_-\,dX
+\end{equation}
+so, in differential notation, $dU=U_-\,dX$.
+The symbol $\mathcal{E}(X)$ is sometimes used for the Dol\'eans exponenial.
+If $U,V$ are the Dol\'eans exponentials of processes $X,Y$ then the quadratic covariation is $d[U,V]=U_-V_-\,d[X,Y]$ and, applying integration by parts,
+$$
+d(UV)=U_-V_-\,dY+U_-V_-\,dX+U_-V_-\,d[X,Y].
+$$
+So, the following product formula is satisfied,
+$$
+\mathcal{E}\left(X\right)\mathcal{E}\left(Y\right)=\mathcal{E}\left(X+Y+[X,Y]\right).
+$$
+
+For continuous semimartingales, Ito's lemma can be used to solve for the Dol\'eans exponential.
+Assuming that the process remains positive, then this gives,
+$$
+d\log(U) = U^{-1}\,dU -\frac{1}{2} U^{-2}\,d[U]= dX - \frac{1}{2}\,d[X].
+$$
+Therefore, $\log(U)=X-X_0-[X]/2$, and the Dol\'eans exponential of a continuous semimartingale $X$ is given by
+$$
+\mathcal{E}(X) = \exp\left(X-X_0-\frac{1}{2}[X]\right).
+$$
+
+
+\subsection*{Example: Geometric Brownian motion}
+\label{scn_ito_sec3}
+
+A \emph{geometric Brownian motion} with volatility $\sigma$ and drift $\mu$ is defined as the solution to the stochastic differential equation
+$$
+dX = \sigma X\,dB + \mu X\,dt
+$$
+where $B$ is a \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motion}. So, $X/X_0$ is the Dol\'eans exponential of $Z_t\equiv\sigma B_t+\mu t$. As Brownian motion has quadratic variation $[B]_t=t$, this gives $[Z]_t=\sigma^2t$ and, from the solution above for the Dol\'eans exponential,
+$$
+X_t = X_0\exp\left(\sigma B_t + (\mu-\sigma^2/2)t\right).
+$$
+
+
+\subsection*{Proof of Ito's Lemma}
+\label{scn_ito_sec4}
+
+Writing $\delta X\equiv X_t-X_s$ for some times $s,t$, a second order Taylor expansion gives
+\begin{equation}\label{scn_ito_eq6}
+f(X_t) = f(X_s) + D_if(X_s)\delta X^i+\frac{1}{2}D_{ij}f(X_s)\delta X^i\delta X^j + R_{s,t}.
+\end{equation}
+As $X$ is continuous and contained in the open set $U\subseteq\R^d$, the image of its sample path over any bounded interval $[0,T]$ is almost surely a compact subset of $U$. It follows that the remainder term $R_{s,t}$ is almost surely of the order of $o(\Vert X_t-X_s\Vert^2)$ uniformly over the interval $[0,T]$. That is, $\Vert X_t-X_s\Vert^{-2}R_{s,t}\to 0$ whenever $X_t-X_s\to 0$ on $s,t\in[0,T]$.
+
+Now, for a positive integer n, partition the interval $[0,T]$ into n equal segments. That is, set $t^n_k=kT/n$ for $k=0,1,\ldots,n$. Using the notation $\delta_{n,k}X\equiv X_{t^n_k}-X_{t^n_{k-1}}$, summing (\ref{scn_ito_eq6}) over the intervals $(t^n_{k-1},t^n_k)$ gives,
+\begin{equation}\label{scn_ito_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle f(X_T) = &\displaystyle f(X_0) + \sum_{k=1}^n D_if(X_{t^n_{k-1}})\delta_{n,k}X^i\smallskip\\
+&\displaystyle+ \frac{1}{2}\sum_{k=1}^nD_{ij}f(X_{t^n_{k-1}})\delta_{n,k}X^i\delta_{n,k}X^j + \sum_{k=1}^n R_{t^n_{k-1},t^n_k}.
+\end{array}
+\end{equation}
+Other than the final remainder term, which we will show converges to zero, this expression is a Riemann sum approximation to equation (\ref{scn_ito_eq2}). I show separately that each of the terms does indeed converge to the expected limit as $n\to\infty$. As I will make use of these results again in the extension of Ito's formula to noncontinuous processes, the more general context of cadlag processes is used where possible. However, for the application to this post, only continuous processes are required, so that $X_{t-}=X_t$.
+
+\begin{lemma}\label{scn_ito_lem3}
+If $Y$ is a semimartingale and $U$ is a cadlag adapted process then
+$$
+\sum_{k=1}^nU_{t^n_{k-1}}\delta_{n,k} Y\to\int_0^T U_-\,dY
+$$
+in probability as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+For any $0<t\le T$ the following limit is clear,
+$$
+\sum_{k=1}^n U_{t^n_{k-1}}1_{\{t^n_{k-1}<t\le t^n_k\}}\to U_{t-}.
+$$
+Furthermore, the left hand side is dominated by the locally bounded process $U^*_{t-}\equiv\sup_{s<t}\vert U_s\vert$. So, the result follows from dominated convergence
+$$
+\sum_{k=1}^n U_{t^n_{k-1}}\delta_{n,k}Y = \int_0^T\sum_{k=1}^n U_{t^n_{k-1}}1_{(t^n_{k-1},t^n_k]}\,dY
+\to \int_0^T U_{-}\,dY.
+$$
+\end{proof}
+
+Applying this to the first summation term of (\ref{scn_ito_eq7}) gives
+\begin{equation}\label{scn_ito_eq8}
+\sum_{k=1}^n D_if(X_{t^n_{k-1}})\delta_{n,k}X^i\to\int_0^T D_if(X_-)\,dX^i
+\end{equation}
+in probability as $n\to\infty$.
+
+Next, the second order terms of the Taylor expansion will converge to the required integral with respect to the quadratic covariation.
+\begin{lemma}\label{scn_ito_lem4}
+If $Y,Z$ are semimartingales and $U$ is a cadlag adapted process then
+$$
+\sum_{k=1}^nU_{t^n_{k-1}}\delta_{n,k} Y\delta_{n,k}Z\to\int_0^T U_-\,d[Y,Z]
+$$
+in probability as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+First, rearranging the expression a bit gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\sum_{k=1}^nU_{t^n_{k-1}}\delta_{n,k} Y\delta_{n,k}Z
+=&\displaystyle\sum_{k=1}^nU_{t^n_{k-1}}\delta_{n,k}(YZ) - \sum_{k=1}^n(UY)_{t^n_{k-1}}\delta_{n,k}Z\smallskip\\
+&\displaystyle-\sum_{k=1}^n(UZ)_{t^n_{k-1}}\delta_{n,k}Y.
+\end{array}
+$$
+Lemma \ref{scn_ito_lem3} can then be applied to each of the terms on the right hand side to give convergence in probability,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\sum_{k=1}^nU_{t^n_{k-1}}\delta_{n,k} Y\delta_{n,k}Z
+&\displaystyle\to &\displaystyle \int_0^T U_{-}\,d(YZ) - \int_0^T(UY)_{-}\,dZ\smallskip\\
+&&\displaystyle -\int_0^T(UZ)_{-}\,dY\smallskip\\
+&\displaystyle=&\displaystyle\int_0^TU_-\,d[Y,Z].
+\end{array}
+$$
+The final equality here is the integration by parts formula.
+\end{proof}
+
+Applying this result to the second summation term of (\ref{scn_ito_eq7}) gives
+\begin{equation}\label{scn_ito_eq9}
+\sum_{k=1}^n D_{ij}f(X_{t^n_{k-1}})\delta_{n,k}X^i\delta_{n,k}X^j\to\int_0^T D_{ij}f(X_-)\,d[X^i,X^j]
+\end{equation}
+in probability as $n\to\infty$.
+
+Finally, the remainder terms in the Taylor expansion will converge to zero, as required.
+
+\begin{lemma}\label{scn_ito_lem5}
+If $X$ is a continuous d-dimensional semimartingale and $R_{s,t}$ is almost surely of order $o(\Vert X_t-X_s\Vert^2)$ on the interval $[0,T]$ then,
+\begin{equation}\label{scn_ito_eq10}
+\sum_{k=1}^n R_{t^n_{k-1},t^n_k}\to 0
+\end{equation}
+in probability as $n\to \infty$.
+\end{lemma}
+\begin{proof}
+As the sample paths of $X$ are continuous, it follows that $\max_k\Vert \delta_{n,k}X\Vert$ goes to zero as $n\to\infty$. So, as $R_{s,t}$ is of order $o(\Vert X_t-X_s\Vert^2)$, the sequence of random variables
+$$
+\epsilon_n\equiv\max\left\{\vert R_{t^n_{k-1},t^n_k}\vert/\Vert\delta_{n,k}X\Vert^2\colon k=1,\ldots,n\right\}
+$$
+will also go to zero.
+$$
+\sum_{k=1}^n \vert R_{t^n_{k-1},t^n_k}\vert\le \epsilon_n \sum_{i=1}^d\sum_{k=1}^n\left(\delta_{n,k} X^i\right)^2.
+$$
+The sum over $k$ on the right hand side tends to $[X^i]_T$ in probability as $n\to\infty$ and, in particular, is bounded in probability. As $\epsilon_n\to 0$ this shows that the right hand side goes to zero in probability as $n\to\infty$.
+\end{proof}
+
+Taking the limit $n\to\infty$ in equation (\ref{scn_ito_eq7}) and applying (\ref{scn_ito_eq8},\ref{scn_ito_eq9},\ref{scn_ito_eq10}) gives the required integral expression,
+$$
+f(X_T) = f(X_0)+\int_0^T D_if(X)\,dX^i+\int_0^TD_{ij}f(X)\,d[X^i,X^j].
+$$
+Finally, as $f(X)$ is expressed as a sum of stochastic integrals, it is a semimartingale.
+\end{document}

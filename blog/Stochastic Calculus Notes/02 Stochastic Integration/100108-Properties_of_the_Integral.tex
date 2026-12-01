@@ -1,0 +1,229 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Properties of the Stochastic Integral}\fi
+
+In the previous two posts I gave a definition of \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration}. This was achieved via an explicit expression for elementary integrands, and extended to all bounded predictable integrands by \emph{bounded convergence in probability}. The \href{\broot/2010/01/04/extending-the-stochastic-integral/}{extension to unbounded integrands} was done using \emph{dominated convergence in probability}. Similarly, semimartingales were defined as those cadlag adapted processes for which such an integral exists.
+
+The current post will show how the basic properties of stochastic integration follow from this definition.
+First, if $V$ is a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} process whose sample paths are almost surely of finite variation over an interval $[0,t]$, then $\int_0^t\xi\,dV$ can be interpreted as a \href{http://en.wikipedia.org/wiki/Lebesgue\%E2\%80\%93Stieltjes_integration}{Lebesgue-Stieltjes integral} on the sample paths. If the process is also adapted, then it will be a semimartingale and the stochastic integral can be used. Fortunately, these two definitions of integration do agree with each other. The term \emph{FV process} is used to refer to such cadlag adapted processes which are almost surely of finite variation over all bounded time intervals. The notation $\int_0^t\vert\xi\vert\,\vert dV\vert$ represents the Lebesgue-Stieltjes integral of $\vert\xi\vert$ with respect to the \href{http://en.wikipedia.org/wiki/Total_variation}{variation} of $V$. Then, the condition for $\xi$ to be $V$-integrable in the Lebesgue-Stieltjes sense is precisely that this integral is finite.
+
+\begin{lemma}\label{scn_intprops_lem1}
+Every FV process $V$ is a semimartingale. Furthermore, let $\xi$ be a predictable process satisfying
+\begin{equation}\label{scn_intprops_eq1}
+\int_0^t\vert\xi\vert\,\vert dV\vert<\infty
+\end{equation}
+almost surely, for each $t\ge 0$. Then, $\xi\in L^1(V)$ and the stochastic integral $\int\xi\,dV$ agrees with the Lebesgue-Stieltjes integral, with probability one.
+\end{lemma}\more
+\begin{proof}
+First, for bounded predictable integrands, the stochastic integral can simply be defined as the Lebesgue-Stieltjes integral on the sample paths. This clearly agrees with the \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_eq1}{explicit expression for elementary integrands} and, by the \href{http://en.wikipedia.org/wiki/Dominated_convergence_theorem#Bounded_convergence_theorem}{bounded convergence theorem}, satisfies bounded convergence in probability, as required.
+
+Now, suppose that the predictable process $\xi$ satisfies (\ref{scn_intprops_eq1}), so it is integrable with respect to $V$ in the Lebesgue-Stieltjes sense. If $\vert\xi^n\vert\le\vert\xi\vert$ is a sequence of bounded predictable processes tending to a limit $\alpha$ then, by the dominated convergence theorem for Lebesgue integration, the following limit holds
+$$
+\int_0^t\xi^n\,dV\to\int_0^t\alpha\,dV
+$$
+with probability one and, therefore, also under convergence in probability. Choosing $\alpha=0$ shows that $\xi\in L^1(V)$. Then, choosing $\alpha=\xi$ shows that the Lebesgue-Stieltjes integral $\int_0^t\xi\,dX$ agrees with the stochastic integral.
+\end{proof}
+
+Next, \emph{associativity} of integration can be shown. This is easiest to understand in the differential form, in which case, equation (\ref{scn_intprops_eq2}) below simply says that $\beta(\alpha\,dX)=(\beta\alpha)\,dX$.
+
+\begin{theorem}[Associativity]\label{scn_intprops_thm2}
+Suppose that $Y=\int\alpha\,dX$ for a semimartingale $X$ and $X$-integrable process $\alpha$. Then, $Y$ is a semimartingale and a predictable process $\beta$ is $Y$-integrable if and only if $\beta\alpha$ is $X$-integrable, in which case
+\begin{equation}\label{scn_intprops_eq2}
+\int\beta\,dY = \int\beta\alpha\,dX.
+\end{equation}
+\end{theorem}
+\begin{proof}
+That $Y$ is a semimartingale, and equation (\ref{scn_intprops_eq2}) is satisfied for bounded $\beta$ has already been shown in the previous post, in the proof of \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_lem5}{existence of cadlag versions of integrals}. Now, suppose that $\beta\alpha\in L^1(X)$, and choose a sequence of bounded predictable processes $\vert\xi^n\vert\le\vert\beta\vert$ tending to a limit $\xi$. As $\xi^n\alpha$ is dominated by the $X$-integrable process $\beta\alpha$,
+$$
+\int_0^t\xi^n\,dY=\int_0^t\xi^n\alpha\,dX\to \int_0^t\xi\alpha\,dX
+$$
+in probability, as $n\to\infty$.
+Taking $\xi=0$ gives zero for the right hand side so, by definition, $\beta\in L^1(X)$. Then, taking $\xi=\beta$, dominated convergence in probability shows that the left hand side tends to $\int_0^t\beta\,dY$ , and equation (\ref{scn_intprops_eq2}) follows.
+
+Conversely, suppose that $\beta\in L^1(Y)$ and let $\xi^n\to 0$ be a sequence of bounded predictable processes satisfying $\vert\xi^n\vert\le\vert\beta\alpha\vert$. Writing $\xi^n=(\xi^n1_{\{\alpha\not=0\}}\alpha^{-1})\alpha$, the above argument shows that $\xi^n1_{\{\alpha\not=0\}}\alpha^{-1}\in L^1(Y)$ and
+$$
+\int_0^t\xi^n\,dX=\int_0^t \xi^n 1_{\{\alpha\not=0\}}\alpha^{-1}\,dY.
+$$
+By dominated convergence, this tends to zero in probability as $n\to\infty$. So, $\beta\alpha\in L^1(X)$ as required.
+\end{proof}
+
+Note that, as Theorem \ref{scn_intprops_thm2} gives an `if and only if' condition for $\beta$ to be $Y$-integrable, the definition of $Y$-integrable processes as good dominators given in these notes is precisely the correct set of processes to make this theorem hold. In fact, noting that $(1+\vert\alpha\vert)^{-1}$ and $(1+\vert\alpha\vert)^{-1}\alpha$ are bounded for any process $\alpha$, associativity gives the following alternative criterion for $X$-integrability and definition of stochastic integration for unbounded integrands.
+
+\begin{corollary}\label{scn_intprops_cor3}
+Let $X$ be a semimartingale and $\alpha$ be a predictable process. Then, $\alpha$ is $X$-integrable if and only if there exists a semimartingale $Y$ satisfying $Y_0=0$ and
+\begin{equation}\label{scn_intprops_eq3}
+\int(1+\vert\alpha\vert)^{-1}\,dY = \int(1+\vert\alpha\vert)^{-1}\alpha\,dX,
+\end{equation}
+in which case $Y=\int\alpha\,dX$.
+\end{corollary}
+\begin{proof}
+First, if $\alpha\in L^1(X)$ and $Y=\int\alpha\,dX$ then equation (\ref{scn_intprops_eq3}) follows from associativity of the stochastic integral. Conversely, suppose that $Y$ is a semimartingale satisfying (\ref{scn_intprops_eq3}) and that $Y_0=0$. Letting $Z$ equal the integral on the left hand side of (\ref{scn_intprops_eq3}), associativity of integration shows that $1+\vert\alpha\vert$ is $Z$-integrable and
+$$
+\int (1+\vert\alpha\vert)\,dZ=\int 1\,dY = Y.
+$$
+Similarly, as $Z$ is also equal to the right hand side of (\ref{scn_intprops_eq3}), associativity shows that $\alpha$ is $X$-integrable and
+$$
+\int (1+\vert\alpha\vert)\,dZ=\int \alpha\,dX.
+$$
+Comparing these equalities gives $Y=\int\alpha\,dX$ as required.
+\end{proof}
+
+Stochastic integrals behave particularly well under stopping. Recall that $X^\tau_t\equiv X_{t\wedge\tau}$ represents a process $X$ stopped at the time $\tau$.
+
+\begin{lemma}\label{scn_intprops_lem4}
+Let $X$ be a semimartingale, $\xi$ be $X$-integrable and $\tau$ be a stopping time. Then, the stopped process $X^\tau$ is also a semimartingale, $\xi$ is $X^\tau$-integrable and
+\begin{equation}\label{scn_int2_eq4}
+\left(\int\xi\,dX\right)^\tau = \int 1_{(0,\tau]}\xi\,dX = \int\xi\,dX^\tau.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Approximating $\tau$ by the discrete stopping times $\tau_n=\inf\{k/n\colon k/n\ge\tau\}$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t 1_{(0,\tau_n]}\,dX &\displaystyle= \sum_{k=0}^\infty\int_0^t 1_{\{\tau > k/n\}}1_{(k/n,(k+1)/n]}\,dX\smallskip\\
+&\displaystyle=\sum_{k=0}^\infty 1_{\{\tau > k/n\}}(X_{t\wedge(k+1)/n}-X_{t\wedge k/n})=X^{\tau_n}_t-X_0.
+\end{array}
+$$
+As $\tau_n\downarrow \tau$, bounded convergence in probability can be applied,
+$$
+\int 1_{(0,\tau]}\,dX=\lim_{n\to\infty}\int 1_{(0,\tau_n]}\,dX=\lim_{n\to\infty}X^{\tau_n}-X_0=X^\tau-X_0.
+$$
+Associativity of the stochastic integral shows that $X^\tau$ is a semimartingale, $\xi\in L^1(X^\tau)$ and, by integrating $\xi$, gives the right hand equality of (\ref{scn_int2_eq4}).
+
+Similarly, integrating $1_{(0,\tau]}$ with respect to $Y\equiv\int\xi\,dX$ gives,
+$$
+Y^\tau=\int 1_{(0,\tau]}\,dY=\int 1_{(0,\tau]}\xi\,dX
+$$
+as required.
+\end{proof}
+
+Next, the class of $X$-integrable processes is unchanged under \href{\broot/2009/12/23/localization/}{localization}.
+
+\begin{lemma}\label{scn_intprops_lem5}
+Let $X$ be a semimartingale. Then, a predictable process $\xi$ is $X$-integrable if and only if it is locally $X$-integrable.
+\end{lemma}
+\begin{proof}
+If $\xi$ is locally $X$-integrable then there exist stopping times $\tau_n\uparrow\infty$ such that $1_{(0,\tau_n]}\xi\in L^1(X)$. Choose bounded predictable processes $\vert\xi^k\vert\le\vert\xi\vert$ which tend to zero as $k$ goes to infinity. Then, for any fixed $n$, $1_{(0,\tau_n]}\xi^k$ are dominated by $1_{(0,\tau_n]}\xi$. So, equation (\ref{scn_int2_eq4}) and dominated convergence in probability give
+$$
+1_{\{\tau_n\ge t\}}\int_0^t\xi^k\,dX
+=1_{\{\tau_n\ge t\}}\int_0^{t\wedge\tau_n}\xi^k\,dX
+=1_{\{\tau_n\ge t\}}\int_0^t1_{(0,\tau_n]}\xi^k\,dX
+\to 0
+$$
+in probability as $k\to\infty$. By choosing $n$ large, $\P(\tau_n\ge t)$ can be made as close to 1 as required, showing that $\int_0^t\xi^k\,dX$ goes to zero in probability. So, by definition, $\xi\in L^1(X)$.
+\end{proof}
+
+A consequence of this result is the following important statement, which applies to all semimartingales; \emph{all locally bounded predictable processes are $X$-integrable}. In particular, if $Y$ is a cadlag adapted process then its left limits $Y_{t-}$ give a left-continuous and adapted, hence predictable, process. It is, furthermore, locally bounded and the integral $\int Y_{t-}\,dX_t$ is well defined.
+
+A similar result as above shows that the class of semimartingales is closed under localization.
+
+\begin{lemma}\label{scn_intprops_lem6}
+A stochastic process is a semimartingale if and only if it is locally a semimartingale.
+\end{lemma}
+\begin{proof}
+By definition, a process $X$ is locally a semimartingale if there are stopping times $\tau_n\uparrow\infty$ such that $1_{\{\tau_n>0\}}X^{\tau_n}$ are semimartingales. Then, $X^{\tau_n}=1_{\{\tau_n>0\}}X^{\tau_n}+1_{\{\tau_n=0\}}X_0$ are semimartingales. For any bounded predictable process $\xi$ and $m\ge n$, Lemma \ref{scn_intprops_lem4} gives
+$$
+\int_0^{t\wedge \tau_n}\xi\,dX^{\tau_m} =\int_0^t\xi\,dX^{\tau_m\wedge\tau_n}=\int_0^t\xi\,dX^{\tau_n}.
+$$
+In particular $\int_0^t\xi\,dX^{\tau_m}=\int_0^t\xi\,dX^{\tau_n}$ whenever $\tau_n\ge t$. So, we can define the integral with respect to $X$ by
+$$
+\int_0^t\xi\,dX=\lim_{n\to\infty}\int_0^t\xi\,dX^{\tau_n}
+$$
+where the limit on the right hand side is eventually constant, with probability one. This clearly satisfies the explicit expression for elementary integrands. To show that $X$ is a semimartingale, it only remains to prove bounded convergence in probability. So, suppose that $\xi^k\to\xi$ is a uniformly bounded sequence of predictable processes. Dominated convergence in probability can be applied to the semimartingale $X^{\tau_n}$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle 1_{\{\tau_n\ge t\}}\int_0^t\xi^k\,dX =
+1_{\{\tau_n\ge t\}}\int_0^t\xi^k\,dX^{\tau_n}\smallskip\\
+&\quad\quad\displaystyle \to 1_{\{\tau_n\ge t\}}\int_0^t\xi\,dX^{\tau_n}= 1_{\{\tau_n\ge t\}}\int_0^t\xi\,dX.
+\end{array}
+$$
+Then, by choosing $n$ large enough, $\P(\tau_n\ge t)$ can be made as close to 1 as required, showing that $\int_0^t\xi^k\,dX$ does indeed converge in probability $\int_0^t\xi\,dX$.
+\end{proof}
+
+Let us now move on to the dominated convergence theorem. Although dominated convergence in probability was required by the definition of stochastic integration, convergence also holds in a much stronger sense. A sequence of processes $Y^n$ \href{\broot/2009/12/22/u-c-p-convergence/}{converges ucp} to a limit $Y$ if $\sup_{s\le t}\vert Y^n_s-Y_s\vert$ tends to zero in probability for each $t\ge 0$.
+
+\begin{theorem}[Dominated Convergence]\label{scn_intprops_thm7}
+Let $X$ be a semimartingale and $\xi^n$ be a sequence of predictable processes converging to a limit $\xi$. If the sequence is dominated by some $X$-integrable process $\alpha$, so that $\vert\xi^n\vert\le\vert\alpha\vert$, then
+$$
+\int\xi^n\,dX\xrightarrow{\rm ucp}\int\xi\,dX
+$$
+and, furthermore, convergence holds in the semimartingale topology.
+\end{theorem}
+\begin{proof}
+As \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm2}{semimartingale convergence implies ucp convergence}, it is enough to show that $Y^n\equiv\int\xi^n\,dX-\int\xi\,dX$ converges to zero in the semimartingale topology. Choose a sequence $\vert\zeta^n\vert\le 1$ of elementary predictable processes. Then, $\vert\zeta^n(\xi^n-\xi)\vert\le 2\vert\alpha\vert$, and dominated convergence in probability gives
+$$
+\int_0^t\zeta^n\,dY^n=\int_0^t\zeta^n(\xi^n-\xi)\,dX\to 0
+$$
+in probability as $n\to\infty$. By definition, this proves semimartingale convergence.
+\end{proof}
+
+The dominated convergence theorem can be used to prove the following result stating that the jumps of a stochastic integral behave in the expected way. Recall that the jump $\Delta X_t$ of a cadlag process is equal to $X_t-X_{t-}$.
+In these notes, when two processes are shown to be equal, this is always taken to mean that they agree \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+
+\begin{corollary}\label{scn_intprops_cor8}
+If $X$ is a semimartingale and $\xi\in L^1(X)$ then
+\begin{equation}\label{scn_intprops_eq5}
+Y=\int\xi\,dX\ \Rightarrow\ \Delta Y=\xi\,\Delta X.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $V$ be the set of all $X$-integrable processes such that equation (\ref{scn_intprops_eq5}) is satisfied. This contains all elementary predictable processes, by the explicit expression for the integral.
+Consider a sequence $\xi^n\in V$ which is dominated by some $\alpha\in L^1(X)$ and suppose that $\xi^n\to \xi$. If it can be shown that $\xi\in V$ then the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{functional monotone class theorem} will imply that $V=L^1(X)$, as required.
+
+By Theorem \ref{scn_intprops_thm7}, $Y^n\equiv\int\xi^n\,dX$ converges ucp to $Y\equiv\int\xi\,dX$. Passing to a subsequence if necessary, we may suppose that, almost surely, the sample paths converge \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm1}{uniformly on compacts}. Then, the following limits hold uniformly on compacts,
+$$
+\Delta Y=\lim_{n\to\infty}\Delta Y^n=\lim_{n\to\infty}\xi^n\,\Delta X=\xi\,\Delta X.
+$$
+\end{proof}
+
+Stochastic integration preserves certain properties of processes, such as continuity and predictability.
+
+\begin{corollary}\label{scn_intprops_cor9}
+Suppose that $Y=\int\xi\,dX$ for a semimartingale $X$ and $\xi\in L^1(X)$.
+If $X$ is continuous (resp. predictable) then so is $Y$.
+\end{corollary}
+\begin{proof}
+If $X$ is continuous then equation (\ref{scn_intprops_eq5}) shows that $\Delta Y=\xi\Delta X=0$, so $Y$ is continuous.
+
+For any cadlag process $X$, its left-limit $X_{-}$ is a left-continuous and adapted process which, by definition, is predictable. So, $X$ is predictable if and only if $\Delta X=X-X_{-}$ is.
+So, suppose that $X$ is predictable. Then, (\ref{scn_intprops_eq5}) shows that $Y$ is also predictable.
+\end{proof}
+
+Finally, the set of semimartingales is a vector space, and stochastic integration $\int\xi\,dX$ is linear in the integrator $X$.
+
+\begin{lemma}\label{scn_intprops_lem10}
+Let $X,Y$ be semimartingales and $\lambda,\mu$ be real numbers. Then, $Z=\lambda X+\mu Y$ is a semimartingale. Furthermore, any process $\xi$ which is both $X$-integrable and $Y$-integrable is also $Z$-integrable and,
+\begin{equation}\label{scn_intprops_eq6}
+\int\xi\,dZ = \lambda\int\xi\,dX + \mu\int\xi\,dY.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The integral of any bounded predictable process $\xi$ with respect to $Z$ can be defined by (\ref{scn_intprops_eq6}). This clearly satisfies the explicit expression for elementary integrands, and satisfies bounded convergence in probability, as required. So, $Z$ is a semimartingale. Now, suppose that $\xi\in L^1(X)\cap L^1(Y)$. If $\vert\xi^n\vert\le\vert\xi\vert$ is a sequence of bounded predictable processes tending to a limit $\alpha$, then dominated convergence in probability with respect to $Y$ and $Z$ gives
+$$
+\int_0^t\xi^n\,dZ=\lambda\int_0^t\xi^n\,dX+\mu\int_0^t\xi^n\,dY\to \lambda\int_0^t\alpha\,dX+\mu\int_0^t\alpha\,dY
+$$
+in probability as $n\to\infty$. Taking $\alpha=0$, the right hand side is zero and, by definition, $\xi\in L^1(Z)$. Then, taking $\alpha=\xi$, dominated convergence shows that the left hand side tends to $\int_0^t\xi\,dX$, giving (\ref{scn_intprops_eq6}).
+\end{proof}
+
+\end{document}

@@ -1,0 +1,129 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{The Stochastic Integral}\fi
+
+Having covered the basics of \href{\broot/category/stochastic-calculus-notes/filtrations-and-processes/}{continuous-time processes and filtrations} in the previous posts, I now move on to stochastic integration.
+In standard calculus and ordinary differential equations, a central object of study is the derivative $df/dt$ of a function $f(t)$. This does, however, require restricting attention to differentiable functions.
+By integrating, it is possible to generalize to \href{http://en.wikipedia.org/wiki/Bounded_variation}{bounded variation} functions. If $f$ is such a function and $g$ is continuous, then the \href{http://en.wikipedia.org/wiki/Riemann\%E2\%80\%93Stieltjes_integral}{Riemann-Stieltjes integral} $\int_0^tg\,df$ is well defined. The Lebesgue-Stieltjes integral further generalizes this to measurable integrands.
+
+
+However, the kinds of processes studied in stochastic calculus are much less well behaved. For example, with probability one, the sample paths of standard Brownian motion are \href{\broot/2009/10/08/the-pathological-properties-of-brownian-motion/}{nowhere differentiable}. Furthermore, they have infinite variation over bounded time intervals. Consequently, if $X$ is such a process, then the integral $\int_0^t\xi\,dX$ is not defined using standard methods.
+
+Stochastic integration with respect to standard Brownian motion was developed by Kiyoshi Ito. This required restricting the class of possible integrands to be adapted processes, and the integral can then be constructed using the \href{\broot/2009/10/25/integrating-with-respect-to-brownian-motion/}{Ito isometry}. This method was later extended to more general square integrable martingales and, then, to the class of semimartingales. It can then be shown that, as with Lebesgue integration, a version of the bounded and \href{http://en.wikipedia.org/wiki/Dominated_convergence_theorem}{dominated convergence} theorems are satisfied.
+
+In these notes, a more direct approach is taken. The idea is that we simply define the stochastic integral such that the required elementary properties are satisfied. That is, it should agree with the explicit expressions for certain simple integrands, and should satisfy the bounded and dominated convergence theorems. Much of the theory of stochastic calculus follows directly from these properties, and detailed constructions of the integral are not required for many practical applications.\more\
+Before moving on to the definition, note that, whereas the value of a standard Lebesgue integral is just a real number, stochastic integrals take values in the space of random variables. It is therefore possible to weaken some of the properties required of such integrals. First, any identity is only required to be satisfied almost surely. That is, on a set of probability one. Second, the notion of convergence of a sequence of real numbers can be replaced by the much weaker idea of convergence in probability.
+
+We work with respect to a complete filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$. Then, the space of random variables is denoted by $L^0(\Omega,\mathcal{F},\P)$, or simply $L^0$. This is the space of measurable functions $\Omega\to\R$ or, more precisely, the equivalence classes of such functions up to equality on a set of probability one.
+
+Recall that an \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_sec2}{elementary predictable} process $\xi$ is of the form
+$$
+\xi_t=Z_01_{\{t=0\}}+\sum_{k=1}^nZ_k1_{\{s_k<t\le t_k\}}
+$$
+for $n\ge 0$, times $s_k<t_k$, $\mathcal{F}_0$-measurable random variable $Z_0$ and $\mathcal{F}_{s_k}$-measurable random variables $Z_k$. The stochastic integral of this with respect to a process $X$ is
+\begin{equation}\label{scn_int_eq1}
+\int_0^t\xi\,dX = \sum_{k=1}^nZ_k\left(X_{t_k\wedge t}-X_{s_k\wedge t}\right).
+\end{equation}
+
+Integration is a linear function of the integrand, so that
+\begin{equation}\label{scn_int_eq2}
+\int_0^t(\lambda\alpha+\mu\beta)\,dX = \lambda\int_0^t\alpha\,dX + \mu\int_0^t\beta\,dX
+\end{equation}
+for real numbers $\lambda,\mu$ and \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable processes} $\alpha,\beta$.
+
+Also, the stochastic integral should satisfy \emph{bounded convergence in probability}. That is, if $\xi^n$ is a sequence of predictable processes converging to a limit $\xi$, and is uniformly bounded $\vert\xi^n\vert\le K$ for some constant $K>0$, then the integrals converge,
+\begin{equation}\label{scn_int_eq3}
+\int_0^t\xi^n\,dX\to\int_0^t\xi\,dX\ \ \text{(in probability)}.
+\end{equation}
+
+These properties are enough to define stochastic integration for bounded and predictable integrands. The notation ${\rm b}\mathcal{P}$ is used to denote the bounded predictable processes.
+
+\begin{definition}\label{scn_int_def1}
+Let $X$ be a process. The stochastic integral up to time $t\ge 0$ with respect to $X$, if it exists, is a map
+$$
+{\rm b}\mathcal{P}\to L^0,\ \xi\mapsto\int_0^t\xi\,dX
+$$
+which
+\begin{itemize}
+\item agrees with the explicit expression (\ref{scn_int_eq1}) for bounded elementary integrands $\xi$.
+\item satisfies bounded convergence in probability (\ref{scn_int_eq3}).
+\end{itemize}
+\end{definition}
+
+Proving the existence of the stochastic integral for an arbitrary integrator $X$ is, in general, quite a difficult problem. However, uniqueness is a simple consequence of the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{monotone class theorem}. Also, note that the requirement that the integral is a linear function of the integrand was not mentioned in the definition above. However, this property is again a simple consequence of the monotone class theorem.
+
+\begin{lemma}\label{scn_int_lem1}
+Let $X$ be a stochastic process. If the stochastic integral up to time $t\ge 0$ as given by Definition \ref{scn_int_def1} exists, then it is uniquely defined. Furthermore, linearity in the integrand (\ref{scn_int_eq2}) is satisfied.
+\end{lemma}
+\begin{proof}
+Suppose that there were two versions of the integral, both satisfying the required properties. Denoting them by $I(\xi)$ and $J(\xi)$ respectively, let $V$ be the set of all bounded predictable processes satisfying $I(\xi)=J(\xi)$. From the definition above, this includes all bounded elementary integrands and is closed under bounded convergence. However, the elementary predictable processes generate the predictable sigma-algebra. So, by the monotone class theorem, $V$ contains all  bounded predictable processes, and $I=J$.
+
+Linearity follows in a similar way. For elementary integrands, it follows from equation (\ref{scn_int_eq3}). More generally, fix real $\lambda,\mu$ and bounded elementary $\alpha$. Then, let $V$ consist of the set of bounded predictable processes $\beta$ such that (\ref{scn_int_eq2}) is satisfied. Again, this includes the elementary processes and is closed under bounded convergence. So, (\ref{scn_int_eq2}) is satisfied for all elementary $\alpha$ and bounded predictable $\beta$.
+
+Finally, fix a bounded predictable process $\beta$ and let $V$ be the set of all bounded predictable processes $\alpha$ such that (\ref{scn_int_eq2}) is satisfied. As proven above, this contains all elementary processes. Also, it is closed under bounded convergence, so (\ref{scn_int_eq2}) is satisfied for all $\alpha,\beta\in{\rm b}\mathcal{P}$.
+\end{proof}
+
+Any process with respect to which the stochastic integral is well defined must necessarily satisfy certain basic properties.
+
+\begin{lemma}\label{scn_int_lem2}
+Let $X$ be an adapted stochastic process such that, for each $t\ge 0$, the stochastic integral $\int_0^t\xi\,dX$ given by Definition \ref{scn_int_def1} exists. Then,
+\begin{itemize}
+\item $X$ is right-continuous in probability.
+\item The set
+\begin{equation}\label{scn_int_eq4}
+\left\{\int_0^t\xi\,dX\colon\vert\xi\vert\le 1\text{ is elementary}\right\}
+\end{equation}
+is bounded in probability, for each $t\ge 0$.
+\item $X$ has a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} verson.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+If $t_n\downarrow t$ is a sequence of times, then bounded convergence gives
+$$
+X_{t_n}-X_t=\int_0^{t_1}1_{\{t<s\le t_n\}}\,dX_s\to 0
+$$
+in probability as $n\to\infty$. So, $X$ is right-continuous in probability.
+
+Next, we can show that the set of integrals $\int_0^t\xi\,dX$ for \emph{predictable} integrands $\vert\xi\vert\le1$ is bounded in probability, for each fixed time $t\ge0$. In particular, by restricting to elementary integrands, this will imply that (\ref{scn_int_eq4}) is bounded in probability.
+
+Arguing by contradiction, suppose that this is not the case. By definition, this means that there is an $\epsilon>0$ and a sequence of predictable processes $\vert\xi^n\vert\le 1$ such that $\P(\vert\int_0^t\xi^n\,dX\vert>n)>\epsilon$ for all {\it n}. However, this contradicts bounded convergence in probability,
+$$
+\P\left(\left\vert\int_0^t\xi^n\,dX\right\vert>n\right)=\P\left(\left\vert\int_0^tn^{-1}\xi^n\,dX\right\vert>1\right)\to 0
+$$
+as $n\to\infty$. Hence, the set given by (\ref{scn_int_eq4}) must indeed be bounded in probability.
+
+Finally, using a result from an earlier post, the \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm1}{existence of cadlag versions} follows from the first two properties and the condition that the process is adapted.
+\end{proof}
+
+The first two conditions above are not only necessary for the existence of the stochastic integral, they are also sufficient. That fact is not needed here though, and the existence of the integral given these conditions will be shown in a later post.
+Adapted processes with respect to which stochastic integration is well defined are known as \emph{semimartingales}. By the result above, there is no loss of generality in only considering cadlag processes.
+
+\begin{definition}\label{scn_int_def4}
+A semimartingale $X$ is a cadlag adapted process such that, for each $t\ge 0$, the stochastic integral given by Definition \ref{scn_int_def1} exists.
+\end{definition}
+
+Simple examples of semimartingales include the cadlag adapted processes of finite variation over all bounded time intervals. Then, the stochastic integral of Definition \ref{scn_int_def1} coincides with the Lebesgue-Stieltjes integral. More interesting examples include Brownian motion and, as we shall see later, all local martingales.
+
+As mentioned above, the stochastic integral was originally constructed with respect to Brownian motion and, then, similar techniques were applied to arbitrary martingales. This led, historically, to the definition of a semimartingale as a process which can be decomposed into a sum of a finite variation process and a local martingale. That such processes are in fact equivalent to the definition above is a consequence of the Bichteler-Dellacherie theorem which will be covered later in these notes.
+
+
+\end{document}
