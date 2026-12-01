@@ -1,0 +1,236 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{SDEs with Locally Lipschitz Coefficients}\fi
+
+In the previous post it was shown how the existence and uniqueness of \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{solutions to stochastic differential equations} with Lipschitz continuous coefficients follows from the basic properties of stochastic integration. However, in many applications, it is necessary to weaken this condition a bit. For example, consider the following SDE for a process X
+$$
+dX_t =\sigma \vert X_{t-}\vert^{\alpha}\,dZ_t,
+$$
+where Z is a given semimartingale and $\sigma,\alpha$ are fixed real numbers. The function $f(x)\equiv\sigma\vert x\vert^\alpha$ has derivative $f^\prime(x)=\sigma\alpha {\rm sgn}(x)|x|^{\alpha-1}$ which, for $\alpha>1$, is bounded on bounded subsets of the reals. It follows that f is Lipschitz continuous on such bounded sets. However, the derivative of f diverges to infinity as x goes to infinity, so f is not globally  Lipschitz continuous. Similarly, if $\alpha<1$ then f is Lipschitz continuous on compact subsets of $\R\setminus\{0\}$, but not globally Lipschitz. To be more widely applicable, the results of the previous post need to be extended to include such \emph{locally Lipschitz continuous} coefficients.
+
+In fact, uniqueness of solutions to SDEs with locally Lipschitz continuous coefficients follows from the global Lipschitz case. However, solutions need only exist up to a possible \emph{explosion time}. This is demonstrated by the following simple non-stochastic differential equation
+$$
+dX= X^2\,dt.
+$$
+For initial value $X_0=x>0$, this has the solution $X_t=(x^{-1}-t)^{-1}$, which explodes at time $t=x^{-1}$.\more
+
+As in the previous post, let us consider SDEs written in the following integral form
+\begin{equation}\label{scn_sdell_eq1}
+X^i = N^i + \sum_{j=1}^m\int a_{ij}(X)\,dZ^j
+\end{equation}
+where $Z=(Z^1,\ldots,Z^m)$ is a semimartingale and $N=(N^1,\ldots,N^n)$ is a cadlag adapted process. The problem, then, is to find a solution for the process $X=(X^1,\ldots,X^n)$ up to a possible explosion time.
+
+The coefficients $a_{ij}$ in (\ref{scn_sdell_eq1}) assign a predictable and $Z^j$-integrable process $a_{ij}(X)$ to each n-dimensional cadlag adapted process $X$. In most cases, $a_{ij}(X)_t$ will just be a function of $X_{t-}$ but, more generally, it can depend on the path of X before time t. Let us consider coefficients defined on some open subset U of $\R^n$, and we assume that $N_0\in U$. Furthermore, let ${\rm D}^n(U)$ denote the cadlag and adapted processes X such that $X_t$ and $X_{t-}$ are in U at all times t. Then, the properties required for $a_{ij}$ are as follows.
+\begin{enumerate}
+\item {\bf (P1)} $X\mapsto a_{ij}(X)$ is a map from ${\rm D}^n(U)$ to the set $L^1(Z^j)$ of predictable and $Z^j$-integrable processes.
+\item {\bf (P2)} For each compact subset $S\subset U$, there is a constant $K$ such that
+$$
+\left\vert a_{ij}(X)_t-a_{ij}(Y)_t\right\vert\le K(X-Y)^*_{t-}
+$$
+whenever $\{X_s,Y_s\colon s<t\}\subseteq S$, for all times $t>0$ and $X,Y\in{\rm D}^n(U)$.
+\end{enumerate}
+The local Lipschitz property, (P2), ensures that $a_{ij}(X)$ at any time t only depends on the values of X prior to this time. In particular, if $\tau$ is a stopping time and X is a cadlag process defined on the closed stochastic interval $[0,\tau]$ such that $X_t,X_{t-}\in U$ for all $t<\tau$, then the pre-stopped process
+$$
+X^{\tau-}_t \equiv
+\begin{cases}
+X_t,& \textrm{if\ }t<\tau,\\
+X_{\tau-},& \textrm{otherwise},
+\end{cases}
+$$
+will be in ${\rm D}^n(U)$ (at least, it is when restricted to $\{\tau>0\}$). This means that $a_{ij}(X)\equiv a_{ij}(X^{\tau-})$ is well-defined on the interval $(0,\tau]$, so equation (\ref{scn_sdell_eq1}) makes sense on $[0,\tau]$, regardless of the values of $X_t$ for $t> \tau$. Then, for any stopping time $\tau$, the following can be used to precisely define what is meant by a solution to the SDE on the closed and open intervals $[0,\tau]$ and $[0,\tau)$ respectively. 
+\begin{itemize}
+\item A solution X to the SDE (\ref{scn_sdell_eq1}) on $[0,\tau]$ is a cadlag, adapted process such that $X_t,X_{t-}\in U$ for all $t<\tau$ and such that (\ref{scn_sdell_eq1}) holds on $[0,\tau]$.
+\item A process X is a solution to the SDE (\ref{scn_sdell_eq1}) on $[0,\tau)$ if there exists a sequence of stopping times $\tau_k\le\tau$ such that $\lim_{k\to\infty}\tau_k=\tau$ and there exist solutions to (\ref{scn_sdell_eq1}) on $[0,\tau_k]$ which agree with X on the open intervals $[0,\tau_k)$.
+\end{itemize}
+Here, as always, processes are considered to be equal whenever they agree \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{up to evanescence}.
+
+The main existence and uniqueness result up to a possible explosion time is as follows.
+
+\begin{theorem}\label{scn_sdell_thm1}
+Suppose that $a_{ij}$ satisfies properties (P1), (P2) above. Then, there is a unique stopping time $\tau>0$ and solution X to the SDE (\ref{scn_sdell_eq1}) on the interval $[0,\tau)$, which does not extend to a solution on any larger interval $[0,\sigma)$ with $\sigma\ge\tau$ and $\P(\sigma>\tau)>0$.
+
+Furthermore, if Y is any other solution to (\ref{scn_sdell_eq1}) on an interval $[0,\sigma)$ for a stopping time $\sigma$, then $\sigma\le\tau$ and Y=X on $[0,\sigma)$.
+\end{theorem}
+
+The following result states what happens to the solution X at time $\tau$, which should make clear why it is not possible to extend to a solution on a larger interval. That is, whenever $\tau$ is finite then as it is approached, X either does not converge to a limit in U or, simply, jumps out of U.
+ 
+\begin{theorem}\label{scn_sdell_thm2}
+Assuming the conditions of Theorem \ref{scn_sdell_thm1} then, with probability 1, precisely one of the following statements holds for the explosion time $\tau$.
+\begin{enumerate}
+\item $\tau=\infty$.
+\item $\tau<\infty$ and, for any $t<\tau$, $\{X_s\colon t\le s<\tau\}$ is not contained in a compact of subset of U.
+\item $\tau<\infty$ and $X_{\tau-}=\lim_{t\uparrow\uparrow\tau}X_t$ exists in U, but
+$$
+X^i_\tau\equiv X^i_{\tau-}+\Delta N^i_\tau+\sum_{j=1}^m a_{ij}(X)_{\tau-}\,\Delta Z^j_{\tau}
+$$
+is not in U.
+\end{enumerate}
+\end{theorem}
+
+In many situations, Z and N are continuous processes or U is the whole of $\R^n$, so the third case cannot arise. So, at the explosion time, X must either diverge to infinity or get arbitrarily close to the edge of the set U. In particular, if $U=\R^n$, then
+$$
+\limsup_{t\uparrow\uparrow\tau}\Vert X_t\Vert = \infty
+$$
+whenever $\tau<\infty$.
+
+Now, we can look at a condition for non-explosion. That is, under what conditions is the explosion time for the SDE guaranteed to be infinite, so that a unique solution exists and is defined at all times.
+Consider the simple non-stochastic SDE $dX_t=f(X_t)\,dt$ where $X_0>0$ and $f\colon\R_+\to\R_+$ is an increasing function. The solution to this satisfies $t=\int_{X_0}^{X_t}f(x)^{-1}\,dx$. The explosion time is $\tau=\int_{X_0}^\infty f(x)^{-1}\,dx$, so a necessary and sufficient condition for non-explosion in this case is for this integral to be infinite. More generally, this gives a sufficient, but not necessary, condition for non-explosion of stochastic differential equations.
+
+\begin{theorem}\label{scn_sdell_thm3}
+Assume the conditions of Theorem \ref{scn_sdell_thm1} and that $U=\R^n$. Suppose furthermore, that there is an increasing function $f\colon\R_+\to\R_+$ such that
+$$
+\vert a_{ij}(X)_t\vert \le f(X^*_{t-})
+$$
+for all $X\in{\rm D}^n$, and that $\int_{x_0}^\infty f(x)^{-1}\min(1,xf(x)^{-1})\,dx=\infty$ for $x_0>0$. Then, the explosion time $\tau$ is almost surely infinite.
+\end{theorem}
+
+In particular, if the coefficients are locally Lipschitz continuous with no more than linear growth, then global existence and uniqueness of solutions is guaranteed.
+
+\subsection*{Proofs}
+
+The results above for locally Lipschitz coefficients can be implied from the case for globally Lipschitz coefficients studied in the previous post. The idea is to extend $a_{ij}$ from compact sets to the whole of $\R^n$ as a globally Lipschitz continuous function.
+Throughout this section we assume that $a_{ij}$ satisfy properties (P1) and (P2) above.
+
+\begin{lemma}\label{scn_sdell_lem4}
+Let S be a compact subset of U. Then, there exist maps $\tilde a_{ij}\colon{\rm D}^n(\R^n)\to L^1(Z^j)$ such that the following hold.
+\begin{itemize}
+\item $\tilde a_{ij}(X)=a_{ij}(X)$ for all $X\in{\rm D}^n(S)$.
+\item {\bf (P2')} There is a constant K such that
+$$
+\left\vert \tilde a_{ij}(X)_t-\tilde a_{ij}(Y)_t\right\vert\le K(X-Y)^*_{t-}
+$$
+for all $X,Y\in{\rm D}^n(\R^n)$ and all times $t>0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+If $f\colon\R^n\to\R_+$ is a Lipschitz continuous function equal to 1 on S, and zero outside some compact set R with $S\subset R\subset U$ then, using property (P2) that $a_{ij}$ is Lipschitz continuous and $Z^j$-integrable when restricted to processes in R, the following is easily seen to satisfy the required properties
+$$
+\tilde a_{ij}(X)_t =\begin{cases}
+a_{ij}(X)_t \inf\left\{ f(X_s)\colon s<t \right\},& \textrm{if }X_s\in R\textrm{\ for\ all\ }s<t,\\
+0,& \textrm{otherwise}.
+\end{cases}
+$$
+Constructing such a function f is not hard. For any $x\in\R^n$ write $d(x)\equiv\min_{y\in S}|x-y|$ which, by compactness of S, will be strictly bounded below by some $\epsilon>0$ outside U. If $R=\{x\in\R^n\colon d(x)\le \epsilon\}$ then $f(x)=1-\epsilon^{-1}d(x)$ on R and zero elsewhere is Lipschitz continuous.
+\end{proof}
+
+This allows us to apply the results for globally Lipschitz continuous coefficients here, and show that locally, solutions to the SDE exist and are unique.
+
+\begin{lemma}\label{scn_sdell_lem5}
+Let V be a bounded open set with closure $S=\bar V\subset U$. Then, there exists a unique stopping time $\tau\ge 0$ and solution X to (\ref{scn_sdell_eq1}) on $[0,\tau]$ such that $X_t\in V$ for all $t<\tau$ and $X_\tau\not\in V$ whenever $\tau<\infty$.
+
+Furthermore, if $\sigma$ is any other stopping time and Y is a solution to (\ref{scn_sdell_eq1}) on $[0,\sigma]$ then Y=X on $[0,\sigma\wedge\tau]$.
+\end{lemma}
+\begin{proof}
+Let $\tilde a_{ij}$ be as in Lemma \ref{scn_sdell_lem4}, and let $\tilde X$ be a solution to the SDE
+$$
+\tilde X^i = N^i + \sum_{j=1}^m\int \tilde a_{ij}(\tilde X)\,dZ^j.
+$$
+As $\tilde a_{ij}$ satisfies the global Lischitz constraint (P2'), this has a \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/#scn_sde_thm1}{unique solution}. Let the first time at which it exits V be,
+$$
+\tau=\inf\left\{t\ge 0\colon\tilde X_t\not\in V\right\}.
+$$
+Then, set $X=\tilde X$ on the interval $[0,\tau]$. By construction, $X_t=\tilde X_t\in V$ for all $t<\tau$, so that $a_{ij}(X) = \tilde a_{ij}(\tilde X)$ on $[0,\tau]$ and X is a solution to (\ref{scn_sdell_eq1}) on this interval.
+
+Now, suppose that $\sigma$ is a stopping time and that Y is a solution to (\ref{scn_sdell_eq1}) on $[0,\sigma]$. If
+$$
+\upsilon=\inf\left\{t\le\sigma\colon Y_t\not\in V\right\}
+$$
+then the stopped processes $X^{\tau\wedge\upsilon},Y^{\tau\wedge\upsilon}$ both satisfy the SDE
+$$
+(X^i)^{\tau\wedge\upsilon} = (N^i)^{\tau\wedge\upsilon} + \sum_{j=1}^m\int \tilde a_{ij}(X^{\tau\wedge\upsilon})\,d(Z^j)^{\tau\wedge\upsilon}.
+$$
+Again, by uniqueness for globally Lipschitz continuous coefficients, $X^{\tau\wedge\upsilon}=Y^{\tau\wedge\upsilon}$ and X=Y on $[0,\tau\wedge\upsilon]$.
+However, note that, by the construction of $\upsilon$, $X_\upsilon=Y_\upsilon\not\in V$ whenever $\upsilon<\sigma\wedge\tau$. It follows that $\upsilon\ge\sigma\wedge\tau$ and Y=X on the interval $[0,\sigma\wedge\tau]$.
+
+Finally, suppose that $Y_t\in V$ for $t<\sigma$ and $Y_\sigma\not\in V$ whenever $\sigma<\infty$. If $\tau<\sigma$ then the first condition gives the contradiction $X_\tau=Y_\tau\in V$, so $\sigma\le\tau$. Alternatively, if $\sigma <\tau$ then the second condition gives the contradiction $X_\sigma=Y_\sigma\not\in V$, so $\sigma=\tau$. Then, X=Y on $[0,\tau]$, proving uniqueness.
+\end{proof}
+
+This lemma can now be applied to obtain existence and uniqueness of a solution to the SDE up to an explosion time. The following result includes the conclusions of Theorems \ref{scn_sdell_thm1} and \ref{scn_sdell_thm2}.
+
+\begin{lemma}\label{scn_sdell_lem6}
+There exists a unique stopping time $\tau>0$ and solution X to (\ref{scn_sdell_eq1}) on $[0,\tau)$ such that, almost surely, one of the following is satisfied.
+\begin{enumerate}
+\item $\tau=\infty$.
+\item $\tau<\infty$ and, for any $t<\tau$, $\{X_s\colon t\le s<\tau\}$ is not contained in a compact of subset of U.
+\item $\tau<\infty$ and $X_{\tau-}=\lim_{t\uparrow\uparrow\tau}X_t$ exists in U, but
+$$
+X^i_\tau\equiv X^i_{\tau-}+\Delta N^i_\tau+\sum_{j=1}^m a_{ij}(X)_{\tau-}\,\Delta Z^j_{\tau}
+$$
+is not in U.
+\end{enumerate}
+Furthermore, if $\sigma$ is a stopping time and Y is any other solution to (\ref{scn_sdell_eq1}) on $[0,\sigma)$, then $\sigma\le\tau$ and Y=X on $[0,\sigma)$.
+\end{lemma}
+\begin{proof}
+Choose any increasing sequence of bounded open sets $V_r$ with closure $S_r=\bar V_r\subset U$ whose union is the whole of U.
+Let $\tau_r$ be stopping times and $X^{(r)}$ be solutions to (\ref{scn_sdell_eq1}) on $[0,\tau_r]$ as given by Lemma \ref{scn_sdell_lem5}. Then $X^{(r)}=X^{(r+1)}$ on $[0,\tau_r\wedge\tau_{r+1}]$. If $\tau_{r+1}<\tau_r$ then we have the contradiction $X^{(r+1)}_{\tau_{r+1}}\not\in V_{r+1}$ and $X^{(r)}_{\tau_{r+1}}\in V_{r}\subseteq V_{r+1}$. So, $\tau_r\le\tau_{r+1}$ and $X^{(r)}=X^{(r+1)}$ on $[0,\tau_r]$.
+
+Now, let $\tau=\lim_{r\to\infty}\tau_r$ and define X on $[0,\tau)$ by $X_t=X^{(r)}_t$ for all r large enough that $\tau_r>t$. By definition, this is a solution to (\ref{scn_sdell_eq1}) on $[0,\tau)$. Furthermore, as $N_0$ was assumed to be in U, it will be in $V_r$ for large r, giving $X^{(r)}_0=N_0\in V_r$ and, hence, $\tau\ge\tau_r>0$ as required.
+
+Note that if $\tau_r=\tau<\infty$ for large r, then $X_\tau=X^{(r)}_\tau\not\in V_r$ giving case 3 above. Alternatively, if $\tau_r<\tau<\infty$ for all r, then $X_{\tau_1},X_{\tau_2},\ldots$ are not all contained in any of the $V_r$ and therefore will not be contained in any compact subset of U, giving case 2.
+
+Now, suppose that $\sigma$ is a stopping time and that Y is a solution to (\ref{scn_sdell_eq1}) on $[0,\sigma)$. By definition, there is a sequence of stopping times $\sigma_r\le\sigma$ and solutions $Y^{(r)}$ to (\ref{scn_sdell_eq1}) on $[0,\sigma_r]$ such that $Y^{(r)}=Y$ on $[0,\sigma_r)$ and $\sigma=\lim_{r\to\infty}\sigma_r$.
+Then, by Lemma \ref{scn_sdell_lem5}, $Y=Y^{(r)}=X^{(s)}=X$ on $[0,\sigma_r\wedge\tau_s)$. In particular, if $\tau<\sigma_r$ then, case 2 above gives the contradiction $Y_{\tau-}=\lim_{r\to\infty}X_{\tau_r}\not\in V$ and, similarly, case 3 gives $Y_\tau=\lim_{r\to\infty}X^{(r)}_{\tau_r}\not\in V$.
+So, $\sigma=\lim_{r\to\infty}\sigma_r\le\tau$ and $Y=X$ on $\bigcup_{r,s}[0,\tau_r\wedge\sigma_s)=[0,\sigma)$.
+
+Finally, suppose that Y also satisfies one of the three cases in the statement of the lemma at the time $\sigma$. Then, if $\P(\tau>\sigma)>0$, it is not possible to extend to a solution on the larger interval $[0,\tau)$, giving $\sigma=\tau$ almost surely. This proves uniqueness of $\tau$ and X, as required.
+\end{proof}
+
+It only remains to give a proof of the condition for non-explosion given by Theorem \ref{scn_sdell_thm3}, in the case where the domain is $U=\R^n$.
+
+\begin{proof}
+We are given the increasing function $f\colon\R_+\to\R_+$ such that $\vert a_{ij}(X)_t\vert\le f(X^*_{t-})$ and $\int_{x_0}^\infty f(x)^{-1}\min(1,xf(x)^{-1})\,dx=\infty$ for $x_0>0$.
+Then, define
+$$
+\theta(x)=\min(f(x)^{-2},x^{-1}f(x)^{-1})
+$$
+and,
+$$
+F(x)\equiv\int_0^x\theta(\sqrt{y})\,dy=2\int_0^{\sqrt{x}}\theta(y)y\,dy.
+$$
+This is an increasing concave function with $F(\infty)=\infty$.
+
+If Y is any positive semimartingale, then see the proof of \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/#scn_sde_lem3}{Lemma 3} in the previous post for the following inequality,
+\begin{equation}\label{scn_sdell_eq2}
+\left(\int \theta(\sqrt{Y^*_-})\,dY\right)^*\ge\int \theta(\sqrt{Y^*_-})\,dY^* \ge F(Y^*)-F(Y_0).
+\end{equation}
+In particular, take $Y=\Vert X-N\Vert^2$ where X is a solution to (\ref{scn_sdell_eq1}) over an interval $[0,\tau)$. Then, integration by parts gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dY =&\displaystyle 2(X^i_--N^i_-)\,d(X^i-N^i) + d[X^i-N^i]\smallskip\\
+\displaystyle =&\displaystyle 2(X^i_--N^i_-)a_{ij}(X)\,dZ^j + a_{ij}(X)a_{ik}(X)d[Z^j,Z^k]
+\end{array}
+$$
+Here, I left the summations over i,j,k implicit.
+Combine this with inequality (\ref{scn_sdell_eq2}).
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle F(Y^*)-F(Y_0)\le
+&\displaystyle \int^* \theta(\sqrt{Y^*_-})\,dY\smallskip\\
+\displaystyle \le&\displaystyle 2\int^* \theta(\sqrt{Y^*_-})(X^i_--N^i_-)a_{ij}(X)\,dZ^j\smallskip\\
+&\displaystyle+ \int^* \theta(\sqrt{Y^*_-}) a_{ij}(X)a_{ik}(X)d[Z^j,Z^k]
+\end{array}
+$$
+We have $(X-N)^*=\sqrt{Y^*}$. Also, fixing a constant $L>0$, we are free to replace $f(x)$ by $f(x+L)$ without changing any of the statements so far. Then, $\vert a_{ij}(X)\vert\le f(X^*-L)\le f(\sqrt{Y^*_-})$ as long as $N^*_-\le L$. So, stopping at the first time at which $\Vert N\Vert\ge L$, the integrands on the right hand side of the above inequality are all bounded by 1, and these integrals are bounded in probability up to any finite time for which $N^*_-\le L$. Therefore, over any finite time period for which $N^*_-\le L$, $F(Y^*)$ cannot go to infinity and, as $F(\infty)=\infty$, X cannot explode. As L is arbitrary, this shows that X cannot explode at any time.
+\end{proof}
+\end{document}

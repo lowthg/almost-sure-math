@@ -1,0 +1,196 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Existence of the Stochastic Integral 2 - Vector Valued Measures}\fi
+
+The \href{\broot/2010/03/03/existence-of-the-stochastic-integral/}{construction of the stochastic integral} given in the previous post made use of a result showing that certain linear maps can be extended to vector valued measures. This result, Theorem \ref{scn_intexists2_thm1} below, was separated out from the main argument in the construction of the integral, as it only involves pure measure theory and no stochastic calculus. For completeness of these notes, I provide a proof of this now.
+
+Given a measurable space $(E,\mathcal{E})$, ${\rm b}\mathcal{E}$ denotes the bounded $\mathcal{E}$-measurable functions $E\to\R$. For a \href{http://en.wikipedia.org/wiki/Topological_vector_space}{topological vector space} V, the term \emph{V-valued measure} refers to linear maps $\mu\colon{\rm b}\mathcal{E}\to V$ satisfying the following bounded convergence property; if a sequence $\alpha_n\in{\rm b}\mathcal{E}$ (n=1,2,...) is uniformly bounded, so that $\vert\alpha_n\vert\le K$ for a constant K, and converges pointwise to a limit $\alpha$, then $\mu(\alpha_n)\to\mu(\alpha)$ in V.
+
+This differs slightly from the definition of V-valued measures as set functions $\mu\colon\mathcal{E}\to V$ satisfying \href{http://en.wikipedia.org/wiki/Sigma_additivity#.CF.83-additive_set_functions}{countable additivity}. However, any such set function also defines an integral $\mu(\alpha)\equiv\int\alpha\,d\mu$ satisfying bounded convergence and, conversely, any linear map $\mu\colon{\rm b}\mathcal{E}\to V$ satisfying bounded convergence defines a countably additive set function $\mu(A)\equiv \mu(1_A)$. So, these definitions are essentially the same, but for the purposes of these notes it is more useful to represent V-valued measures in terms of their integrals rather than the values on measurable sets.
+
+In the following, a subalgebra of ${\rm b}\mathcal{E}$ is a subset closed under linear combinations and pointwise multiplication, and containing the constant functions.
+
+\begin{theorem}\label{scn_intexists2_thm1}
+Let $(E,\mathcal{E})$ be a measurable space, $\mathcal{A}$ be a subalgebra of ${\rm b}\mathcal{E}$ generating $\mathcal{E}$, and V be a complete vector space. Then, a linear map $\mu\colon\mathcal{A}\to V$ extends to a V-valued measure on $(E,\mathcal{E})$ if and only if it satisfies the following properties for sequences $\alpha_n\in\mathcal{A}$.
+\begin{enumerate}
+\item If $\alpha_n\downarrow 0$ then $\mu(\alpha_n)\to 0$.
+\item If $\sum_n\vert\alpha_n\vert\le 1$, then $\mu(\alpha_n)\to 0$.
+\end{enumerate}
+\end{theorem}
+\more
+
+The conditions stated are necessary for the existence of an extension to a V-valued measure because, in both cases, $\alpha_n$ is a uniformly bounded sequence converging to 0.
+Note the similarity of this result to \href{http://en.wikipedia.org/wiki/Carath\%C3\%A9odory\%27s_extension_theorem}{Carath\'eodory's extension theorem} for standard (real-valued) measures. Suppose that $\mathcal{A}$ are linear combinations of indicator functions \ifblog1<sub>A</sub>\fi\iftex $1_A$\fi\ for A in some subset $\mathcal{E}_0\subseteq\mathcal{E}$ which is closed under finite intersections and under complements. Then, setting $\mu(A)\equiv\mu(1_A)$, the conditions of the theorem are equivalent to the requirement that $\mu(A_n)\to 0$ whenever $A_n\in\mathcal{E}_0$ are either pairwise disjoint or decreasing to the empty set.
+
+The construction of the stochastic integral only made use of the special case where $(E,\mathcal{E})=(\R_+\times\Omega,\mathcal{P})$ is the \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} sigma algebra, $V=L^0(\Omega,\mathcal{F},\P)$ is the space of random variables (up to almost sure equivalence) under convergence in probability, and $\mathcal{A}$ is the set of uniformly bounded continuous and adapted processes. However, it is not much more difficult to prove Theorem \ref{scn_intexists2_thm1} in full generality, which we do here.
+
+First, if $\alpha_n\in{\rm b}\mathcal{E}$ satisfy $\vert \alpha_n\vert\le 2^{-n}$ then $\sum_n\vert\alpha_n\vert\le 1$ so that, by the second condition of the theorem, $\mu(\alpha_n)\to 0$. It follows that $\mu$ is continuous under the topology of uniform convergence on ${\rm b}\mathcal{E}$ and, by \href{http://en.wikipedia.org/wiki/Continuous_linear_extension}{continuous linear extensions}, extends uniquely to a continuous linear function from the closure $\mathcal{A^*}$ of $\mathcal{A}$ under uniform convergence. As $\mathcal{A^*}$ is an algebra, $p(\alpha)\in\mathcal{A^*}$ for every polynomial p and $\alpha\in\mathcal{A^*}$. The \href{http://en.wikipedia.org/wiki/Stone\%E2\%80\%93Weierstrass_theorem}{Stone-Weierstrass theorem} states that continuous functions on a bounded interval can be uniformly approximated by polynomials, so $f(\alpha)\in\mathcal{A^*}$ for all continuous functions $f\colon\R\to\R$ and $\alpha\in\mathcal{A^*}$. Furthermore, this extension of $\mu$ still satisfies the conditions of the theorem. If $\alpha_n\in\mathcal{A^*}$, then choose $\beta_n\in\mathcal{A}$ with $\vert\alpha_n-\beta_n\vert\le 2^{-n}$. If $\alpha_n\downarrow 0$ then $\beta_n+2^{2-n}\in\mathcal{A}$ will also be decreasing to zero, giving $\mu(\beta_n)\to 0$. Alternatively, if $\sum_n\vert\alpha_n\vert\le 1$ then $\sum_n\vert\beta_n\vert\le 2$, again giving $\mu(\beta_n)\to 0$. In either case, $\mu(\alpha_n)=\mu(\beta_n)+\mu(\alpha_n-\beta_n)$ tends to zero as required. So, by passing to the closure $\mathcal{A^*}$ if necessary, it may be assumed that $\mathcal{A}$ is closed under uniform convergence.
+
+Throughout the remainder of this post, it is assumed that $\mathcal{A}$ is closed under uniform convergence. So, $f(\alpha)\in\mathcal{A}$ for continuous functions $f\colon\R\to\R$ and $\alpha\in\mathcal{A}$. In particular, we make use of the fact that the absolute value $\vert\alpha\vert$ of any $\alpha\in\mathcal{A}$ is itself in $\mathcal{A}$.
+
+
+The proof I give here is close to the construction of the stochastic integral given by Bichteler in \href{http://projecteuclid.org/euclid.aop/1176994509}{Stochastic Integration and \ifblog L<sup>p</sup>\fi\iftex $L^p$\fi-Theory of Semimartingales} and in his book, `Stochastic Integration with Jumps'. The idea is to define a semimetric \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi on the bounded measurable functions, referred to by Bichteler as the \emph{Daniell mean}. Once it is shown that $\mu$ is continuous under this metric, a continuous linear extension to the whole of ${\rm b}\mathcal{E}$ can be used. Let us suppose that the topology on V is given by a translation invariant metric $(u,v)\mapsto D(u-v)$. This is indeed true in the construction of the stochastic integral, where  $V=L^0(\Omega,\mathcal{F},\P)$ and $D(U)\equiv\E[\vert U\vert\wedge 1]$ generates the topology of convergence in probability. Generalizing to arbitrary complete vector spaces is straightforward, as demonstrated in the subsection below. By the standard metric properties, D must satisfy $D(u+v)\le D(u)+D(v)$ and $D(-u)=D(u)$ for all u,v in V. Furthermore, replacing D(v) by min(D(v),1) if required, we suppose that D is bounded.
+
+For any $\alpha\in\mathcal{A}$, define
+$$
+D^0(\alpha)\equiv\sup\left\{D(\mu(\beta))\colon\beta\in\mathcal{A},\vert\beta\vert\le\vert\alpha\vert\right\}
+$$
+Then, define $D^*\colon{\rm b}\mathcal{E}\to\R_+$ by
+\begin{equation}\label{scn_intexists2_eq1}
+D^*(\alpha)\equiv\inf\left\{\sum_{n=1}^\infty D^0(\alpha_n)\colon \{\alpha_n\}_{n\in\N}\in\mathcal{A}{\rm\ and\ }\vert\alpha\vert\le\sum_{n=1}^\infty \vert\alpha_n\vert\right\}.
+\end{equation}
+Although I have used a slightly different definition, this is the quantity referred to as the Daniell mean by Bichteler.
+In fact, \ifblog D<sup>*</sup> and D<sup>0</sup>\fi\iftex $D^*$ and $D^0$\fi\ will agree on $\mathcal{A}$, as we show in a moment. Countable subadditivity follows from this definition in a straightforward way, as given by the following lemma. In particular, the triangle inequality $D^*(\alpha+\beta)\le D^*(\alpha)+D^*(\beta)$ is satisfied, so \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi\ defines a translation invariant semimetric on ${\rm b}\mathcal{E}$.
+
+\begin{lemma}\label{scn_intexists2_lem2}
+Suppose that $\alpha,\{\alpha_n\}_{n\in\N}\in{\rm b}\mathcal{E}$ satisfy $\vert\alpha\vert\le\sum_n\vert\alpha_n\vert$. Then,
+\begin{equation}\label{scn_intexists2_eq2}
+D^*(\alpha)\le\sum_{n=1}^\infty D^*(\alpha_n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using (\ref{scn_intexists2_eq1}), for any $\epsilon>0$ there exist $\alpha_{n,m}\in\mathcal{A}$ satisfying $\sum_m\vert\alpha_{n,m}\vert\ge\vert\alpha_n\vert$ and
+$$
+\sum_{m=1}^\infty D^0(\alpha_{n,m})\le D^*(\alpha_n)+2^{-n}\epsilon.
+$$
+As $\vert\alpha\vert\le\sum_{n,m}\vert\alpha_{n,m}\vert$,
+$$
+D^*(\alpha)\le\sum_{n,m}D^0(\alpha_{n,m})\le\sum_n(D^*(\alpha_n)+2^{-n}\epsilon)=\sum_nD^*(\alpha_n)+\epsilon.
+$$
+As $\epsilon>0$ was arbitrary, (\ref{scn_intexists2_eq2}) follows.
+\end{proof}
+
+Let us also show that \ifblog D<sup>*</sup> and D<sup>0</sup>\fi\iftex $D^*,D^0$\fi\ agree on $\mathcal{A}$. In particular, this gives $D(\mu(\alpha))\le D^*(\alpha)$, so that $\mu$ is continuous with respect to the semimetric \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi.
+
+\begin{lemma}\label{scn_intexists2_lem3}
+For any $\alpha\in\mathcal{A}$,
+$$
+D^*(\alpha)=D^0(\alpha)=\sup\left\{D(\mu(\beta))\colon \beta\in\mathcal{A},\vert\beta\vert\le\vert\alpha\vert\right\}.
+$$
+\end{lemma}
+\begin{proof}
+Setting $\alpha_1=\alpha$ and $\alpha_n=0$ for n=2,3,... in (\ref{scn_intexists2_eq1}) gives $D^*(\alpha)\le D^0(\alpha)$, so only the reverse inequality needs to be shown.
+
+Given any $\beta_1,\beta_2,\gamma\in\mathcal{A}$ with $\vert\gamma\vert\le\vert\beta_1+\beta_2\vert$, setting $\gamma_1=(\gamma\wedge\vert\beta_1\vert)\vee(-\vert\beta_1\vert)$ and $\gamma_2=\gamma-\gamma_1$ gives $\vert\gamma_1\vert\le\vert\beta_1\vert$ and $\vert\gamma_2\vert\le\vert\beta_2\vert$. So,
+$$
+D(\mu(\gamma))\le D(\mu(\gamma_1))+D(\mu(\gamma_2))\le D^0(\beta_1)+D^0(\beta_2).
+$$
+Taking the supremum over all $\vert\gamma\vert\le\vert\beta_1+\beta_2\vert$ gives the triangle inequality,
+$$
+D^0(\beta_1+\beta_2)\le D^0(\beta_1)+D^0(\beta_2).
+$$
+
+Now choose a sequence $\alpha_n\in\mathcal{A}$ with $\vert\alpha\vert\le\sum_n\vert\alpha_n\vert$ and set $\beta_n=\sum_{k=1}^n\vert\alpha_k\vert$. 
+For any $\gamma\in\mathcal{A}$ with $\vert\gamma\vert\le\vert\alpha\vert$, set $\gamma_n=(\gamma\wedge\beta_n)\vee(-\beta_n)$ so that $\vert\gamma_n\vert\le \vert\beta_n\vert$.
+
+Then, $(\gamma-\gamma_n)\vee 0$ and $(\gamma_n-\gamma)\vee 0$ decrease monotonically to zero. So, by the first property of Theorem \ref{scn_intexists2_thm1},
+$$
+\mu(\gamma)-\mu(\gamma_n)=\mu((\gamma-\gamma_n)\vee 0)-\mu((\gamma_n-\gamma)\vee 0)\to 0.
+$$
+Then, applying the triangle inequality for \ifblog D<sup>0</sup>\fi\iftex $D^0$\fi, we obtain the following
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle D(\mu(\gamma)) &\displaystyle=\lim_{n\to\infty}D(\mu(\gamma_n))\le\lim_{n\to\infty}D^0(\beta_n)\smallskip\\
+&\displaystyle\le \lim_{n\to\infty}\sum_{k=1}^n D^0(\alpha_k)=\sum_{n=1}^\infty D^0(\alpha_n).
+\end{array}
+$$
+Taking the infimum over all such $\alpha_n$ and applying (\ref{scn_intexists2_eq1}) gives $D(\mu(\gamma))\le D^*(\alpha)$. Then taking the supremum over $\vert\gamma\vert\le\vert\alpha\vert$ gives $D^0(\alpha)\le D^*(\alpha)$ as required.
+\end{proof}
+
+Now, let $\mathcal{\bar A}\subseteq{\rm b}\mathcal{E}$ be the closure of $\mathcal{A}$ with respect to the topology generated by the semimetric \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi. That is, $\alpha\in\mathcal{\bar A}$ if and only if there is a sequence $\alpha_n\in\mathcal{A}$ such that $D^*(\alpha-\alpha_n)\to 0$.
+Then, \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi\ satisfies monotone convergence on $\mathcal{\bar A}$.
+
+\begin{lemma}\label{scn_intexists2_lem4}
+Let $\alpha_n\in\mathcal{\bar A}$ and $\alpha\in{\rm b}\mathcal{E}$ be such that $0\le\alpha_n\uparrow\alpha$. Then, $\alpha\in\mathcal{\bar A}$ and $D^*(\alpha-\alpha_n)\to 0$.
+\end{lemma}
+\begin{proof}
+First, let us show that $D^*(\alpha_n-\alpha_m)\to 0$ as m,n go to infinity.
+Choose any $\epsilon>0$ and $\beta_n\in\mathcal{A}$ with $D^*(\beta_n-\alpha_n)<2^{-n}\epsilon$. Suppose that $\alpha\le K$ for some constant K. Replacing $\beta_n$ by $(\beta_n\wedge K)\vee 0$ if necessary, we may suppose that $0\le\beta_n\le K$.  Then, setting $\gamma_n=\beta_1\vee\cdots\vee\beta_n$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\gamma_n-\alpha_n &\displaystyle=\gamma_{n-1}\vee\beta_n-\alpha_n
+=(\gamma_{n-1}-\alpha_n)\vee(\beta_n-\alpha_n)\smallskip\\
+&\displaystyle\le(\gamma_{n-1}-\alpha_{n-1})\vee(\beta_n-\alpha_n).
+\end{array}
+$$
+So, $\gamma_n-\alpha_n$ is bounded below by $\beta_n-\alpha_n$ and above by $\vert\gamma_{n-1}-\alpha_{n-1}\vert+\vert\beta_n-\alpha_n\vert$. Applying the triangle inequality,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle D^*(\gamma_n-\alpha_n)&\displaystyle\le D^*(\gamma_{n-1} - \alpha_{n-1})+D^*(\beta_n-\alpha_n)\smallskip\\
+&\displaystyle\le D^*(\gamma_{n-1} - \alpha_{n-1})+2^{-n}\epsilon.
+\end{array}
+$$
+Summing over n=2,...,m gives
+$$
+D^*(\gamma_m-\alpha_m)\le \epsilon.
+$$
+Now, choose any sequence $n_k\uparrow\infty$. As $0\le\gamma_n\le K$ is increasing, $\gamma_{n_k}-\gamma_{n_{k-1}}\in\mathcal{A}$ has a sum bounded by K. So, any $\tilde\gamma_k\in\mathcal{A}$ with $\vert\tilde\gamma_k\vert\le\vert\gamma_{n_k}-\gamma_{n_{k-1}}\vert$ also have a sum bounded by K and, by the second condition of Theorem \ref{scn_intexists2_thm1}, $\mu(\tilde\gamma_k)\to 0$. By Lemma \ref{scn_intexists2_lem3}, we can choose $D(\mu(\tilde\gamma_k))\ge D^*(\gamma_{n_k}-\gamma_{n_{k-1}})-2^{-k}$, showing that $D^*(\gamma_{n_k}-\gamma_{n_{k-1}})\to 0$. Since the sequence $n_k\uparrow\infty$ was arbitrary, this shows that $D^*(\gamma_m-\gamma_n)\to 0$ as m,n go to infinity. So,
+$$
+\limsup_{m,n\to\infty}D^*(\alpha_m-\alpha_n)\le 2\epsilon + \limsup_{m,n\to\infty}D(\gamma_m-\gamma_n)\le 2\epsilon.
+$$
+As $\epsilon>0$ was arbitrary, this shows that $D^*(\alpha_m-\alpha_n)\to 0$ as required.
+
+Now choosing $n_k\uparrow\infty$ such that $D^*(\alpha_m-\alpha_n)<2^{-k}$ whenever $m,n\ge n_k$ then, for $n\ge n_k$, countable subadditivity (Lemma \ref{scn_intexists2_lem2}) gives
+$$
+D^*(\alpha-\alpha_n) \le \sum_{j=k}^\infty D^*(\alpha_{n_{j+1}}-\alpha_{n_j})\le\sum_{j=k}^\infty 2^{-j}=2^{1-k},
+$$
+which goes to 0 as k increases to infinity.
+\end{proof}
+
+Putting together the previous lemmas, it is now straightforward to show that $\mathcal{\bar A}$ is the whole of ${\rm b}\mathcal{E}$ and that \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi\ satisfies bounded convergence.
+
+\begin{lemma}\label{scn_intexists2_lem5}
+The equality $\mathcal{\bar A}={\rm b}\mathcal{E}$ holds. Furthermore, suppose that $\alpha_n\in{\rm b}\mathcal{E}$ are uniformly bounded by some constant K, so that $\vert\alpha_n\vert\le K$, and $\alpha_n\to\alpha\in{\rm b}\mathcal{E}$ pointwise as n goes to infinity. Then, $D^*(\alpha-\alpha_n)\to 0$.
+\end{lemma}
+\begin{proof}
+As $\mathcal{\bar A}\subseteq{\rm b}\mathcal{E}$ is a linear space closed under monotone limits (by Lemma \ref{scn_intexists2_lem4}), and contains the algebra $\mathcal{A}$ generating $\mathcal{E}$, the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{monotone class theorem} says that $\mathcal{\bar A}={\rm b}\mathcal{E}$.
+
+Now, suppose that $\alpha_n\in\mathcal{A}$ satisfy $\vert\alpha_n\vert\le K$ and $\alpha_n\to\alpha$. The sequence  $\beta_n=\sup_{m\ge n}\vert\alpha-\alpha_m\vert$ decreases monotonically to zero. So, $\beta_1-\beta_m\uparrow\beta_1$ and Lemma \ref{scn_intexists2_lem4} gives $D^*(\beta_m)\to 0$. Therefore,
+$$
+D^*(\alpha_n-\alpha)\le D^*(\beta_n)\to 0
+$$
+as required.
+\end{proof}
+
+The extension of $\mu$ to a V-valued measure is finally given by a \href{http://en.wikipedia.org/wiki/Continuous_linear_extension}{continuous linear extension}, completing the proof of Theorem \ref{scn_intexists2_thm1}.
+
+\begin{lemma}\label{scn_intexists2_lem6}
+Let V be a complete vector space, with translation invariant metric D. Then, assuming the conditions of Theorem \ref{scn_intexists2_thm1}, $\mu$ extends uniquely to a V-valued measure on $(E,\mathcal{E})$.
+\end{lemma}
+\begin{proof}
+Define the semimetric \ifblog D<sup>*</sup>\fi\iftex $D^*$\fi\ on ${\rm b}\mathcal{E}$ as in (\ref{scn_intexists2_eq1}). By Lemma \ref{scn_intexists2_lem3}, $D(\mu(\alpha))\le D^*(\alpha)$. So, $\mu$ is \ifblog D<sup>*</sup>/D\fi\iftex $D^*/D$\fi-continuous and extends uniquely to a continuous linear function $\mu^*\colon{\rm b}\mathcal{E}\to V$ which, by Lemma \ref{scn_intexists2_lem5}, satisfies the bounded convergence property.
+\end{proof}
+
+\subsection*{Generalizing to arbitrary complete vector spaces}
+\label{scn_intexists2_sec2}
+
+The proof of Theorem \ref{scn_intexists2_thm1} can be extended to arbitrary complete vector spaces, not given by a translation invariant metric. This is not needed for the construction of the stochastic integral, but it is not difficult, and I do this now for the sake of giving a full proof of the theorem as stated.
+We can use the result that any vector topology is given by a collection of translation invariant semimetrics $\{D_i\}_{i\in I}$. As above, replacing \ifblog D<sub>i</sub>(v)\fi\iftex $D_i(v)$\fi\ by \ifblog min(D<sub>i</sub>(v),1)\fi\iftex $\min(D_i(v),1)$\fi, we may suppose that \ifblog D<sub>i</sub>\fi\iftex$D_i$\fi\ are bounded. Then, by the above argument, there is a collection $\{D^*_i\}_{i\in I}$ of semimetrics on ${\rm b}\mathcal{E}$ such that $D_i(\mu(\alpha))\le D^*_i(\alpha)$ for all $\alpha\in\mathcal{A}$, and satisfying bounded convergence as in Lemma \ref{scn_intexists2_lem5}.
+
+Then, the closure $\mathcal{\bar A}\subseteq{\rm b}\mathcal{E}$ of $\mathcal{A}$ with respect to the topology generated by $\{D_i\}_{i\in I}$ is a linear space closed under monotone convergence (by Lemma \ref{scn_intexists2_lem4}) and, by the monotone class theorem, is the whole of ${\rm b}\mathcal{E}$. By \href{http://en.wikipedia.org/wiki/Continuous_linear_extension}{continuous linear extensions}, $\mu$ extends uniquely to a continuous linear function $\mu^*\colon{\rm b}\mathcal{E}\to V$. By Lemma \ref{scn_intexists2_lem5}, $\mu^*$ satisfies bounded convergence and hence is a V-valued measure.
+
+The statement that all vector topologies are generated by a set of translation invariant semimetrics needs some explanation. It is a standard result of functional analysis that a vector topology is given by such a semimetric if and only if it has a countable base of neighborhoods of the origin.
+Then, for an aribitrary vector topology $\mathcal{T}$, let $\{U_i\}_{i\in I}$ be a base of \href{http://en.wikipedia.org/wiki/Balanced_set}{balanced} neighborhoods of the origin. For each i, by the properties of \href{http://en.wikipedia.org/wiki/Topological_vector_space}{vector topologies}, there is a sequence of balanced neighborhoods of the origin \ifblog U<sub>i,n</sub>\fi\iftex$U_{i,n}$\fi\ such that $U_{i,{n+1}}+U_{i,{n+1}}\subseteq U_{i,n}$ and \ifblog U<sub>i,n</sub>=U<sub>i</sub>\fi\iftex $U_{i,1}=U_i$\fi. Again, by standard results of functional analysis, $\{U_{i,n}\colon n=1,2,\ldots\}$ generate a vector topology which will then be generated by some translation invariant semimetric \ifblog D<sub>i</sub>\fi\iftex $D_i$\fi. The set $\{D_i\}_{i\in I}$ generates $\mathcal{T}$ as required.
+\end{document}
