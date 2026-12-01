@@ -1,0 +1,374 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Girsanov Transformations}\fi
+
+\href{http://en.wikipedia.org/wiki/Girsanov_theorem}{Girsanov transformations} describe how Brownian motion and, more generally, \href{\broot/2009/12/24/local-martingales/}{local martingales} behave under changes of the underlying probability measure. Let us start with a much simpler identity applying to normal random variables.
+Suppose that {\it X} and $Y=(Y^1,\ldots,Y^n)$ are jointly normal random variables defined on a probability space $(\Omega,\mathcal{F},\P)$. Then $U\equiv\exp(X-\frac{1}{2}{\rm Var}(X)-\E[X])$ is a positive random variable with expectation 1, and a new measure $\Q=U\cdot\P$ can be defined by $\Q(A)=\E[1_AU]$ for all sets $A\in\mathcal{F}$.
+Writing $\E_\Q$ for expectation under the new measure, then $\E_\Q[Z]=\E[UZ]$ for all bounded random variables {\it Z}. The expectation of a bounded measurable function $f\colon\R^n\to\R$ of {\it Y} under the new measure is
+\begin{equation}\label{scn_girsanov_eq1}
+\E_\Q\left[f(Y)\right]=\E\left[f\left(Y+{\rm Cov}(X,Y)\right)\right],
+\end{equation}
+where ${\rm Cov}(X,Y)$ is the covariance. This is a vector whose i'th component is the covariance ${\rm Cov}(X,Y^i)$.
+So, {\it Y} has the same distribution under $\Q$ as $Y+{\rm Cov}(X,Y)$ has under $\P$. That is, when changing to the new measure, {\it Y} remains jointly normal with the same covariance matrix, but its mean increases by ${\rm Cov}(X,Y)$. Equation (\ref{scn_girsanov_eq1}) follows from a straightforward calculation of the characteristic function of {\it Y} with respect to both $\P$ and $\Q$.
+
+Now consider a standard Brownian motion {\it B} and fix a time $T>0$ and a constant $\mu$. Then, for all times $t\ge 0$, the covariance of $B_t$ and $B_T$ is ${\rm Cov}(B_t,B_T)=t\wedge T$. Applying (\ref{scn_girsanov_eq1}) to the measure $\Q=\exp(\mu B_T-\mu^2T/2)\cdot\P$ shows that
+$$
+B_t=\tilde B_t + \mu (t\wedge T)
+$$
+where $\tilde B$ is a standard Brownian motion under $\Q$. Under the new measure, {\it B} has gained a constant drift of $\mu$ over the interval $[0,T]$. Such transformations are widely applied in finance. For example, in the Black-Scholes model of option pricing it is common to work under a \emph{risk-neutral} measure, which transforms the drift of a financial asset to be the risk-free rate of return.
+Girsanov transformations extend this idea to much more general changes of measure, and to arbitrary local martingales. However, \href{\broot/2010/05/03/girsanov-transformations/#scn_girsanov_sec4}{as shown below}, the strongest results are obtained for Brownian motion which, under a change of measure, just gains a stochastic drift term.
+\more
+
+As always, we work under a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$. Consider a new measure $\Q=U\cdot\P$, for some strictly positive random variable {\it U} with expectation 1. Then $\P$ and $\Q$ are \emph{equivalent}. That is, $\Q(A)=0$ if and only if $\P(A)=0$ for sets $A\in\mathcal{F}$. By the \href{http://en.wikipedia.org/wiki/Radon\%E2\%80\%93Nikodym_theorem}{Radon-Nikodym theorem}, all probability measures on $(\Omega,\mathcal{F})$ equivalent to $\P$ can be defined in this way, and {\it U} is referred to as the Radon-Nikodym derivative of $\Q$ with respect to $\P$, denoted by $d\Q/d\P$. Conditional expectations with respect to the new measure are related to the original one as follows.
+
+\begin{lemma}\label{scn_girsanov_lem1}
+Let $\Q=U\cdot\P$ be an equivalent measure to $\P$. Then, for any bounded random variable {\it Z} and sigma-algebra $\mathcal{G}\subseteq\mathcal{F}$, the conditional expectation is given by
+\begin{equation}\label{scn_girsanov_eq2}
+\E_\Q\left[Z\vert\mathcal{G}\right]=\frac{\E[UZ\vert\mathcal{G}]}{\E[U\vert\mathcal{G}]}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Denote the right-hand-side of (\ref{scn_girsanov_eq2}) by {\it Y}, which is $\mathcal{G}$-measurable and satisfies $\E[UY\vert\mathcal{G}]=\E[UZ\vert\mathcal{G}]$. So, for any $A\in\mathcal{G}$,
+$$
+\E_{\Q}[1_AY]\displaystyle=\E[1_AUY]=\E[1_AUZ]=\E_\Q[1_AZ]
+$$
+which, by definition, means that $Y=\E_\Q[Z\vert\mathcal{G}]$.
+\end{proof}
+
+Given a measure $\Q$ equivalent to $\P$, define the martingale
+\begin{equation}\label{scn_girsanov_eq3}
+U_t=\E\left[d\Q/d\P\;\middle\vert\mathcal{F}_t\right].
+\end{equation}
+Note that there is symmetry here in exchanging the roles of $\P$ and $\Q$. Using Lemma \ref{scn_girsanov_lem1} with the simple identity $d\P/d\Q=(d\Q/d\P)^{-1}$,
+$$
+\E_\Q\left[d\P/d\Q\;\vert\mathcal{F}_t\right]=\E\left[1\vert\mathcal{F}_t\right]/\E\left[d\Q/d\P\;\vert\mathcal{F}_t\right]=U_t^{-1}.
+$$
+In particular, $U^{-1}$ is a uniformly integrable martingale with respect to $\Q$ so, if a cadlag version of {\it U} is used, then $U^{-1}$ will be a cadlag martingale converging to the limit $\E_\Q[d\P/d\Q\vert\mathcal{F}_\infty]$ and $\sup_tU_t^{-1}$ is finite.
+
+We can now answer the following question --- when is a process {\it X} a martingale under the equivalent measure $\Q$?
+
+\begin{lemma}\label{scn_girsanov_lem2}
+Let $\Q$ be an equivalent measure to $\P$, and $U_t$ be as in (\ref{scn_girsanov_eq3}). Then, a process {\it X} is a $\Q$-martingale if and only if {\it UX} is a $\P$-martingale.
+\end{lemma}
+\begin{proof}
+Set $M=UX$. Then, {\it X} is adapted if and only if {\it M} is adapted. Also, $\E_\Q\vert X_t\vert=\E\vert M_t\vert$, so {\it X} is integrable under $\Q$ if and only if {\it M} is integrable under $\P$. Using (\ref{scn_girsanov_eq2}) for the conditional expectation,
+$$
+\E[M_t\vert\mathcal{F}_s]=\E[U_tX_t\vert\mathcal{F}_s]=U_s\E_\Q[X_t\vert\mathcal{F}_s]
+$$
+for any $s\le t$. So, $\E[M_t\vert\mathcal{F}_s]=M_s$ if and only if $\E_\Q[X_t\vert\mathcal{F}_s]=X_s$.
+\end{proof}
+
+\subsection*{Local Martingales}
+\label{scn_girsanov_sec2}
+
+Lemma \ref{scn_girsanov_lem2} can be localized to obtain a condition for a cadlag adapted process to be a local martingale with respect to $\Q$. First, as the process {\it U} defined by (\ref{scn_girsanov_eq3}) is a martingale, it has a cadlag modification whenever it is right-continuous in probability. In particular, if the filtration is right-continuous then {\it U} always has a \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{cadlag modification}.
+
+\begin{lemma}\label{scn_girsanov_lem3}
+Let $\Q$ be an equivalent measure to $\P$, and suppose that {\it U} given by (\ref{scn_girsanov_eq3}) is cadlag.
+Then, a cadlag adapted process {\it X} is a $\Q$-local martingale if and only if {\it UX} is a $\P$-local martingale.
+\end{lemma}
+\begin{proof}
+Replacing {\it X} by $X-X_0$ if necessary, suppose that $X_0=0$. Given a stopping time $\tau$, we first show that the stopped process $(UX)^{\tau}$ is a martingale if and only if $UX^{\tau}$ is a martingale which, by Lemma \ref{scn_girsanov_lem2}, is equivalent to $X^\tau$ being a $\Q$-martingale.
+
+As {\it U} is a nonnegative martingale, \href{\broot/2009/12/20/optional-sampling/}{optional sampling} gives $\E[U_t\vert\mathcal{F}_\tau]=U_{t\wedge\tau}$ and,
+$$
+\E\left[\vert U_t X^\tau_t\vert\right]=\E\left[\vert U_{t\wedge\tau}X^\tau_t\vert\right]=\E\left[\vert (UX)^\tau_t\vert\right].
+$$
+So $UX^\tau$ is integrable if and only if $(UX)^\tau$ is. In this case, let {\it M} be the difference $M=UX^\tau-(UX)^\tau=(U-U^\tau)X^\tau$. For times $s\le t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[M_t\vert\mathcal{F}_s]&\displaystyle=\E\left[(U_t-U_{t\wedge\tau})X_{t\wedge\tau}\;\middle\vert\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=\E\left[\E[U_t-U_{t\wedge\tau}\vert\mathcal{F}_{t\wedge(s\vee\tau)}]X_{t\wedge\tau}\;\middle\vert\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=\E\left[(U_{t\wedge(s\vee\tau)}-U_{t\wedge\tau})X_{t\wedge\tau}\;\middle\vert\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=(U_s-U_{s\wedge\tau})X_\tau=M_s.
+\end{array}
+$$
+Therefore, {\it M} is a martingale, and $UX^\tau$ is a martingale if and only if $(UX)^\tau$ is.
+
+So, given stopping times $\tau_n\uparrow\infty$, $X^{\tau_n}$ are $\Q$-martingales if and only if $UX^{\tau_n}$ and, therefore, $(UX)^{\tau_n}$ are $\P$-martingales.
+\end{proof}
+
+If {\it X} is a local martingale, then Lemma \ref{scn_girsanov_lem3} can be used to derive a decomposition of {\it X} into the sum of a $\Q$-local martingale and an FV process defined in terms of the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic covariation} [{\it U},{\it X}].
+
+\begin{theorem}\label{scn_girsanov_thm4}
+Let $\Q$ be an equivalent measure to $\P$, and suppose that {\it U} given by (\ref{scn_girsanov_eq3}) is cadlag.
+If {\it X} is a local martingale then, $X=Y+V$ where {\it Y} is a $\Q$-local martingale and {\it V} is the FV process
+$$
+V=\int U^{-1}\,d[U,X].
+$$
+\end{theorem}
+\begin{proof}
+It is just necessary to show that $Y=X-V$ is a local martingale under $\Q$. Applying integration by parts,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle d(UV) &\displaystyle= U\,dV + V_-\,dU\smallskip\\
+&\displaystyle=d[U,X]+V_-\,dU
+\end{array}
+$$
+As {\it U} is a martingale, this shows that {\it UV}-[{\it U},{\it X}] is a local martingale. Also, {\it UX}-[{\it U},{\it X}] is a local martingale, so
+$$
+UY=(UX-[U,X])-(UV-[U,X])
+$$
+is a local martingale as required.
+\end{proof}
+
+\subsection*{Continuous Local Martingales}
+\label{scn_girsanov_sec3}
+
+A useful method of constructing measure changes is to use a  \href{\broot/2010/01/20/itos-lemma/#scn_ito_sec2}{Dol\'eans exponential}. For a local martingale {\it M} this is the solution to the stochastic differential equation $dU=U_-\,dM$ with initial condition $U_0=1$ so, by \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/}{preservation of the local martingale property}, {\it U} is a local martingale. For continuous local martingales, the Dol\'eans exponential $\mathcal{E}(M)_t\equiv U_t$ is given by
+$$
+\mathcal{E}(M)_t=\exp\left(M_t-M_0-\frac{1}{2}[M]_t\right).
+$$
+In particular, if the quadratic variation at infinity, $[M]_\infty$, is finite then \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm5}{the limit $M_\infty=\lim_{t\to\infty}M_t$ exists} and $U_\infty$ will be strictly positive.
+If, furthermore, {\it U} is a uniformly integrable martingale rather than just a local martingale then, $U_t=\lim_{s\to\infty}\E[U_s\vert\mathcal{F}_t]=\E[U_\infty\vert\mathcal{F}_t]$ for each time {\it t}. So $\Q=U_\infty\cdot\P$ defines an equivalent measure with {\it U} satisfying equation (\ref{scn_girsanov_eq3}). Also, for any $\P$-local martingale {\it X}, $d[U,X]=U\,d[M,X]$, and Theorem \ref{scn_girsanov_thm4} shows that $M-[M,X]$ is a $\Q$-local martingale. Applying this with $M=\int\xi\,dX$ gives the following.
+
+\begin{theorem}[Girsanov transformation]\label{scn_girsanov_thm5}
+Let {\it X} be a continuous local martingale, and $\xi$ be a predictable process such that $\int_0^\infty\xi^2\,d[X]<\infty$.
+If $U\equiv\mathcal{E}(\int\xi\,dX)$ is a uniformly integrable martingale then $\E[U_\infty]=1$ and the measure $\Q=U_\infty\cdot\P$ is equivalent to $\P$.
+Then, {\it X} decomposes as
+\begin{equation}\label{scn_girsanov_eq4}
+X=Y+\int\xi\,d[X]
+\end{equation}
+for a $\Q$-local martingale {\it Y}.
+\end{theorem}
+
+So, Girsanov transformations allow us to change to an equivalent measure where the local martingale {\it X} gains a drift term which is an integral with respect to its quadratic variation [{\it X}].
+In fact, continuous local martingales \emph{always} decompose as in (\ref{scn_girsanov_eq4}) under any continuous change of measure.
+
+In the following, it is required that we take a cadlag version of the martingale {\it U}, which is guaranteed to exist if the filtration $\{\mathcal{F}_t\}_{t\ge 0}$ is right-continous. However, in these notes we are not assuming that filtrations are right-continuous. Still, it is always possible to pass to the right-continuous filtration $\mathcal{F}_{t+}=\bigcap_{s>t}\mathcal{F}_s$. Then, a continuous process starting at zero will be $\mathcal{F}_{t+}$-adapted if and only if it is $\mathcal{F}_t$-adapted, and the two filtrations define the same space of continuous local martingales starting from 0. So Theorem \ref{scn_girsanov_thm6} can be applied to arbitrary equivalent changes of measure on all complete filtered probability spaces.
+
+\begin{theorem}\label{scn_girsanov_thm6}
+Let $\Q$ be an equivalent measure to $\P$, and suppose that {\it U} given by (\ref{scn_girsanov_eq3}) has a cadlag version. Then, there is a predictable process $\xi$ satisfying $\int_0^\infty\xi^2\,d[X]<\infty$ and $d[U,X]=U\xi\,d[X]$, in which case
+\begin{itemize}
+\item {\it X} decomposes as $X=Y+\int\xi\,d[X]$ for a $\Q$-local martingale {\it Y}.
+\item {\it U} decomposes as $U=V\mathcal{E}(\int\xi\,dX)$ for a nonnegative local martingale {\it V} with {\rm[{\it V},{\it X}]=0}.
+\end{itemize}
+\end{theorem}
+
+Note that if $\mathcal{E}(\int\xi\,dX)$ is a uniformly integrable martingale, then the decomposition given for {\it U} implies that the change of measure can be decomposed into a Girsanov transformation, precisely as in Theorem \ref{scn_girsanov_thm6}, followed by a measure change given by the process {\it V} satisfying [{\it V},{\it X}]=0. In general, however, this will not be the case since $\mathcal{E}(\int\xi\,dX)$ need only be a local martingale.
+
+\begin{proof}
+By Theorem \ref{scn_girsanov_thm4}, {\it X}={\it Y}+{\it V} for a $\Q$-local martingale {\it Y} and \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process} $V\equiv\int U^{-1}\,d[U,X]$.
+Next, by the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_thm6}{Kunita-Watanabe inequality}, if $\zeta$ is a nonnegative process satisfying $\int\zeta\,d[X]=0$ then,
+$$
+\int \zeta\,\vert dV\vert\le\left(\int U^{-2}\,d[U]\int\zeta^2\,d[X]\right)^\frac12=0.
+$$
+That is, {\it V} is \emph{absolutely continuous} with respect to [{\it X}]. We would like to use a stochastic version of the Radon-Nikodym theorem to imply the existence of a predictable process $\xi$ with $V=\int\xi\,d[X]$. In fact, this is possible as stated below in Lemma \ref{scn_girsanov_lem7}, so $X=Y+\int\xi\,d[X]$ as required. It still needs to be shown that $\int_0^\infty\xi^2\,d[X]$ is finite and that {\it U} satisfies the required decomposition.
+
+Next, we show that $[U]_\infty$ is finite. As $U_t=\E[U_\infty\vert\mathcal{F}_t]$, the process
+$$
+\tilde U_t=\begin{cases}
+U_{t/(1-t)},&t<1,\\
+U_\infty,&t\ge 1,
+\end{cases}
+$$
+is a martingale, under its natural filtration. As cadlag martingales are semimartingales, and have well defined quadratic variation, $[U]_\infty=[\tilde U]_1$ is finite. Then, applying the Kunita-Watanabe inequality again, for any positive constant {\it K},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int1_{\{\vert\xi\vert<K\}}\xi^2\,d[X]&\displaystyle=\int1_{\{\vert\xi\vert<K\}}\xi\,dV\smallskip\\
+&\displaystyle=\int1_{\{\vert\xi\vert<K\}}\xi U^{-1}\,d[U,X]\smallskip\\
+&\displaystyle\le\left(\int U^{-2}\,d[U]\int1_{\{\vert\xi\vert<K\}}\xi^2\,d[X]\right)^\frac12.
+\end{array}
+$$
+Letting {\it K} increase to infinity and squaring this inequality gives,
+$$
+\int_0^\infty\xi^2\,d[X]\le\int_0^\infty U^{-2}\,d[U]\le(\sup_tU_t^{-2})[U]_\infty.
+$$
+This is finite, since it has been shown that $[U]_\infty$ is finite and $U^{-1}$ is a cadlag $\Q$-martingale tending to the finite limit $U^{-1}_\infty$, so is bounded.
+
+Finally, as $\int_0^t\xi^2\,d[X]$ is finite for all times {\it t}, $\xi$ is \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm2}{X-integrable}. Define the local martingales $M=\int U^{-1}_-\,dU$ and $N=\int\xi\,dX$. The quadratic covariation is given by
+$$
+[M,X]=\int U^{-1}\,d[U,X]=V=\int\xi\,d[X]=[N,X].
+$$
+So, [{\it M}-{\it N},{\it X}]=0, $[M-N,N]=\int\xi\,d[M-N,X]=0$, and integration by parts applied to the definition of Dol\'eans exponentials gives
+$$
+U=U_0\mathcal{E}(M)=U_0\mathcal{E}(M-N)\mathcal{E}(N).
+$$
+The decomposition of {\it U} follows by taking $V=U_0\mathcal{E}(M-N)$.
+\end{proof}
+
+The following stochastic version of the Radon-Nikodym theorem was used in the proof of Theorem \ref{scn_girsanov_thm6}, which we now prove.
+
+\begin{lemma}\label{scn_girsanov_lem7}
+Let {\it A} be a continuous FV process and {\it B} be a continuous adapted increasing process such that $\int_0^t\xi\,dA=0$ (almost surely) for all $t\ge 0$ and bounded nonnegative predictable $\xi$ satisfying $\int_0^t\xi\,dB=0$.
+
+Then, there is a predictable process $\alpha$ satisfying $\int_0^t\vert\alpha\vert\,dB<\infty$, and $A=A_0+\int\alpha\,dB$.
+\end{lemma}
+\begin{proof}
+Let us first suppose that {\it A} and {\it B} have integrable variation and, without loss of generality, assume that $A_0=B_0=0$. Then, we can define the following finite signed measures on the predictable measurable space $(\R_+\times\Omega,\mathcal{P})$,
+$$
+\mu(\xi)=\E\left[\int_0^\infty\xi\,dA\right],\ \nu(\xi)=\E\left[\int_0^\infty\xi\,dB\right]
+$$
+for bounded predictable $\xi$. As {\it B} is increasing, $\nu$ is a (nonnegative) measure. If $\nu(S)=0$ for a predictable set {\it S}, then $\int 1_S\,dB=0$ and, from the condition of the lemma, $\int 1_S\,dA=0$, giving $\mu(S)=0$. So, $\mu$ is absolutely continuous with respect to $\nu$ and the Radon-Nikodym derivative $\alpha=d\mu/d\nu$ exists. This is a predictable process satisfying $\nu(\vert\alpha\vert)<\infty$ and $\mu(\xi)=\nu(\alpha\xi)$ for all bounded predictable $\xi$.
+
+Then, the following process has integrable variation
+$$
+M=A-\int\alpha\,dB
+$$
+and, for any bounded predictable $\xi$,
+$$
+\E\left[\int_0^\infty\xi\,dM\right]=\mu(\xi)-\nu(\xi\alpha)=0.
+$$
+This shows that {\it M} is a martingale. As \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_cor4}{continuous FV local martingales are constant}, {\it M} is identically 0, giving $A=\int\alpha\,dB$ as required.
+
+Finally, let us drop the assumption that {\it A} and {\it B} have integrable variation, and define the stopping times
+$$
+\tau_n=\inf\left\{t\ge 0\colon\int_0^t\,\vert dA\vert+B_t\ge n\right\}.
+$$
+By continuity, the stopped processes $A^{\tau_n}$ and $B^{\tau_n}$ have variation bounded by {\it n} so, by the above argument, there are predictable processes $\alpha^1,\alpha^2,\ldots$ such that $A^{\tau_n}=\int\alpha^n\,dB^{\tau_n}$. The result now follows by taking $\alpha=\sum_n 1_{(\tau_{n-1},\tau_n]}\alpha^n$.
+\end{proof}
+
+One difficulty in applying Theorem \ref{scn_girsanov_thm5} to construct measure changes is that the Dol\'eans exponential is only guaranteed to be a local martingale, whereas we need it to be a uniformly integrable martingale. The following gives a necessary and sufficient condition for a nonnegative local martingale to be a uniformly integrable martingale.
+
+\begin{lemma}\label{scn_girsanov_lem8}
+Let {\it U} be a nonnegative local martingale with $\E[U_0]=1$. Then, $\E[U_\tau]\le 1$ for all stopping times $\tau$, and {\it U} is a uniformly integrable martingale if and only if $\E[U_\infty]=1$.
+\end{lemma}
+\begin{proof}
+Choose stopping times $\tau_n\uparrow\infty$ such that $U^{\tau_n}$ are uniformly integrable martingales. By \href{http://en.wikipedia.org/wiki/Fatou's_lemma}{Fatou's lemma} and optional sampling, for stopping times $\sigma\le\tau$,
+$$
+U_\sigma=\lim_{n\to\infty}U^{\tau_n}_\sigma=\lim_{n\to\infty}\E\left[U^{\tau_n}_\tau\vert\mathcal{F}_\sigma\right]\ge\E\left[U_\tau\vert\mathcal{F}_\sigma\right].
+$$
+So, {\it U} is a supermartingale. Taking expectations with $\sigma=0$ gives $1\ge\E[U_\tau]$. Conversely, if $\E[U_\infty]=1$ then, using $\tau=\infty$, $U_\sigma-\E[U_\infty\vert\mathcal{F}_\sigma]$ is a nonnegative random variable with expectation
+$$
+\E\left[ U_\sigma-\E[U_\infty\vert\mathcal{F}_\tau]\right]=\E[U_\sigma]-\E[U_\infty]\le 0.
+$$
+So, $U_\sigma=\E[U_\infty\vert\mathcal{F}_\sigma]$, showing that {\it U} is a uniformly integrable martingale.
+\end{proof}
+
+This lemma is useful in theory but, in practice, the expectation of $U_\infty$ is often hard to calculate directly. Instead, the following sufficient conditions can be used to show that a Dol\'eans exponential is a uniformly integrable martingale. Condition (\ref{scn_girsanov_eq5}) is \emph{Kazamaki's criterion} and (\ref{scn_girsanov_eq6}) is \emph{Novikov's criterion}.
+
+\begin{lemma}\label{scn_girsanov_lem9}
+Let {\it M} be a continuous local martingale with $M_0=0$. The following is a sufficient condition for $\mathcal{E}(M)$ to be a uniformly integrable martingale,
+\begin{equation}\label{scn_girsanov_eq5}
+\sup_\tau\E\left[e^{\frac12M_\tau}\right]<\infty
+\end{equation}
+where the supremum is taken over all bounded stopping times $\tau$. In particular, this condition is satisfied and $\mathcal{E}(M)$ is a uniformly integrable martingale, whenever
+\begin{equation}\label{scn_girsanov_eq6}
+\E\left[e^{\frac12[M]_\infty}\right]<\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The following simple identity for a constant {\it r} will be used
+$$
+\mathcal{E}(rM)=\mathcal{E}(M)^{r^2}e^{r(1-r)M}.
+$$
+Suppose that $\E[\exp(M_\tau/2)]\le K$ for some constant {\it K} and all bounded stopping times $\tau$. Then choose real numbers $0<a<1$ and $p,q,r>1$ with $1/p+1/q=1$. Holder's inequality gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\mathcal{E}(aM)^\frac{r^2}p_\tau\right]&\displaystyle=\E\left[\mathcal{E}(aM)_\tau^{\frac{r^2}{p}} e^{\frac{r}{p}(1-r)aM_\tau}e^{\frac{r}{p}(r-1)aM_\tau}\right]\smallskip\\
+&\displaystyle\le\E[\mathcal{E}(aM)^{r^2}_\tau e^{r(1-r)aM_\tau}]^\frac1p\E[e^{\frac{q}{p}r(r-1)aM_\tau}]^\frac1q\smallskip\\
+&\displaystyle=\E[\mathcal{E}(raM)_\tau]^\frac1p\E[e^{\frac{r-1}{p-1}raM_\tau}]^\frac1q\smallskip\\
+&\displaystyle\le\E\left[\exp\left(\frac{r-1}{p-1}raM_\tau\right)\right]^\frac1q
+\end{array}
+$$
+Lemma \ref{scn_girsanov_lem8} has been applied here to bound the expectation of $\mathcal{E}(raM)$ by 1.
+Setting $p=1+2(r-1)ra$ then $s\equiv r^2/p>1$ for {\it r} close to 1 and $\frac{r-1}{p-1}ra=\frac12$ giving,
+$$
+\E\left[\mathcal{E}(aM)_\tau^s\right]\le\E\left[e^{\frac12M_\tau}\right]^\frac1q\le K^\frac1q.
+$$
+So, $\mathcal{E}(aM)$ is an $L^s$-bounded martingale and hence is uniformly integrable. Therefore, $\E[\mathcal{E}(aM)_\infty]=1$ for all $0<a<1$
+
+Next, using Holder's inequality,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+1&=\E[\mathcal{E}(aM)_\infty]=\E[\mathcal{E}(M)^{a^2}_\infty e^{a(1-a)M_\infty}]\smallskip\\
+&\le\E[\mathcal{E}(M)_\infty]^{a^2}\E[e^{\frac{a}{1+a}M_\infty}]^{1-a^2}\smallskip\\
+&\le\E[\mathcal{E}(M)_\infty]^{a^2}\E[e^{\frac12M_\infty}]^{2a(1-a)}
+\end{array}
+$$
+The last inequality here is just \href{http://en.wikipedia.org/w/index.php?title=Jensen\%27s_inequality&oldid=348472552#Measure-theoretic_and_probabilistic_form}{Jensen's inequality}, using the fact that $a/(1+a)<1/2$. Letting {\it a} increase to 1 gives $\E[\mathcal{E}(M)_\infty]\ge 1$ so, by Lemma \ref{scn_girsanov_lem8}, $\mathcal{E}(M)$ is a uniformly integrable martingale as required.
+
+Finally, suppose that (\ref{scn_girsanov_eq6}) is satisfied. Then, for a stopping time $\tau$, the \href{http://en.wikipedia.org/wiki/Cauchy\%E2\%80\%93Schwarz_inequality}{Cauchy-Schwarz inequality} gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\E\left[e^{\frac{1}{2}M_\tau}\right]&=\E\left[e^{\frac{1}{2}M_\tau-\frac{1}{4}[M]_\tau}e^{\frac{1}{4}[M]_\tau}\right]\smallskip\\
+&\le\E\left[\mathcal{E}(M)_\tau\right]^\frac12\E\left[e^{\frac{1}{2}[M]_\tau}\right]^\frac12\smallskip\\
+&\le\E\left[e^{\frac12[M]_\infty}\right]^\frac12
+\end{array}
+$$
+so (\ref{scn_girsanov_eq5}) holds, as required.
+\end{proof}
+
+\subsection*{Brownian Motion}
+\label{scn_girsanov_sec4}
+
+With the help of \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/}{L\'evy's characterization}, the results above can be strengthened significantly when the local martingale is a Brownian motion. If {\it B} is a Brownian motion, then it is possible to construct an equivalent measure change under which it decomposes as the sum of a Brownian motion and the absolutely continuous process $\int\xi_s\,ds$, for a given predictable process $\xi$. This is stated, more generally for d-dimensional Brownian motion, in the following theorem.
+
+\begin{theorem}\label{scn_girsanov_thm10}
+Let $B=(B^1,\ldots,B^d)$ be a standard d-dimensional Brownian motion on the underlying filtered probability space and $\{\xi^i\}_{i=1,\ldots,d}$ be predictable processes satisfying $\int_0^\infty(\xi^i_s)^2\,ds<\infty$ (almost surely).
+If
+$$
+U_t\equiv\exp\left(\sum_{i=1}^d\int_0^t\xi^i\,dB-\frac{1}{2}\sum_{i=1}^d\int_0^t(\xi^i_s)^2\,ds\right)
+$$
+is a uniformly integrable martingale then $\E[U_\infty]=1$ and the measure $\Q=U_\infty\cdot\P$ is equivalent to $\P$. Then, {\it B} decomposes as
+\begin{equation}\label{scn_girsanov_eq7}
+B^i=\tilde B^i+\int\xi^i_s\,ds
+\end{equation}
+for a d-dimensional Brownian motion $\tilde B$ with respect to $\Q$.
+\end{theorem}
+
+Here, {\it U} is the Dol\'eans exponential $\mathcal{E}(M)$ for the local martingale $M=\sum_i\int\xi^i\,dB^i$ and, by Novikov's criterion (\ref{scn_girsanov_eq6}) above, {\it U} will be a uniformly integrable martingale whenever $\exp(\frac12\sum_i\int_0^\infty(\xi^i_s)^2\,ds)$ has finite expectation.
+
+\begin{proof}
+As Brownian motion has \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_sec2}{quadratic variation $[B^i]_t=t$}, the condition on $\xi^i$ ensures that it is $B^i$-integrable, so we can define the continuous local martingale $X=\sum_i\int\xi^i\,dB^i$. Applying Theorem \ref{scn_girsanov_thm5} to {\it X}, $U=\exp(X-[X]/2)$ is a local martingale and, if it is a uniformly integrable martingale then $\E[U_\infty]=1$ and $\Q=U_\infty\cdot\P$ defines a continuous measure change.
+
+By Theorem \ref{scn_girsanov_thm4}, the decomposition $B^i=\tilde B^i +V^i$ exists for a $\Q$-local martingale $\tilde B^i$ and, as $[B^i,B^j]_t=\delta_{ij}t$,
+$$
+V^i=\int U^{-1}\,d[U,B^i]=\sum_j\int\xi^j\,d[B^j,B^i]=\int\xi^i_s\,ds.
+$$
+Finally, as $V^i$ are continuous FV processes they do not contribute to quadratic covariations involving $\tilde B^i$, giving $[\tilde B^i,\tilde B^j]_t=[B^i,B^j]_t=\delta_{ij}t$. So, by L\'evy's characterization, $\tilde B$ is a d-dimensional Brownian motion under $\Q$.
+\end{proof}
+
+Finally, Brownian motion transforms according to (\ref{scn_girsanov_eq7}) under \emph{all} continuous measure changes. That is, it picks up a drift $\xi$ satisfying $\int_0^\infty\xi^2_s\,ds<\infty$.
+
+\begin{theorem}\label{scn_girsanov_thm11}
+Let $\Q$ be an equivalent measure to $\P$, and suppose that {\it U} given by (\ref{scn_girsanov_eq3}) is cadlag. If $B=(B^1,\ldots,B^d)$ is a standard d-dimensional Brownian motion on the underlying filtered probability space, then there are predictable processes $\{\xi^i\}_{i=1,\ldots,d}$ satisfying $\int_0^\infty(\xi^i_s)^2\,ds<\infty$ and $d[U,B^i]_t=U_{t}\xi^i_t\,dt$. Then
+\begin{itemize}
+\item {\it B} decomposes as $B^i=\tilde B^i +\int\xi^i_s\,ds$ for a standard d-dimensional Brownian motion $\tilde B$ with respect to $\Q$.
+\item {\it U} decomposes as $U=V\mathcal{E}(M)$ where $M=\sum_i\int\xi^i\,dB^i$ and {\it V} is a positive local martingale with $[V,B^i]=0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+As Brownian motion has quadratic variation $[B^i]_t=t$, the existence of predictable processes $\xi^i$ satisfying $\int_0^\infty(\xi^i_s)^2\,ds<\infty$ and $d[U,B^i]_t=U^i_t\xi^i_t\,dt$ is given by Theorem \ref{scn_girsanov_thm6}. Also, by the same theorem, $B^i=\tilde B^i+\int\xi^i_s\,ds$ for $\Q$-local martingales $\tilde B^i$. As continuous finite variation processes do not contribute to quadratic covariations, $[\tilde B^i,\tilde B^j]_t=[B^i,B^j]_t=\delta_{ij}t$ and L\'evy's characterization shows that $\tilde B$ is a d-dimensional Brownian motion under $\Q$.
+
+Finally, defining the local martingales $M=\int U^{-1}_-\,dU$ and $N=\sum_i\int\xi^i\,dB^i$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle [M,B^i]&\displaystyle=\int U^{-1}_-\,d[U,B^i]=\int\xi^i_t\,dt\smallskip\\
+&\displaystyle=\sum_j\int\xi^j\,d[B^j,B^i]=[N,B^i].
+\end{array}
+$$
+So, $[M-N,B^i]=0$ and $[M-N,N]=\sum_i\int\xi^i\,d[M-N,B^i]=0$ giving,
+$$
+U=U_0\mathcal{E}(M)=U_0\mathcal{E}(M-N)\mathcal{E}(N)
+$$
+and the decomposition for {\it U} follows by taking $V=U_0\mathcal{E}(M-N)$.
+\end{proof}
+
+\end{document}

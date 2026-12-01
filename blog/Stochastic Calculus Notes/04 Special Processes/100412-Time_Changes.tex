@@ -1,0 +1,177 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Time-Changed Brownian Motion}\fi
+
+From the definition of \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motion} {\it B}, given any positive constant {\it c}, $B_{ct}-B_{cs}$ will be normal with mean zero and variance {\it c}({\it t}-{\it s}) for times $t>s\ge 0$. So, scaling the time axis of Brownian motion {\it B} to get the new process $B_{ct}$ just results in another Brownian motion scaled by the factor $\sqrt{c}$.
+
+This idea is easily generalized. Consider a measurable function $\xi\colon\R_+\to\R_+$ and Brownian motion {\it B} on the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$. So, $\xi$ is a deterministic process, not depending on the underlying probability space $\Omega$. If $\theta(t)\equiv\int_0^t\xi^2_s\,ds$ is finite for each $t>0$ then the stochastic integral $X=\int\xi\,dB$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm2}{exists}. Furthermore, {\it X} will be a Gaussian process with independent increments. For piecewise constant integrands, this results from the fact that linear combinations of joint normal variables are themselves normal. The case for arbitrary deterministic integrands follows by taking limits. Also, the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm5}{Ito isometry} says that $X_t-X_s$ has variance
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\left(\int_s^t\xi\,dB\right)^2\right]&\displaystyle=\E\left[\int_s^t\xi^2_u\,du\right]\smallskip\\
+&\displaystyle=\theta(t)-\theta(s)\smallskip\\
+&\displaystyle=\E\left[(B_{\theta(t)}-B_{\theta(s)})^2\right].
+\end{array}
+$$
+So, $\int\xi\,dB=\int\sqrt{\theta^\prime(t)}\,dB_t$ has the same distribution as the time-changed Brownian motion $B_{\theta(t)}$.
+
+With the help of \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/}{L\'evy's characterization}, these ideas can be extended to more general, non-deterministic, integrands and to stochastic time-changes. In fact, doing this leads to the startling result that \emph{all} continuous \href{\broot/2009/12/24/local-martingales/}{local martingales} are just time-changed Brownian motion.
+\more
+
+Defining a stochastic time-change involves choosing a set of \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping times} $\{\tau_t\colon t\ge 0\}$ such that $\tau_s\le\tau_t$ whenever $s\le t$. Then, $\mathcal{\tilde F}_t=\mathcal{F}_{\tau_t}$ defines a new, time-changed, filtration. Applying the same change of time to a process {\it X} results in the new time-changed process $\tilde X_t=X_{\tau_t}$. If {\it X} is progressively measurable with respect to the original filtration then $\tilde X$ will be $\mathcal{\tilde F}_{\cdot}$-adapted.
+The time-change is \emph{continuous} if $t\mapsto\tau_t$ is almost surely continuous.
+By the properties of \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem1}{quadratic variations}, the following describes a continuous time-change.
+
+\begin{theorem}\label{scn_tc_thm1}
+Any continuous local martingale {\it X} with $X_0=0$ is a continuous time-change of standard Brownian motion (possibly under an enlargement of the probability space).
+
+More precisely, there is a Brownian motion {\it B} with respect to a filtration $\{\mathcal{G}_t\}_{t\ge 0}$ such that, for each $t\ge 0$, $\omega\mapsto[X]_t(\omega)$ is a $\mathcal{G}_\cdot$-stopping time and $X_t=B_{[X]_t}$.
+\end{theorem}
+
+In particular, if {\it W} is a Brownian motion and $\xi$ is {\it W}-integrable then the result can be applied to $X=\int\xi\,dW$. As $[X]_t=\int_0^t\xi^2_s\,ds$ this gives
+$$
+\int_0^t\xi\,dW = B_{\int_0^t\xi^2_s\,ds}
+$$
+for a Brownian motion {\it B}. This allows us to interpret the integral $\int\xi\,dW$ as a Brownian motion with time run at rate $\xi^2$.
+
+The conclusion of Theorem \ref{scn_tc_thm1} only holds in a possible enlargement of the probability space. To see why this condition is necessary, consider the simple example of a local martingale {\it X} which is identically equal to zero. In this case, it is possible that the underlying probability space is trivial, so does not contain any non-deterministic random variables at all. It is therefore necessary to enlarge the probability space to be able to assert the existence of at least one Brownian motion. In fact, this will be necessary whenever $[X]_\infty$ has nonzero probability of being finite.
+As stated in Theorem \ref{scn_tc_thm1}, only enlargements of the probability space are required, not of the filtration $\mathcal{F}_t$. That is, we consider a probability space $(\Omega^\prime,\mathcal{F}^\prime,\P^\prime)$ and a measurable onto map $f\colon\Omega^\prime\to\Omega$ preserving probabilities, so $\P(A)=\P^\prime(f^{-1}(A))$ for all $A\in\mathcal{F}$. Any processes on the original probability space can then be lifted to $(\Omega^\prime,\mathcal{F}^\prime,\P^\prime)$. The filtration is also lifted to $\mathcal{F}^\prime_t=\{f^{-1}(A)\colon A\in\mathcal{F}_t\}$. In this way, it is always possible to enlarge the probability space so that Brownian motions exist. For example, if $(\Omega^{\prime\prime},\mathcal{F}^{\prime\prime},\P^{\prime\prime})$ is a probability space on which there is a Brownian motion defined, we can take $\Omega^\prime=\Omega\times\Omega^{\prime\prime}$, $\mathcal{F}^\prime=\mathcal{F}\otimes\mathcal{F}^{\prime\prime}$ and $\P^\prime=\P\otimes\P^{\prime\prime}$ for the enlargement, and $f\colon\Omega^\prime\to\Omega$ is just the projection onto $\Omega$.
+
+
+Theorem \ref{scn_tc_thm1} is a special case of the following time-change result for multidimensional local martingales. A d-dimension continuous local martingale is a time change of Brownian motion if the quadratic variation $[X]^{ij}\equiv[X^i,X^j]$ is proportional to the identity matrix. Below, $\delta_{ij}$ denotes the \href{http://en.wikipedia.org/wiki/Kronecker_delta}{Kronecker delta}.
+
+\begin{theorem}\label{scn_tc_thm2}
+Let $X=(X^1,X^2,\ldots,X^d)$ be a continuous local martingale with $X_0=0$. Suppose, furthermore, that $[X^i,X^j]_t=\delta_{ij}A_t$ for some process {\it A} and all $1\le i,j\le d$ and $t\ge 0$. Then, under an enlargement of the probability space, {\it X} is a continuous time-change of standard {\it d}-dimensional Brownian motion.
+
+More precisely, there is a d-dimensional Brownian motion {\it B} with respect to a filtration $\{\mathcal{G}_t\}_{t\ge 0}$ such that, for each $t\ge 0$, $\omega\mapsto A_t(\omega)$ is a $\mathcal{G}_\cdot$-stopping time and $X_t=B_{A_t}$.
+\end{theorem}
+\begin{proof}
+Define stopping times
+$$
+\tau_t=\inf\left\{s\ge 0\colon A_s\ge t\right\},
+$$
+and the filtration $\mathcal{G}_t=\mathcal{F}_{\tau_t}$, for all $t\ge 0$.
+The stopped processes $(X^i)^{\tau_t}$ have quadratic variation $[(X^i)^{\tau_t}]=A^{\tau_t}\le t$. So, they are $L^2$-bounded martingales, and the limit
+$$
+Z^i_t\equiv\lim_{u\to\infty}X^i_{\tau_t\wedge u}
+$$
+\href{\broot/2009/12/20/martingale-convergence/#scn_conv_thm1}{exists almost surely}. By \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling},
+$$
+\E[Z^i_t\mid\mathcal{F}_{\tau_s}]=\lim_{u\to\infty}\E[X^i_{\tau_t\wedge u}\mid\mathcal{F}_{\tau_s}]=\lim_{u\to\infty}X^i_{\tau_s\wedge u}=Z^i_s
+$$
+for all $t\ge s$, so {\it Z} is a martingale. From the definition, $t\mapsto\tau_t$ is left-continuous and {\it A} is constant with value {\it t} on the interval $[\tau_t,\tau_{t+}]$. Then, as the \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{intervals of constancy} of $Z^k$ coincide with those of $[Z^k]=A$, it follows that $Z^k_{t+}=X^k_{\tau_{t+}}=X^k_{\tau_t}=Z^k_t$, and {\it Z} is continuous.
+
+Next, $L^{ij}_t\equiv X^j_tX^k_t-\delta_{ij}A_t$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{is a local martingale}. As $\sup_s\vert X^i_{\tau_t\wedge s}\vert$ is square integrable it follows that $(L^{ij})^{\tau_t}$ are uniformly integrable martingales. Applying optional sampling as above and substituting in $A_{\tau_t}=t\wedge A_\infty$ shows that
+$$
+Z^i_tZ^j_t-\delta_{ij}t\wedge A_\infty=L^{ij}_{\tau_t}
+$$
+is a martingale with respect to $\mathcal{G}_\cdot$. If it is known that $A_\infty=\infty$, then \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/}{L\'evy's characterization} says that {\it Z} is a standard d-dimensional Brownian motion. More generally, enlarging the probability space if necessary, we may suppose that there exists some d-dimensional Brownian motion {\it W} independently of $\mathcal{G}_t$. Then, $M_t\equiv W_t-W_{t\wedge A_\infty}$ is a martingale under its natural filtration, with covariations $[M^i,M^j]_t=\delta_{ij}(t-t\wedge A_\infty)$. So, $M^i_tM^j_t-\delta_{ij}(t-t\wedge A_\infty)$ is a local martingale.
+
+Then, $B^i\equiv Z^i+M^i$ and $B^i_tB^j_t-\delta_{ij}t$ are local martingales under the filtration $\mathcal{G}^\prime_t$ jointly generated by $\mathcal{G}_t$ and {\it M}. So, by Levy's characterization, {\it B} is a standard d-dimensional Brownian motion.
+For any $t\ge 0$, {\it A} is constant on the interval $[\tau_{A_t},t]$. So, {\it X} \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm3}{is also constant} on this interval giving,
+$$
+B^i_{A_t}=X^i_{\tau_{A_t}}=X^i_t.
+$$
+It only remains to be shown that $A_t$ is a $\mathcal{G}_\cdot$-stopping time. For any times $s,u\ge 0$ the definition of $\tau_s$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle \left\{A_t\le s\right\}\cap\left\{\tau_s\le u\right\}
+&\displaystyle=\left\{A_t\le s\right\}\cap\left\{A_u\le s\right\}\smallskip\\
+&\displaystyle=\left\{A_{t\wedge u}\le s\right\}\in\mathcal{F}_u
+\end{array}
+$$
+As this holds for all {\it u}, $\{A_t\le s\}\in\mathcal{F}_{\tau_s}=\mathcal{G}_s$, and $A_t$ is a $\mathcal{G}_\cdot$-stopping time.
+\end{proof}
+
+So, all continuous local martingales are continuous time changes of standard Brownian motion. The converse statement is much simpler and, in fact, the local martingale property is preserved under continuous time-changes.
+
+\begin{lemma}\label{scn_tc_lem3}
+Let {\it X} be a local martingale and $\{\tau_t\}_{t\ge 0}$ be finite stopping times such that $t\mapsto\tau_t$ is continuous and increasing.
+
+Then, $\tilde X_t\equiv X_{\tau_t}$ is a local martingale with respect to the filtration $\mathcal{\tilde F}_t=\mathcal{F}_{\tau_t}$.
+\end{lemma}
+\begin{proof}
+Choose stopping times $\sigma_n\uparrow\infty$ such that the stopped processes $Y^n\equiv 1_{\{\sigma_n>0\}}X^{\sigma_n}$ are uniformly integrable martingales.
+Then, set
+$$
+\tilde\sigma_n=\inf\left\{t\ge 0\colon\tau_t\ge\sigma_n\right\}.
+$$
+Continuity of $t\mapsto\tau_t$ gives $\tau_{\tilde\sigma_n}=(\sigma_n\vee\tau_0)\wedge\tau_\infty$, and $\tilde\sigma_n\uparrow\infty$ as {\it n} goes to infinity.
+For each $t\ge 0$,
+$$
+\left\{\tilde\sigma_n\le t\right\}=\left\{\tau_t\ge\sigma_n\right\}\in\mathcal{F}_{\tau_t}
+$$
+implies that $\tilde\sigma_n$ is a $\mathcal{\tilde F}_\cdot$-stopping time. Finally, $1_{\{\tilde\sigma_n>0\}}\tilde X^{\tilde\sigma_n}_t=1_{\{\sigma_n>\tau_0\}}Y^n_{\tau_t}$ is a uniformly integrable process and optional sampling gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[1_{\{\tilde\sigma_n>0\}}\tilde X^{\tilde\sigma_n}_t\;\middle\vert\;\mathcal{\tilde F}_s\right]
+&\displaystyle=\E\left[1_{\{\sigma_n>\tau_0\}}Y^n_{\tau_t}\;\middle\vert\;\mathcal{F}_{\tau_s}\right]\smallskip\\
+&\displaystyle=1_{\{\sigma_n>\tau_0\}}Y^n_{\tau_s}\smallskip\\
+&\displaystyle=1_{\{\tilde\sigma_n>0\}}\tilde X^{\tilde\sigma_n}_s.
+\end{array}
+$$
+So, $\tilde X$ is a local martingale with respect to $\mathcal{\tilde F}_\cdot$.
+\end{proof}
+
+Finally for this post, we show that stochastic integration transforms nicely under continuous time-changes. Under a time-change defined by stopping times $\tau_t$ the integral transforms as
+$$
+\int_0^t\xi_{\tau_s}\,dX_{\tau_s}=\int_{\tau_0}^{\tau_t}\xi_s\,dX_s.
+$$
+We have to be a bit careful here, as the integral on the left hand side is defined with respect to a different filtration than on the right. The precise statement is as follows.
+
+\begin{lemma}\label{scn_tc_lem4}
+Let {\it X} be a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} and $\xi$ be a predictable, \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{X-integrable} process. Suppose that $\{\tau_t\}_{t\ge 0}$ are finite stopping times such that $t\mapsto\tau_t$ is continuous and increasing. Define the time-changes $\mathcal{\tilde F}_t=\mathcal{F}_{\tau_t}$, $\tilde X_t=X_{\tau_t}$ and $\tilde \xi_t=\xi_{\tau_t}$.
+
+With respect to the filtration $\mathcal{\tilde F}_t$, $\tilde X$ is a semimartingale, $\tilde\xi$ is predictable and $\tilde X$-integrable, and
+\begin{equation}\label{scn_tc_eq1}
+\int_0^t\tilde\xi\,d\tilde X=\int_{\tau_0}^{\tau_t}\xi\,dX.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, as $t\mapsto\tau_t$ is continuous, changing time takes the set of $\mathcal{F}_\cdot$-adapted and left-continuous (resp. cadlag) processes to the set of $\mathcal{\tilde F}_\cdot$-adapted and left-continuous (resp. cadlag) processes . However, the \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable sigma algebra} is generated by the adapted left-continuous processes, so the time-change takes $\mathcal{F}$-predictable processes to $\mathcal{\tilde F}_\cdot$-predictable processes.
+Therefore, with respect to $\mathcal{\tilde F}_\cdot$, $\tilde\xi$ is predictable and $\tilde X$ is a cadlag adapted processes.
+
+If $\xi$ is elementary predictable, then (\ref{scn_tc_eq1}) follows immediately from the \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_eq1}{explicit expression} for the integral. Once it is known that $\tilde X$ is a semimartingale, \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence} for stochastic integration will imply that the set of bounded predictable processes $\xi$ for which (\ref{scn_tc_eq1}) is satisfied will be closed under pointwise convergence of bounded sequences. So, by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm7}{monotone class theorem}, the result holds for all bounded predictable $\xi$.
+
+To show that $\tilde X$ is a semimartingale, it is necessary to show that it is possible to define stochastic integration for bounded predictable integrands such that the explicit expression for elementary integrals and bounded convergence in probability are satisfied. We can use (\ref{scn_tc_eq1}) to define the integral. Let us set
+$$
+A_t=\inf\left\{s\ge 0\colon\tau_s\ge t\right\},
+$$
+which, by the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{Debut theorem}, will be an $\mathcal{\tilde F}_\cdot$-stopping time and $\tau_{A_t}=t\wedge\tau_\infty$. Also, $t\mapsto A_t$ is left-continuous. Suppose that we are given a left-continuous and adapted process $\tilde\xi$ with respect to $\mathcal{\tilde F}_\cdot$ then, for each $K\ge 0$, $1_{\{A_t\le K\}}\tilde\xi_{A_t}$ will be left-continuous and adapted with respect to $\mathcal{F}_\cdot$. Therefore
+$$
+\xi_t\equiv 1_{\{A_t<\infty\}}\tilde\xi_{A_t}=\lim_{K\to\infty}1_{\{A_t\le K\}}\tilde\xi_{A_t}
+$$
+will be predictable. More generally, this holds for any $\mathcal{\tilde F}_\cdot$-predictable $\tilde\xi$. Also, $A_{\tau_t}=t$, so $\tilde\xi_t=\xi_{\tau_t}$, except on intervals for which $\tau_t$ (and hence $\tilde X_t$) is constant. So, when they are elementary predictable, equation (\ref{scn_tc_eq1}) holds with these values of $\xi$ and $\tilde\xi$.
+
+We then use (\ref{scn_tc_eq1}) to define the stochastic integral $\int\tilde \xi\,d\tilde X$ for bounded $\mathcal{\tilde F}_\cdot$-predictable $\tilde\xi$. By the dominated convergence theorem for integration with respect to {\it X}, it follows that the integral we have defined with respect to $\tilde X$ satisfies bounded convergence in probability, as required. So $\tilde X$ is indeed an $\mathcal{\tilde F}$-semimartingale.
+
+
+Equation (\ref{scn_tc_eq1}) can be generalized to arbitrary {\it X}-integrable $\xi$ by making use of \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm2}{associativity of stochastic integration}. Let $\xi$ be {\it X}-integrable and set $Y=\int\xi\,dX$ and $\tilde Y_t=Y_{\tau_t}$. Then, $\tilde Y$ is an $\mathcal{\tilde F}_\cdot$-semimartingale and, setting $\alpha=1/(1+\vert\xi\vert)$, $\tilde\alpha_t=\alpha_{\tau_t}$ gives
+$$
+\int_0^t\tilde\alpha\tilde\xi\,d\tilde X = \int_{\tau_0}^{\tau_t}\alpha\xi\,dX=\int_{\tau_0}^{\tau_t}\alpha\,dY=\int_0^t\tilde\alpha\,d\tilde Y.
+$$
+Here, (\ref{scn_tc_eq1}) has been applied to the bounded integrands $\alpha\xi$ and $\alpha$. Integrating $\tilde\alpha^{-1}$ with respect to both sides shows that $\tilde\xi$ is $\tilde X$-integrable and $\int\tilde\xi\,d\tilde X=\tilde Y-\tilde Y_0$ as required.
+\end{proof}
+
+\end{document}

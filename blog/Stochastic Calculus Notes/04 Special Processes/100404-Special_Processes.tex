@@ -1,0 +1,31 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Special Processes}\fi
+
+The point in these \href{\broot/stochastic-calculus/#sec_notes}{stochastic calculus notes} has been reached where the theory of stochastic integration is sufficiently well developed to apply in a wide range of situations.
+
+Results such as \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma}, properties of \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/}{quadratic variations} and existence and uniqueness of \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{solutions to stochastic differential equations} followed quite directly from the definition of \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration}. Then, once it was shown that integration with respect to martingales is well-defined, results such as \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/}{preservation of the local martingale property} and \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/}{Ito's isometry} also followed without too much effort.
+
+Over the next few posts, I will take a break from further development of the general theory. Instead, I look at certain special processes, applying the calculus developed so far and gaining a few examples to motivate further development of the theory.
+
+This will include properties of \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion}, such as \href{http://en.wikipedia.org/w/index.php?title=Brownian_motion&oldid=354369515#L.C3.A9vy_characterization}{L\'evy's characterization}, \href{http://en.wikipedia.org/wiki/Girsanov_theorem}{Girsanov transforms}, stochastic time changes and \href{http://en.wikipedia.org/wiki/Martingale_representation_theorem}{martingale representation}. Other important processes which I take a brief look at include \href{http://en.wikipedia.org/wiki/Bessel_process}{Bessel processes}, the \href{http://en.wikipedia.org/wiki/Poisson_process}{Poisson process} and the Cauchy process. We will also derive a general description of processes with independent increments, including the L\'evy-Khintchine formula characterizing \href{http://en.wikipedia.org/wiki/L\%C3\%A9vy_process}{L\'evy processes}.
+\end{document}

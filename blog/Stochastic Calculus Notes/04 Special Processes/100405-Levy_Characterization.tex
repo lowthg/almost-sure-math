@@ -1,0 +1,191 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{L\'evy's Characterization of Brownian Motion}\fi
+
+\href{http://en.wikipedia.org/wiki/Wiener_process}{Standard Brownian motion}, $\{B_t\}_{t\ge 0}$, is defined to be a real-valued process satisfying the following properties.
+\begin{enumerate}
+\item $B_0=0$.
+\item $B_t-B_s$ is normally distributed with mean 0 and variance {\it t}-{\it s} independently of $\{B_u\colon u\le s\}$, for any $t>s\ge 0$.
+\item {\it B} has continuous sample paths.
+\end{enumerate}
+As always, it only really matters is that these properties hold {\it almost surely}.
+Now, to apply the techniques of stochastic calculus, it is assumed that there is an underlying \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$, which necessitates a further definition;
+a process {\it B} is a Brownian motion on a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$ if in addition to the above properties it is also adapted, so that $B_t$ is $\mathcal{F}_t$-measurable, and $B_t-B_s$ is independent of $\mathcal{F}_s$ for each $t>s\ge 0$. Note that the above condition that $B_t-B_s$ is independent of $\{B_u\colon u\le s\}$ is not explicitly required, as it also follows from the independence from $\mathcal{F}_s$. According to these definitions, a process is a Brownian motion if and only if it is a Brownian motion with respect to its natural filtration.
+
+The property that $B_t-B_s$ has zero mean independently of $\mathcal{F}_s$ means that Brownian motion is a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale}. Furthermore, we previously \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_sec2}{calculated its quadratic variation} as $[B]_t=t$. An incredibly useful result is that the converse statement holds. That is, Brownian motion is the \emph{only} \href{\broot/2009/12/24/local-martingales/}{local martingale} with this quadratic variation. This is known as \emph{L\'evy's characterization}, and shows that Brownian motion is a particularly general stochastic process, justifying its ubiquitous influence on the study of continuous-time stochastic processes.
+
+\begin{theorem}[L\'evy's Characterization of Brownian Motion]\label{scn_bmchar_thm1}
+Let {\it X} be a local martingale with $X_0=0$. Then, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is standard Brownian motion on the underlying filtered probability space.
+\item {\it X} is continuous and $X^2_t-t$ is a local martingale.
+\item {\it X} has quadratic variation $[X]_t=t$.
+\end{enumerate}
+\end{theorem}
+\more
+
+This result carries directly through to the {\it d}-dimensional situation. A {\it d}-dimensional Brownian motion $X=(X^1,\ldots,X^d)$ on a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$ is a continuous adapted process with $X_0=0$ such that, for any $t>s\ge 0$, $X_t-X_s$ is independent of $\mathcal{F}_s$ and multivariate normal with zero mean and covariance matrix $(t-s)I_d$.
+
+\begin{theorem}\label{scn_bmchar_thm2}
+Let $X=(X^1,\ldots,X^d)$ be a {\it d}-dimensional local martingale with $X_0=0$. Then, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is a Brownian motion on the underlying filtered probability space.
+\item {\it X} is continuous and $X^i_tX^j_t-\delta_{ij}t$ is a local martingale for $1\le i,j\le d$.
+\item {\it X} has quadratic covariations $[X^i,X^j]_t=\delta_{ij}t$ for $1\le i,j\le d$.
+\end{enumerate}
+\end{theorem}
+
+Here, $\delta_{ij}\equiv 1_{\{i=j\}}$ is the \href{http://en.wikipedia.org/wiki/Kronecker_delta}{Kronecker delta}. Theorems \ref{scn_bmchar_thm1} and \ref{scn_bmchar_thm2} are both special cases of the following characterization of multidimensional centered Gaussian processes with independent increments. Note that, as processes are continuous whenever their quadratic variation is continuous, statement 3 of Theorems \ref{scn_bmchar_thm1} and \ref{scn_bmchar_thm2} automatically imply continuity of {\it X}.
+
+\begin{theorem}\label{scn_bmchar_thm3}
+Let $X=(X^1,\ldots,X^d)$ be a d-dimensional continuous local martingale with $X_0=0$. Also, let $\{\Sigma_t\}_{t\ge 0}$ be symmetric $d\times d$ real matrices such that $\Sigma_0=0$ and $t\mapsto a^{\rm T}\Sigma_t a$ is continuous and increasing for all $a\in\R^d$. 
+ Then, the following are equivalent.
+\begin{enumerate}
+\item $X_t-X_s$ is independent of $\mathcal{F}_s$ and normally distributed with mean zero and covariance matrix $\Sigma_t-\Sigma_s$, for all $t>s\ge 0$.
+\item $X^i_tX^j_t-\Sigma^{ij}_t$ is a local martingale for $1\le i,j\le d$.
+\item {\it X} has quadratic covariations $[X^i,X^j]_t=\Sigma^{ij}_t$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose that 1 holds and set $Y=a^{\rm T}X$, $Z=b^{\rm T}Y$ for some $a,b\in\R^d$. Then, $Y_t-Y_s$, $Z_t-Z_s$ are joint normal with zero mean and covariance $a^{\rm T}(\Sigma_t-\Sigma_s)b$, independently of $\mathcal{F}_s$. So
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\E\left[Y_tZ_t-Y_sZ_s\mid\mathcal{F}_s\right]&\displaystyle=&\displaystyle\E\left[(Y_t-Y_s)(Z_t-Z_s)\mid\mathcal{F}_s\right]\smallskip\\
+&&\displaystyle+ \E\left[Y_s(Z_t-Z_s)+Z_s(Y_t-Y_s)\mid\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=&\displaystyle a^{\rm T}(\Sigma_t-\Sigma_s)b.
+\end{array}
+$$
+Setting $M_t=Y_tZ_t-a^{\rm T}\Sigma_t b$ gives $\E[M_t-M_s\mid\mathcal{F}_s]=0$, so {\it M} is a martingale and 2 holds.
+
+Now suppose that 2 holds, choose any $a\in\R^d$, and set $Y=a^{\rm T}X$. Then, $Y^2_t-a^{\rm T}\Sigma_t a$ is a local martingale, \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{as is $Y^2-[Y]$}. It follows that $V_t=[Y]_t-a^{\rm T}\Sigma_t a$ is also a local martingale and, being the difference of continuous increasing processes, {\it V} is also an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process}. So, \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_cor4}{V is constant}, giving $[Y]_t=a^{\rm T}\Sigma_t a$. By the \href{http://en.wikipedia.org/w/index.php?title=Polarization_identity&oldid=343650156#Symmetric_bilinear_forms}{polarization identity},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle[a^{\rm T}X, b^{\rm T}X]_t&\displaystyle=([(a+b)^{\rm T}X]_t-[(a-b)^{\rm T}X]_t)/4\smallskip\\
+&\displaystyle= \left((a+b)^{\rm T}\Sigma_t(a+b)-(a-b)^{\rm T}\Sigma_t(a-b)\right)/4\smallskip\\
+&=a^{\rm T}\Sigma_t b
+\end{array}
+$$
+giving property 3.
+
+Finally, suppose that 3 holds, choose $a\in\R^d$ and set $Y=a^{\rm T}X$, so that $[Y]_t=a^{\rm T}\Sigma_t a$. The process
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle M_t&\displaystyle=f(Y_t,[Y]_t)\equiv\exp\left(iY_t+\frac{1}{2}[Y]_t\right)\smallskip\\
+&\displaystyle= \exp\left(ia^{\rm T}X_t+ \frac{1}{2}a^{\rm T}\Sigma_t a\right)
+\end{array}
+$$
+is bounded by $\vert M_t\vert\le\exp(a^{\rm T}\Sigma_t a/2)$. Applying \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} for continuous semimartingales to {\it f} gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dM_t&\displaystyle=f_1(Y_t,[Y]_t)\,dY_t+f_2(Y_t,[Y]_t)\,d[Y]_t+\frac{1}{2}f_{11}(Y_t,[Y]_t)\,d[Y]_t\smallskip\\
+&\displaystyle= iM_t\,dY_t.
+\end{array}
+$$
+By \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{preservation of the local martingale property}, {\it M} is a local martingale. As it is also bounded over finite intervals, {\it M} is a proper martingale. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[\exp(ia^{\rm T}(X_t-X_s))\mid\mathcal{F}_s]&\displaystyle=\E[M_t\exp(-ia^{\rm T}X_s-a^{\rm T}\Sigma_t a/2)\mid\mathcal{F}_s]\smallskip\\
+&\displaystyle=M_s\exp(-ia^{\rm T}X_s-a^{\rm T}\Sigma_t a/2)\smallskip\\
+&\displaystyle=\exp(a^{\rm T}(\Sigma_s-\Sigma_t)a/2).
+\end{array}
+$$
+This is the characteristic function of the multivariate normal, independently of $\mathcal{F}_s$,  with mean zero and covariance matrix $\Sigma_t-\Sigma_s$, as required.
+\end{proof}
+
+Theorem \ref{scn_bmchar_thm1} can also be used to characterize those processes which can be expressed as a stochastic integral with respect to a Brownian motion. Other than the local martingale property, it is necessary for the quadratic variation to have \href{http://en.wikipedia.org/w/index.php?title=Absolute_continuity&oldid=355357293#Definition}{absolutely continuous} sample paths.
+A function $f\colon[a,b]\to\R$ is said to be absolutely continuous if it is continuous with finite variation and $\int\alpha\,df=0$ for all bounded measurable functions $\alpha$ with $\int_a^b\vert\alpha(s)\vert\,ds=0$. Equivalently, the signed measure $\int\cdot\,df$ is absolutely continuous with respect to the Lebesgue measure which, by the \href{http://en.wikipedia.org/wiki/Radon\%E2\%80\%93Nikodym_theorem}{Radon-Nikodym theorem}, is equivalent to {\it f} being expressible as an integral $f(x)=f(a)+\int_a^xf^\prime(y)\,dy$ for some Lebesgue-integrable function $f^\prime$. In the stochastic setting, FV processes with absolutely continuous sample paths can be expressed as an integral of a predictable process.
+
+\begin{lemma}\label{scn_bmchar_lem4}
+Let {\it V} be an FV process such that $\int_0^t\alpha\,dV=0$ (almost surely) for each $t\ge 0$ and bounded predictable process $\alpha$ satisfying $\int_0^t\vert\alpha_s\vert\,ds=0$ (almost surely).
+
+Then, $V=V_0+\int\xi_s\,ds$ for some predictable process $\xi$ satisfying $\int_0^t\vert\xi_s\vert\,ds<\infty$ (almost surely) for each $t\ge 0$.
+\end{lemma}
+\begin{proof}
+Let us first suppose that {\it V} has integrable variation and let $\mathcal{P}$ denote the \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable sigma-algebra}. Define the following measures on $(\R_+\times\Omega,\mathcal{P})$
+$$
+\lambda(\alpha)=\E\left[\int_0^\infty\alpha_s\,ds\right],\ \mu(\alpha)=\E\left[\int_0^\infty\alpha\,dV\right]
+$$
+for all nonnegative bounded and predictable $\alpha$. Here $\lambda$ is a (nonnegative) sigma-finite measure and $\mu$ is a finite signed measure.
+
+By the condition of the lemma, $\mu(\alpha)=0$ whenever $\lambda(\vert\alpha\vert)=0$ so, by the Radon-Nikodym theorem, there exists a predictable process $\alpha=d\mu/d\lambda$ so that $\mu(\xi)=\lambda(\xi\alpha)$ for all bounded predictable $\xi$. The process $W\equiv V-\int\alpha_s\,ds$ is continuous, has integrable variation over all bounded time intervals and satisfies
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_0^t\xi\,dW\right]&\displaystyle=\E\left[\int_0^t\xi\,dV\right]-\E\left[\int_0^t\xi_s\alpha_s\,ds\right]\smallskip\\
+&\displaystyle=\mu\left(1_{(0,t]\times\Omega}\xi\right)-\lambda\left(1_{(0,t]\times\Omega}\xi\alpha\right)\smallskip\\
+&\displaystyle=0
+\end{array}
+$$
+for bounded predictable $\xi$. So, {\it W} \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{is a martingale} as well as a continuous FV process and \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_cor4}{must be constant}. This gives $W=V_0$ as required.
+
+Now, for general {\it V} satisfying the conditions of the lemma, define stopping times
+$$
+\tau_n=\inf\left\{t\ge 0\colon\int_0^t\,\vert dV\vert\ge n\right\}.
+$$
+Then the stopped processes $V^{\tau_n}$ have variation bounded by {\it n} and, by the above argument, there are predictable processes $\alpha^n$ such that $V^{\tau_n}=V_0+\int\alpha^n_s\,ds$. The result now follows by taking $\alpha_t=\sum_n1_{\{\tau_{n-1}<t\le\tau_n\}}\alpha^n_t$.
+\end{proof}
+
+Any process of the form $X=\int\xi\,dB$ for a Brownian motion {\it B} has quadratic variation $[X]=\int\xi^2_s\,ds$, which is absolutely continuous. We prove that the converse statement also holds. That is, if {\it X} is a local martingale with absolutely continuous quadratic variation, then it can be expressed as a stochastic integral with respect to a Brownian motion. Before doing this, there is one technical issue to consider. On any probability space it is always possible to define the process $X_t=0$, which is identically zero everywhere. This trivially has zero quadratic variation and we would like to write $X=\int\xi\,dB$ where $\xi=0$. However, this is only possible if there is at least one Brownian motion {\it B} defined on the underlying filtered probability space. This is not a major problem though, as it is always possible to enlarge the space to add a Brownian motion.
+For example, if $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$ is the original filtered probability space and $(\Omega^\prime,\mathcal{F}^\prime,\{\mathcal{F}^\prime_t\}_{t\ge 0},{\P}^\prime)$ is any other space with a Brownian motion defined on it, then
+$$
+(\Omega^{\prime\prime},\mathcal{F}^{\prime\prime},\{\mathcal{F}^{\prime\prime}_t\}_{t\ge 0},{\P}^{\prime\prime})\equiv(\Omega\times\Omega^\prime,\mathcal{F}\otimes\mathcal{F}^\prime,\{\mathcal{F}_t\otimes\mathcal{F}^{\prime}_t\}_{t\ge0},\P\otimes{\P}^\prime)
+$$
+defines a new, enlarged, filtered probability space which contains a Brownian motion and to which all processes and random variables on our original space can be lifted. The statement of the representability of processes as stochastic integrals with respect to Brownian motion is as follows.
+
+\begin{theorem}\label{scn_bmchar_thm5}
+Let {\it X} be a local martingale such that [{\it X}] has absolutely continuous sample paths. Also, suppose that there exists at least one Brownian motion defined on the filtered probability space. 
+
+Then, $X=X_0+\int\xi\,dB$ for a Brownian motion {\it B} and {\it B}-integrable process $\xi$.
+\end{theorem}
+\begin{proof}
+Applying Lemma \ref{scn_bmchar_lem4}, we can write $[X]=\int\alpha_s\,ds$. Then, as quadratic variations are increasing, $\alpha$ will be almost-everywhere nonnegative. Set $\xi=1_{\{\alpha\ge 0\}}\sqrt{\alpha}$, so $[X]=\int\xi^2_s\,ds$.
+
+The integral
+$$
+\int_0^t1_{\{\xi_s\not=0\}}\xi^{-2}_s\,d[X]_s=\int_0^t1_{\{\xi_s\not=0\}}\,ds<\infty
+$$
+shows that $1_{\{\xi_s\not=0\}}\xi^{-1}_s$ \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm2}{is X-integrable}. So, picking any Brownian motion {\it W} defined on the filtered probability space, we can define
+$$
+B=\int1_{\{\xi\not=0\}}\xi^{-1}\,dX + \int1_{\{\xi_s=0\}}\,dW_s
+$$
+By \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{preservation of the local martingale property}, {\it B} is a local martingale. Its quadratic variation satisfies
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle d[B]_t&\displaystyle=1_{\{\xi_t\not=0\}}\xi^{-2}_t\,d[X]_t+1_{\{\xi_t=0\}}\,d[W]_t\smallskip\\
+&\displaystyle=1_{\{\xi_t\not=0\}}\xi^{-2}_t(\xi^2_t\,dt) + 1_{\{\xi_t=0\}}\,dt\smallskip\\
+&\displaystyle=dt
+\end{array}
+$$
+so, by L\'evy's characterization, {\it B} is a Brownian motion. As $\int\xi^2\,d[B]=[X]<\infty$, $\xi$ is {\it B}-integrable and,
+\begin{equation}\label{scn_bmchar_eq1}
+\int\xi\,dB=\int 1_{\{\xi\not=0\}}\,dX=X-X_0-\int1_{\{\xi=0\}}\,dX.
+\end{equation}
+However, $Y\equiv\int1_{\{\xi=0\}}\,dX$ is a local martingale with quadratic variation $\int1_{\{\xi=0\}}\,d[X]=\int1_{\{\xi_s=0\}}\xi^2_s\,ds=0$. So, $\E[Y_t^2]=0$ and (\ref{scn_bmchar_eq1}) gives the result.
+\end{proof}
+
+\end{document}
