@@ -1,0 +1,565 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Processes With Independent Increments}\fi
+
+In a previous post, it was seen that all continuous processes with independent increments \href{\broot/2010/06/16/continuous-processes-with-independent-increments/}{are Gaussian}. We move on now to look at a much more general class of independent increments processes which need not have continuous sample paths.
+Such processes can be completely described by their jump intensities, a Brownian term, and a deterministic drift component. However, this class of processes is large enough to capture the kinds of behaviour that occur for more general jump-diffusion processes. An important subclass is that of \href{http://en.wikipedia.org/wiki/L\%C3\%A9vy_process}{L\'evy processes}, which have independent and \emph{stationary} increments. L\'evy processes will be looked at in more detail in the following post, and includes as special cases, the \emph{Cauchy process}, \href{http://en.wikipedia.org/wiki/Gamma_process}{gamma processes}, the \href{http://en.wikipedia.org/wiki/Variance_gamma_process}{variance gamma process}, \href{\broot/2010/06/24/poisson-processes/}{Poisson processes}, \href{http://en.wikipedia.org/wiki/Compound_Poisson_process}{compound Poisson processes} and \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion}.
+
+Recall that a process $\{X_t\}_{t\ge0}$ has the independent increments property if $X_t-X_s$ is independent of $\{X_u\colon u\le s\}$ for all times $0\le s\le t$.
+More generally, we say that {\it X} has the independent increments property with respect to an underlying \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$ if it is adapted and $X_t-X_s$ is independent of $\mathcal{F}_s$ for all $s < t$. In particular, every process with independent increments also satisfies the independent increments property with respect to its natural filtration. Throughout this post, I will assume the existence of such a filtered probability space, and the independent increments property will be understood to be with regard to this space.
+
+The process {\it X} is said to be \emph{continuous in probability} if $X_s\to X_t$ in probability as {\it s} tends to {\it t}.
+As we now state, a {\it d}-dimensional independent increments process {\it X} is uniquely specified by a triple $(\Sigma,b,\mu)$ where $\mu$ is a measure describing the jumps of {\it X}, $\Sigma$ determines the covariance structure of the Brownian motion component of {\it X}, and {\it b} is an additional deterministic drift term.
+
+\begin{theorem}\label{scn_ind_thm1}
+Let {\it X} be an $\R^d$-valued process with independent increments and continuous in probability.
+Then, there is a unique continuous function $\R^d\times\R_+\to\C$, $(a,t)\mapsto\psi_t(a)$ such that $\psi_0(a)=0$ and
+\begin{equation}\label{scn_ind_eq1}
+\E\left[e^{ia\cdot (X_t-X_0)}\right]=e^{i\psi_t(a)}
+\end{equation}
+for all $a\in\R^d$ and $t\ge0$. Also, $\psi_t(a)$ can be written as
+\begin{equation}\label{scn_ind_eq2}
+\psi_t(a)=ia\cdot b_t-\frac{1}{2}a^{\rm T}\Sigma_t a+\int _{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu(x,s)
+\end{equation}
+where $\Sigma_t$, $b_t$ and $\mu$ are uniquely determined and satisfy the following,
+\begin{enumerate}
+\item $t\mapsto\Sigma_t$ is a continuous function from $\R_+$ to $\R^{d^2}$ such that $\Sigma_0=0$ and $\Sigma_t-\Sigma_s$ is positive semidefinite for all $t\ge s$.
+\item $t\mapsto b_t$ is a continuous function from $\R_+$ to $\R^d$,  with $b_0=0$.
+\item $\mu$ is a Borel measure on $\R^d\times\R_+$ with $\mu(\{0\}\times\R_+)=0$, $\mu(\R^d\times\{t\})=0$ for all $t\ge 0$ and,
+\begin{equation}\label{scn_ind_eq3}
+\int_{\R^d\times[0,t]}\Vert x\Vert^2\wedge 1\,d\mu(x,s)<\infty.
+\end{equation}
+\end{enumerate}
+Furthermore, $(\Sigma,b,\mu)$ uniquely determine all finite distributions of the process $X-X_0$.
+
+Conversely, if $(\Sigma,b,\mu)$ is any triple satisfying the three conditions above, then there exists a process with independent increments satisfying (\ref{scn_ind_eq1},\ref{scn_ind_eq2}).
+\end{theorem}\more
+
+Equation (\ref{scn_ind_eq2}) is an extension of the \href{http://en.wikipedia.org/w/index.php?title=L\%C3\%A9vy_process&oldid=366257997#L.C3.A9vy.E2.80.93Khintchine_representation}{L\'evy-Khintchine formula} to inhomogeneous processes. In the case where {\it X} has stationary increments (i.e., it is a L\'evy process) the statement above simplifies. Then, it is possible to write $b_t=\tilde b t$, $\Sigma_t=\tilde \Sigma t$ and $d\mu(x,t)=d\nu(x)dt$ for parameters $\tilde b\in\R^d$, $\Sigma\in\R^{d^2}$ and measure $\nu$ on $\R^d$. In that case, (\ref{scn_ind_eq2}) reduces to the standard L\'evy-Khintchine formula, which I look at in more detail in the following post.
+It should be mentioned that the term $ia\cdot x/(1+\Vert x\Vert)$ inside the integral in (\ref{scn_ind_eq2}) is only there to ensure that the integrand is bounded by a multiple of $\Vert x\Vert^2\wedge1$, so that it is $\mu$-integrable. It could just as easily be replaced by any other bounded term of the form $ia\cdot x\theta(x)$ for a function $\theta(x)\to1$ as $\Vert x\Vert\to0$. For example, the alternative $ia\cdot x1_{\{\Vert x\Vert\le1\}}$ is often used instead. Changing this term does not alter the expression (\ref{scn_ind_eq2}), with the differences in the integral simply being absorbed into the drift term {\it b}. If $\int_{\R^d\times[0,t]}\Vert x\Vert\wedge1\,d\mu(x,s)$ is finite, it is often convenient to drop this term completely.
+
+The proof of Theorem \ref{scn_ind_thm1} will occupy most of this post. For more details on the ideas used in this post see, for example, Kallenberg (\href{http://books.google.co.uk/books?id=TBgFslMy8V4C\&lpg=PP1\&dq=Foundations\%20of\%20Modern\%20Probability}{Foundations of Modern Probability}).
+Note that, by the independence of the increments of {\it X}, equation (\ref{scn_ind_eq1}) determines the characteristic function of $X_t-X_s$,
+$$
+\E\left[e^{ia\cdot(X_t-X_s)}\right]=
+\E\left[e^{ia\cdot(X_t-X_0)}\right]/\E\left[e^{ia\cdot(X_s-X_0)}\right]=e^{ia\cdot(\psi_t(a)-\psi_s(a))},
+$$
+for all $t\ge s$. By independence of the increments again, this uniquely determines all the finite distributions of $X-X_0$.
+
+As it is stated, Theorem \ref{scn_ind_thm1} shows that the parameters $(\Sigma,b,\mu)$ uniquely determine the finite distributions of {\it X}, since they determine its characteristic function. However, the way in which these terms relate to the paths of the process can be explained in more detail. Roughly speaking, $\mu$ describes the intensity of the jumps of {\it X}, $\Sigma$ describes the covariance structure, and \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variation}, of its Brownian motion component, and {\it b} is an additional drift component.
+
+\begin{theorem}\label{scn_ind_thm2}
+Any $\mathbb{R}^d$-valued stochastic process {\it X} which is continuous in probability with independent increments has a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag modification}.
+If it is assumed that {\it X} is cadlag, then $(\Sigma,b,\mu)$ as in Theorem \ref{scn_ind_thm1} are as follows.
+\begin{enumerate}
+\item The process
+\begin{equation}\label{scn_ind_eq4}
+Y_t=X_t-X_0-\sum_{s\le t}\Delta X_s\Vert\Delta X_s\Vert/(1+\Vert\Delta X_s\Vert)
+\end{equation}
+is integrable, and $b_t=\E[Y_t]$. Furthermore, $Y_t-b_t$ is a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale}.
+\item The process {\it X} decomposes uniquely as $X_t=b_t+W_t+Y_t$ where {\it W} is a continuous centered Gaussian process with independent increments and $W_0=0$, {\it Y} is a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale} with independent increments whose quadratic variation has zero continuous part, $[Y^i,Y^j]^c=0$. Then, {\it W} and {\it Y} are independent, {\it Y} has parameters $(0,0,\mu)$ and
+\begin{equation}\label{scn_ind_eq5}
+\Sigma^{ij}_t=[W^i,W^j]_t={\rm Cov}(W^i_t,W^j_t).
+\end{equation}
+\item For any nonnegative measurable $f\colon\R^d\times\R_+\to\R$,
+\begin{equation}\label{scn_ind_eq6}
+\mu(f)=\E\left[\sum_{t>0}1_{\{\Delta X_t\not=0\}}f(\Delta X_t,t)\right].
+\end{equation}
+In particular, for any measurable $A\subseteq\R^d\times\R_+$ the random variable
+\begin{equation}\label{scn_ind_eq7}
+\eta(A)\equiv\sum_{t>0}1_{\{\Delta X_t\not=0,(\Delta X_t,t)\in A\}}
+\end{equation}
+is almost surely infinite whenever $\mu(A)$ is infinite, and has the \href{http://en.wikipedia.org/wiki/Poisson_distribution}{Poisson distribution} of rate $\mu(A)$ otherwise. If $A_1,\ldots,A_n$ are disjoint subsets of $\R^d\times\R_+$ then $\eta(A_1),\ldots,\eta(A_n)$ are independent random variables.
+
+Furthermore, letting $\mathcal{P}$ be the \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable sigma-algebra} and
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\R^d\times\R_+\times\Omega\to\R,\smallskip\\
+&\displaystyle(x,t,\omega)\mapsto f(x,t)(\omega)
+\end{array}
+$$
+be $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable such that $f(0,t)=0$ and $\int_{\R^d\times[0,t]}\vert f(x,s)\vert\,d\mu(x,s)$ is integrable (resp. \href{\broot/2009/12/23/localization/#scn_local_def4}{locally integrable}) then,
+$$
+M_t\equiv\sum_{s\le t}f(\Delta X_s,s)-\int_{\R^d\times[0,t]}f(x,s)\,d\mu(x,s)
+$$
+is a martingale (resp. \href{\broot/2009/12/24/local-martingales/}{local martingale}).
+\end{enumerate}
+\end{theorem}
+
+Along with Theorem \ref{scn_ind_thm1}, the above result will be proven bit-by-bit during this post.
+In the decomposition of {\it X} given in the second statement, the process {\it Y} has zero Gaussian component or, equivalently, its quadratic covariations are pure jump processes. The term $b_t+Y_t$ is the \emph{purely discontinuous} part of {\it X} and the Gaussian process {\it W} is the purely continuous part. More generally, an independent increments process is said to be purely discontinuous if it has parameters $(0,b,\mu)$, so the Brownian motion component is zero.
+It can be seen from expression (\ref{scn_ind_eq2}) for the characteristic function that {\it W} has parameters $(0,\Sigma,0)$.
+
+The third statement shows that $\mu$ describes the intensity at which the jumps of {\it X} occur and, more specifically, shows that they arrive according to the Poisson distribution with rate given by $\mu$. The random variables $\eta(\cdot)$ given by equation (\ref{scn_ind_eq7}) define a \href{http://en.wikipedia.org/wiki/Poisson_random_measure}{Poisson point process} (aka, \emph{Poisson random measure}). Poisson point processes can be used to construct processes with independent increments. Although I do not explicitly take that approach here, more details can be found in \href{http://books.google.co.uk/books?id=TBgFslMy8V4C\&lpg=PP1\&dq=Foundations\%20of\%20Modern\%20Probability}{Kallenberg}. The final statement shows that the measure $\mu$ defines the {\it compensator} of the sum $V_t=\sum_{s\le t}f(\Delta X_s,s)$. That is, we can construct a continuous FV process {\it A} such that $V-A$ is a local martingale.
+
+Let us now move on to proving the main results of this post. Throughout, we assume that the underlying filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$ is complete.
+We start by showing that cadlag modifications exist. As there is no requirement here for the process {\it X} to have stationary increments, it will not in general be a homogeneous Markov process. However, the space-time process $(X_t,t)$ will be homogeneous Markov and, in fact, is \href{\broot/2010/07/14/feller-processes/#scn_fp_def1}{Feller}.
+
+\begin{lemma}\label{scn_ind_lem3}
+Let {\it X} be an $\mathbb{R}^d$ valued process with independent increments and continuous in probability. For each $t\ge0$, define the \href{\broot/2010/07/12/markov-processes/#scn_mp_def1}{transition probability} $P_t$ on $\R^d\times\R_+$ by
+\begin{equation}\label{scn_ind_eq1x}
+P_tf(x,s)=\E[f(X_{s+t}-X_s+x,s+t)]
+\end{equation}
+for nonnegative measurable $f\colon\R^d\times\R_+\to\R$.
+
+Then, $(X_t,t)$ is a Markov process with Feller transition function $\{P_t\}_{t\ge0}$. In particular, {\it X} has a cadlag modification.
+\end{lemma}
+\begin{proof}
+The \href{\broot/2010/07/14/feller-processes/#scn_fp_thm3}{existence of cadlag modifications} is a standard property of Feller processes. So, it just needs to be shown that the specified transition probabilities do indeed define a Feller transition function with respect to which {\it X} is a Markov process.
+
+By the independent increments property, (\ref{scn_ind_eq1x}) can be rewritten as
+\begin{equation}\label{scn_ind_eq2x}
+P_tf(x,s)=\E[f(X_{s+t}-X_s+x,s+t)\mid\mathcal{F}_s],
+\end{equation}
+which remains true if {\it x} is replaced by an $\mathcal{F}_s$-measurable random variable.
+To show that this defines a transition function, the \href{\broot/2010/07/12/markov-processes/#scn_mp_def2}{Chapman-Kolmogorov} equation $P_tP_u=P_{t+u}$ needs to be verified,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle P_tP_uf(x,s)&\displaystyle=\E[P_uf(X_{s+t}-X_s+x,s+t)]\smallskip\\
+&\displaystyle=\E\left[\E[f(X_{s+t+u}-X_{s}+x,s+t+u)\mid\mathcal{F}_{s+t}]\right]\smallskip\\
+&\displaystyle=P_{t+u}f(x,s).
+\end{array}
+$$
+Here, the second equality is simply using (\ref{scn_ind_eq2x}) with {\it s}+{\it t} in place of {\it s} and $X_{s+t}-X_s+x$ in place of {\it x}. Substituting $X_s$ in place of {\it x} in (\ref{scn_ind_eq2x}) gives
+$$
+P_tf(X_s,s)=\E[f(X_{s+t},s+t)\mid\mathcal{F}_s],
+$$
+so {\it X} is Markov with transition function $\{P_t\}_{t\ge0}$.
+
+Only the Feller property remains. For this it needs to be shown that, for any $f\in C_0(\R^d\times\R_+)$ then $P_tf\in C_0(\R^d\times\R_+)$ and $P_tf\to f$ in the pointwise topology as {\it t} tends to zero.
+Recall that $f\in C_0$ means that $f\colon\R^d\times\R_+\to\R$ is continuous and $f(x,t)\to 0$ as $\Vert x\Vert+t\to\infty$.
+Choosing sequences $x_n\to x\in\R^d$ and $s_n\to s\in\R_+$, continuity in probability of {\it X} and bounded convergence gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle P_tf(x_n,s_n)&\displaystyle=\E[f(X_{s_n+t}-X_{s_n}+x_n,s_n+t)]\smallskip\\
+&\displaystyle\to\E[f(X_{s+t}-X_s+x,s+t)]=P_tf(x,s).
+\end{array}
+$$
+So $P_tf$ is continuous. Similarly, if $\Vert x_n\Vert+s_n\to\infty$ then $\Vert X_{s_n+t}-X_{s_n}+x_n\Vert+s_n$ tends to infinity in probability and, again by bounded convergence,
+$$
+P_tf(x_n,s_n)=\E[f(X_{s_n+t}-X_{s_n}+x_n,s_n+t)]\to0.
+$$
+So $P_tf\in C_0$ as required.
+
+Finally, choose $t_n\to0$. Bounded convergence again gives
+$$
+P_{t_n}f(x,s)=\E[f(X_{s+t_n}-X_s+x,s+t_n)]\to f(x,s),
+$$
+so that $\{P_t\}_{t\ge0}$ is Feller as required.
+\end{proof}
+
+So, from now on, it can be assumed that {\it X} is cadlag. We can show directly that, as stated in Theorem \ref{scn_ind_thm1}, the jumps of {\it X} do indeed occur according to the Poisson distribution with rate determined by $\mu$.
+
+\begin{lemma}\label{scn_ind_lem4}
+Let {\it X} be a cadlag $\R^d$-valued process with independent increments and continuous in probability. Define the measure $\mu$ on $\R^d\times\R_+$ by (\ref{scn_ind_eq6}) and, for each measurable $A\subseteq\R^d\times\R_+$ define the random variable $\eta(A)$ by (\ref{scn_ind_eq7}).
+\begin{itemize}
+\item Then, $\eta(A)$ is almost surely infinite whenever $\mu(A)$ is infinite, and $\eta(A)$ is Poisson of rate $\mu(A)$ otherwise.
+\item If $A_1,\ldots,A_n\subseteq\R^d\times\R_+$ are pairwise disjoint, then $\eta(A_1),\ldots,\eta(A_n)$ are independent.
+\item For all $\epsilon,t>0$ and
+$$
+A=\left\{(x,s)\in\R^d\times\R_+\colon\Vert x\Vert\ge\epsilon,s\le t\right\}
+$$
+then $\mu(A)<\infty$ and $\eta(A)$ is finite almost surely.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+It follows directly from the definitions that $\mu(A)=\E[\eta(A)]$, so that $\eta(A)$ is almost surely finite whenever $\mu(A)<\infty$.
+Conversely, suppose that $\eta(A)$ is almost surely finite. Then we can define the process $Y^A_t\equiv\eta(A\cap(\R^d\times[0,t]))$. So, $Y^A_t$ is just the number of times $s\le t$ at which $(\Delta X_s,s)$ is in {\it A}. This is a counting process which is continuous in probability and, as $Y^A_t-Y^A_s$ depends only on the increments of {\it X} in the interval [{\it s},{\it t}], it satisfies the independent increments process. Hence, $Y^A$ is a \href{\broot/2010/06/24/poisson-processes/#scn_pp_thm9}{Poisson process} with cumulative rate $\E[Y^A_t]=\mu(A\cap(\R^d\times[0,t]))$. Letting {\it t} increase to infinity, we see that $Y^A_\infty=\eta(A)$ is Poisson with rate $\mu(A)$, which must therefore be finite.
+
+Now, for any $\epsilon,t>0$ the fact that {\it X} is cadlag means that, with probability one, $\Vert\Delta X\Vert$ can only be greater than $\epsilon$ finitely often before time {\it t}.
+So, letting {\it A} be the set of $(x,s)\in\R^d\times\R_+$ with $\Vert x\Vert\ge\epsilon$ and $s\le t$, $\eta(A)$ is almost surely finite. As shown above, this implies that $\mu(A)<\infty$.
+
+Next, suppose that $A\subseteq\R^d\times\R_+$ is such that $\mu(A)=\infty$. Then there are subsets $A_n$ increasing to {\it A} with $\mu(A_n)$ finite. So, $\eta(A_n)\le\eta(A)$ are Poisson of rate $\mu(A_n)$,  which increases to infinity as {\it n} goes to infinity, implying that $\eta(A)$ is almost surely infinite.
+
+Finally, suppose that $A_1,\ldots,A_n\subseteq\R^d\times\R_+$ are pairwise disjoint. By taking limits of sets with finite $\mu$-measure, if required, we can restrict to the case where $\mu(A_k)<\infty$.
+Then, the Poisson processes $Y^{A_1},\ldots,Y^{A_n}$ never jump simultaneously and \href{\broot/2010/06/24/poisson-processes/#scn_pp_lem9}{are therefore independent}.
+So, $\eta(A_k)=Y^{A_k}_\infty$ are independent random variables.
+\end{proof}
+
+We now move on to proving equations (\ref{scn_ind_eq1},\ref{scn_ind_eq2}). For this, we recall the following result from \href{\broot/2010/06/16/continuous-processes-with-independent-increments/#scn_ctsind_lem3}{Lemma 3} of the post on continuous processes with independent increments.
+
+\begin{lemma}\label{scn_ind_lem5}
+Let {\it X} be an $\mathbb{R}^d$-valued process with independent increments and continuous in probability. Then, there is a unique continuous function $\R^d\times\R_+\to\C$, $(x,t)\mapsto\psi_t(a)$ with $\psi_0(a)=0$ and satisfying equation (\ref{scn_ind_eq1}).
+
+Furthermore, $\exp(ia\cdot X_t-\psi_t(a))$ is a martingale for each fixed $a\in\R^d$.
+\end{lemma}
+
+In the case of continuous processes, Ito's formula was applied to the logarithm of the martingale $\exp(ia\cdot X_t-\psi_t(a))$ to determine $\psi_t(a)$ up to a square integrable martingale term (see \href{\broot/2010/06/16/continuous-processes-with-independent-increments/#scn_ctsind_eq4}{Lemma 4} of the earlier post). We can do exactly the same thing here using the \href{\broot/2010/01/25/the-generalized-ito-formula/}{generalized Ito formula}, which applies to all semimartingales.
+
+\begin{lemma}\label{scn_ind_lem6}
+Let {\it X} be a cadlag $\R^d$-valued process with independent increments and continuous in probability.
+Then, there is a continuous function $\tilde b\colon\R_+\to\R^d$ such that $\tilde X_t=X_t-\tilde b_t$ is a semimartingale. Letting $\psi_t(a)$ be as in Lemma \ref{scn_ind_lem5}, the process
+$$
+M_t\equiv ia\cdot(X_t-X_0)-\psi_t(a)-\frac12[a\cdot\tilde X]^c_t+\sum_{s\le t}\left(e^{ia\cdot\Delta X_s}-1-ia\cdot\Delta X_s\right)
+$$
+is a square integrable martingale.
+\end{lemma}
+\begin{proof}
+We argue in a similar way is in the proof of \href{\broot/2010/06/16/continuous-processes-with-independent-increments/#scn_ctsind_eq4}{Lemma 4} from the post on continuous processes with independent increments. In fact, the proof is almost word-for-word the same as that given in the previous post, the main difference here being the use of the generalized Ito formula.
+
+Fix $a\in\R^d$ and set $Y_t=ia\cdot(X_t-X_0)-\psi_t(a)$. By the previous lemma, $U\equiv\exp(Y)$ is a martingale and, hence, is a semimartingale. So, Ito's lemma implies that $Y=\log(U)$ is also a semimartingale. Note that, although the logarithm is not a well-defined twice differentiable function on $\C^\times$, this is true locally (in fact, on every half-plane). So, there is no problem with applying Ito's lemma here.
+
+Taking imaginary parts of {\it Y} shows that $a\cdot X_t-\Im\psi_t(a)$ is a semimartingale. So, defining the continuous functions $\tilde b\colon\R_+\to\R^d$ by $b_t^k=\Im\psi_t(e_k)$ where $e_k$ is the unit vector in the k'th dimension, $\tilde X_t=X_t-b_t$ is a semimartingale.
+
+Applying the generalized Ito formula to $U=\exp(Y)$ gives,
+$$
+U_t= 1+\int_0^t U_{s-}\,dY_s+\frac12\int_0^tU_s\,d[Y]^c_s+\sum_{s\le t}(U_s-U_{s-}-U_{s-}\Delta Y_s).
+$$
+As $\Vert U_t\Vert=\vert\exp(-\psi_t(a))\vert$, {\it U} is uniformly bounded over any finite time interval and, in particular, is a square integrable martingale. Similarly, $U^{-1}$ is bounded over finite time intervals, so
+\begin{equation}\label{scn_ind_eq10}
+M_t\equiv\int_0^tU^{-1}\,dU=Y_t+\frac12[Y]^c_t+\sum_{s\le t}(e^{\Delta Y_s}-1-\Delta Y_s)
+\end{equation}
+is a \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_lem3}{square integrable martingale}.
+
+Now, {\it Y} can be written as $ia\cdot(\tilde X-\tilde X_0)-V$ for the process
+$$
+V_t\equiv\psi_t(a)-ia\cdot\tilde b_t=ia\cdot(\tilde X_t-\tilde X_0)-Y_t,
+$$
+which is both a semimartingale and a deterministic process. Hence, {\it V} is of finite variation over all finite time intervals. As FV processes \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{do not contribute to continuous parts of quadratic variations},
+$$
+[Y]^c=[ia\cdot\tilde X]^c=-[a\cdot\tilde X]^c.
+$$
+Substituting this and the definition of {\it Y} back into (\ref{scn_ind_eq10}) gives the required expression for {\it M}.
+\end{proof}
+
+Taking expectations of the martingale {\it M} defined in Lemma \ref{scn_ind_lem6} gives us an expression for $\psi_t(a)$ which, with a bit of work, gives the proof of Theorem \ref{scn_ind_thm1} in one direction. Lemma \ref{scn_ind_lem7} below completes much of the proofs required in this post. It will only remain to prove that the coefficients $(\Sigma,b,\mu)$ are uniquely determined by equation (\ref{scn_ind_eq2}), that we can construct an independent increments process corresponding to such parameters, and the decomposition given in the second statement of Theorem \ref{scn_ind_thm2} and the final statement of Theorem \ref{scn_ind_thm2} also remain to be shown.
+
+\begin{lemma}\label{scn_ind_lem7}
+Let {\it X} be a cadlag $\R^d$-valued process with independent increments and continuous in probability. Define the following.
+\begin{enumerate}
+\item The process
+$$
+Y_t=X_t-X_0-\sum_{s\le t}\Delta X_s\Vert\Delta X_s\Vert/(1+\Vert\Delta X_s\Vert)
+$$
+is uniformly integrable over finite time intervals, so we can define the continuous function $b\colon\R_+\to\R^d$ by $b_t=\E[Y_t]$ and, then, $Y_t-b_t$ is a martingale.
+\item With {\it b} as above, $\tilde X\equiv X-b$ is a semimartingale, so we can set
+\begin{equation}\label{scn_ind_eq11}
+\Sigma^{ij}_t=\E\left[[\tilde X^i,\tilde X^j]^c_t\right].
+\end{equation}
+\item Define the measure $\mu$ on $\R^d\times\R_+$ by (\ref{scn_ind_eq6}).
+\end{enumerate}
+Then, $(\Sigma,b,\mu)$ satisfy the properties stated in Theorem \ref{scn_ind_thm1} and identity (\ref{scn_ind_eq2}) holds.
+\end{lemma}
+\begin{proof}
+Let {\it M} be the square integrable martingale defined in Lemma \ref{scn_ind_lem6}.
+Applying the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem3}{Ito isometry} to the real and imaginary components of {\it M} respectively,
+$$
+\E\left[\sum_{s\le t}\vert\Delta M_s\vert^2\right]\le\E\left[[\Re M]_t+[\Im M]_t\right]=\E\left[\vert M_t\vert^2\right],
+$$
+which is finite.
+However, {\it M} has jump $e^{ia\cdot \Delta X}-1$, so that $\vert\Delta M\vert^2=4\sin^2(a\cdot \Delta X/2)$. It follows that
+$$
+\int_{\R^d\times[0,t]}\sin^2(a\cdot x/2)\,d\mu(x,s)=\E\left[\sum_{s\le t}\sin^2(a\cdot \Delta X_s/2)\right]<\infty.
+$$
+Since $\sin(x)/x\to1$ as $x\to0$ we have shown that
+$$
+\int_{\R^d\times[0,t]}1_{\{\Vert x\Vert\le1\}}\Vert x\Vert^2\,d\mu(x,s)<\infty.
+$$
+Also, Lemma \ref{scn_ind_lem4} states that $\mu$ has finite measure on the set of $(x,s)$ with $\Vert x\Vert\ge1$ and $s\le t$, giving inequality (\ref{scn_ind_eq3}).
+As $\mu(\{0\}\times\R_+)=0$ by definition and $\mu(\R^d\times\{t\})=0$ by continuity in probability of {\it X}, $\mu$ satisfies the required properties.
+
+Defining the process {\it Y} by (\ref{scn_ind_eq4}), we can rearrange the expression for {\it M},
+\begin{equation}\label{scn_ind_eq12}
+M_t=ia\cdot Y_t-\frac12[a\cdot\tilde X]^c_t-\psi_t(a)+\sum_{s\le t}\left(e^{ia\cdot\Delta X_s}-1-\frac{ia\cdot\Delta X_s}{1+\Vert\Delta X_s\Vert}\right).
+\end{equation}
+The terms inside the summation are bounded and of order $\Vert\Delta X_s\Vert^2$, so are bounded by a multiple of $\Vert\Delta X_s\Vert^2\wedge 1$. So, inequality (\ref{scn_ind_eq3}) says that the summation is bounded by an integrable random variable over finite time intervals, so the first two terms of the above expression for {\it M} are also bounded by an integrable random variable. Taking the real and imaginary parts shows that {\it Y} and $[a\cdot\tilde X]$ are also bounded by an integrable random variable over any finite time interval. So, we can define
+$$
+b_t=\E[Y_t],\ \Sigma^{jk}_t=\E\left[[\tilde X^j,\tilde X^k]^c\right]
+$$
+which, by dominated convergence, are continuous. As $a^{\rm T}\Sigma_ta=\E[[a\cdot\tilde X]^c_t]$ is increasing, $\Sigma_t-\Sigma_s$ is positive semidefinite for all $t\ge s$. So, we have shown that $b_t,\Sigma_t$ satisfy the required properties.
+
+Taking expectations of (\ref{scn_ind_eq12}),
+$$
+0=ia\cdot b_t-\frac12a^{\rm T}\Sigma_t-\psi_t(a)+\int_{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu(x,s)
+$$
+giving equation (\ref{scn_ind_eq2}) for $\psi_t(a)$.
+
+Finally, note that $Y-b$ is an integrable process with zero mean and independent increments, so is a martingale. Then $X-b$ is the sum of the martingale $Y-b$ and an FV process, so is a semimartingale. Recall also, from Lemma \ref{scn_ind_lem6}, that $\tilde X$ was defined to be $X-\tilde b$ for any continuous deterministic process $\tilde b$ making $\tilde X$ into a semimartingale, so we may as well take $\tilde b=b$.
+\end{proof}
+
+This almost completes the proof of Theorem \ref{scn_ind_thm1}. Other than constructing the process {\it X} from $(\Sigma,b,\mu)$, which will be done below, it only remains to show that $(\Sigma,b,\mu)$ are uniquely determined by the identity (\ref{scn_ind_eq2}). This will follow from the fact that any different set of parameters $(b^\prime,\Sigma^\prime,\mu^\prime)$ give rise to a different process, using the construction described below. However, (\ref{scn_ind_eq2}) can also be inverted by applying a Fourier transform. If $f\colon\R^d\to\R$ is a \href{http://en.wikipedia.org/wiki/Schwartz_space}{Schwartz function}, then integrating (\ref{scn_ind_eq2}) against its Fourier transform $\hat f(a)=(2\pi)^d\int f(x)e^{-ix\cdot a}\,dx$ gives,
+\begin{equation}\label{scn_ind_eq13}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int\psi_t(a)\hat f(a)\,da =&\displaystyle b^j_tf_j(0)+\frac12\Sigma_t^{jk}f_{jk}(0)\smallskip\\
+&\displaystyle\quad+\int_{\R^d\times[0,t]}\left(f(x)-f(0)-\frac{x_jf_j(0)}{1+\Vert x\Vert}\right)\,d\mu(x,s)
+\end{array}
+\end{equation}
+Here, $f_j$ and $f_{jk}$ represent the partial derivatives of {\it f}, and summation over the indices {\it j}, {\it k} is understood.
+If {\it f} is zero in a neighbourhood of the origin, then (\ref{scn_ind_eq13}) reduces to $\int_{\R^d\times[0,t]}f\,d\mu$, so it uniquely determines $\mu$. Then, $b$ and $\Sigma$ can be read off from (\ref{scn_ind_eq13}).
+
+We now prove the final statement of Theorem \ref{scn_ind_thm2}, which constructs the compensator of a sum over the jumps of an independent increments process in terms of the measure $\mu$.
+
+\begin{lemma}\label{scn_ind_lem8}
+Let {\it X} be a d-dimensional cadlag independent increments process with $(\Sigma,b,\mu)$ as in Theorem \ref{scn_ind_thm1} and let
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\R^d\times\R_+\times\Omega\to\R,\smallskip\\
+&\displaystyle(x,t,\omega)\mapsto f(x,t)(\omega)
+\end{array}
+$$
+be $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable such that $f(0,t)=0$ and $\int_{\R^d\times[0,t]}\vert f(x,s)\vert\,d\mu(x,s)$ is integrable (resp. locally integrable). Then,
+$$
+V^g_t\equiv\sum_{s\le t}\vert f(\Delta X_s,s)\vert
+$$
+is integrable (resp. locally integrable) and
+$$
+M^f_t\equiv\sum_{s\le t}f(\Delta X_s,s)-\int_{\R^d\times[0,t]}f(x,s)\,d\mu(x,s)
+$$
+is a martingale (resp. local martingale).
+\end{lemma}
+\begin{proof}
+Choose an $\epsilon > 0$. If $\vert f\vert\le K$ for some constant {\it K} and $f(x,t)=0$ for $\Vert x\Vert<\epsilon$ then (\ref{scn_ind_eq6}) gives
+$$
+\E\left[V^f_t\right]\le K\int_{\R^d\times[0,t]}1_{\{\Vert x\Vert\ge\epsilon\}}\,d\mu(x,s)
+$$
+which, by (\ref{scn_ind_eq3}), is finite.
+
+First, consider {\it f} of the form $f(x,t)=g(x)$ for some bounded measurable $g\colon\R^d\to\R$ with $g(x)=0$ for $\Vert x\Vert <\epsilon$. Then, by (\ref{scn_ind_eq6}),
+$$
+M^f_t=\sum_{s\le t}g(\Delta X_s)-\int_{\R^d\times[0,t]}g(x)\,d\mu(x,s)
+$$
+has zero mean. Also, $M^f_t-M^f_s$ is a function of $\{\Delta X_u\}_{u\in(s,t]}$ and, therefore, is independent of $\mathcal{F}_s$. So, $M^f$ is a martingale.
+
+Next, consider $f(x,t)=\xi_tg(x)$ where $\xi$ is a bounded predictable process and {\it g} is as above. Setting $\tilde f(x,t)=g(x)$ gives
+$$
+M^f_t=\int_0^t\xi_s\,dM^{\tilde f}_s.
+$$
+As stochastic integration \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preserves the local martingale property} this is a local martingale and, as it has integrable variation over finite time intervals, it will be a proper martingale. The idea is to apply the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm1}{functional monotone class theorem} to extend this to all bounded {\it f} with $f(x,t)=0$ for $\Vert x\Vert <\epsilon$. Linearity is clear. That is, if $M^{f_1},M^{f_2}$ are martingales then $M^{f_1+f_2}=M^{f_1}+M^{f_2}$ are martingales and, for a constant $\lambda$, $M^{\lambda f_1}=\lambda M^{f_1}$ is a martingale.
+
+Now consider a sequence $f_n$ of nonnegative $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable functions increasing to a limit {\it f} such that $M^{f_n}$ are martingales, $f(0,t)=0$, and that $\int_{\R^d\times[0,t]}f\,d\mu$ is integrable. By monotone convergence,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[V^f_t\right]&\displaystyle=\lim_{n\to\infty}\E\left[V^{f_n}_t\right]=\lim_{n\to\infty}\E\left[\int_{\R^d\times[0,t]}f_n\,d\mu\right]\smallskip\\
+&\displaystyle=\E\left[\int_{\R^d\times[0,t]}f\,d\mu\right].
+\end{array}
+$$
+This shows that $V^f$ is integrable and $M^{f_n}_t=V^{f_n}_t-\int_{\R^d\times[0,t]}f_n\,d\mu$ converges to $M^f_t$ in $L^1$. So, $M^f$ is a martingale. By the functional monotone class theorem, this implies that $M^f$ is a martingale for all bounded $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable functions {\it f} with $f(x,t)=0$ for $\Vert x\Vert < \epsilon$.
+
+Now suppose that {\it f} is $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable with $f(0,t)=0$ and that $\int_{\R^d\times[0,t]}\vert f\vert\,d\mu$ is integrable. Writing {\it f} as the difference of its positive and negative parts, we can reduce the problem to nonnegative {\it f}. However, in that case, the functions $f_n(x,t)\equiv1_{\{\Vert x\Vert\ge1/n\}}n\wedge f(x,t)$ increase to {\it f}. As shown above, $V^{f_n}$ are integrable, $M^{f_n}$ are martingales, and $V^{f_n}_t\to V^f_t$ and $M^{f_n}_t\to M^f_t$ in $L^1$. So, $V^f$ is integrable and $M^f$ is a martingale.
+
+Finally, suppose that $f(0,t)=0$ and $W_t\equiv\int_{\R^d\times[0,t]}\vert f\vert\,d\mu$ is locally integrable. Choose stopping times $\tau_n$ increasing to infinity such that the stopped process $W^{\tau_n}$ is integrable. Then, setting $f_n(x,t)=1_{\{t\le\tau_n\}}f(x,t)$, $\int_{\R^d\times[0,t]}\vert f_n\vert\,d\mu=W^{\tau_n}_t$ is integrable. So, by the above, $(V^f)^{\tau_n}=V^{f_n}$ is integrable and $(M^f)^{\tau_n}=M^{f_n}$ is a martingale.
+\end{proof}
+
+
+\subsection*{Constructing independent increments processes}
+
+Having proven that equation (\ref{scn_ind_eq2}) holds for an independent increments process {\it X}, it remains to construct the process given parameters $(\Sigma,b,\mu)$. In the case where $\mu=0$ then (\ref{scn_ind_eq2}) shows that {\it X} will be Gaussian, and can be constructed as described in the post on \href{\broot/2010/06/16/continuous-processes-with-independent-increments/}{continuous independent increments processes}. We, therefore, concentrate on the purely discontinuous case. Then, from Lemma \ref{scn_ind_lem4} we know precisely how the jumps of {\it X} are distributed. So, to reconstruct {\it X}, the method is clear enough. We just generate its jumps $\Delta X$ according to the Poisson distributions described above, then sum these up to obtain {\it X}. However, there is one problem. The process {\it X} can have infinitely many jumps over any finite time interval and, in fact, the sum of their absolute values can be infinite (as is the case for the Cauchy process, for example). So, the result of the sum $\sum\Delta X_s$ will depend on the order of summation. We avoid these issues by starting with the case where the jump measure $\mu$ is finite, so the process has only finitely many jumps.
+
+\begin{lemma}\label{scn_ind_lem9}
+Let $\mu$ be a \emph{finite} measure on $\R^d\times\R_+$ such that $\mu(\{0\}\times\R_+)=0$ and $\mu(\R^d\times\{t\})=0$ for every $t\ge0$.
+
+Let $(Z_1,T_1),(Z_2,T_2),\ldots$ be a sequence of independent $\R^d\times\R_+$-valued random variables with distribution $\bar\mu=\mu/\mu(1)$, and {\it N} be an independent Poisson distributed random variable of rate $\mu(1)$.
+Setting,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle X_t\equiv\sum_{n=1}^N1_{\{T_n\le t\}}Z_n-b_t,\smallskip\\
+&\displaystyle b_t\equiv\int_{\R^d\times[0,t]}\frac{x}{1+\Vert x\Vert}\,d\mu(x,s),
+\end{array}
+$$
+then {\it X} is an independent increments process with parameters $(0,0,\mu)$.
+\end{lemma}
+\begin{proof}
+We can prove this by a direct computation of the characteristic function of the increments of {\it X} and then comparing with (\ref{scn_ind_eq2}).
+
+Fix any times $0=t_0<t_1<\cdots<t_m=\infty$ and let $N_k=\vert\{T_1,\ldots,T_N\}\cap(t_{k-1},t_k]\vert$ and $Y_t=\sum_{n=1}^N1_{\{T_n\le t\}}Z_n$. Independence of the variables $(Z_n,T_n)$ conditional on {\it N} gives
+$$
+\E\left[\exp\left(\sum_{k=1}^mia_k\cdot(Y_{t_k}-Y_{t_{k-1}})\right)\right]
+=\E\left[\prod_{k=1}^m\E[\exp(ia_k\cdot(Y_{t_k}-Y_{t_{k-1}})\mid N_k]\right]
+$$
+for any $a_1,\ldots,a_m\in\R^d$. Then, noting that, conditional on $N_k$, $Y_{t_k}-Y_{t_{k-1}}$ is the sum of $N_k$ independent random variables with distribution given by $\mu$,
+$$
+\E[\exp(ia_k\cdot(Y_{t_k}-Y_{t_{k-1}}))\mid N_k]=\left(\frac{1}{\mu(A_k)}\int_{A_k}e^{ia_k\cdot x}\,d\mu(x,s)\right)^{N_k}.
+$$
+where $A_k=\R^d\times(t_{k-1},t_k]$. Writing the right hand side of this as $c_k^{N_k}$ for brevity, we can use the fact that, conditional on {\it N}, $(N_1,\ldots,N_m)$ has the multinomial distribution to get
+$$
+\E\left[\prod_{k=1}^mc_k^{N_k}\right]=\E\left[\sum_{n_1+\cdots+n_m=N}\frac{N!}{n_1!\cdots n_m!}\prod_{k=1}^m\bar\mu(A_k)^{n_k}\prod_{k=1}^mc_k^{n_k}\right].
+$$
+By the Poisson distribution, the probability that {\it N} equals any nonnegative integer {\it n} is $e^{-\mu(1)}\mu(1)^n/n!$ giving,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\prod_{k=1}^mc_k^{N_k}\right]&\displaystyle=\sum_{n=0}^{\infty}e^{-\mu(1)}\frac{\mu(1)^n}{n!}\sum_{n_1+\cdots+n_m=n}\frac{n!}{n_1!\cdots n_m!}\prod_{k=1}^m(\bar\mu(A_k)c_k)^{n_k}
+\smallskip\\
+&\displaystyle=\prod_{k=1}^m\sum_{n_k=0}^\infty\frac{e^{-\mu(A_k)}}{n_k!}(\mu(A_k)c_k)^{n_k}\smallskip\\
+&\displaystyle=\prod_{k=1}^me^{\mu(A_k)(c_k-1)}\smallskip\\
+&\displaystyle=\exp\left(\sum_{k=1}^m\int_{A_k}(e^{ia_k\cdot x}-1)\,d\mu(x,s)\right).
+\end{array}
+$$
+So, the characteristic function of $(Y_{t_1}-Y_{t_0},\ldots,Y_{t_m}-Y_{t_{m-1}})$ is the product of the characteristic functions of the increments $Y_{t_k}-Y_{t_{k-1}}$, showing that {\it Y} is an independent increments process. The characteristic function of $X_t$ is then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia\cdot X_t}\right]&\displaystyle=\E\left[e^{ia\cdot Y_t}\right]e^{-ia\cdot b_t}\smallskip\\
+&\displaystyle=\exp\left(\int_{\R^d\times[0,t]}(e^{ia\cdot x}-1)\,d\mu(x,s)\right)e^{-ia\cdot b_t}\smallskip\\
+&\displaystyle=\exp\left(\int_{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu(x,s)\right).
+\end{array}
+$$
+Comparing with (\ref{scn_ind_eq2}) we see that this is of the correct form.
+\end{proof}
+
+Lemma \ref{scn_ind_lem9} needs to be extended to cope with processes with infinitely many jumps. This can be done by writing such a process as an infinite sum of processes, each with finitely many jumps, and convergence can be determined by looking at the explicit expressions for their characteristic functions.
+
+\begin{lemma}\label{scn_ind_lem10}
+Let $\mu_1,\mu_2,\ldots$ be measures on $\R^d\times\R_+$ such that $\mu=\sum_n\mu_n$ satisfies the conditions of Theorem \ref{scn_ind_thm1}.
+
+Also, let $X^{(1)},X^{(2)},\ldots$ be a sequence of independent processes such that $X^{(k)}$ is an $\R^d$-valued independent increments process with parameters $(0,0,\mu_k)$ and $X^{(k)}_0=0$. Then,
+$$
+X_t=\sum_{k=1}^\infty X^{(k)}_t
+$$
+converges in probability to the independent increments process {\it X} with parameters $(0,0,\mu)$.
+\end{lemma}
+\begin{proof}
+Let us set $Y^{(n)}_t=\sum_{k=1}^nX^{(k)}_t$. As a sum of the independent processes $X^{(k)}$, each of which has the independent increments property, it follows that $Y^{(n)}$ satisfy the independent increments property. We just need to show that they converge to the process {\it X}. For any $m\ge n$, independence of the processes $X^{(k)}_t$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia\cdot(Y^{(m)}_t-Y^{(n)}_t)}\right]&\displaystyle=\prod_{k=n+1}^m\E\left[e^{ia\cdot X^{(k)}_t}\right]\smallskip\\
+&\displaystyle=\exp\left(\sum_{k=n+1}^m\int_{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu_k(x,s)\right)
+\end{array}
+$$
+The integrand on the right hand side is bounded by $K(\Vert x\Vert^2\wedge1)$ for some constant {\it K} and, therefore, the exponent is bounded by
+$$
+K\sum_{k=n+1}^m\int_{\R^d\times[0,t]}\Vert x\Vert^2\wedge1\,d\mu_k(x,s)
+\le\int_{\R^d\times[0,t]}\Vert x\Vert^2\wedge1\,d\mu(x,s)<\infty.
+$$
+By dominated convergence, this goes to zero as {\it m}, {\it n} go to infinity. So, $\E[e^{ia\cdot(Y^{(m)}_t-Y^{(n)}_t)}]$ goes to zero. Therefore, $Y^{(m)}_t-Y^{(n)}_t$ tend to zero in probability and, by completeness of $L^0$, the sequence $Y^{(n)}_t$ converges in probability to a limit $X_t$. By dominated convergence,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia\cdot X_t}\right]&\displaystyle=\lim_{n\to\infty}\E\left[e^{ia\cdot Y^{(n)}_t}\right]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\exp\left(\sum_{k=1}^n\int_{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu_k(x,s)\right)\smallskip\\
+&\displaystyle=\exp\left(\int_{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu(x,s)\right)
+\end{array}
+$$
+as required.
+\end{proof}
+
+Putting this together, we can use Lemma \ref{scn_ind_lem9} to construct independent increments processes with finitely many jumps and, then, by summing these, we obtain an independent increments process with arbitrary jump measure $\mu$. Adding on the drift term and Gaussian component gives the process {\it X} as required, completing the proof of Theorem \ref{scn_ind_thm1}.
+
+\begin{lemma}\label{scn_ind_lem11}
+Let $(\Sigma,b,\mu)$ satisfy the conditions of Theorem \ref{scn_ind_thm1} and define the following.
+\begin{itemize}
+\item Let
+\begin{equation}\label{scn_ind_eq14}
+\displaystyle A_k=\begin{cases}
+\displaystyle\left\{(x,t)\in\R^d\times\R_+\colon\Vert x\Vert\ge 1/k,t\le 1/k\right\},&\textrm{if }k\ge 1,\\
+\displaystyle\emptyset,&\textrm{if }k=0,
+\end{cases}
+\end{equation}
+so that $\mu(A_k)<\infty$. Let $X^{(1)},X^{(2)},\ldots$ be an independent sequence of $\R^d$-valued processes so that $X^{(k)}$ satisfies the independent increments property with parameters $(0,0,1_{A_k\setminus A_{k-1}}\cdot\mu)$ and $X^{(k)}_0=0$. By Lemma \ref{scn_ind_lem9} such processes do indeed exist and, by Lemma \ref{scn_ind_lem10},
+$$
+Y_t=\sum_{k=1}^\infty X^{(k)}_t
+$$
+exists and is an independent increments process with parameters $(0,0,\mu)$.
+\item Let {\it W} be an $\R^d$-valued Gaussian process with independent increments, such that $W_0=0$ and $W_t-W_s\sim N(0,\Sigma_t-\Sigma_s)$ for all $t\ge s$.
+\end{itemize}
+Then,
+$$
+X_t\equiv b_t+W_t+Y_t
+$$
+is an independent increments process with parameters $(\Sigma,b,\mu)$.
+\end{lemma}
+\begin{proof}
+This is just a direct application of Lemma \ref{scn_ind_lem10}, and expression (\ref{scn_ind_eq1}) follows from the independence of {\it W} and {\it Y} and the characteristic function of $b_t+W_t\sim N(b_t,\Sigma_t)$,
+$$
+\E\left[e^{ia\cdot(b_t+W_t)}\right]=\exp\left(ia\cdot b_t-\frac12a^{\rm T}\Sigma_ta\right).
+$$
+\end{proof}
+
+It only remains to prove the decomposition of {\it X} given in the second statement of Theorem \ref{scn_ind_thm2}. We do this now, by making use of the construction given above.
+
+\begin{lemma}\label{scn_ind_lem12}
+Let {\it X} be a cadlag independent increments process with parameters $(\Sigma,b,\mu)$ and, for each $k\ge 1$ let $A_k\subseteq\R^d\times\R_+$ be as in (\ref{scn_ind_eq14}), so that $\mu(A_k)<\infty$.
+Setting
+\begin{equation}\label{scn_ind_eq15}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle X^{(k)}_t=\sum_{s\ge0}1_{\{(\Delta X_s,s)\in A_k\setminus A_{k-1},s\le t\}}\Delta X_s-\tilde b^n_t,\smallskip\\
+&\displaystyle \tilde b^n_t=\int_{A_n\setminus A_{n-1}}\frac{1_{\{s\le t\}}x}{1+\Vert x\Vert}\,d\mu(x,s),
+\end{array}
+\end{equation}
+the sum
+$$
+Y_t=\sum_{k=1}^\infty X^{(k)}_t
+$$
+converges in probability, and {\it Y} is an independent increments process with parameters $(0,0,\mu)$. Furthermore, {\it X} decomposes as a sum of independent processes
+$$
+X_t=X_0+b_t+W_t+Y_t
+$$
+where {\it W} is an independent increments process possessing a continuous modification and $W_t-W_s\sim N(0,\Sigma_t-\Sigma_s)$ for all $t\ge s$.
+\end{lemma}
+\begin{proof}
+First, replacing {\it X} by $X-X_0$ if necessary, we suppose that $X_0=0$. As the distribution of {\it X} is fully determined by $(\Sigma,b,\mu)$, we may as well suppose that {\it X} has been constructed according to Lemma \ref{scn_ind_lem11}. It then only needs to be shown that the processes $X^{(k)}$ defined in Lemma \ref{scn_ind_lem11} satisfy (\ref{scn_ind_eq15}). First, by the construction given in Lemma \ref{scn_ind_lem9} for independent increments processes with parameters $(0,0,1_{A_k\setminus A_{k-1}}\cdot\mu)$ we see that $(\Delta X^{(k)}_t,t)\in A_k\setminus A_{k-1}$ whenever $\Delta X^{(k)}_t\not=0$ and,
+\begin{equation}\label{scn_ind_eq16}
+X^{(k)}_t=\sum_{s\le t}\Delta X^{(k)}_s-\tilde b^k_t.
+\end{equation}
+Next, by Lemma \ref{scn_ind_lem10} the process $Y-X^{(k)}=\sum_{j\not=k}X^{(j)}$ has independent increments with parameters $(0,0,\nu)$ where
+$$
+\nu=\sum_{j\not=k}1_{A_j\setminus A_{j-1}}\cdot\mu=\mu-1_{A_k\setminus A_{k-1}}\cdot\mu.
+$$
+As $\nu(A_k\setminus A_{k-1})=0$, the jumps $(\Delta Y_t-\Delta X^{(k)}_t,t)$ are never in $A_k\setminus A_{k-1}$, so we can rewrite (\ref{scn_ind_eq16}) as,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle X^{(k)}_t&\displaystyle=\sum_{s\le t}1_{\{(\Delta Y_s,s)\in A_k\setminus A_{k-1}\}}\Delta Y_s-\tilde b^k_s \smallskip\\
+&\displaystyle=\sum_{s\le t}1_{\{(\Delta X_s,s)\in A_k\setminus A_{k-1}\}}\Delta X_s-\tilde b^k_s.
+\end{array}
+$$
+\end{proof}
+
+This just about completes the proof of all the statements above. Only one small point remains -- in Theorem \ref{scn_ind_thm2} it was stated that the decomposition $X=X_0+b+W+Y$ into a continuous centered Gaussian process {\it W} and independent increments process {\it Y} with $[Y^i,Y^j]^c=0$ is unique. That the process {\it Y} given by Lemma \ref{scn_ind_lem12} has quadratic variation with zero continuous part follows from equation (\ref{scn_ind_eq11}) and the fact that it has parameters $(0,0,\mu)$. Uniqueness follows from the fact that if $X=X_0+b+W^\prime+Y^\prime$ is any other such decomposition then $Y^\prime-Y=W-W^\prime$ is continuous. As $Y,Y^\prime$ are both purely discontinuous independent increments processes with the same jumps, the construction above shows that they are equal.
+
+%\begin{lemma}
+%Let $(E,\mathcal{E},\mu)$ be a sigma-finite measure space. Then, there exists a Poisson point process defined on this space (with respect to some underlying probability space).
+%\end{lemma}
+%\begin{proof}
+%First, suppose that $\mu$ is finite, so we can define the probability measure $\bar\mu=\mu/\mu(E)$ on $(E,\mathcal{E})$. Let $X_1,X_2,\ldots$ be an independent sequence of {\it E}-valued random variables with distribution $\bar\mu$. Independently, let {\it N} be a Poisson distributed random variable of rate $\mu(E)$. Then, for any $A\in\mathcal{E}$ set
+%$$
+%\eta(A)=\sum_{n=1}^N1_{\{X_n\in A\}}.
+%$$
+%This defines our Poisson point process. Let $A_1,A_2,\ldots,A_r\in\mathcal{E}$ be pairwise disjoint, and we may as well suppose that their union is the whole of {\it E}. Conditioning on {\it N}, $X_1,\ldots,X_N$ are independent random variables so, using the multinomial distribution and setting $n=n_1+\cdots+n_r$,
+%$$
+%\P(\eta(A_1)=n_1,\ldots\eta(A_r)=n_r\mid N)=1_{\{N=n\}}\frac{N!}{n_1!\cdots n_r!}\bar\mu(A_1)^{n_1}\cdots\bar\mu(A_r)^{n_r}.
+%$$
+%As it is Poisson distributed, the probability of {\it N} being equal to any value {\it n} is $e^{-\mu(E)}\mu(E)^n/n!$ So, taking expectations,
+%$$
+%\setlength\arraycolsep{2pt}
+%\begin{array}{rl}
+%\displaystyle\P(\eta(A_1)=n_1,\ldots\eta(A_r)=n_r)&\displaystyle=\frac{e^{-\mu(E)}\mu(E)^n}{n_1!\cdots n_r!}\bar\mu(A_1)^{n_1}\cdots\bar\mu(A_r)\\
+%&\displaystyle=\prod_{k=1}^r\frac{e^{-\mu(A_k)}\mu(A_k)^{n_k}}{n_k!}.
+%\end{array}
+%$$
+%So $\eta(A_1),\ldots,\eta(A_r)$ are independent with the required Poisson distributions, and $\eta$ is a Poisson point process.
+
+%Now suppose that {\it E} is merely assumed to be sigma-finite. Choose a sequence of pairwise disjoint sets $E_1,E_2,\ldots\in\mathcal{E}$ with $\mu(E_k)$ finite and $\cup_kE_k=E$. By the argument above, there are independent Poisson point processes $\eta_1,\eta_2,\ldots$ with respect to the measures $1_{E_1}\cdot\mu,1_{E_2}\cdot\mu,\ldots$ respectively.
+%Choosing any $A\in\mathcal{E}$ with $\mu(A)$ finite, the sum of the independent Poisson variables $\eta_k(A)$ of rate $\mu(E_k\cap A)$ is itself Poisson with rate $\sum_k\mu(E_k\cap A)=\mu(A)$.
+%So, $\eta\equiv\sum_k\eta_k$ is the required Poisson point process.
+%\end{proof}
+
+\end{document}

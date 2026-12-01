@@ -1,0 +1,465 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Properties of Feller processes}\fi
+
+In the previous post, the concept of \href{\broot/2010/07/14/feller-processes/}{Feller processes} was introduced. These are Markov processes whose transition function $\{P_t\}_{t\ge0}$ satisfies certain continuity conditions.
+Many of the standard processes we study satisfy the Feller property, such as \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motion}, \href{\broot/2010/06/24/poisson-processes/}{Poisson processes}, \href{http://en.wikipedia.org/wiki/Bessel_process}{Bessel processes} and \href{http://en.wikipedia.org/wiki/L\%C3\%A9vy_process}{L\'evy processes} as well as solutions to many stochastic differential equations.
+It was shown that all Feller processes admit a cadlag modification. In this post I state and prove some of the other useful properties satisfied by such processes, including the strong Markov property, quasi-left-continuity and right-continuity of the filtration. I also describe the basic properties of the infinitesimal generators. The results in this post are all fairly standard and can be found, for example, in Revuz and Yor (\href{http://books.google.co.uk/books?id=1ml95FLM5koC&lpg=PP1&dq=Continuous\%20Martingales\%20and\%20Brownian\%20Motion&pg=PP1#v=onepage&q&f=false}{Continuous Martingales and Brownian Motion}).
+
+As always, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$. Throughout this post we consider Feller processes {\it X} and transition functions $\{P_t\}_{t\ge0}$ defined on the lccb (locally compact with a countable base) space {\it E} which, taken together with its Borel sigma-algebra, defines a measurable space $(E,\mathcal{E})$.
+
+Recall that the law of a homogeneous \href{\broot/2010/07/12/markov-processes/#scn_mp_def2}{Markov process} {\it X} is described by a transition function $\{P_t\}_{t\ge0}$ on some measurable space $(E,\mathcal{E})$. This specifies that the distribution of $X_t$ conditional on the history up until an earlier time $s<t$  is given by the measure $P_{t-s}(X_s,\cdot)$. Equivalently,
+$$
+\E[f(X_t)\mid\mathcal{F}_s]=P_{t-s}f(X_s)
+$$
+for any bounded and measurable function $f\colon E\to\R$. 
+The strong Markov property generalizes this idea to arbitrary stopping times.
+
+\begin{definition}\label{scn_fpp_def1}
+Let {\it X} be an adapted process and $\{P_t\}_{t\ge 0}$ be a transition function.
+
+Then, {\it X} satisfies the \emph{strong Markov property} if, for each stopping time $\tau$, conditioned on $\tau<\infty$ the process $\{X_{\tau+t}\}_{t\ge0}$ is Markov with the given transition function and with respect to the filtration $\{\mathcal{F}_{\tau+t}\}_{t\ge0}$.
+\end{definition}
+As we see in a moment, Feller processes satisfy the strong Markov property. First, as an example, consider a standard Brownian motion {\it B}, and let $\tau$ be the first time at which it hits a fixed level $K>0$. The \emph{reflection principle}\label{scn_reflection_principle} states that the process $\tilde B$ defined to be equal to {\it B} up until time $\tau$ and reflected about {\it K} afterwards, is also a standard Brownian motion. More precisely,
+$$
+\tilde B_t=\begin{cases}
+B_t,&\textrm{if }t\le\tau,\\
+2K-B_t,&\textrm{if }t\ge\tau,
+\end{cases}
+$$
+is a Brownian motion. This useful idea can be used to determine the distribution of the maximum $B^*_t=\max_{s\le t}B_s$. If $B^*_t\ge K$ then either the process itself ends up above {\it K} or it hits {\it K} and then drops below this level by time {\it t}, in which case $\tilde B_t>K$. So, by the reflection principle,
+$$
+\P(B^*_t\ge K)=\P(B_t\ge K)+\P(\tilde B_t> K)=2\P(B_t\ge K).
+$$\more
+In fact, the reflection principle is a consequence of the strong Markov property, as follows. First, by the strong Markov property, the process $W_t\equiv B_{\tau+t}-B_\tau$ is a Brownian motion independently of the stopped process $B^\tau_t=B_{t\wedge\tau}$. As the law of standard Brownian motion is symmetric, this has the same distribution as $\tilde B_{\tau+t}-\tilde B_\tau=-W_t$. So, $B_t=B^\tau_t+W_{(t-\tau)_+}$ has the same joint distribution as $\tilde B_t=B^\tau_t-W_{(t-\tau)_+}$.
+
+Let us now write out explicitly what the strong Markov property means.
+If $\tau$ is a stopping time then, conditioning on $\{\tau<\infty\}$, the Markov property applied to $X_{\tau+t}$ under the filtration $\mathcal{F}_{\tau+t}$ is equivalent to
+\begin{equation}\label{scn_fpp_eq1}
+\E\left[1_{\{\tau<\infty\}}f(X_{\tau+t})\mid\mathcal{F}_{\tau+s}\right]=1_{\{\tau<\infty\}}P_{t-s}f(X_{\tau+s})
+\end{equation}
+(almost surely) for all times $s<t$. Simplifying this a bit gives the following.
+
+\begin{lemma}\label{scn_fpp_lem2}
+A process {\it X} is strong Markov with transition function $\{P_t\}_{t\ge0}$ on state space {\it E} if and only if, for every finite stopping time $\tau$, every $t>0$, and bounded measurable $f\colon E\to\R$,
+\begin{equation}\label{scn_fpp_eq2}
+\E[f(X_{\tau+t})\mid\mathcal{F}_\tau]=P_tf(X_\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Applying (\ref{scn_fpp_eq1}) with {\it s}=0 gives (\ref{scn_fpp_eq2}). To prove the converse, suppose that (\ref{scn_fpp_eq2}) holds and pick any stopping time $\tau$ and times $0\le s<t$. Then, $\sigma\equiv T\wedge\tau+s$ is a finite stopping time for any constant $T\in\R_+$ and, by (\ref{scn_fpp_eq2}),
+$$
+\E\left[f(X_{\sigma+t-s})\mid\mathcal{F}_\sigma\right]=P_{t-s}f(X_{\sigma}).
+$$
+Then, using the fact that $\mathcal{F}_{\tau+s}$ and $\mathcal{F}_{\tau\wedge T+s}$ agree on the set $\{\tau\le T\}$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\tau\le T\}}\E\left[1_{\{\tau<\infty\}}f(X_{\tau+t})\mid\mathcal{F}_{\tau+s}\right]
+&\displaystyle =1_{\{\tau\le T\}}\E\left[f(X_{\sigma+t-s})\mid\mathcal{F}_{\sigma}\right]\smallskip\\
+&\displaystyle=1_{\{\tau\le T\}}P_{t-s}f(X_{\sigma}).
+\end{array}
+$$
+Letting {\it T} increase to infinity gives (\ref{scn_fpp_eq1}). 
+\end{proof}
+
+We now prove that Feller processes are strong Markov.
+
+\begin{theorem}\label{scn_fpp_thm3}
+Every cadlag Feller process satisfies the strong Markov property.
+\end{theorem}
+\begin{proof}
+Suppose that {\it X} is a cadlag Feller process with transition function $\{P_t\}_{t\ge0}$. We just need to show that (\ref{scn_fpp_eq2}) holds for a bounded stopping time $\tau$ and fixed time $t>0$.
+First, the case where $\tau$ takes values in a countable set $S\subset\R_+$ is easily handled, and does not even require the Feller property. Just the Markov property is needed. Letting {\it Z} be a bounded $\mathcal{F}_\tau$-measurable random variable, $1_{\{\tau=s\}}Z$ is $\mathcal{F}_s$-measurable for all fixed times {\it s}, giving
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[f(X_{\tau+t})Z\right]
+&\displaystyle=\sum_{s\in S}\E\left[f(X_{s+t})1_{\{\tau=s\}}Z\right]\smallskip\\
+&\displaystyle=\sum_{s\in S}\E\left[P_tf(X_s)1_{\{\tau=s\}}Z\right]
+=\E\left[P_tf(X_\tau)Z\right].
+\end{array}
+$$
+Next let $\tau$ be any stopping time and, for each nonnegative integer {\it n}, let $\tau_n$ be the first time after $\tau$ which is a multiple of 1/{\it n}. That is $\tau_n=\inf\{k/n\colon k\in\N,k/n>\tau\}$, which is a stopping time taking values in a countable subset of $\R_+$. So,
+$$
+\E\left[f(X_{\tau_n+t})Z\right]=\E\left[P_tf(X_{\tau_n})Z\right]
+$$
+for bounded $\mathcal{F}_\tau$-measurable {\it Z}.
+From the definition of the Feller property, if $f\in C_0(E)$ then $P_tf(X_s)$ is jointly continuous in {\it t} and right-continuous in {\it s}. So, taking limits
+$$
+\E[f(X_{\tau+t})Z]=\lim_{n\to\infty}\E[f(X_{\tau_n+t})Z]=\lim_{n\to\infty}\E[P_tf(X_{\tau_n})Z]=\E[P_tf(X_\tau)Z].
+$$
+This extends to all bounded measurable $f\colon E\to\R$ by the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm6}{functional monotone class theorem}, giving (\ref{scn_fpp_eq2}) as required.
+\end{proof}
+
+In the study of continuous-time stochastic processes it is common to assume that the underlying filtration satisfies the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{`usual conditions'}. That is, it is complete and right-continuous. On the other hand, in these notes, I have not done this. Completeness of the filtration has been used throughout, so that the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/#scn_st_thm2}{debut theorem} for right-continuous processes holds and so that we can take \href{\broot/2009/12/18/cadlag-modifications/}{cadlag versions} of processes. However, I have not been assuming right-continuity of the filtration.
+For Feller processes, as it turns out, right-continuity is automatic in any case. That is, the complete filtration generated by a Feller process is right-continuous.
+
+\begin{theorem}\label{scn_fpp_thm4}
+Let {\it X} be a Feller process and
+$$
+\mathcal{F}^0_t\equiv\sigma\left(\{X_s\colon s\le t\}\right)
+$$
+be its natural filtration. Suppose that $\mathcal{F}_t$ is the sigma algebra generated by $\mathcal{F}^0_t$ together with the zero probability sets in $\mathcal{F}$.
+
+Then, $\{\mathcal{F}_t\}_{t\ge0}$ is a right-continuous filtration,
+$$
+\mathcal{F}_t=\mathcal{F}_{t+}\equiv\bigcap_{s>t}\mathcal{F}_s.
+$$
+\end{theorem}
+\begin{proof}
+Suppose that {\it X} is Feller with state space {\it E} and transition function $\{P_t\}_{t\ge0}$.
+The aim is to prove the identity
+\begin{equation}\label{scn_fpp_eq3}
+\E[Z\mid\mathcal{F}_{t+}]=\E[Z\mid\mathcal{F}_t]
+\end{equation}
+(almost surely) for every bounded $\mathcal{F}_\infty$-measurable random variable {\it Z}. As $\mathcal{F}_\infty$ is the sigma-algebra generated by $\{X_t\colon t\in\R_+\}$ (up to zero probability sets), it is enough to prove the result for {\it Z} of the form
+\begin{equation}\label{scn_fpp_eq4}
+Z=f_1(X_{t_1})\cdots f_n(X_{t_n})
+\end{equation}
+for times $t_1<\cdots<t_n$ and functions $f_1,\ldots,f_n\in C_0(E)$. The \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm6}{functional monotone class theorem} then extends this to all bounded and $\mathcal{F}_\infty$-measurable {\it Z}.
+
+First, consider $Z=f(X_T)$ for some time $T>t$ and $f\in C_0(E)$. As the Feller process {\it X} has a \href{\broot/2010/07/14/feller-processes/#scn_fp_thm3}{cadlag modification}, $P_{T-t}f(X_t)$ will be right-continuous in probability w.r.t. {\it t}. So, the Markov property gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[f(X_T)\mid\mathcal{F}_{t+}]
+&\displaystyle=\lim_{n\to\infty}\E[f(X_T)\mid\mathcal{F}_{t_n}]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}P_{T-t_n}f(X_{t_n})\smallskip\\
+&\displaystyle=P_{T-t}f(X_t)=\E[f(X_T)\mid\mathcal{F}_t]
+\end{array}
+$$
+as required.
+
+Extending the result to all {\it Z} of the form (\ref{scn_fpp_eq4}) is just an application of induction on {\it n}. So, suppose that the (\ref{scn_fpp_eq3}) holds for {\it n} replaced by {\it n}-1. If $t_n\le t$ then {\it Z} is $\mathcal{F}_t$-measurable, and the result is trivial.
+If $t_n>t\ge t_{n-1}$ then setting $Z^\prime=f(X_{t_1})\cdots f(X_{t_{n-1}})$ gives
+$$
+\E[Z\mid\mathcal{F}_{t+}]=Z^\prime\E[f(X_{t_n})\mid\mathcal{F}_{t+}]=Z^\prime\E[f(X_{t_n})\mid\mathcal{F}_t]=\E[Z\mid\mathcal{F}_t].
+$$
+Finally, if $t_{n-1}\ge t$ then setting $\tilde f_{n-1}(x)=f_{n-1}(x)P_{t_n-t_{n-1}}f_n(x)$ and
+$$
+Z^\prime=f_1(X_{t_1})\cdots f_{n-2}(X_{t_{n-2}})\tilde f_{n-1}(X_{t_{n-1}}),
+$$
+the Markov property gives $Z^\prime=\E[Z\mid\mathcal{F}_{t_{n-1}}]$. Also, the induction hypothesis gives (\ref{scn_fpp_eq3}) with $Z^\prime$ in place of {\it Z}. So,
+$$
+\E[Z\mid\mathcal{F}_{t+}]=\E[Z^\prime\mid\mathcal{F}_{t+}]=\E[Z^\prime\mid\mathcal{F}_t]=\E[Z\mid\mathcal{F}_t]
+$$
+as required.
+\end{proof}
+
+One consequence of the right-continuity of the filtration is the following zero-one law. Consider, for example, a standard Brownian motion {\it B}. It can be shown $B_t$ hits zero infinitely often for {\it t} in any neighborhood of 0, with probability one. Events such as this are $\mathcal{F}_t$-measurable for each $t>0$ and, therefore, $\mathcal{F}_{0+}$ measurable. The following result states that all such events have probability zero or one. So, in fact, any Feller process with fixed initial state $X_0=x$ must either equal {\it x} infinitely often in any neighbourhood of 0 with probability one or, again with probability one, there must be a nonempty interval $(0,\tau)$ on which it does not equal {\it x}.
+
+\begin{corollary}[Blumenthal's zero-one law]\label{scn_fpp_cor5}
+Let {\it X} be a Feller process with fixed initial value $X_0=x$. Letting $\mathcal{F}^0_t$ be its natural filtration, every $A\in\mathcal{F}^0_{0+}$ satisfies $\P(A)=0$ or $\P(A)=1$.
+\end{corollary}
+\begin{proof}
+As $X_0$ is fixed at {\it x}, the sigma-algebra $\mathcal{F}^0_0$ it generates contains only sets with probability zero or one. If $\mathcal{F}_t$ is the sigma-algebra generated by $\mathcal{F}^0_t$ together with the zero probability sets then, by Theorem \ref{scn_fpp_thm4}, $\mathcal{F}^0_{0+}\subseteq\mathcal{F}_{0+}=\mathcal{F}_0$. However, $\mathcal{F}_0$ is generated by sets of zero probability.
+\end{proof}
+
+Recall that, for a Poisson process {\it X}, its \href{\broot/2010/06/24/poisson-processes/#scn_pp_lem5}{jump times are totally inaccessible}.
+That is, for any \href{\broot/2009/11/30/predictable-stopping-times/}{predictable stopping time} $\tau$, it is almost surely continuous at time $\tau$, so $\P(X_{\tau-}=X_{\tau})=1$.
+This property holds for all Feller processes, and is referred to as \emph{quasi-left-continuity}.
+By definition, a stopping time $\tau>0$ is predictable if there exists a sequence $\tau_n<\tau$ of stopping times increasing to $\tau$. Then, $X_{\tau_n}\to X_{\tau-}$ as $n\to\infty$. For arbitrary jointly measurable processes,  quasi-left-continuity is defined as follows.
+
+\begin{definition}\label{scn_fpp_def6}
+A process {\it X} taking values in a topological space {\it E} is \emph{quasi-left-continuous} if and only if, for each finite stopping time $\tau>0$ and sequence of stopping times $\tau_n<\tau$ increasing to $\tau$,
+$$
+X_{\tau_n}\to X_\tau
+$$
+almost surely as $n\to\infty$.
+\end{definition}
+
+We now prove that Feller processes satisfy this property.
+
+\begin{theorem}\label{scn_fpp_thm7}
+Every cadlag Feller process is quasi-left-continuous.
+\end{theorem}
+\begin{proof}
+Let {\it X} be a cadlag Feller process on state space {\it E} and with transition function $\{P_t\}_{t\ge0}$.
+Then choose a finite predictable stopping time $\tau>0$ and a sequence of stopping times $\tau_n<\tau$ increasing to $\tau$. The aim is to prove the identity
+\begin{equation}\label{scn_fpp_eq5}
+\E[u(X_{\tau-},X_{\tau})]=\E[u(X_{\tau-},X_{\tau-})]
+\end{equation}
+for bounded measurable functions $u\colon E\times E\to\R$. Then, taking $u(x,y)=1_{\{x=y\}}$ gives $\P(X_{\tau-}=X_{\tau})=\P(X_\tau=X_\tau)=1$ as required.
+
+As the Borel sigma-algebra on an lccb space {\it E} is generated by functions in $C_0(E)$, it is sufficient to prove (\ref{scn_fpp_eq5}) for $u(x,y)=f(x)g(y)$ for functions $f,g\in C_0(E)$, as the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/#fmct_thm6}{functional monotone class theorem} then extends (\ref{scn_fpp_eq5}) to all bounded and measurable {\it u}.
+Given any such functions {\it f}, {\it g}, the continuity of $P_tg(x)$ in both {\it x} and {\it t} together with the strong Markov property (\ref{scn_fpp_eq2}) applied at the stopping times $\tau_n$ gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[f(X_{\tau-})g(X_{\tau+t-})]&\displaystyle=\lim_{n\to\infty}\E[f(X_{\tau_n})g(X_{\tau_n+t})]\smallskip\\
+&\displaystyle=\lim_{n\to\infty}\E[f(X_{\tau_n})P_tg(X_{\tau_n})]\smallskip\\
+&\displaystyle=\E[f(X_{\tau-})P_tg(X_{\tau-})]
+\end{array}
+$$
+for any $t>0$. Taking the limit as $t\to0$ gives
+$$
+\E[f(X_{\tau-})g(X_{\tau})]=\E[f(X_{\tau-})g(X_{\tau-})],
+$$
+as required.
+\end{proof}
+
+Another property of homogeneous Poisson processes is that the times between jumps are \href{http://en.wikipedia.org/wiki/Exponential_distribution}{exponentially distributed}. This also carries through to arbitrary Feller processes in the following form; the time spent at any fixed level {\it x}, if it is not zero or infinite, has the exponential distribution.
+In fact, the following result almost holds for all right-continuous Markov processes. The Feller property is only used to show that $\tau$ is a stopping time (using right-continuity of the filtration) and that {\it X} is discontinuous at $\tau$ whenever $0<\tau<\infty$ (using the strong Markov property).
+
+\begin{theorem}\label{scn_fpp_thm8}
+Let {\it X} be a cadlag Feller process with fixed initial value $X_0=x$, and set
+$$
+\tau=\inf\left\{t\ge 0\colon X_t\not=x\right\}.
+$$
+If the underlying filtration is complete then $\tau$ is a stopping time. Furthermore, one of the following properties holds.
+\begin{enumerate}
+\item $\tau=0$ almost surely.
+\item $\tau=\infty$ almost surely.
+\item There is a $\lambda>0$ such that $\tau$ has the ${\rm Exp}(\lambda)$ distribution. In this case, $X_\tau\not=x$ with probability one, so {\it X} is discontinuous at $\tau$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Without loss of generality we can assume that the underlying filtration is the one generated by {\it X} together with the zero probability sets, since the filtration can always be replaced by this without altering the conclusion of the theorem.
+By right-continuity of {\it X},
+$$
+\left\{\tau<t\right\}=\bigcup_{\substack{s\in\Q_+,\\ s<t}}\left\{X_s\not=x\right\}\in\mathcal{F}_t.
+$$
+Theorem \ref{scn_fpp_thm4} says that the filtration is right continuous and, by the following, $\tau$ is a stopping time.
+$$
+\left\{\tau\le t\right\}=\bigcap_{s>t}\left\{\tau<s\right\}\in\bigcap_{s>t}\mathcal{F}_s=\mathcal{F}_{t+}=\mathcal{F}_t.
+$$
+Now define the function $f\colon\R_+\to[0,1]$ by $f(t)=\P(\tau>t)$. For any $s,t>0$, conditioning on the set $\{\tau>s\}\in\mathcal{F}_s$ gives $X_s=x=X_0$ and, by the Markov property, the process $X_{s+\cdot}$ has the same distribution as $X_\cdot$. Therefore, $\tau-s$ conditioned on $\{\tau>s\}$ has the same distribution as $\tau$,
+$$
+f(s+t)=\E[1_{\{\tau> s\}}\P(\tau-s>t\mid\mathcal{F}_s)]=\E[1_{\{\tau>s\}}f(t)]=f(s)f(t).
+$$
+The only solutions to this functional equation for a right-continuous and decreasing function $f\colon\R_+\to[0,1]$ are,
+\begin{enumerate}
+\item $f(t) = 0$, in which case $\tau=0$ almost surely.
+\item $f(t)=1$, in which case $\tau=\infty$ almost surely.
+\item $f(t)=\exp(-\lambda t)$ for some constant $\lambda>0$. So, $\tau$ has the exponential distribution of rate $\lambda$.
+Now define the process $\tilde X_t=X_{\tau+t}$.
+By definition of $\tau$, $\tilde\tau=\inf\{t\ge0\colon\tilde X_t\not=x\}$ is almost surely zero.
+However, by the strong Markov property, conditioned on the event $\{\tilde X_0=x\}$ the random variable $\tilde\tau$ has the same distribution as $\tau$ and is therefore almost surely positive. So,
+$$
+\P(X_\tau=x)=\P(\tilde X_0=x)\le\P(\tilde\tau>0)=0.
+$$
+\end{enumerate}
+\end{proof}
+
+
+\subsection*{Infinitesimal Generators}
+\label{scn_fpp_sec2}
+
+Except in certain simple cases it is often not possible to explicitly write out the transition function describing a Feller process. Instead, the infinitesimal generator is used. This approximately describes the transition kernel $P_t$ for small times {\it t}, and can be viewed as the derivative of $P_t$ at time 0, $A=dP_t/dt\vert_{t=0}$. As the transition function is likely not to be differentiable in any strong sense, the generator is only defined on some subset of $C_0$.
+
+\begin{definition}\label{scn_fpp_def9}
+Let $\{P_t\}_{t\ge0}$ be a Feller transition function on the lccb space {\it E}. Then, $f\in C_0(E)$ is said to be in the domain $\mathcal{D}_A$ of the infinitesimal generator if the limit
+\begin{equation}\label{scn_fpp_eq6}
+Af=\lim_{t\to0}\frac1t(P_tf-f)
+\end{equation}
+exists under the uniform topology on $C_0(E)$.
+
+The operator $A\colon\mathcal{D}_A\to C_0(E)$ is called the \emph{infinitesimal generator} of the semigroup $\{P_t\}_{t\ge 0}$.
+\end{definition}
+
+Equation (\ref{scn_fpp_eq6}) can alternatively be written as
+\begin{equation}\label{scn_fpp_eq7}
+P_tf = f + tAf + o(t)
+\end{equation}
+where $o(t)$ denotes a term vanishing faster than {\it t} as $t\to0$. So, the generator {\it A} gives the first-order approximation to $P_t$ for small {\it t}.
+
+Restricted to $\mathcal{D}_A$, the operator $P_t$ is differentiable with derivative given by $AP_t=P_tA$. Equation (\ref{scn_fpp_eq8}) is a version of the \href{http://en.wikipedia.org/wiki/Kolmogorov_backward_equation}{Kolmogorov backward equation}.
+
+\begin{theorem}\label{scn_fpp_thm10}
+Let $f\in\mathcal{D}_A$. Then, $P_tf\in\mathcal{D}_A$ for all $t\ge0$. Furthermore, $t\mapsto P_tf$ is differentiable (w.r.t. the norm topology on $C_0(E)$) and
+\begin{equation}\label{scn_fpp_eq8}
+\frac{d}{dt}P_tf = AP_tf=P_tAf.
+\end{equation}
+\end{theorem}
+\begin{proof}
+By definition, $(P_hf-f)/h$ tends to $Af$ in $C_0(E)$ as $h\to0$, over $h>0$. Applying the bounded linear operator $P_t$ to this gives 
+$$
+\frac1h(P_{t+h}f-P_tf)=\frac1hP_t(P_hf-f)\to P_tAf
+$$
+as $h\to 0$ over $h>0$. This shows that $t\mapsto P_tf$ has the right-hand derivative $P_tAf$. We need to extend this to show that it is actually differentiable. By the Feller property, $P_sAf$ is continuous in {\it s}. In fact, all functions with a continuous right-hand derivative are differentiable. We can integrate to get
+$$
+\frac1h(P_{t+h}f-P_tf)=\frac1h\int_t^{t+h}P_sAf\,ds\to P_tAf
+$$
+as $h\to 0$. Therefore, $P_tf$ is indeed differentiable. Next,
+$$
+\frac1h(P_hP_tf-P_tf)=\frac1h(P_{t+h}f-P_tf)\to P_tAf
+$$
+as $h\to0$, over $h>0$. By definition this means that $P_tf\in\mathcal{D}_A$ and $AP_tf=P_tAf$.
+\end{proof}
+
+Recall from the previous post that, associated with the transition function $P_t$, there is a \href{\broot/2010/07/14/feller-processes/#scn_fp_eq2}{resolvent} $R_\lambda$ defined for any $\lambda>0$ as
+$$
+R_\lambda f(x)=\int_0^\infty e^{-\lambda t}P_tf(x)\,dt.
+$$
+This is a transition kernel on {\it E} and, if $P_t$ is Feller, then $R_\lambda f\in C_0(E)$ for all $f\in C_0$. Restricted to $C_0(E)$, $R_\lambda\colon C_0(E)\to C_0(E)$ is a continuous linear map satisfying $\Vert R_\lambda\Vert=1/\lambda$ and $\Vert\lambda R_\lambda f-f\Vert\to 0$ as $\lambda\to\infty$.
+Resolvents and infinitesimal generators are closely related.
+
+\begin{theorem}\label{scn_fpp_thm11}
+Let $\{P_t\}$ be a Feller transition function and $\lambda>0$. Then, $\mathcal{D}_A$ is equal to the image of the resolvent $R_\lambda$ on $C_0(E)$ and, considering $R_\lambda$ as a map from $C_0(E)$ to $\mathcal{D}_A$,
+\begin{equation}\label{scn_fpp_eq9}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle R_\lambda = (\lambda-A)^{-1},\smallskip\\
+&\displaystyle A=\lambda-R_\lambda^{-1}.
+\end{array}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The second of equations (\ref{scn_fpp_eq9}) is just a rearrangement of the first.
+We can apply $P_h$ to $R_\lambda f$ for any $h>0$ and $f\in C_0(E)$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle P_hR_\lambda f&\displaystyle=\int_0^\infty e^{-\lambda t}P_{t+h}f\,dt\smallskip\\
+&\displaystyle=e^{\lambda h}\int_h^\infty e^{-\lambda s}P_sf\,ds\smallskip\\
+&\displaystyle=e^{\lambda h}R_\lambda f-e^{\lambda h}\int_0^he^{-\lambda s}P_sf\,ds
+\end{array}
+$$
+By the Feller property, $P_sf\to f$ as $s\to0$, giving
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle P_hR_\lambda f&\displaystyle=e^{\lambda h}R_\lambda f-he^{\lambda h}f+o(h)\smallskip\\
+&\displaystyle=R_\lambda f+h(\lambda R_\lambda f-f)+o(h).
+\end{array}
+$$
+So, by equation (\ref{scn_fpp_eq7}), $R_\lambda f\in\mathcal{D}_A$ and $AR_\lambda f=\lambda R_\lambda f-f$. Rearranging gives
+\begin{equation}\label{scn_fpp_eq10}
+(\lambda-A)R_\lambda = 1.
+\end{equation}
+Now, choosing any $f\in\mathcal{D}_A$, equation (\ref{scn_fpp_eq8}) and integration by parts gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle R_\lambda Af&\displaystyle=\int_0^\infty e^{-\lambda t}P_tAf\,dt\smallskip\\
+&\displaystyle= \int_0^\infty e^{-\lambda t}\frac{d}{dt}P_tf\,dt\smallskip\\
+&\displaystyle=-f+\lambda\int_0^\infty e^{-\lambda t}P_tf\,dt\smallskip\\
+&\displaystyle= \lambda R_\lambda f-f.
+\end{array}
+$$
+Rearranging gives $R_\lambda(\lambda-A)f=f$, so $R_\lambda(\lambda-A)=1$. Together with (\ref{scn_fpp_eq10}), this gives equation (\ref{scn_fpp_eq9}) as required.
+\end{proof}
+
+Using the resolvent simplifies the proofs of some of the properties of the generator. In particular, its domain is dense in $C_0(E)$ and {\it A} is closed. In the following lemma, the topology given by the uniform norm on $C_0(E)$ is used.
+
+\begin{lemma}\label{scn_fpp_lem12}
+The domain $\mathcal{D}_A$ is a dense subset of $C_0(E)$, and {\it A} is a closed operator.
+That is, if $f_n\in\mathcal{D}_A$ converge to $f\in C_0(E)$ such that $A f_n\to g\in C_0(E)$, then $f\in\mathcal{D}_A$ and $Af=g$.
+\end{lemma}
+\begin{proof}
+Setting $g_n=A f_n$, Theorem \ref{scn_fpp_thm11} gives $f_n=\lambda R_\lambda f_n-R_\lambda g_n$. Taking the limit $n\to\infty$ then, as $R_\lambda$ is a bounded operator, this gives $f=\lambda R_\lambda f-R_\lambda g$. Again by Theorem \ref{scn_fpp_thm11}, this says that {\it f} is in $\mathcal{D}_A$ and $Af=g$.
+\end{proof}
+
+A Feller transition function is uniquely determined by its generator. However, this result not nearly as useful as it sounds. This is because, in all but a small number of special cases, we do not know what the domain $\mathcal{D}_A$ is. Usually, we just have {\it A} defined on some dense subspace of $C_0(E)$, such as the twice continuously differentiable functions, and this is not enough to apply the following result.
+
+\begin{lemma}\label{scn_fpp_lem13}
+Let $\{P_t\}_{t\ge0}$ and $\{Q_t\}_{t\ge0}$ be Feller transition functions on an lccb space {\it E} with generators {\it A} and {\it B} respectively.
+
+Suppose that the domains of the generators satisfy $\mathcal{D}_A\subseteq\mathcal{D}_B$ and, restricted to $\mathcal{D}_A$, $B=A$. Then, $P_t=Q_t$ for all {\it t}.
+\end{lemma}
+\begin{proof}
+Denote the resolvents of $\{P_t\}$ and $\{Q_t\}$ by $R_\lambda$ and $S_\lambda$ respectively. Theorem \ref{scn_fpp_thm11} gives
+$$
+R_\lambda f=(\lambda-A)^{-1}f=(\lambda-B)^{-1}f=S_\lambda f
+$$
+for all $f\in C_0(E)$. So, the resolvents are identical. However, resolvents are just \href{http://en.wikipedia.org/wiki/Laplace_transform}{Laplace transforms} of the transition function and, by invertibility of Laplace transforms, $P_tf(x)=Q_tf(x)$ for almost every {\it t}. By continuity in {\it t}, $P_t=Q_t$ as required.
+\end{proof}
+
+An alternative proof of Lemma \ref{scn_fpp_lem13} follows from applying (\ref{scn_fpp_eq8}) for any $f\in\mathcal{D}_A$,
+$$
+\frac{d}{ds}Q_sP_{t-s}f= Q_sBP_{t-s}f-Q_sAP_{t-s}f=Q_s(A-B)P_{t-s}f=0.
+$$
+So, $P_tf=Q_0P_{t-0}f=Q_tP_{t-t}f=Q_tf$.
+
+Finally, the generator of a Feller process can be rewritten in terms of a \emph{martingale problem}. The martingale approach, introduced by Stroock and Varadhan, is a very useful method in the theory of stochastic differential equations and Markov processes. For example, it is instrumental in the famous Stroock-Varadhan uniqueness theorem which shows that stochastic differential equations of the form
+$$
+dX^i_t=\sum_{j=1}^na_{ij}(X_t)\,dB^j+b_i(X_t)\,dt
+$$
+satisfy uniqueness in law for the n-dimensional process {\it X}. This is under the condition that $a_{ij}\colon\R^n\to\R$ are continuous functions such that $\{a_{ij}(x)\}_{ij}$ is a nonsingular nxn matrix for any {\it x}, and $b_i\colon\R^n\to\R$ are bounded and measurable.
+
+The martingale description of the generator is as follows.
+
+\begin{lemma}\label{scn_fpp_lem14}
+Let {\it X} be a cadlag Feller process with transition function $\{P_t\}$ and generator {\it A}. Then, for $f\in\mathcal{D}_A$, the process
+$$
+M_t\equiv f(X_t)-\int_0^t Af(X_s)\,ds
+$$
+is a martingale.
+\end{lemma}
+\begin{proof}
+Choose times $s<t$ and let {\it Z} be a bounded $\mathcal{F}_s$-measurable random variable. Taking expectations of $Z(M_t-M_s)$ and applying the Markov property gives,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[Z(M_t-M_s)\right]&\displaystyle=\E\left[Z(f(X_t)-f(X_s))\right]-\int_s^t\E[ZAf(X_u)]\,du\smallskip\\
+&\displaystyle=\E\left[Z(P_{t-s}f(X_s)-f(X_s))\right]-\int_0^{t-s}\E[ZP_uAf(X_s)]\,du\smallskip\\
+&\displaystyle=\E\left[Z\left(P_{t-s}f(X_s)-f(X_s)-\int_0^{t-s}\frac{d}{du}P_uf(X_s)\,ds\right)\right]\smallskip\\
+&\displaystyle=0
+\end{array}
+$$
+as required.
+Here, (\ref{scn_fpp_eq8}) has been used to express $P_uAf(X_s)$ as a derivative.
+\end{proof}
+
+Lemma \ref{scn_fpp_lem14} almost gives a complete description of the generator associated with a Feller process {\it X}, but not quite. To strengthen this result to give an alternative characterization of the generator, we must consider running the Markov process {\it X} from each possible starting position $x\in E$.
+
+In the following theorem, we let $\Omega\subseteq E^{\R_+}$ be the set of cadlag functions $\omega\colon\R_+\to E$ with coordinate process $X_t(\omega)\equiv\omega(t)$. Then, $\mathcal{F}^0_t$ is the sigma-algebra generated by $\{X_s\colon s\le t\}$ and $\mathcal{F}^0=\mathcal{F}^0_\infty$. For each $x\in E$, \href{\broot/2010/07/14/feller-processes/#scn_fp_cor4}{Corollary 4} of the previous post implies that there is a unique probability measure $\P_x$ on $(\Omega,\mathcal{F}^0)$ under which {\it X} is a Feller process with the given transition function and $\P_x(X_0=x)=1$. Then, $(\Omega,\mathcal{F}^0,\{\mathcal{F}^0_t\}_{t\ge0},\P_x)$ is a filtered probability space.
+
+\begin{theorem}\label{scn_fpp_thm15}
+Let $\{P_t\}$ be a Feller transition function and $f,g\in C_0(E)$. Then, $f\in\mathcal{D}_A$ and $Af=g$ if and only the process
+$$
+M_t\equiv f(X_t)-\int_0^t g(X_s)\,ds
+$$
+is a martingale under the measure $\P_x$ for all $x\in E$.
+\end{theorem}
+\begin{proof}
+If $Af=g$ then Lemma \ref{scn_fpp_lem14} says that {\it M} is a martingale. Conversely, suppose that {\it M} is a martingale under the measure $\P_x$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle P_tf(x)&\displaystyle=\E_x[f(X_t)]\smallskip\\
+&\displaystyle=f(x)+\E\left[M_t-M_0+\int_0^t g(X_s)\,ds\right]\smallskip\\
+&\displaystyle=f(x)+\int_0^tP_sg(x)\,ds
+\end{array}
+$$
+However, the Feller property says that $P_sg\to g$ as $s\to 0$, giving
+$$
+P_tf=f+tg+o(t).
+$$
+By equation (\ref{scn_fpp_eq7}), this says that $f\in\mathcal{D}_A$ and $Af=g$.
+\end{proof}
+
+For example, suppose that $X=(X^1,\ldots,X^n)$ is an n-dimensional process satisfying the stochastic differential equation
+$$
+dX^i_t=\sum_{j=1}^ma_{ij}(X_t)\,dB^j_t+b_i(X_t)\,dt
+$$
+for an m-dimensional Brownian motion {\it B} and measurable functions $a_{ij},b_i\colon\R^n\to\R$. Defining the function $A\colon\R^n\to\R^{n^2}$ by $A(x)=a(x)a(x)^{\rm T}$, consider the differential operator
+$$
+Lf\equiv\frac12\sum_{ij}A_{ij}\frac{\partial^2f}{\partial x_i\partial x_j}+\sum_ib_i\frac{\partial f}{\partial x_i}.
+$$
+For any twice-continuously differentiable function $f\colon\R^n\to\R$, \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} gives
+$$
+f(X_t)=f(X_0)+\sum_i\int_0^t \frac{\partial f}{\partial x_i}(X_s)\,dB^i_s+\int_0^tLf(X_s)\,ds.
+$$
+So, $f(X_t)-\int_0^tLf(X_s)\,ds$ is a local martingale. If it is known that solutions to the SDE are in fact Feller processes, such as is the case when the coefficients are Lipschitz continuous, then Theorem \ref{scn_fpp_thm15} says that any twice continuously differentiable $f\in C_0(\R^n)$ such that $Lf$ vanishes at infinity is in the domain of the generator, and the generator agrees with {\it L} on such functions.
+\end{document}

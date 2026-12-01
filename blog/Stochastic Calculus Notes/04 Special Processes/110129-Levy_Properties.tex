@@ -1,0 +1,458 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Properties of L\'evy Processes}\fi
+
+L\'evy processes, which are defined as having stationary and independent increments, were introduced in the \href{\broot/2010/11/23/levy-processes/}{previous post}. It was seen that the distribution of a {\it d}-dimensional L\'evy process {\it X} is determined by the characteristics $(\Sigma,b,\nu)$ via the {\it L\'evy-Khintchine formula},
+\begin{equation}\label{scn_levyprop_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[e^{ia\cdot (X_t-X_0)}\right] = \exp(t\psi(a)),\smallskip\\
+&\displaystyle\psi(a)=ia\cdot b-\frac12a^{\rm T}\Sigma a+\int_{\R^d}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\nu(x).
+\end{array}
+\end{equation}
+The positive semidefinite matrix $\Sigma$ describes the Brownian motion component of {\it X}, {\it b} is a drift term, and $\nu$ is a measure on $\R^d$ such that $\nu(A)$ is the rate at which jumps $\Delta X\in A$ of {\it X} occur. Then, equation (\ref{scn_levyprop_eq1}) gives us the characteristic function of the increments of the process.
+
+In the current post, I will investigate some of the properties of such processes, and how they are related to the characteristics. In particular, we will be concerned with {\it pathwise} properties of {\it X}. It is known that Brownian motion and Cauchy processes have infinite variation in every nonempty time interval, whereas other L\'evy processes -- such as the Poisson process -- are piecewise constant, only jumping at a discrete set of times.  There are also purely discontinuous L\'evy processes which have infinitely many discontinuities, yet are of finite variation, on every interval (e.g., the gamma process).\more
+
+Let's start with the simple case of processes with finitely many jumps in each bounded time interval. The proof is given below in the more general case of non-stationary independent increments (see Lemma \ref{scn_levyprop_lem6}).
+
+\begin{theorem}\label{scn_levyprop_thm1}
+Let {\it X} be a cadlag {\it d}-dimensional L\'evy process with characteristics $(\Sigma,b,\nu)$. Then the following are equivalent.
+\begin{enumerate}
+\item With positive probability, {\it X} has finitely many jumps in some time interval ({\it s},{\it t}] with $s < t$.
+\item Almost surely, {\it X} has finitely many jumps in every bounded interval.
+\item $\nu(\mathbb{R}^d) < \infty$.
+\end{enumerate}
+Furthermore, if these conditions hold then the number of jumps in the time interval ({\it s},{\it t}] has the Poisson distribution with parameter $(t-s)\nu(\R^d)$.
+\end{theorem}
+
+For example, this includes homogeneous \href{\broot/2010/06/24/poisson-processes/}{Poisson processes} of rate $\lambda > 0$, where $X_t-X_s$ has the Poisson distribution of rate $\lambda(t-s)$. In that case, the L\'evy measure is just $\nu=\lambda\delta_1$, where $\delta_1$ represents the \href{http://en.wikipedia.org/w/index.php?title=Dirac_measure&oldid=382371133}{Dirac measure} at 1. More generally, we can construct pure-jump L\'evy processes as follows. Fix a constant $\lambda > 0$ and probability measure $\mu$ on $\R^d$ with $\mu(\{0\})=0$. Then, let $S_1,S_2,\ldots$ be a sequence of \href{http://en.wikipedia.org/w/index.php?title=Exponential_distribution&oldid=414414798}{exponentially distributed} random variables with parameter $\lambda$ and $Z_1,Z_2,\ldots$ be $\R^d$-valued variables with measure $\mu$, all of which are independent. Setting $T_k=\sum^k_{j=1}S_j$, then $N_t\equiv\max\{k\colon S_k\le t\}$ is a homogeneous Poisson process of rate $\lambda$. We can define the piecewise-constant process
+$$
+X_t\equiv\sum_{T_k\le t}Z_k=\sum_{k=1}^{N_t}Z_k,
+$$
+which can be seen has stationary independent increments, so it a L\'evy process. Then, {\it X} is known as a \href{http://en.wikipedia.org/wiki/Compound_Poisson_process}{compound Poisson process} of rate $\lambda$ and jump distribution $\mu$. Its characteristic function can be computed in terms of the characteristic function $\varphi_\mu(a)\equiv\E[e^{ia\cdot Z_1}]$ of $\mu$.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia\cdot X_t}\right]&\displaystyle=\E\left[\E\left[e^{ia\cdot (Z_1+\cdots+Z_{N_t})}\;\big\vert\; N_t\right]\right]\smallskip\\
+&\displaystyle=\E\left[\varphi_\mu(a)^{N_t}\right]\smallskip\\
+&\displaystyle=\exp\left(\lambda(\varphi_\mu(a)-1)\right)
+\end{array}
+$$
+Substituting in the expression for $\psi_\mu$ as an integral with respect to $\mu$ gives,
+$$
+\E\left[e^{ia\cdot X_t}\right]=\exp\left(\lambda\int_{\R^d}(e^{ia\cdot x}-1)\,d\mu(x)\right)
+$$
+Comparing this with the L\'evy-Khintchine formula shows that {\it X} has L\'evy characteristics $(0,\tilde b,\nu)$, where $\nu=\lambda\mu$ and
+\begin{equation}\label{scn_levyprop_eq2}
+\tilde b = \int_{\R^d}\frac{x}{1+\Vert x\Vert}\,d\mu(x).
+\end{equation}
+Conversely, consider any L\'evy process {\it X} with characteristics $(\Sigma,b,\nu)$, where $\nu$ is finite. By the decomposition into continuous and purely discontinuous parts, we can write this as
+$$
+X_t=X_0+W_t+(b-\tilde b)t+Y_t
+$$
+where {\it W} is a {\it d}-dimensional Brownian motion with covariance matrix $\Sigma$, $\tilde b$ is given by (\ref{scn_levyprop_eq2}) and {\it Y} is a L\'evy process with characteristics $(0,\tilde b,\nu)$. Letting $\lambda=\nu(\R^d)$ and $\mu$ be the probability measure $\lambda^{-1}\nu$, we see that {\it Y} is a compound Poisson process of rate $\lambda$ and jump distribution $\mu$. This, then, describes all L\'evy processes whose jumps occur at a finite rate.
+
+\ifblog
+[caption id="" align="aligncenter" width="348" caption="Figure 1: A compound Poisson process"]<a href="\broot/2011/02/14/properties-of-lvy-processes/compoundpoisson-2/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2011/02/compoundpoisson1.png" border="0" alt="Compound Poisson process"></a>[/caption]
+\fi\iftex
+\begin{figure}[h]
+\begin{center}
+\image{width = 300}{}{../../images/1102_CompoundPoisson.png}
+\end{center}
+\center{Figure 1: A compound Poisson process}
+\end{figure}
+\fi
+
+
+We can also give conditions for a L\'evy process to have finite variation on bounded intervals. The proof is left until Lemma \ref{scn_levyprop_lem7} below.
+
+\begin{theorem}\label{scn_levyprop_thm2}
+Let {\it X} be a cadlag {\it d}-dimensional L\'evy process with characteristics $(\Sigma,b,\nu)$. Then the following are equivalent.
+\begin{enumerate}
+\item With positive probability, {\it X} has finite variation over some time interval ({\it s},{\it t}] with $s < t$.
+\item Almost surely, {\it X} has finite variation on every bounded interval
+\item $\Sigma=0$ and
+\begin{equation}\label{scn_levyprop_eq3}
+\int\Vert x\Vert\wedge1\,d\nu(x) < \infty.
+\end{equation}
+\end{enumerate}
+Furthermore, in this case, we have
+\begin{equation}\label{scn_levyprop_eq4}
+X_t=X_0+(b-\tilde b)t+\sum_{s\le t}\Delta X_s
+\end{equation}
+where $\tilde b$ is given by (\ref{scn_levyprop_eq2}).
+\end{theorem}
+
+Property (\ref{scn_levyprop_eq3}) is particularly interesting in the case where $\nu(\R^d)$ is infinite. In that case, {\it X} jumps infinitely often but has finite variation in every nonzero bounded time interval. When {\it X} is an FV process, it is often convenient to use the decomposition (\ref{scn_levyprop_eq4}), so that we break it up into a constant drift term and a pure jump process {\it Y} satisfying $Y_t=\sum_{s\le t}\Delta Y_s$. Such pure jump processes have a particularly simple expression for the characteristic function $\E[e^{ia\cdot Y_t}]=\exp(t\psi_Y(a))$,
+$$
+\psi_Y(a)=\int(e^{ia\cdot x}-1)\,d\nu(x).
+$$
+This follows from Theorem \ref{scn_levyprop_thm2} by noting that, in this case, $\tilde b=b$ so that the L\'evy-Khintchine formula simplifies.
+Comparing with the form of the L\'evy-Khintchine formula given in (\ref{scn_levyprop_eq1}), we see that this avoids the rather messy $ia\cdot x/(1+\Vert x\Vert)$ term in the integral. However, some purely discontinuous L\'evy processes, such as the Cauchy process, do have infinite variation on bounded time intervals, so the more general form in (\ref{scn_levyprop_eq1}) is used.
+
+Real valued and nondecreasing L\'evy processes starting from 0 are known as {\it subordinators}. In particular, these are finite variation processes, so (\ref{scn_levyprop_eq3}) is satisfied. Subordinators are easily described in terms of their characteristics.
+
+\begin{corollary}\label{scn_levyprop_cor3}
+Let {\it X} be a cadlag real valued L\'evy process with characteristics $(0,b,\nu)$ satisfying (\ref{scn_levyprop_eq3}), and let $\tilde b$ be defined by (\ref{scn_levyprop_eq2}).
+
+Then, {\it X} is nondecreasing if and only if $\nu$ is supported by the positive reals and $b-\tilde b$ is nonnegative.
+\end{corollary}
+\begin{proof}
+If {\it X} is nondecreasing then its jumps must be nonnegative, so $\nu(\R_-)=0$. Also, (\ref{scn_levyprop_eq4}) shows that {\it X} has continuous part $X_t-X_0-\sum_{s\le t}\Delta X_s=(b-\tilde b)t$ which must be nondecreasing, so $b-\tilde b\ge0$. Conversely, if $b-\tilde b\ge0$ and $\nu(\R_-)=0$ then {\it X} has nonnegative jumps and (\ref{scn_levyprop_eq4}) shows that {\it X} is nondecreasing.
+\end{proof}
+
+An example of a subordinator can be constructed from hitting times of a standard Brownian motion {\it B} started from 0. For each $a\ge 0$, let $\tau_a$ be the stopping time
+$$
+\tau_a=\inf\left\{t\ge0\colon B_t > a\right\}.
+$$
+Considering {\it a} as a time index, the process $a\mapsto\tau_a$ is right-continuous and increasing. By the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_def1}{strong-Markov property}, $\tilde B_t\equiv B_{\tau_a+t}-a$ is also a standard Brownian motion independently of $\tau_a$ which passes through level {\it b} at time $\tau_{a+b}-\tau_a$, so $\tau_{a+b}-\tau_a\sim\tau_b$. From this, we see that $a\mapsto\tau_a$ is a subordinator.
+
+At each time $t\ge0$, the Brownian motion {\it B} is almost surely strictly less than its maximum $B^*_t=\sup_{s\le t}B_s$, which implies that {\it t} is in the union of the intervals $(\tau_{a-},\tau_a)$. So, the union $\bigcup_{b\le a}(\tau_{b-},\tau_b)$ almost surely covers almost all of the interval $[0,\tau_a]$. This means that $\tau_a=\sum_{b\le a}\Delta\tau_a$ is a pure jump process.
+We can compute its L\'evy measure. We have $\{\tau_a < u\}=\{B^*_u > a\}$ and, by the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_reflection_principle}{reflection principle}, this has probability exactly twice that of $B_u$ being greater than {\it a}. So, in the limit as {\it a} goes to zero,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(\tau_a \ge u)&\displaystyle=1-2\P(B_u > a)=\P(\vert B_u\vert\le a)\smallskip\\
+&\displaystyle=\frac{1}{\sqrt{2\pi}}\int_{-a/\sqrt{u}}^{a/\sqrt{u}}e^{-\frac12x^2}\,dx=a\sqrt{\frac{2}{\pi u}}+o(a).
+\end{array}
+$$
+The L\'evy measure of $\tau$ satisfies $\nu([u,\infty))=(2/\pi u)^{1/2}$, so $d\nu(x)=x^{-3/2}dx/\sqrt{2\pi}$. Also, using the fact that $\tilde B_t\equiv u^{-1/2}B_{ut}$ is a Brownian motion hitting {\it a} at time $u^{-1}\tau_{\sqrt{u}a}$, we see that $\tau_a\sim u^{-1}\tau_{\sqrt{u}a}$.
+In particular, the sum of two independent copies of $\tau_a$ has the same distribution as $\tau_{2a}\sim 4\tau_a$. This is equivalent to saying that $\tau_a$ is a \href{http://en.wikipedia.org/w/index.php?title=Stable_distribution&oldid=412588619}{stable} random variable with stability parameter 1/2. L\'evy processes whose increments have stable distributions are known as \emph{stable processes} and, in particular, $\tau$ is a \emph{stable subordinator}. Writing the moment generating function as $\E[e^{-u\tau_a}]=\exp(-a\varphi(u))$, the L\'evy-Khintchine formula can be used to calculate $\varphi(u)=\int(1-e^{-ux})dx/(\sqrt{2\pi} x^{3/2})$, from which we obtain $\varphi(u)=\sqrt{2u}$. This verifies the well-known formula for Brownian motion hitting times,
+$$
+\E\left[e^{-u\tau_a}\right]=e^{-a\sqrt{2u}}.
+$$
+
+
+\ifblog
+[caption id="" align="aligncenter" width="485" caption="Figure 2: Brownian motion hitting times"]<a href="\broot/2011/02/14/properties-of-lvy-processes/bmhitting/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2011/02/bmhitting.png" border="0" alt="Brownian motion hitting times"></a>[/caption]
+\fi\iftex
+\begin{figure}[h]
+\begin{center}
+\image{width = 300}{}{../../images/1102_BMHitting.png}
+\end{center}
+\center{Figure 2: Brownian motion hitting times}
+\end{figure}
+\fi
+
+ 
+Other examples of subordinators include the \href{http://en.wikipedia.org/w/index.php?title=Gamma_process&oldid=412251295}{gamma process}. A gamma process {\it X} with mean $\mu$ and variance $\sigma^2$ per unit time is a L\'evy process with $X_0=0$ such that $X_t$ has the \href{http://en.wikipedia.org/w/index.php?title=Gamma_distribution&oldid=412905018}{gamma distribution} with mean $\mu t$ and variance $\sigma^2t$. Setting $\lambda=\mu/\sigma^2$ and $\gamma=\mu^2/\sigma^2$, this has probability density function
+$$
+p(x)=\lambda^{-\gamma t}\Gamma(\gamma t)^{-1}x^{\gamma t-1}e^{-\lambda x}
+=\frac{\gamma t}{x}e^{-\lambda x}+o(t).
+$$
+From this, we see that it has L\'evy measure $d\nu(x)=1_{\{x > 0\}}\gamma x^{-1}e^{-\lambda x}\,dx$. Furthermore, computing
+$$
+\E\left[\sum_{s\le t}\Delta X_s\right]=t\int x\,d\nu(x)=\gamma t/\lambda = \E[X_t]
+$$
+we see that the drift term in (\ref{scn_levyprop_eq4}) is zero, so that this is a pure jump process with $X_t=\sum_{s\le t}\Delta X_s$. As it has the gamma distribution, the characteristic function of {\it X} is
+$$
+\E\left[e^{iaX_t}\right]=\left(1-ia/\lambda\right)^{-\gamma t}.
+$$
+
+
+\ifblog
+[caption id="" align="aligncenter" width="348" caption="Figure 3: A gamma process"]<a href="\broot/2011/02/14/properties-of-lvy-processes/gammaprocess-2/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2011/02/gammaprocess1.png" border="0" alt="gamma process"></a>[/caption]
+\fi\iftex
+\begin{figure}[h]
+\begin{center}
+\image{width = 300}{}{../../images/1102_GammaProcess.png}
+\end{center}
+\center{Figure 3: A gamma process}
+\end{figure}
+\fi
+
+
+Subordinators are often used to apply stochastic time changes to a process. If {\it Z} is a L\'evy process and, independently, $t\mapsto\tau_t$ is a subordinator, then $X_t\equiv Z_{\tau_t}$ is another L\'evy process.
+For example, the \href{http://en.wikipedia.org/w/index.php?title=Variance_gamma_process&oldid=409162793}{variance gamma process} is a Brownian motion time-changed by a gamma process. Let $Z_t=B_t+\theta t$ be a standard Brownian motion with drift $\theta$ and $t\mapsto\tau_t$ be a gamma process with mean 1 and variance $\sigma^2$ per unit time. As $\tau$ is a pure jump process, then the variance gamma process is also a  pure jump process satisfying $X_t=\sum_{s\le t}\Delta X_s$. Its characteristic function can be calculated from the characteristic functions of the normal and gamma distributions,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{iaX_t}\right]&\displaystyle=\E\left[\E\left[e^{ia(B_{\tau_t}+\theta\tau_t)}\;\big\vert\;\tau_t\right]\right]=\E\left[e^{(ia\theta-a^2/2)\tau_t}\right]\smallskip\\
+&\displaystyle=\left(1-(ia\theta-a^2/2)/\gamma\right)^{-\gamma t}
+\end{array}
+$$
+where $\gamma=\sigma^{-2}$. Factoring the quadratic into linear terms gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \E\left[e^{iaX_t}\right]=\left(1-ia/\lambda_1\right)^{-\gamma t}\left(1+ia/\lambda_2\right)^{-\gamma t}\smallskip\\
+&\displaystyle\lambda_1=\sqrt{\theta^2+2\gamma}-\theta,\smallskip\\
+&\displaystyle\lambda_2=\sqrt{\theta^2+2\gamma}+\theta.
+\end{array}
+$$
+However, this is just the product of the characteristic function of a gamma process and minus a gamma process, from which we see that variance gamma processes are the difference of independent gamma processes. Therefore, {\it X} has L\'evy measure
+$$
+d\nu(x)=\frac{\gamma}{\vert x\vert}\left(1_{\{x > 0\}}e^{-\lambda_1 x}+1_{\{x < 0\}}e^{-\lambda_2\vert x\vert}\right)\,dx.
+$$
+
+
+\ifblog
+[caption id="" align="aligncenter" width="348" caption="Figure 4: A variance gamma process"]<a href="\broot/2011/02/14/properties-of-lvy-processes/variancegamma/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2011/02/variancegamma.png" border="0" alt="variance gamma process"></a>[/caption]
+\fi\iftex
+\begin{figure}[h]
+\begin{center}
+\image{width = 300}{}{../../images/1102_VarianceGamma.png}
+\end{center}
+\center{Figure 4: A variance gamma process}
+\end{figure}
+\fi
+
+
+An example of a purely discontinuous L\'evy process with infinite variation over all nonzero time intervals is given by the \emph{Cauchy process}, which is a stable L\'evy process with stability parameter $\alpha=1$. If {\it X} is a Cauchy process, then $X_t$ has the symmetric \href{http://en.wikipedia.org/w/index.php?title=Cauchy_distribution&oldid=397324865}{Cauchy distribution} at time {\it t}. The probability density function is
+$$
+p(x)=\frac{t}{\pi(t^2+x^2)}=\frac{t}{\pi x^2}+o(t).
+$$
+So, {\it X} has L\'evy measure $d\nu(x)=\pi^{-1}x^{-2}\,dx$. In particular, as $\int^1_{-1}\vert x\vert\,d\nu(x)=\infty$, inequality (\ref{scn_levyprop_eq3}) does not hold and, consequently, {\it X} is not a finite variation process.
+
+\ifblog
+[caption id="" align="aligncenter" width="348" caption="Figure 5: A Cauchy process"]<a href="\broot/2011/02/14/properties-of-lvy-processes/cauchyprocess2/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2011/02/cauchyprocess2.png" border="0" alt="Cauchy process"></a>[/caption]
+\fi\iftex
+\begin{figure}[h]
+\begin{center}
+\image{width = 300}{}{../../images/1010_CauchyProcess2.png}
+\end{center}
+\center{Figure 5: A Cauchy process}
+\end{figure}
+\fi
+
+It is possible to determine the integrability of a L\'evy process from its L\'evy measure. In fact, integrability is equivalent to the apparently much weaker property of \href{\broot/2009/12/23/localization/#scn_local_sec2}{local integrability}, and is also equivalent to the seemingly much stronger condition of integrability of its maximum process.
+The proof of the following theorem will be given in Lemma \ref{scn_levyprop_lem8} below for the more general situation of inhomogeneous independent increments processes.
+
+\begin{theorem}\label{scn_levyprop_thm4}
+Let {\it X} be a cadlag {\it d}-dimensional L\'evy process with $X_0=0$ and let {\it p} be a real number in $[1,\infty)$. Then, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is locally $L^p$-integrable.
+\item {\it X} is $L^p$-integrable.
+\item $X^*_t\equiv\sup_{s\le t}\Vert X_s\Vert$ is $L^p$-integrable.
+\item The L\'evy measure $\nu$ satisfies $\int_{\Vert x\Vert\ge1} \Vert x\Vert^p\,d\nu(x) < \infty$.
+\end{enumerate}
+\end{theorem}
+
+So each of the examples of L\'evy processes mentioned above are integrable, with the exceptions of the 1/2-stable process of Brownian hitting times and the Cauchy process.
+
+Note that if {\it X} is an integrable L\'evy process then $X-\E[X]$ has independent increments of mean zero, so is a martingale. It is therefore possible, and often convenient, to decompose such processes as the sum of a constant drift term and a martingale L\'evy process.
+
+\begin{lemma}\label{scn_levyprop_lem5}
+Let {\it X} be an $L^p$-integrable L\'evy process with characteristics $(\Sigma,b,\nu)$. Then it uniquely decomposes as
+\begin{equation}\label{scn_levyprop_eq5}
+X_t=X_0+b^{\prime}t+W_t+M_t
+\end{equation}
+where $b'\in\R^d$, {\it W} is a Brownian motion with covariance matrix $\Sigma$ and {\it M} is an $L^p$-integrable martingale with characteristic function $\E[e^{ia\cdot M_t}]=\exp(t\psi_M(a))$ where,
+\begin{equation}\label{scn_levyprop_eq6}
+\psi_M(a)=\int\left(e^{ia\cdot x}-1-ia\cdot x\right)\,d\nu(x).
+\end{equation}
+\end{lemma}
+
+As $\vert e^{ia\cdot x}-1-ia\cdot x\vert\le\vert a\cdot x\vert + 2$, the final statement of Theorem \ref{scn_levyprop_thm4} implies that the integral in (\ref{scn_levyprop_eq6}) is well-defined. The proof of this Lemma follows quickly from previous results of these notes. First, for any $b'\in\R^d$, decomposition (\ref{scn_levyprop_eq5}) follows from the \href{\broot/2010/11/23/levy-processes/#scn_levy_lem7}{decomposition of \ifblog <i>X</i> \fi\iftex $X$ \fi into its purely continuous and discontinuous parts},  {\it W} and {\it M} respectively. Then, {\it M} is an $L^p$-integrable L\'evy process with characteristics $(0,b-b',\nu)$. Setting
+$$
+b^\prime = b + \int\left(x-\frac{x}{1+\Vert x\Vert}\right)\,d\nu(x)
+$$
+then (\ref{scn_levyprop_eq6}) follows from the L\'evy-Khintchine formula. It only remains to show that {\it M} is a martingale and, by the independent increments property, it is enough to show that it has zero mean. Using dominated convergence to commute the differentiation with the integral in (\ref{scn_levyprop_eq6}), we can calculate
+$$
+\nabla\psi_M(a)=i\int\left(e^{ia\cdot x}-1\right)x\,d\nu(x).
+$$
+So, differentiating (\ref{scn_levyprop_eq6}) at $a=0$ gives $\E[M_t]=t\nabla\psi_M(0)=0$.
+
+
+
+\subsection*{Inhomogeneous independent increments processes}
+\label{scn_levyprop_sec2}
+
+All of the results given above apply equally to time-\emph{inhomogeneous} independent increments processes, and I will now go through their proofs at this level of generality. Throughout this section, it is assumed that {\it X} is a cadlag {\it d}-dimensional process with independent increments, and which is continuous in probability. As \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm1}{previously shown}, the increments of such a process have characteristic function of the form
+\begin{equation}\label{scn_levyprop_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{c}
+\displaystyle\E\left[e^{ia\cdot(X_t-X_0)}\right]=e^{i\psi_t(a)},\smallskip\\
+\displaystyle\psi_t(a)=ia\cdot\tilde b_t-\frac12a^{\rm T}\tilde\Sigma_ta+\int_{[0,t]\times\R^d}\left(1-e^{ia\cdot x}-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu(s,x).
+\end{array}
+\end{equation}
+Here, $\tilde\Sigma\colon\R_+\to\R^{d\times d}$ is a map from time {\it t} to a symmetric $d\times d$ matrix $\tilde\Sigma_t$ with $\tilde\Sigma_0=0$ and is increasing in the sense that $\tilde\Sigma_t-\tilde\Sigma_s$ is positive semidefinite for all $t\ge s$. Also, $\tilde b\colon\R_+\to\R^d$ is a continuous function starting from zero, and $\mu$ is a Borel measure on $\R_+\times\R^d$ such that $\mu(\R_+\times\{0\})=\mu(\{t\}\times\R^d)=0$ for all $t\ge0$, and
+$$
+\int_{[0,t]\times\R^d}\Vert x\Vert^2\wedge1\,d\mu(s,x) < \infty.
+$$
+In the case where {\it X} also has stationary increments, so that it is a L\'evy process, then $(\tilde\Sigma,\tilde b,\mu)$ are related to the L\'evy characteristics $(\Sigma,b,\nu)$ by $\tilde\Sigma_t=t\Sigma$, $\tilde b=tb$ and $d\mu(t,x)=dt\,d\nu(x)$. In that case, equation (\ref{scn_levyprop_eq7}) reduces to the standard L\'evy-Khintchine formula.
+
+We start by giving a proof of Theorem \ref{scn_levyprop_thm1} which, just being a re-statement of results previously covered in these note, is particularly simple.
+
+\begin{lemma}\label{scn_levyprop_lem6}
+The following are equivalent.
+\begin{enumerate}
+\item With positive probability, {\it X} has finitely many jumps.
+\item With probability one, {\it X} has finitely many jumps.
+\item $\mu(\R_+\times\R^d)$ is finite.
+\end{enumerate}
+In this case, the number of jumps of {\it X} is Poisson distributed with rate $\mu(\R_+\times\R^d)$.
+\end{lemma}
+\begin{proof}
+Letting $\eta$ be the total number of jumps of $X$, then this is just a restatement of the fact that $\eta$ is \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{Poisson distributed} with rate $\lambda=\mu(\R_+\times\R^d)$ whenever $\lambda$ is finite, and $\eta$ is almost surely infinite whenever $\lambda$ is infinite. \end{proof}
+
+Theorem \ref{scn_levyprop_thm1} is an immediate consequence of this. If {\it X} is a L\'evy process with characteristics $(\Sigma,b,\nu)$, then the first statement of Theorem \ref{scn_levyprop_thm1} implies that there is a non-trivial time interval [{\it s},{\it t}] on which, with positive probability, {\it X} has finitely many jumps. Applying Lemma \ref{scn_levyprop_lem6} to {\it X} restricted to this interval implies that $\mu([s,t]\times\R^d)=(t-s)\nu(\R^d)$ is finite. So, $\nu(\R^d) <\infty$ and it follows that $\mu([s,t]\times\R^d)$ is finite for all $s < t$ and, again applying Lemma \ref{scn_levyprop_lem6}, the number of jumps in any finite time interval [{\it s},{\it t}] is almost surely finite with the Poisson distribution of rate $(t-s)\nu(\R^d)$.
+
+
+I now give a proof of the following generalization of Theorem \ref{scn_levyprop_thm2}.
+
+
+\begin{lemma}\label{scn_levyprop_lem7}
+Let $f\colon\R_+\times\R^d\to\R$ be a measurable function satisfying $f(t,0)=0$, and set $V=\sum_{t > 0}\vert f(t,\Delta X_t)\vert$. The following are equivalent,
+\begin{enumerate}
+\item With positive probability, {\it V} is finite.
+\item With probability one, {\it V} is finite.
+\item $\mu(\vert f\vert\wedge1) < \infty$.
+\end{enumerate}
+In this case, setting $U=\sum_{t > 0}f(t,\Delta X_t)$, then
+\begin{equation}\label{scn_levyprop_eq8}
+\E\left[e^{iaU}\right]=\exp\left(\mu(e^{iaf}-1)\right).
+\end{equation}
+for all real {\it a}.
+\end{lemma}
+\begin{proof}
+This result actually holds in the generality of \href{http://en.wikipedia.org/w/index.php?title=Point_process&oldid=414244748#Poisson_point_process}{Poisson point processes} although, here, we are only concerned with the application to independent increments processes. Let us start by considering the case where $\mu(\vert f\vert\wedge1)$ is finite. In that case, \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{the identity}
+$$
+\E\left[\sum_{t>0}\vert f(t,\Delta X_t)\vert\wedge1\right]=\mu(\vert f\vert\wedge1)
+$$
+shows that {\it V} is almost-surely finite. So, $Y_t\equiv\sum_{s\le t}f(s,\Delta X_s)$ is a well-defined independent increments process. Therefore, its characteristic function is of the form $\E[e^{iaY_t}]=\exp(\tilde\psi_t(a))$ where
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle M_t&\displaystyle\equiv iaY_t-\tilde\psi_t(a)-\frac12a^2[Y]^c_t-\sum_{s\le t}\left(e^{ia\Delta Y_s}-1-ia\Delta Y_s\right)\smallskip\\
+&\displaystyle=-\tilde\psi_t(a)-\sum_{s\le t}\left(e^{iaf(s,\Delta X_s)}-1\right)
+\end{array}
+$$
+\href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_lem6}{is a square integrable martingale}. Taking expectations and letting {\it t} increase to infinity, so that $Y_t\to U$, gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{iaU}\right]&\displaystyle=\exp\left(\E\left[\sum_{s\ge0}\left(e^{iaf(s,\Delta X_s)}-1\right)\right]\right)\smallskip\\
+&\displaystyle=\exp\left(\mu\left(e^{iaf}-1\right)\right)
+\end{array}
+$$
+as required. Note that the inequality $\vert e^{iaf}-1\vert\le \vert af\vert\wedge2$ implies that $e^{iaf}-1$ is $\mu$-integrable, so this expression is always well defined.
+
+It only remains to show that all this holds whenever {\it V} is finite with nonzero probability. Consider, for the moment, the case where $f$ is nonnegative and $\mu(f\wedge1) < \infty$. Then, $e^{iaf}$ is uniformly bounded for all complex  {\it a} with nonnegative imaginary part and, by analytic continuation (\ref{scn_levyprop_eq8}) extends to all such {\it a}. So, we can replace {\it a} by {\it ia} to get
+\begin{equation}\label{scn_levyprop_eq9}
+\E\left[e^{-aU}\right]=\exp\left(-\mu\left(1-e^{-af}\right)\right).
+\end{equation}
+for all $a > 0$. However, this identity extends to all nonnegative {\it f}. Simply apply it to a sequence of nonnegative functions $f_n\uparrow f$ with $\mu(f_n\wedge1) < \infty$ and use dominated convergence on the left and monotone convergence on the right to take the limit as {\it n} goes to infinity.  Suppose that the third property of the statement of the Lemma did not hold, so that $\mu(f\wedge1)=\infty$. Then, the inequality $1-e^{-af}\ge\frac12((af)\wedge1)$ gives $\mu(1-e^{-af})=\infty$ for all positive {\it a}. So, the right hand side of (\ref{scn_levyprop_eq9}) is zero. Taking the limit as {\it a} decreases to 0,
+$$
+\P(U<\infty)=\lim_{a\to0}\E\left[e^{-aU}\right]=0.
+$$
+Conversely, if $U\equiv\sum_{t>0}f(t,\Delta X_t)$ has nonzero probability of being finite, then we see that $\mu(f\wedge1)$ must be finite. Applying this to $\vert f\vert$ for arbitrary (not necessarily positive) {\it f} shows that the first condition of the Lemma implies the third.
+\end{proof}
+
+To show that this result implies Theorem \ref{scn_levyprop_thm2}, consider a L\'evy process {\it X} with characteristics $(\Sigma,b,\mu)$. As the continuous part of its quadratic variation, $[X]^c_t=t\Sigma$ is \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{constant over any interval on which \iftex $X$ \fi\ifblog <i>X</i> \fi has finite variation}, the first condition of Theorem \ref{scn_levyprop_thm2} implies that $\Sigma$ is zero. If {\it X} has finite variation with positive probability over an interval [{\it s},{\it t}], Lemma \ref{scn_levyprop_lem7} applied to $V\equiv\sum_{s < u\le t}\Vert\Delta X_u\Vert$ shows that
+$$
+\int_{[s,t]\times\R^d}\Vert x\Vert\wedge1\,d\mu(u,x)=(t-s)\nu(\Vert x\Vert\wedge1)
+$$
+is finite. So, $\nu(\Vert x\Vert\wedge1) < \infty$. Then, applying the lemma to any interval [0,{\it t}] shows that $\sum_{s\le t}\Vert \Delta X_s\Vert$ is almost surely finite, so $Z_t\equiv X_t-\sum_{s\le t}\Delta X_s$ is well defined. As this is a continuous L\'evy process with zero quadratic variation, it is simply of the form $Z_t=X_0+ct$ for a constant $c\in\R^d$. So, {\it X} almost surely has finite variation over all bounded time intervals. To calculate {\it c}, we can apply (\ref{scn_levyprop_eq8}) with $f(t,x)=ia\cdot x$ to obtain
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia\cdot(X_t-X_0)}\right]&\displaystyle=\E\left[e^{ia\cdot c+\sum_{s\le t}ia\cdot\Delta X_s}\right]\smallskip\\
+&\displaystyle=\exp\left(ia\cdot ct+\int_{[0,t]\times\R^d}(e^{ia\cdot x}-1)\,d\mu(s,x)\right)\smallskip\\
+&\displaystyle=\exp\left(ia\cdot ct+t\int(e^{iax}-1)\,d\nu(x)\right)
+\end{array}
+$$
+Comparing this with the L\'evy-Khintchine formula (\ref{scn_levyprop_eq1}) gives $c=b-\tilde b$ with $\tilde b$ as in equation (\ref{scn_levyprop_eq2}). So (\ref{scn_levyprop_eq4}) holds, and Theorem \ref{scn_levyprop_thm2} follows.
+
+
+Finally, we give a proof of Theorem \ref{scn_levyprop_thm4} for independent increments processes.
+
+\begin{lemma}\label{scn_levyprop_lem8}
+Suppose that $X_0=0$ and choose any $1\le p < \infty$. Then, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is locally $L^p$-integrable.
+\item {\it X} is $L^p$-integrable.
+\item $X^*_t\equiv\sup_{s\le t}\Vert X_s\Vert$ is $L^p$-integrable.
+\item For all times $t\ge0$
+\begin{equation}\label{scn_levyprop_eq10}
+\int_{[0,t]\times\R^d}1_{\{\Vert x\Vert\ge1\}}\Vert x\Vert^p\,d\mu(s,x) < \infty.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, consider any nonnegative measurable function $f\colon\R^d\to\R$ such that
+$$
+c_t\equiv\int_{[0,t]\times\R^d}f(x)\,d\mu(s,x)
+$$
+is finite for all $t\ge0$. Then, taking $Y_t=\sum_{s\le t}1_{\{\Delta X_s\not=0\}}f(\Delta X_s)$, we know that $Y-c$ is a martingale so, by optional stopping,
+\begin{equation}\label{scn_levyprop_eq11}
+\E[Y_{t\wedge\tau}]=\E[c_{t\wedge\tau}]\ge c_t\P(\tau\ge t)
+\end{equation}
+for all stopping times $\tau$. Note that this extends to all nonnegative measurable $f$. Just apply it to a sequence $0\le f_n\le f$ increasing to $f$ such that $\int_{[0,t]\times\R^d}f_n(x)\,d\mu(s,x)$ is finite, and use monotone convergence as {\it n} goes to infinity. In particular, consider $f(x)=1_{\{\Vert x\Vert\ge1\}}\Vert x\Vert^p$. In that case $\Delta Y\le\Vert\Delta X\Vert^p$. If property 1 holds so that {\it X} is locally $L^p$-integrable, then {\it Y} is locally integrable. Therefore, there is a stopping time $\tau$ with $\P(\tau\ge t) > 0$ and $\E[Y_\tau] < \infty$. Applying (\ref{scn_levyprop_eq11}) to this gives
+$$
+c_t\P(\tau\ge t)\le\E[Y_{\tau}] < \infty.
+$$
+So $c_t$ is finite and (\ref{scn_levyprop_eq10}) holds.
+
+Conversely, supposing that (\ref{scn_levyprop_eq10}) holds, it only remains to be shown that $X^*_t$ is $L^p$-integrable for each fixed time {\it t}. To do this, fix a constant $K > 0$ and define stopping times $\tau_0=0$ and
+$$
+\tau_{n+1}=\inf\left\{s\ge\tau_n\colon\Vert X_s-X_{\tau_n}\Vert\ge K\right\}
+$$
+for $n\ge0$. For each time $s\le t$, there almost surely exists an {\it n} with $\tau_n \le s < \tau_{n+1}$, so $\Vert X_s-X_{\tau_n}\Vert < K$. Therefore, we can bound $X^*_t$ in the $L^p$ norm by
+\begin{equation}\label{scn_levyprop_eq12}
+\Vert X^*_t\Vert_p\le K+\sum_{n=0}^\infty\Vert X_{\tau_{n+1}\wedge t}-X_{\tau_n\wedge t}\Vert_p.
+\end{equation}
+Noting that $X_{\tau_{n+1}\wedge t}-X_{\tau_n\wedge t}$ is bounded by $K+\Vert\Delta X_{\tau_{n+1}\wedge t}\Vert$ whenever $\tau_n < t$ and zero otherwise, its $L^p$ norm satisfies the bound
+\begin{equation}\label{scn_levyprop_eq13}
+\Vert X_{\tau_{n+1}\wedge t}-X_{\tau_n\wedge t}\Vert_p\le K\Vert 1_{\{\tau_n < t\}}\Vert_p+\left\Vert 1_{\{\tau_n < t\}}\Delta X_{\tau_{n+1}\wedge t}\right\Vert_p.
+\end{equation}
+The terms on the right hand side can be bounded as follows. By the independent increments property, for all times $s < t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P\left(\sup_{u\in(s,t]}\Vert X_u-X_s\Vert\ge K\;\middle\vert\;\mathcal{F}_s\right)&\displaystyle=\P\left(\sup_{u\in(s,t]}\Vert X_u-X_s\Vert\ge K\right)\smallskip\\
+&\displaystyle\le\P\left(\sup_{u,v\le t}\Vert X_u-X_v\Vert\ge K\right).
+\end{array}
+$$
+Using $\alpha$ to denote the term on the right hand side, we can assume that {\it K} has been chosen large enough that this is strictly less than 1 (actually, this is true for all positive {\it K}).
+Then, as the space-time process $(s,X_s)$ \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_lem3}{is a Feller process} and, hence, \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_thm3}{satisfies the strong Markov property}, this inequality holds when {\it s} is replaced by a stopping time. Replacing {\it s} by $\tau_n\wedge t$ gives $\P(\tau_{n+1}\le t\;\vert\mathcal{F}_{\tau_n})\le\alpha$. So, $\P(\tau_{n+1} < t)\le\alpha\P(\tau_n < t)$ and, by induction, we see that $\P(\tau_n < t)$ is bounded by $\alpha^n$.
+
+Again using the independent increments property for $s < t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\sup_{u\in(s,t]}\Vert\Delta X_u\Vert^p\;\middle\vert\;\mathcal{F}_s\right]&\displaystyle=\E\left[\sup_{u\in(s,t]}\Vert\Delta X_u\Vert^p\right]\smallskip\\
+&\displaystyle\le1+\E\left[\sum_{u\le t}1_{\{\Vert\Delta X_u\Vert\ge1\}}\Vert\Delta X_u\Vert^p\right]\smallskip\\
+&\displaystyle=1+\int_{[0,t]\times\R^d}1_{\{\Vert x\Vert\ge1\}}\Vert x\Vert^p\,d\mu(u,x).
+\end{array}
+$$
+Denote the right hand side by {\it c} which, by (\ref{scn_levyprop_eq10}), is finite. Applying the strong Markov property again to replace {\it s} by $\tau_n\wedge t$, this gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[1_{\{\tau_n < t\}}\Vert\Delta X_{\tau_{n+1}\wedge t}\Vert^p\right]&\displaystyle=\E\left[1_{\{\tau_n < t\}}\E\left[\Vert\Delta X_{\tau_{n+1}\wedge t}\Vert^p\;\middle\vert\;\mathcal{F}_{\tau_n}\right]\right]\smallskip\\
+&\displaystyle\le c\P(\tau_n < t)\le c\alpha^n.
+\end{array}
+$$
+Putting these bounds back into (\ref{scn_levyprop_eq13}),
+$$
+\Vert X_{\tau_{n+1}\wedge t}-X_{\tau_n\wedge t}\Vert_p\le (K+c^{\frac1p})\alpha^{\frac{n}{p}}.
+$$
+Finally putting this back into (\ref{scn_levyprop_eq12}) gives the required bound
+$$
+\Vert X_t^*\Vert_p\le K+(K+c^{\frac1p})\sum_{n=0}^\infty\alpha^{\frac{n}{p}} < \infty.
+$$
+\end{proof}
+
+\end{document}

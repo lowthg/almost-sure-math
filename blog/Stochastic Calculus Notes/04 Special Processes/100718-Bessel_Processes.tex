@@ -1,0 +1,421 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{scn_bp_}
+
+\begin{document}
+
+\iftex\subsection*{Bessel Processes}\fi
+
+
+A random variable $N=(N^1,\ldots,N^n)$ has the standard \href{http://en.wikipedia.org/wiki/Multivariate_normal_distribution}{n-dimensional normal distribution} if its components $N^i$ are independent normal with zero mean and unit variance. A well known fact of such distributions is that they are invariant under rotations, which has the following consequence. The distribution of $Z\equiv\Vert N+\boldsymbol{\mu}\Vert^2$ is invariant under rotations of $\boldsymbol{\mu}\in\R^n$ and, hence, is fully determined by the values of $n\in\N$ and $\mu=\Vert\boldsymbol{\mu}\Vert^2\in\R_+$. This is known as the \href{http://en.wikipedia.org/wiki/Noncentral_chi-square_distribution}{noncentral chi-square distribution} with {\it n} degrees of freedom and noncentrality parameter $\mu$, and denoted by $\chi^2_n(\mu)$. The moment generating function can be computed,
+\begin{equation}\label{eq1}
+M_Z(\lambda)\equiv\E\left[e^{\lambda Z}\right]=\left(1-2\lambda\right)^{-\frac{n}{2}}\exp\left(\frac{\lambda\mu}{1-2\lambda}\right),
+\end{equation}
+which holds for all $\lambda\in\C$ with real part bounded above by 1/2.
+
+A consequence of this is that the norm $\Vert B_t\Vert$ of an n-dimensional \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion} {\it B} is \href{\broot/2010/07/12/markov-processes/}{Markov}. More precisely, letting $\mathcal{F}_t=\sigma(B_s\colon s\le t)$ be its \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{natural filtration}, then $X\equiv\Vert B\Vert^2$ has the following property. For times $s<t$, conditional on $\mathcal{F}_s$, $X_t/(t-s)$ is distributed as $\chi^2_n(X_s/(t-s))$. This is known as the `n-dimensional' \emph{squared Bessel process}, and denoted by ${\rm BES}^2_n$.
+
+\ifblog
+[caption id="" align="aligncenter" width="395" caption="Figure 1: Squared Bessel processes of dimensions n=1,2,3"]<a href="\broot/2010/07/19/bessel-processes/besselprocess/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif" border="0" alt="A Poisson process sample path"></a>[/caption]
+\fi
+\iftex
+\begin{figure}
+\image{width = 500}{http://almostsure.files.wordpress.com/2010/07/besselprocess3.gif}{../../images/1007_BesselProcess.pdf}
+\caption{Squared Bessel processes of dimensions $n=1,2,3$}
+\end{figure}
+\fi
+
+Alternatively, the process {\it X} can be described by a stochastic differential equation (SDE). Applying \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_eq7}{integration by parts},
+\begin{equation}\label{eq2}
+dX = 2\sum_iB^i\,dB^i+\sum_id[B^i].
+\end{equation}
+As the standard Brownian motions \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_sec2}{have quadratic variation} $[B^i]_t=t$, the final term on the right-hand-side is equal to $n\,dt$. Also, the covarations $[B^i,B^j]$ are zero for $i\not=j$ from which it can be seen that 
+$$
+W_t = \sum_i\int_0^t1_{\{B\not=0\}}\frac{B^i}{\Vert B\Vert}\,dB^i
+$$
+is a continuous \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm1}{local martingale} with $[W]_t=t$. By \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{L\'evy's characterization}, {\it W} is a Brownian motion and, substituting this back into (\ref{eq2}), the squared Bessel process {\it X} solves the SDE
+\begin{equation}\label{eq3}
+dX=2\sqrt{X}\,dW+ndt.
+\end{equation}
+The standard \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{existence and uniqueness results} for stochastic differential equations do not apply here, since $x\mapsto2\sqrt{x}$ is not Lipschitz continuous. It is known that (\ref{eq3}) does in fact have a unique solution, by the Yamada-Watanabe uniqueness theorem for 1-dimensional SDEs. However, I do not need and will not make use of this fact here. Actually, uniqueness in law follows from the explicit computation of the moment generating function in Theorem \ref{thm5} below.
+
+
+Although it is nonsensical to talk of an {\it n}-dimensional Brownian motion for non-integer {\it n}, Bessel processes can be extended to any real $n\ge0$.
+This can be done either by specifying its distributions in terms of chi-square distributions or by the SDE (\ref{eq3}). In this post I take the first approach, and then show that they are equivalent.
+ Such processes appear in many situations in the theory of stochastic processes, and not just as the norm of Brownian motion. It also provides one of the relatively few interesting examples of stochastic differential equations whose distributions can be explicitly computed.
+
+The $\chi^2_n(\mu)$ distribution generalizes to all real $n\ge0$, and can be defined as the unique distribution on $\R_+$ with moment generating function given by equation (\ref{eq1}).
+If $Z_1\sim\chi_m(\mu)$ and $Z_2\sim\chi_n(\nu)$ are independent, then $Z_1+Z_2$ has moment generating function $M_{Z_1}(\lambda)M_{Z_2}(\lambda)$ and, therefore, has the $\chi^2_{m+n}(\mu+\nu)$ distribution.
+That such distributions do indeed exist can be seen by constructing them. The $\chi^2_n(0)$ distribution is a special case of the \href{http://en.wikipedia.org/wiki/Gamma_distribution}{Gamma distribution} and has probability density proportional to $x^{n/2-1}e^{-x/2}$. If $Z_1,Z_2,\ldots$ is a sequence of independent random variables with the standard normal distribution and {\it T} independently has the \href{http://en.wikipedia.org/wiki/Poisson_distribution}{Poisson distribution} of rate $\mu/2$, then $\sum_{i=1}^{2T}Z_i^2\sim\chi_0^2(\mu)$, which can be seen by computing its moment generating function. Adding an independent $\chi^2_n(0)$ random variable {\it Y} to this produces the $\chi^2_n(\mu)$ variable $Z\equiv Y+\sum_{i=1}^{2T}Z_i^2$.
+
+The definition of squared Bessel processes of any real dimension $n\ge0$ is as follows. We work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$.
+
+\begin{definition}\label{def1}
+A process {\it X} is a \emph{squared Bessel process} of dimension $n\ge0$ if it is continuous, adapted and, for any $s<t$, conditional on $\mathcal{F}_s$, $X_t/(t-s)$ has the $\chi^2_n\left(X_s/(t-s)\right)$ distribution.
+\end{definition}\more
+
+Substituting in expression (\ref{eq1}) for the moment generating function, this definition is equivalent to {\it X} being a continuous adapted process such that, for all times $s\le t$,
+\begin{equation}\label{eq4}
+\E\left[e^{-\lambda X_t}\;\middle\vert\;\mathcal{F}_s\right]=\left(1+2\lambda(t-s)\right)^{-\frac{n}{2}}\exp\left(\frac {-\lambda X_s}{1+2\lambda(t-s)}\right).
+\end{equation}
+This holds for all $\lambda\in\C$ with nonnegative real part.
+Also, if the filtration is not specified, then a process {\it X} is a Bessel process if it satisfies Definition \ref{def1} with respect to its natural filtration $\mathcal{F}_t=\sigma(X_s\colon s\le t)$.
+
+Note that we have not yet shown that Bessel processes for arbitrary non-integer $n\ge0$ are well-defined. Definition \ref{eq1} specifies the properties that such processes must satisfy, but this does not guarantee their existence. It is not difficult to show that (\ref{eq4}) determines a \href{\broot/2010/07/12/markov-processes/#scn_mp_def2}{Markov transition function}, so that the Chapman-Kolmogorov identity is satisfied. In fact, as I show below, it is \href{\broot/2010/07/14/feller-processes/#scn_fp_def1}{Feller}. See Lemma \ref{lem9} below, where the existence of continuous modifications is also proven.
+
+For now, let us determine some of the properties of Bessel processes.
+There are some properties which can be stated directly from the definition. The fact that the sum of independent $\chi^2_m(\mu)$ and $\chi^2_n(\nu)$ distributed random variables has the $\chi^2_{m+n}(\mu+\nu)$ distribution gives the following result for sums of Bessel processes.
+
+\begin{lemma}\label{lem2}
+Suppose that {\it X} and {\it Y} are independent ${\rm BES}^2_m$ and ${\rm BES}^2_n$ processes respectively. Then, {\it X}+{\it Y} is a ${\rm BES}^2_{m+n}$ process.
+\end{lemma}
+
+Next, Definition \ref{def1} only referred to the ratio between the process {\it X} and the time increments. So, scaling the time axis and the process values by the same factor leaves the ${\rm BES}^2_n$ property unchanged.
+
+\begin{lemma}\label{lem3}
+Let {\it X} be a ${\rm BES}^2_n$ process and $c>0$ be constant. Then, $c^{-1}X_{ct}$ is also a ${\rm BES}^2_n$ process.
+\end{lemma}
+
+Standard Brownian motion {\it X} satisfies a time reversal symmetry whereby $tX_{\frac1t}$ is also a standard Brownian motion, as can be determined by computing covariances.
+It follows that if {\it X} is a ${\rm BES}^2_n(0)$ process for integer {\it n}, then so is $t^2X_{\frac1t}$, as we can see by expressing it as the sum of squares of independent Brownian motions.
+This time reversal symmetry extends to Bessel processes of non-integer dimension, as we would expect.
+\begin{lemma}\label{lem4}
+If {\it X} is a ${\rm BES}^2_n(0)$ process then so is $Y_t=t^2X_{\frac1t}$.
+\end{lemma}
+\begin{proof}
+As {\it Y} is a deterministic time change and scaling of the Markov process {\it X}, it is also Markov.
+Hence, we just need to show that {\it X} and {\it Y} have the same pairwise distributions.
+For times $0 < s < t$, we compute the joint moment generating function of $(X_s,X_t)$ by applying (\ref{eq4}) twice,
+$$
+\begin{aligned}
+\E[e^{-\lambda X_s - \mu X_t}]
+&=\left(1+2\mu(t-s)\right)^{-\frac n2}\E[e^{-(\lambda+\mu/(1+2\mu(t-s)))X_s}]\\
+&=\left(1+2\mu(t-s)\right)^{-\frac n2}\left(1+2(\lambda+\mu/(1+2\mu(t-s)))s\right)^{-\frac n2}\\
+&=\left(1+2\lambda s+2\mu t+4\lambda\mu(t-s)s\right)^{-\frac n2}
+\end{aligned}
+$$
+for any $\lambda,\mu\ge0$.
+Since the expression above is unchanged when $s,t,\lambda,\mu$ are replaced by $1/t,1/s,\mu t^2,\lambda s^2$ respectively,
+$$
+\E[e^{-\lambda X_s - \mu X_t}]=\E[e^{-\mu Y_t-\lambda Y_s}],
+$$
+showing that $(X_s,X_t)$ and $(Y_s,Y_t)$ have the same joint distributions as required.
+\end{proof}
+
+Taking the limit $\lambda\to\infty$ in expression (\ref{eq4}) gives us the probability that $X_t$ is equal to 0.
+\begin{equation}\label{eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(X_t=0\mid\mathcal{F}_s)&\displaystyle=\lim_{\lambda\to\infty}\E\left[e^{-\lambda X_t}\;\middle\vert\;\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=\begin{cases}
+0,&\textrm{if }n>0,\\
+\exp\left(-\frac{X_s}{2(t-s)}\right),&\textrm{if }n=0.
+\end{cases}
+\end{array}
+\end{equation}
+So, a ${\rm BES}^2_0$ process has a positive probability of hitting 0 in any nontrivial time interval. Furthermore, since (\ref{eq5}) gives $\P(X_t=0\mid X_s=0)=1$, once it hits zero it remains there. That is, 0 is an \emph{absorbing} boundary.
+
+The case for $n>0$ is different. Equation (\ref{eq5}) says that $X_t$ has zero probability of being equal to 0 at any given time. This does not mean that {\it X} cannot hit zero but, rather, that the total Lebesgue measure of its time spent there is zero,
+$$
+\E\left[\int_0^\infty1_{\{X_t=0\}}\,dt\right]=\int_0^\infty\P(X_t=0)\,dt=0.
+$$
+In fact, as we will see, the process does hit zero for all values of {\it n} less than 2 so, for $0<n<2$, 0 is a \emph{reflecting boundary}.
+
+We now show the equivalence of the definition of squared Bessel processes in terms of the skew chi-square distribution given in Definition \ref{def1} and in terms of the SDE (\ref{eq3}). In particular, this demonstrates that (\ref{eq3}) satisfies uniqueness in law, which we show by using Ito's lemma to derive a partial differential equation for the moment generating function.
+
+\begin{theorem}\label{thm5}
+For any nonnegative process {\it X} and real $n\ge0$, the following are equivalent,
+\begin{enumerate}
+\item {\it X} is a ${\rm BES^2_n}$ process.
+\item $X_t-nt$ is a local martingale and $[X]_t=4\int_0^tX_s\,ds$.
+\item {\it X} satisfies the SDE
+\begin{equation}\label{eq6}
+dX_t=2\sqrt{X_t}\,dW_t+n\,dt
+\end{equation}
+for a Brownian motion {\it W} (in the case {\it n}=0, it is necessary to assume the existence of at least one Brownian motion on the underlying filtration).
+\end{enumerate}
+\end{theorem}
+\begin{proof}\\
+\emph{(1) implies (2):}
+The moments of a random variable $Z\sim\chi^2_n(\mu)$ can be computed by expanding $\E[e^{\lambda Z}]$ and $M_Z(\lambda)$ and comparing powers of $\lambda$. From this, we see that {\it Z} has mean $n+\mu$ and variance $2n+4\mu$. So, for the squared Bessel process, $X_t$ has mean $n(t-s)+X_s$ and variance $2n(t-s)^2+4X_s(t-s)$ conditional on $\mathcal{F}_s$ ($s<t$).
+Therefore, $M_t\equiv X_t-nt$ is a local martingale. Note that it can fail to be a proper martingale, since $X_0$ is not required to be integrable. Also,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[M_t^2-M_s^2\mid\mathcal{F}_s]&\displaystyle={\rm Var}(X_t\mid\mathcal{F}_s)\smallskip\\
+&\displaystyle=2n(t-s)^2+4X_s(t-s).
+\end{array}
+$$
+Comparing this with the following expression
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\int_s^tX_u\,du\;\middle\vert\;\mathcal{F}_s\right]&\displaystyle=\int_s^t\E[X_u\mid\mathcal{F}_s]\,du\smallskip\\
+&\displaystyle=\int_s^t(n(u-s)+X_s)\,du\smallskip\\
+&\displaystyle=\frac{n}{2}(t-s)^2+X_s(t-s)
+\end{array}
+$$
+shows that $M^2-4\int X_u\,du$ is a local martingale. By properties of \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem8}{quadratic variations of local martingales}, $[M]=4\int X_u\,du$. As the finite variation term {\it n}{\it t} \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{does not contribute} to the quadratic variation, we have $[X]=[M]$ as required.
+
+\emph{(1) implies (3):}
+By the argument above, $X_t=M_t+nt$ for a continuous local martingale {\it M} with quadratic variation $[M]=4\int X_s\,ds$. One of the \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm5}{consequences of L\'evy's characterization} is that, assuming that there is at least one Brownian motion defined on the underlying filtration,
+$$
+M=2\int\sqrt{X}\,dW
+$$
+for a Brownian motion {\it W}. It just needs to be shown that, if {\it n} is greater than zero, there does exist such a Brownian motion. Set
+$$
+W=\frac12\int1_{\{X\not=0\}} X^{-\frac12}\,dM,
+$$
+which is a local martingale. Its quadratic variation is
+$$
+[W]_t=\frac14\int_0^t1_{\{X\not=0\}}X^{-1}\,d[M]
+=\int_0^t1_{\{X_s\not=0\}}\,ds.
+$$
+As we have already shown that {\it X} is nonzero almost everywhere, this gives $[W]_t=t$ and, again by \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{L\'evy's characterization} {\it W} is a Brownian motion. 
+
+
+\emph{(3) implies (2):}
+First, $X_t-nt=2\int\sqrt{X}\,dW$ is a local martingale. Then, using $[W]_t=t$ gives $[X]=4\int X_s\,ds$ as required.
+
+\emph{(2) implies (1):}
+The idea is to derive a partial differential equation for the moment generating function of $X_t$, and show that the solution is given by (\ref{eq4}). Using the fact that $X_t=M_t+nt$ has quadratic variation $[X]=4\int X_u\,du$, \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} gives
+$$
+e^{-\lambda X_t}=e^{-\lambda X_s}+\int_s^te^{-\lambda X_u}\left(\frac12\lambda^24X_u-\lambda n\right)\,du
+-\lambda\int_s^t e^{-\lambda X_u}\,dM_u
+$$
+for constant $\lambda\ge0$ and times $s\le t$. The final term is a local martingale and is bounded on finite time intervals (as all the other terms are). So, it is a proper martingale. Multiplying by a bounded $\mathcal{F}_s$-measurable random variable {\it Z} and taking expectations,
+$$
+\E[Ze^{-\lambda X_t}]=\E[Ze^{-\lambda X_s}]+\lambda\int_s^t\E[Ze^{-\lambda X_u}\left(2\lambda X_u-n)\right]\,du.
+$$
+We now introduce the function $\phi(t,\lambda)=\E[Ze^{-\lambda X_t}]$ and, noting that this has partial derivative $\partial\phi/\partial\lambda=-\E[Ze^{-\lambda X_t}X_t]$,
+$$
+\phi(t,\lambda)=\phi(s,\lambda)-\lambda\int_s^t\left(2\lambda\frac{\partial\phi(u,\lambda)}{\partial\lambda}+n\phi(u,\lambda)\right)\,du.
+$$
+So, $\phi$ is continuously differentiable over $t\ge s$ and, by differentiating the above equation, it satisfies the following partial differential equation
+$$
+\frac{\partial\phi}{\partial t}+2\lambda^2\frac{\partial\phi}{\partial\lambda}+n\lambda\phi=0.
+$$
+This is a \href{http://en.wikipedia.org/wiki/Generic_scalar_transport_equation}{transport equation} and can be simplified by replacing $\lambda$ with a time dependent function $\lambda_t$ satisfying $d\lambda_t/dt=2\lambda_t^2$,
+$$
+\frac{d}{dt}\phi(t,\lambda_t)+n\lambda_t\phi(t,\lambda_t)=0.
+$$
+This is just an ordinary differential equation with the unique solution,
+\begin{equation}\label{eq7}
+\phi(t,\lambda_t)=e^{-n\int_s^t \lambda_u\,du}\phi(s,\lambda_s).
+\end{equation}
+The ODE for $\lambda_t$ is also easily solved, with the unique solution $\lambda_s/(1-2\lambda_s (t-s))$. Using this, the following expressions can be calculated,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\lambda_s=\frac{\lambda_t}{1+2\lambda_t(t-s)},\smallskip\\
+&\displaystyle e^{-n\int_s^t\lambda_u\,du}=\left(1+2\lambda_t(t-s)\right)^{-\frac{n}{2}}.
+\end{array}
+$$
+Substituting back into (\ref{eq7}) and using $\lambda=\lambda_t$ gives equality (\ref{eq4}) as required.
+\end{proof}
+
+
+It is natural to ask about the properties of Bessel process paths such as, does it ever hit zero? Also, what happens to $X_t$ in the limit as {\it t} goes to infinity? We show below, in Theorem \ref{thm7}, that for $n<2$ the process hits zero at arbitrarily large times and, for $n\ge2$ it never hits zero. Furthermore, for $n>2$ it tends to infinity.
+The idea is to transform the process into a local martingale $Y=f(X)$, so that standard convergence results for \href{\broot/2010/04/01/continuous-local-martingales/}{continuous local martingales} can be applied.
+The function {\it f} is called the \emph{scale function} of {\it X}.
+
+\begin{lemma}\label{lem6}
+Let {\it X} be a ${\rm BES}^2_n$ process satisfying the SDE (\ref{eq6}) with $X_0>0$ and make the following substitution.
+\begin{itemize}
+\item If $0<n<2$, let $\tau$ be the first time at which $X_t=0$ so that $X^\tau$ is the process \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopped} when it first hits zero, and set $Y=(aX^\tau)^b$ with
+\begin{equation}\label{eq8}
+b=1-\frac{n}{2},\ a=(2b)^{-2},\ c=1-\frac{1}{2b}=\frac{1-n}{2-n}.
+\end{equation}
+Then, {\it Y} satisfies the SDE
+\begin{equation}\label{eq9}
+dY=1_{\{Y>0\}}Y^c\,dW
+\end{equation}
+\item if $n=2$ then $Y=\frac12\log X$ satisfies
+\begin{equation}\label{eq10}
+dY=e^{-Y}\,dW
+\end{equation}
+\item if $n>2$ then $Y=(aX)^b$ with {\it a}, {\it b}, {\it c} as in (\ref{eq8}) satisfies
+\begin{equation}\label{eq11}
+dY=-Y^c\,dW
+\end{equation}
+\end{itemize}
+Although the substitutions above for $n\ge2$ are not defined when {\it X}=0, {\it X} remains strictly positive in this case.
+\end{lemma}
+\begin{proof}
+For any $n>0$, let $\tau_n$ be the first time at which $X_t\le1/n$, so $\tau_n\to\tau$ and the stopped process $X^{\tau_n}$ is strictly positive. As $f(x)=(ax)^b$ is a smooth function on $(0,\infty)$, \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} can be applied to $Y=f(X)$ on the interval $[0,\tau_n]$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dY_t&\displaystyle=a^bbX_t^{b-1}\left(2\sqrt{X_t}\,dW_t+n\,dt\right)+\frac12a^bb(b-1)X_t^{b-2}\,d[X]_t\smallskip\\
+&\displaystyle=2a^bbX_t^{b-1/2}\,dW_t+2a^bb\left(n/2+b-1\right)X_t^{b-1}\,dt.
+\end{array}
+$$
+Here, the expression $d[X]=4X\,dt$ has been used. If $n\not=2$ then substituting expression (\ref{eq8}) for {\it b} makes the last term on the right hand side equal to zero. So,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dY&\displaystyle=2a^bb\left(Y^{1/b}/a\right)^{b-1/2}\,dW\smallskip\\
+&\displaystyle=2a^{1/2}bY^c\,dW.
+\end{array}
+$$
+Using $a^{1/2}=\vert 2b\vert^{-1}$ gives $2a^{1/2}b=\pm1$ according to whether {\it b} is positive ($n<2$) or negative ($n>2$). So,
+$$
+dY=\pm Y^c\,dW
+$$
+on the interval $[0,\tau_n]$. Letting {\it n} increase to infinity, we see that equations (\ref{eq9}) and (\ref{eq11}) are satisfied on the interval $[0,\tau)$. If $n<2$ then $b>0$, so $Y=(aX^\tau)^b$ is equal to zero over the interval $[\tau,\infty)$, and (\ref{eq9}) is satisfied. On the other hand, if $n>2$ then $b<0$ so {\it Y} explodes to infinity at time $\tau$. However, $Y^{\tau_n}$ is a nonnegative local martingale and cannot explode in a finite time. This is a consequence of \href{http://en.wikipedia.org/wiki/Fatou\%27s_lemma}{Fatou's lemma},
+$$
+\E[\liminf_{n\to\infty}Y_{\tau_n}\mid\mathcal{F}_0]\le\liminf_{n\to\infty}\E[Y_{\tau_n}\mid\mathcal{F}_0]\le Y_0.
+$$
+So, {\it Y} is almost surely bounded and $\tau=\infty$.
+
+Now, consider the case with $n=2$ and $Y=\frac12\log(X)$.
+As $f(x)=\frac12\log(x)$ is smooth on $(0,\infty)$, Ito's lemma can be applied on the interval $[0,\tau_n]$, in a similar way as above,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dY_t&\displaystyle=\frac{1}{2X_t}\left(2\sqrt{X_t}\,dW_t+2\,dt\right)-\frac{1}{4X_t^2}\,d[X]_t\smallskip\\
+&\displaystyle=X_t^{-1/2}\,dW_t\smallskip\\
+&\displaystyle=e^{-Y_t}\,dW_t.
+\end{array}
+$$
+As above, this holds over the interval $[0,\tau)$ and it needs to be shown that $\tau=\infty$ almost surely. Letting $\sigma$ be the first time at which $X\ge K$ for some constant {\it K}, {\it Y} is a local martingale bounded above over the interval $[0,\sigma)$. Applying Fatou's lemma to -{\it Y},
+$$
+\E[\limsup_{n\to\infty}Y_{\sigma\wedge\tau_n}\mid\mathcal{F}_0]\ge\limsup_{n\to\infty}\E[Y_{\sigma\wedge\tau_n}\mid\mathcal{F}_0]\ge Y_0.
+$$
+However $Y=\frac12\log(X)$ diverges to $-\infty$ at time $\tau$, so $\tau_n>\sigma$ for large enough {\it n} (almost surely). Letting {\it K} increase to infinity, $\sigma$ goes to infinity, showing that $\tau=\lim_n\tau_n$ is almost surely infinite, as required. 
+\end{proof}
+
+Using the transformation given by Lemma \ref{lem6} together with the convergence of continuous local martingales, it is possible to say whether a ${\rm BES}^2_n$ process hits zero and to determine $\liminf_tX_t$ and $\limsup_tX_t$, for each value of {\it n}.
+
+\begin{theorem}\label{thm7}
+Let {\it X} be a ${\rm BES}^2_n$ process. With probability one,
+\begin{itemize}
+\item if $n=0$ then {\it X} hits 0 at some time, and remains there.
+\item if $0<n<2$ then {\it X} hits zero at arbitrarily large times and $\limsup_{t\to\infty}X_t=\infty$.
+\item if $n=2$ then {\it X} is strictly positive at all positive times and $\liminf_{t\to\infty}X_t=0$, $\limsup_{t\to\infty}X_t=\infty$.
+\item if $n>2$ then {\it X} is strictly positive at all positive times and $X_t\to\infty$ as $t\to\infty$.
+\end{itemize}
+\end{theorem}
+
+Recall that the \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm5}{convergence theorem for continuous local martingales} states that the events on which a continuous local martingale {\it Y} converges to a finite limit, the event on which $\liminf_{t\to\infty}Y_t\not=-\infty$, and on which $\limsup_{t\to\infty}Y_t\not=\infty$, are all identical (up to zero probability sets). This fact is used several times in the following proof.
+
+\begin{proof}
+The case with $n=0$ is easy. We have already shown that it hits zero with probability $\exp(-X_0/(2t))$ by time {\it t} conditional on $\mathcal{F}_0$ and that, once it hits zero, it stays there. Letting {\it t} increase to infinity this converges to 1, so it hits zero almost surely at some positive time.
+
+Let us show that $\limsup_tX_t=\infty$ for all $n>0$. From the definition, $X_t/t$ has the $\chi^2_n(X_0/t)$ distribution conditional on $\mathcal{F}_0$, which can be written as the sum of independent random variables $U\sim\chi^2_n(0)$ and $V\sim\chi^2_0(X_0/t)$. So, for any constant $K\ge0$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(X_t>K)&\displaystyle=\P(U+V>K/t)\ge\P(U>K/t)\smallskip\\
+&\displaystyle\to\P(U>0)=1.
+\end{array}
+$$
+as $t\to\infty$, so $\limsup_{t\to\infty}X_t=\infty$.
+
+
+For $n\ge2$ it was shown in Lemma \ref{lem6} that {\it X} never hits 0 at any time conditional on $X_0>0$. As it has zero probability of being equal to zero at a time $t>0$, this shows that it never hits zero on $[t,\infty)$ and, letting {\it t} decrease to zero, it never hits zero at any positive time.
+
+Now, consider $0<n<2$. As shown in Lemma \ref{lem6}, $Y=f(X^\tau)$ is a nonnegative local martingale for some continuous and strictly increasing function satisfying $f(0)=0$, where $X^\tau$ is the process stopped when it first hits zero. As this trivially satisfies $\liminf_tY_t\not=-\infty$, martingale convergence implies that $Y_\infty=\lim_tY_t$ exists and is finite almost surely.
+However, as we have just shown, $\limsup_tX_t$ is infinite, so $Y\not=f(X)$ at large enough times. This can only happen if the process hits zero, after which {\it Y} is stopped at zero.
+
+Alternatively, if $n=2$, then $Y=f(X)$ is a local martingale for $f(x)=\log(x)/2$. As shown above, $\limsup_tY_t$ is infinite so, by martingale convergence, $\liminf_tY_t=-\infty$. Therefore, $\liminf_tX_t=0$.
+
+Finally, it only remains to show that $X_t\to\infty$ for $n>2$. Again, using Lemma \ref{lem6}, $Y=f(X)$ is a nonnegative local martingale for a strictly positive and continuous function {\it f} satisfying $f(x)\to0$ as $x\to\infty$. As above, martingale convergence implies that $Y_\infty=\lim_tY_t$ exists almost surely. However, since we have already shown that $\limsup_tX_t=\infty$, it follows that $Y_\infty=\liminf_tY_t=0$. So, $f(X_t)\to0$ as $t\to\infty$, giving $X_t\to\infty$ as required.
+\end{proof}
+
+An immediate consequence of the preceding result is to n-dimensional standard Brownian motion. For positive integers {\it n}, the squared Bessel process was introduced above as the squared magnitude $\Vert B\Vert^2$ of an n-dimensional Brownian motion. In one and two dimensions, we see that Brownian motion is \emph{recurrent}. That is, with probability one, it enters every nonempty set $U\subseteq\R^n$ at arbitrarily large times. As $\R^n$ has a countable base for the topology, it is enough to prove this for a countable collection of open sets and, by countable additivity of probability measures, it is equivalent to saying that {\it X} almost surely enters the open set {\it U} at arbitrarily large times, for each open $U\not=\emptyset$ individually.
+
+In three or more dimensions, Brownian motion is not recurrent. In fact, it diverges to infinity with probability one.
+
+\begin{theorem}\label{thm8}
+Let {\it B} be an n-dimensional Brownian motion. With probability one,
+\begin{itemize}
+\item if $n\le2$ then {\it B} is recurrent.
+\item if $n\ge3$ then $\Vert B_t\Vert\to\infty$ as $t\to\infty$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+For $n\le2$, let $U\subseteq\R^n$ be a nonempty open set and choose $x\in U$. Then, $X\equiv\Vert B-x\Vert^2$ is a ${\rm BES}^2_n$ process. By Theorem \ref{thm7}, $\liminf_tX_t=0$, so $X_t\in U$ at arbitrarily large times.
+
+If $n\ge3$ then $X\equiv\Vert B\Vert^2$ is a ${\rm BES}^2_n$ process so, by Theorem \ref{thm7}, $X_t\to\infty$ as $t\to\infty$.
+\end{proof}
+
+
+Finally for this post, I show that Bessel process are well defined Markov processes and that continuous modifications do indeed exist.
+
+\begin{lemma}\label{lem9}
+Fix any $n\ge0$ and, for each $t\ge0$, let $P_t$ be the transition probability on $\R_+$ such that, for each $x\in\R_+$, $P_t(x,\cdot)$ has moment generating function given by
+\begin{equation}\label{eq12}
+\int e^{-\lambda y}\,P_t(x,dy)=\left(1+2\lambda t\right)^{-\frac{n}{2}}\exp\left(\frac{-\lambda x}{1+2\lambda t}\right).
+\end{equation}
+
+Then, $\{P_t\}_{t\ge0}$ is a \href{\broot/2010/07/14/feller-processes/#scn_fp_def1}{Feller transition function}. Furthermore, any Markov process with this transition function has a continuous modification, which is then a ${\rm BES}^2_n$ process.
+\end{lemma}
+\begin{proof}
+To show that $\{P_t\}$ is a transition function, it is only necessary to prove the Chapman-Kolmogorov equation $P_sP_t=P_{s+t}$. This can be verified by directly computing the moment generating functions. Setting $\lambda^\prime=\lambda/(1+2\lambda t)$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int\!\!\int e^{-\lambda z}\,P_t(y,dz)P_s(x,dy)&\displaystyle=(1+2\lambda t)^{-\frac{n}{2}}\int e^{-\lambda^\prime y}\,P_s(x,dy)\smallskip\\
+&\displaystyle=(1+2\lambda t)^{-\frac{n}{2}}(1+2\lambda^\prime s)^{-\frac{n}{2}}\exp\left(\frac{-\lambda^\prime x}{1+2\lambda^\prime s}\right)\smallskip\\
+&\displaystyle=(1+2\lambda(s+t))^{-\frac{n}{2}}\exp\left(\frac{-\lambda x}{1+2\lambda(s+t)}\right)\smallskip\\
+&\displaystyle=\int e^{-\lambda y}\,P_{s+t}(x,dy),
+\end{array}
+$$
+so $P_sP_t=P_{s+t}$ as required.
+
+We now move on to the proof that this is a Feller transition function. It needs to be shown that for any $f\colon\R_+\to\R$ in the set $C_0=C_0(\R_+)$ of continuous functions vanishing at infinity, then $P_tf\in C_0$ and $P_tf(x)\to f(x)$ as $t\to 0$.
+First, if $f(x)=e^{-\lambda x}$ for a constant $\lambda>0$ then
+$$
+P_tf(x)=(1+2\lambda t)^{-n/2}\exp(-\lambda x/(1+2\lambda t)),
+$$
+which satisfies the required properties. This extends to all $f\in C_0(E)$ by uniformly approximating by linear combinations of such functions (see Lemma \ref{lem10} below).
+
+It only remains to show that a Markov process {\it X} with the transition function $\{P_t\}$ has a continuous modification. Any such process automatically satisfies (\ref{eq4}) and, if it is continuous, is a squared Bessel process by definition. By the existence of \href{\broot/2010/07/14/feller-processes/#scn_fp_thm3}{cadlag modifications for Feller processes}, we may assume that {\it X} is cadlag. It just needs to be shown that the jumps $\Delta X_t=X_t-X_{t-}$ are almost surely equal to zero. If $s_n<t\le t_n$ are a sequence of times with $t_n-s_n\to0$, then $X_{t_n}-X_{s_n}\to\Delta X_t$. From this, the following inequality is obtained, bounding the maximum jump of {\it X} over the interval $[0,t]$.
+\begin{equation}\label{eq13}
+\liminf_{n\to\infty}\sum_{k=1}^n(X_{kt/n}-X_{(k-1)t/n})^4\ge\max_{s\le t}(\Delta X_s)^4.
+\end{equation}
+We show that the left hand side converges to zero in probability. The moment generating function of $X_t-X_s$ can be computed from (\ref{eq4}),
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\exp\left(-\lambda(X_t-X_s)\right)\;\middle\vert\;\mathcal{F}_0\right]\smallskip\\
+&\displaystyle=\left(1+2\lambda(t-s)\right)^{-\frac{n}{2}}\E\left[\exp\left(\frac{-\lambda X_s}{1+2\lambda(t-s)}+\lambda X_s\right)\;\middle\vert\;\mathcal{F}_0\right]\smallskip\\
+&\displaystyle=\left(1+2\lambda(t-s)\right)^{-\frac{n}{2}}\left(1-2\lambda^\prime s\right)^{-\frac{n}{2}}\exp\left(\frac{\lambda^\prime X_0}{1-2\lambda^\prime s}\right).
+\end{array}
+$$
+where $\lambda^\prime=2\lambda^2(t-s)/(1+2\lambda(t-s))$.
+The expected value of $(X_t-X_s)^4$ conditional on $\mathcal{F}_0$ can be calculated by expanding this out as a power series and looking at the coefficient of $\lambda^4$. This is a bit messy but, noting that the expression above expands in terms of $\lambda(t-s)$ and $\lambda^2(t-s)$, we see that the coefficient of $\lambda^4$ will be equal to $(t-s)^2$ multiplied by a polynomial in {\it t}-{\it s}, {\it s} and $X_0$. Therefore,
+$$
+\E[(X_t-X_s)^4\mid\mathcal{F}_0]=O((t-s)^2)
+$$
+over any bounded range for {\it s} and {\it t}.
+Taking the expected value conditional on $\mathcal{F}_0$, it follows that the left hand side of (\ref{eq13}) goes to zero at rate $n^{-1}$. So, $\max_{s\le t}(\Delta X_s)^4$ is almost surely zero, as required. 
+\end{proof}
+
+The following result for uniformly approximating continuous functions on $\R_+$ was used in the proof that $P_t$ is a Feller transition function.
+
+\begin{lemma}\label{lem10}
+The set of linear combinations of functions of the form $x\mapsto e^{-\lambda x}$ for $\lambda>0$ is dense in $C_0(\R_+)$ (in the uniform norm).
+\end{lemma}
+\begin{proof}
+Any $f\in C_0(\R_+)$ can be written as $f(x)=g(e^{-x})$ where $g\colon[0,1]\to\R$ is continuous with $g(0)=0$. By the \href{http://en.wikipedia.org/wiki/Stone\%E2\%80\%93Weierstrass_theorem}{Stone-Weierstrass approximation theorem} there are polynomials $p_n$ converging uniformly to {\it g} on the unit interval. Replacing $p_n$ by $p_n-p_n(0)$ if necessary, we can suppose that $p_n(0)=0$. Then, $p_n(e^{-x})$ are linear combinations of functions of the form $e^{-kx}$ for $k>0$ and $p_n(e^{-x})$ converges uniformly to $f(x)$.
+\end{proof}
+
+\end{document}

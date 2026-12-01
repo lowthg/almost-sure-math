@@ -1,0 +1,319 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{L\'evy Processes}\fi
+
+\ifblog
+[caption id="" align="alignright" width="243" caption="Figure 1: A Cauchy process sample path"]<a href="\broot/2010/10/09/levy-processes/cauchyprocess-3/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/10/cauchyprocess2.png" border="0" alt="A Poisson process sample path"></a>[/caption]
+\fi\iftex
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{"../../images/1010_CauchyProcess2.png"}
+\end{center}
+\center{Figure 1: A Cauchy process sample path}
+\end{figure}
+\fi
+
+Continuous-time stochastic processes with stationary independent increments are known as \emph{L\'evy processes}. In the \href{\broot/2010/09/15/processes-with-independent-increments/}{previous post}, it was seen that processes with independent increments are described by three terms -- the covariance structure of the Brownian motion component, a drift term, and a measure describing the rate at which jumps occur. Being a special case of independent increments processes, the situation with L\'evy processes is similar. However, stationarity of the increments does simplify things a bit.
+We start with the definition.
+
+\begin{definition}[L\'evy process]\label{scn_levy_def1}
+A {\it d}-dimensional \emph{L\'evy process} {\it X} is a stochastic process taking values in $\R^d$ such that
+\begin{itemize}
+\item \emph{independent increments}: $X_t-X_s$ is independent of $\{X_u\colon u\le s\}$ for any $s<t$.
+\item \emph{stationary increments}: $X_{s+t}-X_s$ has the same distribution as $X_t-X_0$ for any $s,t>0$.
+\item \emph{continuity in probability}: $X_s\to X_t$ in probability as {\it s} tends to {\it t}.
+\end{itemize}
+\end{definition}
+
+More generally, it is possible to define the notion of a L\'evy process with respect to a given \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge0},\P)$. In that case, we also require that {\it X} is adapted to the filtration and that $X_t-X_s$ is independent of $\mathcal{F}_s$ for all $s < t$. In particular, if {\it X} is a L\'evy process according to definition \ref{scn_levy_def1} then it is also a L\'evy process with respect to its natural filtration $\mathcal{F}_t=\sigma(X_s\colon s\le t)$.
+Note that slightly different definitions are sometimes used by different authors. It is often required that $X_0$ is zero and that {\it X} has \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} sample paths. These are minor points and, as will be shown, any process satisfying the definition above will admit a cadlag modification.
+
+
+The most common example of a L\'evy process is \href{http://en.wikipedia.org/w/index.php?title=Wiener_process&oldid=390914880}{Brownian motion}, where $X_t-X_s$ is normally distributed with zero mean and variance $t-s$ independently of $\mathcal{F}_s$. Other examples include \href{\broot/2010/06/24/poisson-processes/}{Poisson processes}, \href{http://en.wikipedia.org/wiki/Compound_Poisson_process}{compound Poisson processes}, the \emph{Cauchy process}, \href{http://en.wikipedia.org/wiki/Gamma_process}{gamma processes} and the \href{http://en.wikipedia.org/wiki/Variance_gamma_process}{variance gamma process}.
+
+For example, the symmetric \href{http://en.wikipedia.org/w/index.php?title=Cauchy_distribution&oldid=397324865}{Cauchy distribution} on the real numbers with scale parameter $\gamma > 0$ has probability density function {\it p} and characteristic function $\phi$ given by,
+\begin{equation}\label{scn_levy_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle p(x)=\frac{\gamma}{\pi(\gamma^2+x^2)},\smallskip\\
+&\displaystyle\phi(a)\equiv\E\left[e^{iaX}\right]=e^{-\gamma\vert a\vert}.
+\end{array}
+\end{equation}
+From the characteristic function it can be seen that if {\it X} and {\it Y} are independent Cauchy random variables with scale parameters $\gamma_1$ and $\gamma_2$ respectively then $X+Y$ is Cauchy with parameter $\gamma_1+\gamma_2$. We can therefore consistently define a stochastic process $X_t$ such that $X_t-X_s$ has the symmetric Cauchy distribution with parameter $t-s$ independent of $\{X_u\colon u\le t\}$, for any $s < t$. This is called a Cauchy process, which is a purely discontinuous L\'evy process. See Figure 1.
+
+L\'evy processes are determined by the triple $(\Sigma,b,\nu)$, where $\Sigma$ describes the covariance structure of the Brownian motion component, {\it b} is the drift component, and $\nu$ describes the rate at which jumps occur. The distribution of the process is given by the \emph{L\'evy-Khintchine formula}, equation (\ref{scn_levy_eq3}) below.
+
+\begin{theorem}[L\'evy-Khintchine]\label{scn_levy_thm2}
+Let {\it X} be a {\it d}-dimensional L\'evy process.
+Then, there is a unique function $\psi\colon\R\to\C$ such that
+\begin{equation}\label{scn_levy_eq1}
+\E\left[e^{ia\cdot (X_t-X_0)}\right]=e^{t\psi(a)}
+\end{equation}
+for all $a\in\R^d$ and $t\ge0$. Also, $\psi(a)$ can be written as
+\begin{equation}\label{scn_levy_eq3}
+\psi(a)=ia\cdot b-\frac{1}{2}a^{\rm T}\Sigma a+\int _{\R^d}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\nu(x)
+\end{equation}
+where $\Sigma$, {\it b} and $\nu$ are uniquely determined and satisfy the following,
+\begin{enumerate}
+\item $\Sigma\in\R^{d^2}$ is a positive semidefinite matrix.
+\item $b\in\R^d$.
+\item $\nu$ is a Borel measure on $\R^d$ with $\nu(\{0\})=0$ and,
+\begin{equation}\label{scn_levy_eq4}
+\int_{\R^d}\Vert x\Vert^2\wedge 1\,d\nu(x)<\infty.
+\end{equation}
+\end{enumerate}
+Furthermore, $(\Sigma,b,\nu)$ uniquely determine all finite distributions of the process $X-X_0$.
+
+Conversely, if $(\Sigma,b,\nu)$ is any triple satisfying the three conditions above, then there exists a L\'evy process satisfying (\ref{scn_levy_eq1},\ref{scn_levy_eq3}).
+\end{theorem}\more
+\begin{proof}
+This result is a special case of \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm1}{Theorem 1} from the previous post, where it was shown that there is a continuous function $\R^d\times\R_+\to\C$, $(a,t)\mapsto\psi_t(a)$ such that $\psi_0(a)=0$ and
+$$
+\E[e^{ia\cdot(X_t-X_0)}]=e^{\psi_t(a)}.
+$$
+Using independence and stationarity of the increments of {\it X},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle e^{\psi_{s+t}(a)}&\displaystyle=\E[e^{ia\cdot(X_{s+t}-X_t)}e^{ia\cdot(X_t-X_0}]\smallskip\\
+&\displaystyle=\E[e^{ia\cdot(X_s-X_0)}]\E[e^{ia\cdot(X_t-X_0)}]\smallskip\\
+&\displaystyle=e^{\psi_s(a)+\psi_t(a)}.
+\end{array}
+$$
+So, $\psi_{s+t}=\psi_s+\psi_t$ and, by continuity in {\it t}, this gives $\psi_t(a)=t\psi_1(a)$. Taking $\psi(a)\equiv\psi_1(a)$ gives (\ref{scn_levy_eq1}).
+
+Again using Theorem 1 of the previous post, there is a uniquely determined triple $(\tilde\Sigma,\tilde b,\mu)$ such that
+\begin{equation}\label{scn_levy_eq5}
+t\psi(a)=ia\cdot\tilde b_t-\frac12a^{\rm T}\tilde\Sigma_t a+\int_{\R^d\times[0,t]}\left(e^{ia\cdot x}-1-\frac{ia\cdot x}{1+\Vert x\Vert}\right)\,d\mu(x,s).
+\end{equation}
+Here, $t\mapsto\tilde\Sigma_t$ is a continuous function from $\R_+$ to $\R^{d^2}$ such that $\tilde\Sigma_t-\tilde\Sigma_s$ is positive semidefinite for all $t > s$. Also, $t\mapsto\tilde b_t$ is a continuous function from $\R_+$ to $\R^d$ and $\mu$ is a Borel measure on $\R^d\times\R_+$ with $\mu(\{0\}\times\R_+)=0$ and
+$$
+\int_{\R^d\times[0,t]}\Vert x\Vert^2\wedge1\,d\mu(x,s) < \infty.
+$$
+Taking $\Sigma=\tilde\Sigma_1$, $b=\tilde b_1$ and defining $\nu$ by $\nu(S)=\mu(S\times[0,1])$ it can be seen that (\ref{scn_levy_eq3}) follows from (\ref{scn_levy_eq5}) with $t=1$, and that $(\Sigma,b,\nu)$ satisfy the required conditions.
+Conversely, if (\ref{scn_levy_eq3}) is satisfied, then taking $\tilde\Sigma_t=t\Sigma$, $\tilde b_t=tb$ and $d\mu(x,t)=d\nu(x)\,dt$ gives (\ref{scn_levy_eq5}). Then, uniqueness of $(\tilde\Sigma,\tilde b,\mu)$ implies that $(\Sigma,b,\nu)$ are uniquely determined by (\ref{scn_levy_eq3}).
+
+Finally, if $(\Sigma,b,\nu)$ satisfy the required conditions, then taking $\tilde\Sigma_t=t\Sigma$, $\tilde b_t=tb$ and $d\mu(x,t)=d\nu(x)\,dt$, Theorem 1 of the previous post says that there exists an independent increments process satisfying (\ref{scn_levy_eq5}). This is then the required L\'evy process.
+\end{proof}
+
+The measure $\nu$ above is called the \emph{L\'evy measure} of {\it X}, $(\Sigma,b,\nu)$ are referred to as the \emph{characteristics} of {\it X}, and it is said to be \emph{purely discontinuous} if $\Sigma=0$. Note that a L\'evy process with zero L\'evy measure $\nu=0$ satisfies $\psi(a)=ia\cdot b-\frac12a^{\rm T}\Sigma a$, so is a Brownian motion with covariance matrix $\Sigma$ and drift $b$.
+
+As an example, consider the purely discontinuous real-valued L\'evy process with characteristics $(0,0,\nu)$ and $d\nu(x)=\frac{dx}{\pi x^2}$. This satisfies (\ref{scn_levy_eq4}), so determines a well-defined process. Using the L\'evy-Khintchine formula we can compute its characteristic function,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\psi(a)&\displaystyle=\int_{-\infty}^\infty\left(e^{ia\cdot x}-1-\frac{iax}{1+\vert x\vert}\right)\frac{dx}{\pi x^2}\smallskip\\
+&\displaystyle=-\frac{4}{\pi}\int_0^\infty\frac{\sin^2(ax/2)}{x^2}\,dx\smallskip\\
+&\displaystyle=-\frac{2\vert a\vert}{\pi}\int_0^\infty\frac{\sin^2 y}{y^2}\,dy=-\vert a\vert.
+\end{array}
+$$
+Here, the identity $e^{iax}+e^{-iax}-2=-4\sin^2(ax/2)$ is being used followed by the substitution $y=\vert a\vert x/2$. Comparing this with the characteristic function (\ref{scn_levy_eq1}) of the Cauchy distribution shows that {\it X} is the Cauchy process.
+
+As mentioned above, L\'evy processes are often taken to be cadlag by definition. However, \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{Theorem 2} of the previous post states that all independent increments processes which are continuous in probability have a cadlag version.
+
+\begin{theorem}\label{scn_levy_thm3}
+Every L\'evy process has a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag modification}.
+\end{theorem}
+
+We can go further than this.
+
+\begin{theorem}\label{scn_levy_thm4}
+Every cadlag L\'evy process is a \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingale}.
+\end{theorem}
+\begin{proof}
+\href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{Theorem 2} of the previous post states that a cadlag L\'evy process {\it X} decomposes as $X_t=bt+W+Y$ where {\it Y} is a semimartingale and {\it W} is a continuous centered Gaussian process with independent increments, hence a martingale. So, {\it W} \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_thm1}{is a semimartingale} and so is {\it X}.
+\end{proof}
+
+The characteristics of a L\'evy process fully determine its finite distributions since, by equation (\ref{scn_levy_eq3}), they determine the characteristic function of the increments of the process. The following theorem shows how the characteristics relate to the paths of the process and, in particular, the L\'evy measure $\nu$ does indeed describe the jumps.
+This is just a specialization of \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{Theorem 2} of the previous post to the stationary increments case.
+
+\begin{theorem}\label{scn_levy_thm5}
+Let {\it X} be a cadlag d-dimensional L\'evy process with characteristics $(\Sigma,b,\nu)$. Then,
+\begin{enumerate}
+\item The process
+\begin{equation}\label{scn_levy_eq6}
+Y_t=X_t-X_0-\sum_{s\le t}\Delta X_s\Vert\Delta X_s\Vert / ( 1 + \Vert\Delta X_s\Vert)
+\end{equation}
+is integrable, and $\E[Y_t]=tb$. Furthermore, $Y_t-bt$ is a martingale.
+\item The \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_thm1}{quadratic variation} of {\it X} has continuous part $[X^i,X^j]^c_t=t\Sigma^{ij}$.
+\item For any nonnegative measurable $f\colon\mathbb{R}^d\to\mathbb{R}$,
+$$
+t\nu(f)=\E\left[\sum_{s\le t}1_{\{\Delta X_s\not=0\}}f(\Delta X_s)\right].
+$$
+In particular, for any measurable $A\subseteq\R^d$ the process
+\begin{equation}\label{scn_levy_eq7}
+X^A_t\equiv\sum_{s\le t}1_{\{\Delta X_s\in A\setminus\{0\}\}}
+\end{equation}
+is almost surely infinite for all $t > 0$ whenever $\nu(A)$ is infinite, otherwise it is a \href{\broot/2010/06/24/poisson-processes/#scn_pp_def1}{homogeneous Poisson process} of rate $\nu(A)$. If $A_1,A_2,\ldots,A_n$ are disjoint measurable subsets of $\R^d$ then $X^{A_1},\ldots,X^{A_n}$ are independent processes.
+
+Furthermore, letting $\mathcal{P}$ be the \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable sigma-algebra} and
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\R^d\times\R_+\times\Omega\to\R,\smallskip\\
+&\displaystyle(x,t,\omega)\mapsto f(x,t)(\omega)
+\end{array}
+$$
+be $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable such that $f(0,t)=0$ and $\int_0^t\int_{\R^d}\vert f(x,s)\vert\,d\nu(x)ds$ is integrable (resp. \href{\broot/2009/12/23/localization/#scn_local_def4}{locally integrable}) then,
+\begin{equation}\label{scn_levy_eq8}
+M^f_t\equiv\sum_{s\le t}f(\Delta X_s,s)-\int_0^t\int_{\R^d}f(x,s)\,d\nu(x)ds
+\end{equation}
+is a martingale (resp. \href{\broot/2009/12/24/local-martingales/}{local martingale}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first statement follows directly from the first statement of \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{Theorem 2} of the previous post.
+
+Now apply the decomposition $X=bt+W+Y$ from the second statement of Theorem 2 of the previous post, where {\it W} has quadratic variation $[W^i,W^j]_t=\Sigma^{ij}t$ and {\it Y} satisfies $[Y^i,Y^j]^{\rm c}=0$. This gives $[X^i,X^j]^{\rm c}_t=[W^i,W^j]_t=\Sigma^{ij}t$ as required.
+
+For the third statement above, define the measure $d\mu(x,t)=d\nu(x)\,dt$ on $\R^d\times\R_+$. By the third statement of Theorem 2 of the previous post,
+$$
+\E\left[\sum_{s\le t}1_{\{\Delta X_s\not=0\}}f(\Delta X_s)\right]=\int f(x,s)1_{\{s\le t\}}\,d\mu(x,s)=t\nu(f).
+$$
+Also, as stated in Theorem 2 of the previous post, for a measurable $A\subseteq\R^d\times\R_+$, the random variable
+$$
+\eta(A)\equiv\sum_{t > 0}1_{\{\Delta X_t\not=0,(\Delta X_t,t)\in A\}}
+$$
+is almost surely infinite whenever $\mu(A)=\infty$ and Poisson distributed of rate $\mu(A)$ otherwise. Furthermore, $\eta(A_1),\ldots,\eta(A_n)$ are independent whenever $A_1,\ldots,A_n$ are disjoint measurable subsets of $\R^d\times\R_+$. We can apply this to the process $X^A_t=\eta(A\times[0,t])$ defined by (\ref{scn_levy_eq7}).
+
+If $A\subseteq\R^d$ satisfies $\nu(A)=\infty$ then $\mu(A\times[0,t])=t\nu(A)$ is infinite for all $t > 0$, so $X^A_t$ is almost surely infinite. On the other hand, if $\nu(A)$ is finite, consider a sequence of times $0\le t_0 < t_1 <\cdots < t_n$. The increments of $X^A$ are $X^A_{t_k}-X^A_{t_{k-1}}=\eta(A\times(t_{k-1},t_k])$ which are independent and Poisson distributed with rates $\mu(A\times(t_{k-1},t_k])=\nu(A)(t_k-t_{k-1})$. So, $X^A$ is a homogeneous Poisson process of rate $\nu(A)$.
+
+If $A_1,\ldots,A_n$ are disjoint measurable subsets of $\R^d$, then $X^{A_k}$ are Poisson processes (whenever $\nu(A_k) < \infty$) and, by construction, no two can ever jump simultaneously. So, \href{\broot/2010/06/24/poisson-processes/#scn_pp_lem8}{they are independent}.
+
+Finally, that (\ref{scn_levy_eq8}) is a (local) martingale is given by the final statement of Theorem 2 of the previous post.
+\end{proof}
+
+The following characterization of the purely discontinuous L\'evy processes is an immediate consequence of the second statement of Theorem \ref{scn_levy_thm5}.
+
+\begin{corollary}\label{scn_levy_cor6}
+A cadlag L\'evy process {\it X} is purely discontinuous if and only if its quadratic variation has zero continuous part, $[X^i,X^j]^{\rm c}=0$.
+\end{corollary}
+
+Any L\'evy process decomposes uniquely into its continuous and purely discontinuous parts.
+
+\begin{lemma}\label{scn_levy_lem7}
+A cadlag L\'evy process {\it X} decomposes uniquely as $X=W+Y$ where {\it W} is a continuous centered Gaussian process with independent increments, $W_0=0$, and {\it Y} is a purely discontinuous L\'evy process. 
+
+Furthermore, {\it W} and {\it Y} are independent and if {\it X} has characteristics $(\Sigma,b,\nu)$ then {\it W} and {\it Y} have characteristics $(\Sigma,0,0)$ and $(0,b,\nu)$ respectively.
+\end{lemma}
+\begin{proof}
+\href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_thm2}{Theorem 2} of the previous post says that {\it X} decomposes uniquely as $X_t=bt+W_t+\tilde Y_t$ where {\it W} is a continuous centered Gaussian process with independent increments, $W_0=0$, and {\it Y} is a semimartingale with independent increments whose quadratic variation has zero continuous part $[Y^i,Y^j]^{\rm c}=0$. Furthermore, {\it W} and $\tilde Y$ are independent L\'evy processes with characteristics $(\Sigma,0,0)$ and $(0,0,\nu)$ respectively.
+
+So, taking $Y_t=bt+\tilde Y$ gives the required decomposition, satisfying the required properties. Conversely, supposing that $X=W^\prime+Y^\prime$ is any other such decomposition, uniqueness of the decomposition $X_t=bt+W_t+\tilde Y_t=bt + W^\prime_t+(Y^\prime_t-bt)$ gives $W=W^\prime$ and $Y^\prime_t=\tilde Y_t+bt=Y_t$.
+\end{proof}
+
+
+Recall that for any independent increments process {\it X} which is continuous in probability, the space-time process $(X_t,t)$ \href{\broot/2010/09/15/processes-with-independent-increments/#scn_ind_lem3}{is Feller}. For L\'evy processes, where the increments of {\it X} are stationary, we can use a very similar proof to show that {\it X} itself is a Feller process.
+
+
+\begin{lemma}\label{scn_levy_lem8}
+Let {\it X} be a d-dimensional L\'evy process. For each $t\ge0$ define the \href{\broot/2010/07/12/markov-processes/#scn_mp_def1}{transition probability} $P_t$ on $\R^d$ by
+$$
+P_tf(x)=\E\left[f(X_t-X_0+x)\right]
+$$
+for nonnegative measurable $f\colon\R^d\to\R$.
+
+Then, {\it X} is a Markov process with Feller transition function $\{P_t\}_{t\ge0}$.
+\end{lemma}
+\begin{proof}
+To show that $P_t$ defines a \href{\broot/2010/07/12/markov-processes/#scn_mp_def2}{Markov transition function}, the Chapman-Kolmogorov equations $P_sP_t=P_{s+t}$ need to be verified. The stationary independent increments property gives
+\begin{equation}\label{scn_levy_eq9}
+P_tf(x)=\E[f(X_{s+t}-X_s+x)]=\E[f(X_{s+t}-X_s+x)\mid\mathcal{F}_s]
+\end{equation}
+for times $s,t\ge 0$. As the expectation is conditioned on $\mathcal{F}_s$, we can replace {\it x} by any $\mathcal{F}_s$-measurable random variable. In particular,
+$$
+P_tf(X_s-X_0+x)=\E[f(X_{s+t}-X_0+x)\mid\mathcal{F}_s].
+$$
+This gives
+$$
+P_sP_tf(x)=\E[P_tf(X_s-X_0+x)]=\E[f(X_{s+t}-X_0+x)]=P_{s+t}f(x)
+$$
+as required. So, $P_t$ defines a Markov transition function. Replacing {\it x} by $X_s$ in (\ref{scn_levy_eq9}) gives
+$$
+P_tf(X_s)=\E[f(X_{s+t}\mid\mathcal{F}_s],
+$$
+so {\it X} is Markov with transition function $P_t$.
+
+It only remains needs to be shown that $P_t$ is Feller. That is, for $f\in C_0(\R^d)$, $P_tf\in C_0(\R^d)$ and $P_tf(x)\to f(x)$ as $t\to0$. Letting $x_n\in\R^d$ tend to a limit $x$, bounded convergence gives
+$$
+P_tf(x_n)=\E[f(X_t-X_0+x_n)]\to\E[f(X_t-X_0+x)]=P_tf(x)
+$$
+as $n\to\infty$. So, $P_tf$ is continuous. Similarly, if $\Vert x_n\Vert\to\infty$ then $f(X_t-X_0+x_n)$ tends to zero, giving $P_tf(x_n)\to0$. So, $P_tf$ is in $C_0(\R^d)$.
+
+Finally, if $t_n\ge0$ is a sequence of times tending to zero then $X_{t_n}\to X_0$ in probability, giving
+$$
+P_{t_n}f(x)=\E[f(X_{t_n}-X_0+x)]\to f(x)
+$$
+as required.
+\end{proof}
+
+Finally, we can calculate the \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_sec2}{infinitesimal generator} of a L\'evy process in terms of its characteristics.
+
+\begin{theorem}\label{scn_levy_thm9}
+Let {\it X} be a d-dimensional L\'evy process with characteristics $(\Sigma,b,\nu)$ and define the operator {\it A} on the bounded and twice continuously differentiable functions $C^2_b(\R^d)$ from $\R^d$ to $\R$ as
+\begin{equation}\label{scn_levy_eq10}
+Af(x) = b^if_i(x) - \frac12\Sigma^{ij}f_{ij}(x)+\int\left(f(x+y)-f(x)-\frac{y^if_i(x)}{1+\Vert y\Vert}\right)\,d\nu(y).
+\end{equation}
+Then,
+$$
+M_t=f(X_t)-\int_0^t Af(X_s)\,ds
+$$
+is a local martingale for all $f\in C^2_b(\R^d)$.
+\end{theorem}
+
+In equation (\ref{scn_levy_eq10}) the summation convention is being used, so that if {\it i} or {\it j} appears twice in a single term then it is summed over the range $1,2,\ldots,d$.
+
+\begin{proof}
+Apply the \href{\broot/2010/01/25/the-generalized-ito-formula/#scn_genito_thm1}{generalized Ito formula} to $f(X)$,
+\begin{equation}\label{scn_levy_eq11}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle dM_t=&\displaystyle f_i(X_{t-})(dX^i_t -b^i\,dt)+\frac12f_{ij}(X_{t-})(d[X^i,X^j]^{\rm c}_t-\Sigma^{ij}\,dt)\smallskip\\
+&\displaystyle+\left(\Delta f(X_t)-f_i(X_{t-})\Delta X^i_t\right)\smallskip\\
+&\displaystyle\qquad-\int\left(f(X_t+y)-f(X_{t-})-\frac{y^if_i(X_t)}{1+\Vert y\Vert}\right)\,d\nu(y)dt.
+\end{array}
+\end{equation}
+Now define the $\mathcal{B}(\R^d)\otimes\mathcal{P}$-measurable function {\it g} by
+$$
+g(y,t)=f(X_{t-}+y)-f(X_{t-})-y^if_i(X_{t-})/(1+\Vert y\Vert)
+$$
+and let $M^g$ be the local martingale defined as in (\ref{scn_levy_eq8}). Also, define {\it Y} by (\ref{scn_levy_eq6}). Then, using the identity $[X^i,X^j]^{\rm c}_t=\Sigma^{ij}t$, equation (\ref{scn_levy_eq11}) can be rewritten as
+$$
+dM_t = f_i(X_{t-})\,d(Y^i_t-b^it)-dM^g_t.
+$$
+As $Y_t-bt$ is a martingale, this shows that {\it M} is a local martingale.
+\end{proof}
+
+In particular, if {\it f} is in the space $C^2_0(\R^d)$ of twice continuously differentiable functions vanishing at infinity and $Af\in C_0(\R^d)$ then Theorem \ref{scn_levy_thm9} shows that {\it f} is \href{\broot/2010/07/19/properties-of-feller-processes/#scn_fpp_thm15}{in the domain of the generator} of the Feller process {\it X}, and {\it A} is the infinitesimal generator. So,
+$$
+Af=\lim_{t\to0}\frac1t\left(P_tf-f\right),
+$$
+where convergence is uniform on $\R^d$. For any L\'evy process for which the distribution of $X_t$ is known, this allows us to compute $Af$ and, then, read off the L\'evy characteristics. In particular, if $f\colon\R^d\to\R$ is twice continuously differentiable with compact support contained in $\R^d\setminus\{0\}$ then,
+$$
+\nu(f) = Af(0)=\lim_{t\to0}\frac1t\E[f(X_t-X_0)].
+$$
+Applying this to the Cauchy process, where $X_t$ has probability density function $t/\pi(t^2+x^2)$, gives
+$$
+\nu(f)=\lim_{t\to0}\int_{-\infty}^\infty\frac{f(x)}{\pi(t^2+x^2)}\,dx = \int_{-\infty}^\infty\frac{f(x)}{\pi x^2}\,dx.
+$$
+So, the Cauchy process has L\'evy measure $d\nu(x)=dx/(\pi x^2)$, agreeing with the previous computation.
+\end{document}

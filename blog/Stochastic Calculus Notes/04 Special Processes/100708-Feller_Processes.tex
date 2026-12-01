@@ -1,0 +1,270 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Feller processes}\fi
+
+The definition of \href{\broot/2010/07/12/markov-processes/}{Markov processes}, as given in the previous post, is much too general for many applications. However, many of the processes which we study also satisfy the much stronger \href{http://en.wikipedia.org/wiki/Feller_process}{Feller} property. This includes \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion}, \href{\broot/2010/06/24/poisson-processes/}{Poisson processes}, \href{http://en.wikipedia.org/wiki/L\%C3\%A9vy_process}{L\'evy processes} and \href{http://en.wikipedia.org/wiki/Bessel_process}{Bessel processes}, all of which are considered in these notes.
+Once it is known that a process is Feller, many useful properties follow such as, the existence of \href{\broot/2009/12/18/cadlag-modifications/}{cadlag modifications}, the \href{http://en.wikipedia.org/w/index.php?title=Markov_property&oldid=369060749#Strong_Markov_Property}{strong Markov property}, quasi-left-continuity and right-continuity of the filtration.
+In this post I give the definition of Feller processes and prove the existence of cadlag modifications, leaving the further properties until the next post.
+
+The definition of Feller processes involves putting continuity constraints on the \href{\broot/2010/07/12/markov-processes/#scn_mp_def2}{transition function}, for which it is necessary to restrict attention to processes lying in a topological space $(E,\mathcal{T}_E)$. It will be assumed that {\it E} is \href{http://en.wikipedia.org/wiki/Locally_compact_space}{locally compact}, \href{http://en.wikipedia.org/wiki/Hausdorff_space}{Hausdorff}, and has a \href{http://en.wikipedia.org/wiki/Base_\%28topology\%29}{countable base} (lccb, for short). Such spaces always possess a countable collection of nonvanishing continuous functions $f\colon E\to\R$ which \href{http://en.wikipedia.org/wiki/Separating_set}{separate the points} of {\it E} and which, by Lemma \ref{scn_fp_lem6} below, helps us construct cadlag modifications.
+Lccb spaces include many of the topological spaces which we may want to consider, such as $\R^n$, topological manifolds and, indeed, any open or closed subset of another lccb space. Such spaces are always \href{http://en.wikipedia.org/wiki/Polish_space}{Polish spaces}, although the converse does not hold (a Polish space need not be locally compact).
+
+Given a topological space {\it E}, $C_0(E)$ denotes the continuous real-valued functions \href{http://en.wikipedia.org/wiki/Vanish_at_infinity}{vanishing at infinity}. That is, $f\colon E\to\R$ is in $C_0(E)$ if it is continuous and, for any $\epsilon>0$, the set $\{x\colon \vert f(x)\vert\ge\epsilon\}$ is compact. Equivalently, its extension to the \href{http://en.wikipedia.org/wiki/Alexandroff_extension}{one-point compactification} $E^*=E\cup\{\infty\}$ of {\it E} given by $f(\infty)=0$ is continuous.
+The set $C_0(E)$ is a \href{http://en.wikipedia.org/wiki/Banach_space}{Banach space} under the uniform norm,
+$$
+\Vert f\Vert\equiv\sup_{x\in E}\vert f(x)\vert.
+$$
+We can now state the general definition of Feller transition functions and processes. A topological space $(E,\mathcal{T}_E)$ is also regarded as a measurable space by equipping it with its Borel sigma algebra $\mathcal{B}(E)=\sigma(\mathcal{T})$, so it makes sense to talk of transition probabilities and functions on {\it E}.
+
+\begin{definition}\label{scn_fp_def1}
+Let {\it E} be an lccb space. Then, a transition function $\{P_t\}_{t\ge 0}$ is \emph{Feller} if, for all $f\in C_0(E)$,
+\begin{enumerate}
+\item $P_tf\in C_0(E)$.
+\item $t\mapsto P_tf$ is continuous with respect to the norm topology on $C_0(E)$.
+\item $P_0f=f$.
+\end{enumerate}
+A Markov process {\it X} whose transition function is Feller is a \emph{Feller process}.
+\end{definition}\more
+
+Note: Feller processes, as defined here, are sometimes referred to as \emph{Feller-Dynkin} processes (and similarly for Feller transition functions). The term Feller process is sometimes used to refer to the more general class of processes obtained by replacing $C_0(E)$ by the space $C_b(E)$ of continuous bounded functions in the definition above. I am following the terminology used by Revuz and Yor (\href{http://books.google.co.uk/books?id=1ml95FLM5koC&lpg=PP1&dq=Continuous\%20Martingales\%20and\%20Brownian\%20Motion&pg=PP1#v=onepage&q&f=false}{Continuous Martingales and Brownian Motion}).
+
+The first condition says that, if {\it X} is a Feller process and $s<t$ then, the conditional distribution of $X_t$ depends on $X_s$ in a continuous sense. Also, as $P_tf\in C_0(E)$ vanishes at infinity, if {\it S} is a compact subset of {\it E}, then the probability that $X_t\in S$ will vanish conditional on $X_s$ being far away. That is, we can find compact sets $S^\prime$ such that $\P(X_t\in S\;\vert X_s\not\in S^\prime)$ is as small as we like.
+
+Examples of Feller processes include,
+\begin{enumerate}
+\item standard Brownian motion, with the transition function
+$$
+P_tf(x)=\frac{1}{\sqrt{2\pi t}}\int e^{-\frac{1}{2t}(y-x)^2}f(y)\,dy.
+$$
+\item \href{\broot/2010/06/24/poisson-processes/}{Poisson processes} of rate $\lambda$, with the transition function
+$$
+P_tf(x)=\sum_{n=0}^\infty\frac{\lambda^nt^n}{n!}e^{-\lambda t}f(x+n).
+$$
+\end{enumerate}
+
+More generally, as we will see in a later post, all $\R^n$-valued processes with stationary independent increments (i.e., L\'evy processes) are Feller. In fact, all processes which are continuous in probability and have independent increments, even if they are not stationary, have a Feller space-time process $(t,X_t)$.
+
+Another situation in which Feller processes arise is from stochastic differential equations. Consider the SDE,
+$$
+dX^i_t=\sum_{j=1}^ma_{ij}(X_t)\,dB_t^j+b_i(X_t)\,dt,
+$$
+($i=1,\ldots,n$) for an {\it n}-dimensional process {\it X}, an {\it m}-dimensional Brownian motion {\it B}, and Lipschitz-continuous functions $a_{ij},b\colon\R^n\to\R$. As previously shown, such SDEs have a \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/#scn_sde_thm1}{unique solution} for any initial value $X_0=x$. We can then define $P_t(x,\cdot)$ to be the distribution of $X_t$, in which case {\it X} is Markov with transition function $\{P_t\}_{t\ge0}$. By \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/#scn_sde_thm2}{continuity of solutions} with respect to the initial value {\it x}, it can be seen that $P_tf$ will be continuous for $f\in C_0(\R^n)$. Next, as the coefficients are Lipschitz, they cannot grow any faster then linearly as $\Vert x\Vert\to\infty$. From this, it can be shown that, by making $x$ large, the probability of $X_t$ being in some fixed bounded region can be made as small as possible (this can be proven using a similar method as showing that SDEs with linearly bounded coefficients \href{\broot/2010/02/25/sdes-with-locally-lipschitz-coefficients/#scn_sdell_thm3}{cannot explode}). So, $P_tf\in C_0(\R^n)$. Furthermore, continuity of such processes implies that $P_tf(x)$ will be a continuous function of {\it t} which, as we will show, implies that $\{P_t\}$ is a Feller transition function.
+
+The second condition of Definition \ref{scn_fp_def1}, that $t\mapsto P_tf$ is continuous under the norm topology, can sometimes be quite tricky to prove. Fortunately, this is not necessary, as it turns out to be equivalent to a seemingly much weaker condition. That is, as stated in Theorem \ref{scn_fp_thm7} below, it is enough to show that $P_tf(x)\to f(x)$ as $t\to 0$, for each $f\in C_0(E)$. In particular, in the examples of Feller processes mentioned above, this property is implied by continuity in probability.
+
+Definition \ref{scn_fp_def1} generalizes to sub-Markovian transition functions, where it is not assumed that $P_t(x,\cdot)$ are probability measures. Instead, the inequality $P_t(x,E)\le1$ imposed, so the probabilities could sum to less than one. As with general sub-Markovian transition functions, it is possible to extend the state space by adding a cemetery or coffin state $\Delta$, and setting $E_\Delta=E\cup\{\infty\}$. The open sets defining the topology on this space consists of the subsets $A\subseteq E_\Delta$ such that $A\setminus\{\Delta\}$ is open in {\it E}. Equivalently, $\Delta$ is an isolated point and the subspace topology on {\it E} agrees with the original topology. Then, $E_\Delta$ is also an lccb space and defining $P^\Delta_t$ \href{\broot/2010/07/12/markov-processes/#scn_mp_eq4}{as before},
+\begin{equation}\label{scn_mp_eq1}
+P_t^\Delta f(x)=\begin{cases}
+P_tf\vert_E(x)+(1-P_t(x,E))f(\Delta),&\textrm{if }x\in E,\\
+f(\Delta),&\textrm{if }x=\Delta,
+\end{cases}
+\end{equation}
+gives a Feller transition function on $E_\Delta$ describing a process which can jump to the state $\Delta$, and remain there.
+
+The definition of Feller transition functions can be considered in the more general context of continuous linear semigroups on the Banach space $C_0(E)$. If $\mu$ is a probability measure on {\it E} then its integral, $\mu(f)\equiv\int f\,d\mu$ defines a linear map from $C_0(E)$ to $\R$. The converse is given by the \href{http://en.wikipedia.org/w/index.php?title=Riesz_representation_theorem&oldid=371046134#The_representation_theorem_for_the_dual_of_C0.28X.29}{Riesz representation theorem}, which I state here without proof.
+
+\begin{theorem}[Riesz-Markov]\label{scn_fp_thm2}
+Let {\it E} be a locally compact Hausdorff space and $L\colon C_0(E)\to\R$ be a continuous linear functional. Then, there is a unique regular (finite signed) measure $\mu$ on {\it E} such that $Lf=\mu(f)$. Furthermore, $\Vert L\Vert = \vert\mu\vert(E)$.
+\end{theorem}
+
+The condition that $\mu$ is regular is not important here, as all finite signed measures on the Borel sigma-algebra are regular in the case of lccb spaces. Then $\mu$ is a probability measure if and only if {\it L} is positive and $\Vert L\Vert=1$. Similarly, a positive linear function $L\colon C_0(E)\to C_0(E)$ uniquely defines a transition kernel {\it N} such that $Lf=Nf$. The property that $N(x,E)=1$, so that {\it N} is a transition probability is a bit trickier to state in terms of {\it L}. However, the inequality $\Vert L\Vert\le1$ is equivalent to $N(x,E)\le1$, allowing us to define sub-Markovian transition functions.
+A sub-Markovian Feller transition function $\{P_t\}_{t\ge0}$ uniquely defines a \href{http://en.wikipedia.org/wiki/Strongly_continuous_semigroup}{strongly continuous semigroup} of positive linear operators $\{L_t\}_{t\ge0}$ on $C_0(E)$ such that $\Vert L_t\Vert\le1$, simply by setting $L_tf=P_tf$. Conversely, applying the Riesz representation theorem, every such semigroup arises in this way from a unique sub-Markovian Feller transition function.
+
+The main property of Feller processes, which we concentrate on here, is that they always have cadlag modifications.
+
+\begin{theorem}\label{scn_fp_thm3}
+Any Feller process has a cadlag modification.
+\end{theorem}
+
+The proof of this is given below. A consequence is that any Feller transition function $\{P_t\}$ can be realized on the space of cadlag functions from $\R_+$ to {\it E}. This is a big improvement over \href{\broot/2010/07/12/markov-processes/#scn_mp_thm5}{Theorem 5} of the previous post, which applied to arbitrary transition functions but did not impose any properties on the paths of the process.
+
+\begin{corollary}\label{scn_fp_cor4}
+Let {\it E} be an lccb space and $\Omega\subseteq E^{\R_+}$ be the space of cadlag functions from $\R_+$ to {\it E}. Denote its coordinate process by $X_t(\omega)\equiv\omega(t)$, let $\mathcal{F}^0$ be the sigma-algebra on $\Omega$ generated by $\{X_t\colon t\in\R_+\}$ and, for each $t\ge 0$, let $\mathcal{F}^0_t$ be the sigma-algebra generated by $\{X_s\colon s\le t\}$.
+
+Then, for any Feller transition function $\{P_t\}$ and probability measure $\mu$ on {\it E}, there is a unique probability measure on $(\Omega,\mathcal{F}^0)$ with respect to which {\it X} is a Feller process with the given transition function and with initial distribution $X_0\sim\mu$.
+\end{corollary}
+\begin{proof}
+By \href{\broot/2010/07/12/markov-processes/#scp_mp_lem3}{Lemma 3} of the previous post the measure $\P$, if it exists, is unique. We just need to construct one such measure.
+
+Let $\Omega^\prime=E^{\R_+}$ with coordinate process $X^\prime$ generating the sigma algebra $\mathcal{F}^\prime$ so that, by \href{\broot/2010/07/12/markov-processes/#scn_mp_thm5}{Theorem 5} of the previous post, there is a probability measure $\P^\prime$ on $(\Omega^\prime,\mathcal{F}^\prime)$ with respect to which $X^\prime$ is Markov with the given transition function and initial distribution.
+Then, by Theorem \ref{scn_fp_thm3}, $X^\prime$ has a cadlag modification {\it Y}, say. As {\it Y} is cadlag, it defines a map $Y\colon\Omega^\prime\to\Omega$. Let $\P(A)\equiv\P^\prime(Y^{-1}(A))$ be the measure induced on $(\Omega,\mathcal{F}^0)$ by this map. So {\it X} has the same distribution under $\P$ as {\it Y} does under $\P^\prime$, and hence is Markov with the given transition function and initial distribution.
+\end{proof}
+
+We now move on to the proof that Feller processes have cadlag versions. This will be split up into a couple of lemmas, the idea being to show that certain functions of Feller processes are supermartingales and, hence, \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{existence of cadlag modifications} for supermartingales can be applied.
+
+For each $\lambda>0$, the \href{http://en.wikipedia.org/wiki/Resolvent_formalism}{resolvent} $R_\lambda$ of a transition function $\{P_t\}_{t\ge 0}$ on a measurable space $(E,\mathcal{E})$ is the kernel defined by
+\begin{equation}\label{scn_fp_eq2}
+R_\lambda f(x)=\int_0^\infty e^{-\lambda t}P_tf(x)\,dt,
+\end{equation}
+for each bounded measurable $f\colon E\to\R$. For this to be well-defined, it is only necessary that $t\mapsto P_t f(x)$ is measurable, which is true for Feller processes (since it is continuous for $f\in C_0(E)$).
+If $f\in C_0(E)$ and the transition function $\{P_t\}$ is Feller then, using dominated convergence inside the integral in (\ref{scn_fp_eq2}), $R_\lambda f(x_n)\to R_\lambda f(x)$ for any sequence $x_n\to x$ and $R_\lambda f(x_n)\to 0$ for $x_n$ tending to the point at infinity. So, $R_\lambda f\in C_0(E)$.
+
+The resolvent identity
+$$
+R_\lambda R_\mu = R_\mu R_\lambda = \frac{R_\lambda-R_\mu}{\mu-\lambda}
+$$
+for $\lambda\not=\mu$ follows directly from applying the definition (\ref{scn_fp_eq2}) and applying  a change of variables. Alternatively, applying the substitution $s=\lambda t$ to (\ref{scn_fp_eq2}) gives
+\begin{equation}\label{scn_fp_eq3}
+\lambda R_\lambda f(x) = \int_0^\infty e^{-s}P_{s/\lambda} f(x)\,ds.
+\end{equation}
+In particular, for a Feller transition function, dominated convergence shows that $\Vert\lambda R_\lambda f-f\Vert\to 0$ as $\lambda\to\infty$ for any $f\in C_0(E)$. Also, equation (\ref{scn_fp_eq3}) implies that $\lambda R_\lambda$ is a transition probability.
+
+The resolvent helps us find functions of the process which are supermartingales.
+
+\begin{lemma}\label{scn_fp_lem5}
+Let {\it X} be a Markov process taking values in {\it E} and with transition function $\{P_t\}$. Then, for any nonnegative, bounded and measurable $f\colon E\to\R$ and $\lambda>0$,
+$$
+M_t\equiv e^{-\lambda t}R_\lambda f(X_t)
+$$
+is a supermartingale.
+\end{lemma}
+\begin{proof}
+Expression (\ref{scn_fp_eq2}) for the resolvent gives
+\begin{equation}\label{scn_fp_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle e^{-\lambda t}P_tR_\lambda f &\displaystyle= \int_0^\infty e^{-\lambda (s+t)}P_{t+s}f\,ds\smallskip\\
+&\displaystyle=R_\lambda f - \int_0^t e^{-\lambda s}P_sf\,ds.
+\end{array}
+\end{equation}
+So, if {\it X} is Markov with the given transition function and {\it f} is nonnegative then,
+$$
+P_tR_\lambda f\le e^{\lambda t}R_\lambda f.
+$$
+Applying this to the conditional expectation of {\it M},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[M_t\;\vert\mathcal{F}_s]&\displaystyle=e^{-\lambda t}\E[R_\lambda f(X_t)\;\vert\mathcal{F}_s]
+\smallskip\\
+&\displaystyle=e^{-\lambda t}P_{t-s}R_\lambda f(X_s)\smallskip\\
+&\displaystyle\le e^{-\lambda s}R_\lambda f(X_s)=M_s.
+\end{array}
+$$
+\end{proof}
+
+Next, it can be shown that if $f(X)$ has a cadlag modification for enough functions $f\in C_0(E)$, then {\it X} itself must have a cadlag modification. This does, however, require the state space to be compact.
+Although Feller processes are defined above for arbitrary lccb spaces, it is always possible to reduce it to the case where {\it E} is compact. This can be done by taking the one-point compactification $E^*=E\cup\{\infty\}$ of {\it E}. Then,
+$$
+\tilde P_tf(x)=\begin{cases}
+P_tf\vert_E(x),&\textrm{if }x\in E,\\
+f(\infty),&\textrm{if }x=\infty
+\end{cases}
+$$
+(for bounded measurable $f\colon E^*\to\R$) defines a Feller transition function on $E^*$ which reduces to $P_t$ on {\it E}. This describes a process which is either in {\it E} behaving according to the transition function $\{P_t\}$, or is fixed at the point at infinity.
+
+\begin{lemma}\label{scn_fp_lem6}
+Let ${\it E}$ be a compact topological space and $S=\{f_1,f_2,\ldots\}\subseteq C(E)$ be a countable sequence of functions separating points in {\it E}.
+
+Then, a stochastic process {\it X} taking values in {\it E} has a cadlag modification if $f(X)$ has a cadlag modification for all $f\in S$.
+\end{lemma}
+\begin{proof}
+We first show that a sequence $x_n$ in {\it E} is convergent if and only if $f(x_n)$ converges for every $f\in S$, and that $x=\lim_{n\to\infty}x_n$ is the unique element of {\it E} such that $f(x_n)\to f(x)$ for all $f\in S$. By continuity, this is a necessary condition for convergence and for {\it x} to be the limit, so we only need to show that it is sufficient.
+By compactness, every sequence has at least one limit point, and a sequence converges if and only if the limit point is unique. So, suppose that $f(x_n)$ converges for all $f\in S$ and let $x,y$ be limit points of $x_n$. Then, $f(x)=\lim_nf(x_n)=f(y)$ and, as {\it S} separates points, $x=y$ as required. Next, if {\it x} is any point satisfying $f(x_n)\to f(x)$ for $f\in S$ then, $f(x)=\lim_nf(x_n)=f(\lim_nx_n)$. Since {\it S} separates points, we have $x=\lim_nx_n$ as promised.
+
+Now suppose that $f(X)$ has a cadlag modification $Y^k$, say, for each {\it k}. Then, restricting to a set of probability one, $f_k(X_t)=Y^k_t$ for all $k=1,2,\ldots$ and $t\in\Q_+$. It follows that $f_k(X_t)$, restricted to $t\in\Q_+$, is right-continuous and has left and right limits at all nonnegative reals. By the condition above for convergence in {\it E}, $\{X_t\}_{t\in\Q_+}$ is also right-continuous with left and right limits everywhere in $\R_+$. So, we can define the cadlag modification
+$$
+\hat X_t=\lim_{\substack{s\downarrow t,\\ s\in\Q_+}}X_s.
+$$
+\end{proof}
+Using Lemma \ref{scn_fp_lem5} to find functions $f\in C_0(X)$ such that $f(X)$ has a cadlag modification and applying Lemma \ref{scn_fp_lem6} to find a cadlag version gives us the proof of Theorem \ref{scn_fp_thm3}.
+
+{\it Proof of Theorem \ref{scn_fp_thm3}:}
+We first prove this in the case where {\it E} is compact. Then, for each nonnegative $f\in C_0(E)$, the process $M_t=e^{-\lambda t}R_\lambda f(X_t)$ is a supermartingale and, if it is right-continuous in probability, it will have a cadlag modification. In fact, $g(X_t)$ is right-continuous in probability for any $g\in C_0(E)$. This follows from the criterion that a sequence $Y_n$ of real-valued random variables converges to a limit {\it Y} in probability if and only if $\E[1_Sh(Y_n)]\to\E[1_Sh(Y)]$ for each continuous and bounded $h\colon\R\to\R$ and {\it Y}-measurable set {\it S}. If $t_n\downarrow t$ and {\it S} is $g(X_t)$-measurable then,
+$$
+\E[1_Sh(g(X_{t_n}))]=\E[1_SP_{t_n-t}(h\circ g)(X_t)]\to\E[1_Sh(g(X_t))],
+$$
+and $g(X_{t_n})\to g(X_t)$ in probability.
+
+As {\it E} is an lccb space, there exists a countable set of nonnegative functions $S\subseteq C_0(E)$ separating the points in {\it E}. Then, $R_\lambda f(X)$ has a cadlag modification and, since $\lambda R_\lambda f\to f$ as $\lambda\to\infty$, the countable set $S^\prime=\{R_\lambda f\colon f\in S,\lambda\in\N\}$ also separates the points of {\it E}. By Lemma \ref{scn_fp_lem6}, {\it X} has a cadlag modification.
+
+Finally, let us consider the case where {\it E} is not compact. Then, letting $E^*=E\cup\{\infty\}$ be its one-point compactification, {\it X} can also be considered as a Feller process with state space $E^*$. So, we may pass to a cadlag modification taking values in $E^*$, and it only needs to be shown that $X_t\not=\infty$ and $X_{t-}\not=\infty$ for all {\it t}, with probability one.
+To prove this, choose a strictly positive $f\in C_0(E)$ and $\lambda>0$, and consider the submartingale $M_t=e^{-\lambda t}R_\lambda f(X_t)$. The function $g=R_\lambda f$ will be strictly positive on {\it E}, and can be extended to all of $E^*$ by setting $g(\infty)=0$. Letting $\tau_n$ be the first time at which $g(X_t)\le 1/n$, we can use \href{\broot/2009/12/20/optional-sampling/}{optional sampling} to get
+$$
+\E[1_{\{\tau_n\le t\}}e^{-\lambda t}g(X_t)]\le\E[1_{\{\tau_n\le t\}}e^{-\lambda\tau_n}g(X_{\tau_n})]\le1/n
+$$
+for each $n\in\N$ and $t\ge 0$. Letting {\it n} increase to infinity,
+$$
+\E[1_{\{\lim_n\tau_n\le t\}}g(X_t)]=0.
+$$
+As $X_t\in E$ with probability one, $g(X_t)$ is strictly positive and, therefore, $\lim_n\tau_n>t$. As this holds for each {\it t}, $\tau_n\to\infty$ almost surely, meaning that $\inf_{t\le T}g(X_t)$ is almost surely positive for all {\it T} and, hence, $X_t\not=\infty$ and $X_{t-}\not=\infty$ for all {\it t}. 
+$\Box$
+
+We now show that it, in the definition of Feller processes, it is not necessary to impose the condition that $t\mapsto P_tf$ is continuous under the norm topology, for $f\in C_0(E)$. In fact, the much weaker condition that $P_tf(x)\to f(x)$ as $t\to0$ is enough.
+
+\begin{theorem}\label{scn_fp_thm7}
+A transition function $\{P_t\}_{t\ge 0}$ on an lccb space {\it E} is Feller if and only if, for all $f\in C_0(E)$,
+\begin{enumerate}
+\item $P_tf\in C_0(E)$ for all $t\ge 0$.
+\item $P_tf(x)\to f(x)$ as $t\to0$, for each $x\in E$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+That these properties are necessary is trivial, so we just prove that they are also sufficient. To show that $t\mapsto P_t f$ is norm-continuous, it suffices to prove continuity at 0. In that case, if $t_n\to t$ then,
+$$
+\Vert P_{t_n}f-P_t f\Vert = \Vert P_{t_n\wedge t}(P_{\vert t_n-t\vert}f-f)\Vert\le\Vert P_{\vert t_n-t\vert}f-f\Vert\to0
+$$
+as required.
+Now, letting {\it A} be the set of all $f\in C_0(E)$ such that $\Vert P_s f-f\Vert\to 0$ as $s\to0$, the idea is to show that every element of $C_0(E)$ is in {\it A}.
+In fact, {\it A} is closed under the norm topology. If $f_n\in A$ converge uniformly to a limit {\it f} then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\Vert P_s f-f\Vert
+&\displaystyle\le \Vert P_sf_n-f_n\Vert + \Vert f_n-f\Vert +\Vert P_s(f_n-f)\Vert\smallskip\\
+&\displaystyle\le \Vert P_sf_n-f_n\Vert + 2\Vert f_n-f\Vert.
+\end{array}
+$$
+As $s\to 0$, the right hand side tends to $2 \Vert f_n-f\Vert$ which, by choosing {\it n} large, can be made as small as we like. So, $\Vert P_s f-f\Vert$ tends to 0, and $f\in A$.
+
+To find a sequence in {\it A} converging to any given $f\in C_0(E)$, we make use of the resolvent. If $\lambda>0$ then, by (\ref{scn_fp_eq4}),
+$$
+P_t R_\lambda f-R_\lambda f=(e^{\lambda t}-1)R_\lambda f-\int_0^te^{\lambda(t-s)}P_s f\,ds.
+$$
+As $P_t$ and $\lambda R_\lambda$ are transition probabilities, this gives $\Vert P_t f\Vert\le\Vert f\Vert$ and $\Vert \lambda R_\lambda f\Vert\le\Vert f\Vert$.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lambda\Vert P_t R_\lambda f-R_\lambda f\Vert&\displaystyle\le (e^{\lambda t}-1)\Vert f\Vert+\lambda\int_0^te^{\lambda(t-s)}\Vert f\Vert\,ds\smallskip\\
+&\displaystyle\le2\Vert f\Vert(e^{\lambda t}-1)\to 0
+\end{array}
+$$
+as $t\to 0$. So, $R_\lambda f\in A$. It only remains to show that $f$ can be expressed as the uniform limit of such elements of {\t A}.
+
+Choosing a sequence $\lambda_n\to\infty$, consider $\lambda_nR_{\lambda_n}f$. By assumption, $P_tf(x)\to f(x)$ as $t\to0$, for all $x\in E$. Then, applying dominated convergence in the integral in (\ref{scn_fp_eq3}) gives $\lambda_nR_{\lambda_n}f(x)\to f(x)$. This is not quite enough, as we need to find a senquence converging uniformly to $f$. However, Lemma \ref{scn_fp_lem8} below states that it is possible to improve pointwise convergence to norm convergence just by passing to convex combinations. So, there is a sequence in {\it A} converging uniformly to $f$, which must therefore also be in {\it A}, as required.
+\end{proof}
+
+Finally, the proof of Theorem \ref{scn_fp_thm7} required the following lemma, which allows us to strengthen the convergence of a series in $C_0(E)$ from pointwise to uniform convergence simply by passing to convex combinations. The proof of this is rather non-constructive, relying on the \href{http://en.wikipedia.org/w/index.php?title=Hahn\%E2\%80\%93Banach_theorem&oldid=371379896#Hahn-Banach_separation_theorem}{Hahn-Banach theorem} for locally convex spaces and the Riesz representation theorem (Theorem \ref{scn_fp_thm2}) to give a proof by contradiction. The notation ${\rm conv}(S)$ denotes the set of finite linear combinations of elements of a set {\it S}. 
+
+\begin{lemma}\label{scn_fp_lem8}
+Let {\it E} be a locally compact space and $\{f_n\}_{n=1,2,\ldots}$ be a uniformly bounded sequence of functions in $C_0(E)$ converging pointwise to the limit $f\in C_0(E)$. That is, $f_n(x)\to f(x)$ for each $x\in E$.
+
+Then, there is a sequence $g_n\in{\rm conv}(\{f_1,f_2,\ldots\})$ converging uniformly to $f$.
+\end{lemma}
+\begin{proof}
+The result is equivalent to the statement that $f$ is in the norm closure {\it S}, say, of ${\rm conv}(\{f_1,f_2,\ldots\})$. Suppose that this was not the case. Then, by the Hahn-Banach theorem, there exists a linear and norm-continuous map $L\colon C_0(E)\to\R$ such that $L(g)\le K<L(f)$ for some constant {\it K} and all $g\in S$. Then, the Riesz representation theorem gives a finite signed measure $\mu$ satisfying $\mu(g)=L(g)$ for $g\in C_0(E)$. However, using bounded convergence, this leads to the following contradiction,
+$$
+L(f)=\mu(f)=\lim_{n\to\infty}\mu(f_n)=\lim_{n\to\infty}L(f_n)\le K.
+$$
+\end{proof}
+
+\end{document}
