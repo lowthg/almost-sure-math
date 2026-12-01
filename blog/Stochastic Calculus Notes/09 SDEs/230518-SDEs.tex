@@ -1,0 +1,112 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{sde_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Stochastic Differential Equations}\fi
+
+\href{https://en.wikipedia.org/wiki/Stochastic_differential_equation}{Stochastic differential equations} (SDEs) form a large and very important part of the theory of stochastic calculus. Much like \href{https://en.wikipedia.org/wiki/Ordinary_differential_equation}{ordinary differential equations} (ODEs), they describe the behaviour of a dynamical system over infinitesimal time increments, and their solutions show how the system evolves over time.
+The difference with SDEs is that they include a source of random noise., typically given by a Brownian motion. Since Brownian motion has many \href{\broot/2009/10/08/the-pathological-properties-of-brownian-motion/}{pathological properties}, such as being everywhere nondifferentiable, classical differential techniques are not well equipped to handle such equations. Standard results regarding the existence and uniqueness of solutions to ODEs do not apply in the stochastic case, and cannot readily describe what it even means to solve such as system. I will make some posts explaining how the theory of stochastic calculus applies to systems described by an SDE.
+
+Consider a stochastic differential equation describing the evolution of a real-valued \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{process} $\{X_t\}_{t\ge0}$,
+\begin{equation}\label{eq1}
+dX_t = \sigma(X_t)\,dW_t + b(X_t)\,dt
+\end{equation}
+which can be specified along with an initial condition $X_0=x_0$.
+Here, $b$ is the drift specifying how $X$ moves {\it on average} across the $dt$ time, $\sigma$ is a volatility term giving the amplitude of the random noise and $W$ is a \emph{driving} Brownian motion providing the source of the randomness.
+There are numerous situations where equations such as (\ref{eq1}) are used, with applications in physics, finance, filtering theory, and many other areas.
+
+In the case where $\sigma$ is zero, (\ref{eq1}) is just an ordinary differential equation $dX/dt=b(X)$. In the general case, we can informally think of dividing through by $dt$ to give an ODE plus an additional noise term
+\begin{equation}\label{eq2}
+\frac{dX_t}{dt}=b(X_t)+\sigma(X_t)\xi_t.
+\end{equation}
+I have set $\xi_t=dW_t/dt$ which can be thought of as a process whose values at each time are independent zero-mean random variables. As mentioned above, though, Brownian motion is not differentiable so this does not exist in the usual sense. While it can be described by a kind of random \href{https://en.wikipedia.org/wiki/Distribution_(mathematics)}{distribution}, even distribution theory is not well-equipped to handle such equations involving multiplying by the nondifferentiable process $\sigma(X_t)$. Instead, (\ref{eq1}) can be integrated to obtain
+\begin{equation}\label{eq3}
+X_t=X_0+\int_0^t\sigma(X_s)\,dW_s+\int_0^tb(X_s)\,ds,
+\end{equation}
+where the right-hand-side is interpreted using \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration} with respect to the \emph{semimartingale} $W$. Likewise, $X$ will be a semimartingale, and such solutions are often referred to as \emph{diffusions}.
+
+The differential form (\ref{eq1}) can be interpreted as a shorthand for the integral expression (\ref{eq3}), which I will do in these notes. It can be generalized to $n$-dimensional processes by allowing $b$ to take values in $\R^n$, $\sigma(x)$ to be an $n\times m$ matrix, and $W$ to be an $m$-dimensional Brownian motion. That is, $W=(W^1,\ldots,W^m)$ where $W^i$ are independent Brownian motions. I will sometimes write this as
+$$
+dX^t_i=\sigma_{ij}(X_t)dW^j_t+b_i(X_t)dt
+$$
+where the summation convention is being applied, with subscripts or superscripts occuring more than once in a single term being summed from $1$ to $n$.
+
+Unlike ODEs, when dealing with SDEs we need to consider what underlying probability space the solution is defined with respect to. This leads to the existence of different classes of solutions.
+
+\begin{itemize}
+\item {\bf Strong solutions} where $X$ can be expressed as a measurable function of the Brownian motion $W$ or, equivalently, $X$ is adapted to its natural filtration.
+\item {\bf Weak solutions} where $X$ need not be a function of $W$. Such cases may require additional randomness so may not exist on the probability space with respect to which the Brownian motion $W$ is defined. It can be necessary to extend the \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} to construct these solutions.
+\end{itemize}
+
+Likewise, when considering uniqueness of solutions, there are different ways this occurs.
+
+\begin{itemize}
+\item {\bf Pathwise uniqueness} where, up to \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{indistinguishability}, there is only one solution $X$. This should hold not just on one specific space containing a Brownian motion $W$, but on all such spaces. That is, weak solutions should be unique. 
+\item {\bf Uniqueness in law} where there may be multiple pathwise solutions, but their distribution is uniquely determined by the SDE.
+\end{itemize}
+
+There are various general conditions under which strong solutions and pathwise uniqueness are guaranteed for SDE (\ref{eq1}) , such as the It\^o result for Lipschitz continuous coefficients. I covered this situation in a \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{previous post}.
+
+Other than using the SDE (\ref{eq1}), such systems can also be described by an associated differential operator. For the $n$-dimensional case set $a(x)=\sigma(x)\sigma(x)^T$, which is an $n\times n$ positive semidefinite matrix. Then, the second order operator $L$ can be defined
+$$
+Lf(x)=\frac12a_{ij}(x)f_{,ij}(x)+b_{i}(x)f_{,i}(x)
+$$
+operating on twice continuously differentiable functions $f\colon\R^n\to\R$. Being able to effortlessly switch between descriptions using the SDE (\ref{eq1}) and the operator $L$ is a huge benefit when working with such systems.
+There are several different ways in which the operator can be used to describe a stochastic process, all of which relate to weak solutions and uniqueness in law of the SDE.
+
+{\bf Markov Generator:} A \href{\broot/2010/07/12/markov-processes/}{Markov} process is a weak solution to the SDE (\ref{eq1}) if its infinitesimal generator is $L$. That is, if the transition function is $P_t$ then,
+$$
+\lim_{t\to0}t^{-1}(P_tf-f)=Lf
+$$
+for suitably regular functions $f$.
+
+{\bf Backwards Equation:} For a function $f\colon\R^n\times\R_+\to\R$, $f(t,X_t)$ is a local martingale if and only if it solves the partial differential equation (PDE)
+$$
+\frac{\partial f}{\partial t}+Lf=0.
+$$
+Consequently, for any time $t > 0$ and function $g\colon\R^d\to\R$, if we let $f$ be a solution to the PDE above with boundary condition $f(x,t)=g(x)$ then, assuming integrability conditions, the conditional expectations at times $s < t$ are
+$$
+\E[g(X_t)\;\vert\mathcal F_s]=f(X_s,s).
+$$
+If the conditions are satisfied, this describes a Markov process and gives its transition probabilities, describing the distribution of $X$ and implying uniqueness in law.
+
+{\bf Forward Equation:}
+Assuming that it is sufficiently smooth, the probability density $p(t,x)$ of $X_t$ satisfies the PDE
+$$
+\frac{\partial p}{\partial t}=L^Tf.
+$$
+where $L^T$ is the transpose of operator $L$
+$$
+L^Tp=\frac12(a_{ij}p)_{,ij}+(b_ip)_{,i}.
+$$
+If this PDE has a unique solution for given initial distribution, then this uniquely determines the distribution of $X_t$. So, if unique solutions to the forward equation exist starting at every future time, it gives uniqueness in law for $X$.
+
+{\bf Martingale problem:}
+Any weak solution to SDE (\ref{eq1}) satisfies the property that
+$$
+f(X_t)-\int_0^t Lf(X_s)\,ds
+$$
+is a local martingale for twice continuously differentiable functions $f\colon\R^n\to\R$.
+This approach, which was pioneered by \href{https://doi.org/10.1007/3-540-28999-2}{Stroock and Varadhan}, has many benefits over the other applications of operator $L$ described above, since it applies much more generally. We do not need to a-priori impose any properties on $X$ such as being Markov, and as the test functions $f$ are chosen at will, they automatically satisfy the necessary regularity properties.
+As well as being a very general way to describe solutions to a stochastic dynamical system, it turns out to be very fruitful. The striking and far-reaching Stroock--Varadhan uniqueness theorem, in particular, guarantees existence and uniqueness in law so long as $a$ is continuous and positive definite and $b$ is locally bounded.
+\end{document}

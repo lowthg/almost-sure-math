@@ -1,0 +1,305 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,colorlinks=true,pdfpagemode=UseNone,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+\usepackage{float}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+\labelpre{sde_}
+\inlinemath{html}
+
+\begin{document}
+
+\iftex\subsection*{Solutions of Stochastic Differential Equations}\fi
+
+Note: this is an incomplete post not uploaded to the blog.
+
+This post is the first in what is planned to be several on the subject of stochastic differential equations (SDEs).
+To start, what even is an SDE? And, what does it mean to solve one? Are solutions unique, and what is meant by uniqueness anyway? These are actually quite subtle questions which I will answer here.
+While I will be concerned with establishing the set-up and concepts of existence and uniqueness, we will prove an important result: if an SDE satisfies pathwise uniqueness then all solutions are \emph{strong} and, consequently, if solutions exist then it is an \emph{exact} SDE.
+
+At a high level, an SDE driven by a Brownian motion $B$ is the stochastic 'differential' expression
+\begin{equation}\label{eq1}
+dX_t=\sigma_t(X)\,dB_t+b_t(X)\,dt.
+\end{equation}
+The coefficients $\sigma,b$ are prescribed functions, along with an initial value $\xi$, and a solution to this is a process $X$ with $X_0=\xi$ for which the expression (\ref{eq1}) holds.
+
+Consider $n$-dimensional SDEs, so that $X$ is an $\R^n$-valued process, as is $b(X)$, and the initial value $\xi$ is in $\R^n$. I will allow $B$ to be an $m$-dimensional standard Brownian motion, meaning that it is equal to $(B^1,\ldots,B^m)$ for independent standard Brownian motions $B^i$. Then, for the dimensions of the terms in (\ref{eq1}) to agree, $\sigma(X)$ must be a process taking values in the space $R^{n,m}$ of $n\times m$ matrices. In integral form, and writing out the matrix multiplication in full, (\ref{eq1}) becomes more explicitly,
+\begin{equation}\label{eq2}
+X^i_t=\xi^i+\sum_{j=1}^m\int_0^t\sigma_s(X)_{ij}\,dB^j_s+\int_0^tb_s(X)_i\,ds.
+\end{equation}
+Expression (\ref{eq1}) is to interpreted as a preferred short-hand 'differential' notation for this integral expression.
+The right-hand side of (\ref{eq2}) is constructed by \href{\broot/2010/01/03/the-stochastic-integral/}{stochastic integration}.
+SDEs can be defined with respect to more general processes than Brownian motion, which I look at further down. For now, though, let's just consider (\ref{eq1}).
+
+Looking at the question of what exactly is meant by a solution to the SDE (\ref{eq1}) note that, as things stand, there is an ambiguity.
+When we say that $B$ is a Brownian motion, do we mean any Brownian motion defined on any \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space}? Or, do we have a specific Brownian motion in mind concretely constructed on a given space? Both these are possible, and give a distinction between the idea of \emph{weak} and \emph{strong} solutions.
+Generally, for any two continuous stochastic processes $W,B$ adapted to a common filtered probability space, I will say that $(X,B)$ is a solution to (\ref{eq1}) if
+\begin{itemize}
+\item $B$ is a standard $\R^m$-valued Brownian motion.
+\item $\sigma_t(X)$ and $b_t(X)$ are, respectively, $B_t$ and $t$-integrable. This \href{\broot/2011/05/03/continuous-semimartingales/#scn_cs_thm2}{is equivalent to} them being predictable processes satisfying
+$$
+\int_0^t\left(\sum_{i,j}\sigma_s(X)^2_{ij}+\sum_i\lvert b_s(X)_i\rvert\right)\,ds < \infty
+$$
+almost surely, for each $t\ge0$.
+\item equation (\ref{eq1}) holds with respect to the processes $X$ and $B$.
+\end{itemize}
+This still leaves open the question of which probability spaces $X$ and $B$ should be defined on but, before doing this, I look at the class of SDE coefficients to be considered.
+
+\subsection*{The SDE Coefficients}
+
+The first question to answer, is what kind of functions are $\sigma$ and $b$? In many situations, at time $t$ their values will simply be measurable functions of $X_t$. However, for generality, we allow them to be functions of the entire sample path. For example, we might want the drift $b_t(X)$ to depend on the maximum of $X$ up to time $t$.
+Some measurability constraints are required though. It is necessary for $\sigma(X)$ and $b(X)$ to be \href{\broot/2009/11/08/filtrations-and-adapted-processes/#scn_filt_def1}{predictable} processes whenever $X$ is a continuous adapted process, so that the stochastic integrals are defined. The requirement is for them to be \emph{predictable functionals} which I now describe.
+
+Use $W^n$ to denote the set of continuous maps $w\colon\R_+\to\R^n$. This admits a canonical process $X^W\colon\R_+\times W^n\to\R^n$ defined by $X^W_t=w(t)$, which generates a sigma-algebra $\img\mathcal F^W$ and filtration $\img\{\mathcal F^W_t\}_{t\ge0}$.
+The sample paths of any solution $X$ are continuous maps from $\R_+$ to $\R^n$, so are in $W^n$. Hence, SDE coefficients are time-dependent functions on $W^n$. That is, they are maps
+$$
+\begin{aligned}
+&f\colon \R_+\times W^n\to\R,\\
+&(t,w)\mapsto f_t(w).
+\end{aligned}
+$$
+Then, for a continuous $\R^n$-valued stochastic process $X_t$ defined on any underlying \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space}, $f_t(X)$ will also be a stochastic process on the same space.
+However, such functionals $f$ can be viewed in a different way. They are themselves stochastic processes on $W^n$. At each time $t$, the map $w\mapsto f_t(w)$ defines a random variable $f_t$ on $W^n$. It then makes sense to say that $f$ is a predictable process on $W^n$, which will be referred to as \emph{predictable functionals}. It seems almost tautological that applying a predictable functional to a continuous adapted process gives a predictable process.
+
+\begin{lemma}\label{lem1}
+Let $f$ be a predictable functional on $W^n$ and $X$ be an $\R^n$-valued continuous adapted process on a filtered probability space $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$.
+
+Then, $f_t(X)$ is a predictable process on the same filtered probability space.
+\end{lemma}
+\begin{proof}
+As the predictable sigma-algebra is generated by the left-continuous and adapted processes, it is sufficient to suppose that $f$ is left-continuous and adapted, so that the general case follows from the \href{\broot/2019/10/27/the-functional-monotone-class-theorem/}{functional monotone class theorem}.
+
+By assumption, then, $t\mapsto f_t(X)$ is left-continuous. Furthermore, by being adapted, we mean that $f_t$ is a measurable function of $\{X^W_s\colon s\le t\}$, implying that $f_t(X)$ is a measurable function of $\{X_s\colon s\le t\}$ so is $\img\mathcal F_t$-measurable. Hence, $f_t(X)$ is a left-continuous and adapted process with respect to the filtered probability space $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$, so is predictable.
+\end{proof}
+
+This gives a reasonably general measurability condition on the coefficients of an SDE ensuring that the integrands of (\ref{eq2}) are predictable, so that the stochastic integrals are well-defined.
+
+\ifblog
+<blockquote id="sde_ass1" style="margin-right:0px;font-style:normal"><b>Assumption 1:</b> <i>\fi
+\iftex{\bf Assumption 1:}\fi\ The coefficients of SDE \ref{eq1} are predictable functionals,
+$$
+\begin{aligned}
+&\R_+\times W^n\to\R,\\
+&(t,w)\mapsto \sigma_t(X)_{ij},\\
+&(t,w)\mapsto b_t(X)_i
+\end{aligned}
+$$
+for $i=1,\ldots,n$ and $j=1,\ldots,m$.
+\ifblog</i></blockquote>\fi
+
+
+\subsection*{Strong Solutions}
+
+\emph{Strong} solutions are, as the name suggests, is the most restrictive class of solutions to an SDE.
+There are several ways of thinking about these, but I start by constructing them on a very specific filtered probability space.
+
+As above, use $W^m$ to denote the continuous processes $\R_+\to\R^m$, on which the canonical process will be denoted by $B$. Then, let $\P_W$ be the \emph{Wiener measure} making $B$ into a standard Brownian motion.
+The idea is that for SDE (\ref{eq1}) with fixed inital condition $\xi$, strong solutions can always be constructed on this space. However, I consider random initial state with some measure $\mu$, so it is necessary to add this time-zero randomness to the space. Hence, consider the product space $W^{m,n}=W^m\times\R^n$ where the canonical process of the $W^m$ factor will still be denoted by $B$, and the projection on the second factor will be denoted $\xi$, which is $\R^n$-valued. Use $\img\{\mathcal F_t\}_{t\ge0}$ to denote the natural filtration generated by the process $B$ and by the random variable $\xi$.
+For probability measure $\mu$ on $\R^n$, $\P_\mu=\P_W\otimes\mu$ will denote the measure under which $B$ is standard Brownian motion and, independently, $\xi$ has law $\mu$. This defines a filtered probability space
+$$
+W_\mu^{n,m}=(W^{n,m},\mathcal F,\{\mathcal F_t\}_{t\ge0},\P_\mu).
+$$
+We will say that the SDE has a strong solution if it has a solution in this canonical setup.
+
+\begin{definition}\label{def1a}
+A strong solution to the SDE (\ref{eq1}) with initial measure $\mu$ is a continuous adapted process $X$ defined on $W^{n,m}$ such that under measure $\P_\mu$, $(X,B)$ is a solution to (\ref{eq1}) with initial condition $X_0=\xi$.
+\end{definition}
+
+The space $W_\mu^{n,m}$ is the minimal possible setup, and can be embedded inside any other filtered probability space $\img\mathbb F=(\Omega,\mathcal F',\{\mathcal F'\}_{t\ge0},\P)$ in which our SDE makes sense.
+This means that finding strong solutions is equivalent to finding solutions in \emph{any} filtered probability space containing a Brownian motion and random variable with the stated initial distribution.
+
+Supposing that there exists an $m$-dimensional Brownian motion $B'$ adapted to this space and an $\img\mathcal F'_0$-measurable random variable $\xi'$ taking values in $\R^n$ with measure $\mu$, then we can express it as an \href{\broot/2023/06/17/extending-filtered-probability-spaces/}{extension of filtered probability spaces},
+$$
+\pi\colon\mathbb F\to W_\mu^{m,n}.
+$$
+Here, $\pi$ is the map taking $\omega\in\Omega$ to the pair $(B'(\omega),\xi'(\omega))\in W^{m,n}$. This expresses our space $\mathbb F$ as an extension of $W_\mu^{m,n}$ with $\xi$ lifting to $\xi'$ and $B$ lifting to $B'$,
+$$
+\begin{aligned}
+&\xi'(\omega)=\xi(\pi(\omega)),\\
+&B'_t(\omega)=B_t(\pi(\omega)).
+\end{aligned}
+$$
+Rather than solving the SDE  in the bigger space $\mathbb F$, we can look for a solution $X$ in $W_\mu^{m,n}$ with respect to $B$ and lifting this up to $\mathbb F$
+$$
+X'_t(\omega)=X_t(\pi(\omega)).
+$$
+If we can find such a solution $X$ then this does indeed provide a solution on the space $\mathbb F$. Furthermore, every solution $X'$ on $\mathbb F$ with initial state $\xi'$ arises in this way, so long as it is adapted to the filtration generated by $B'$ and $\xi$.
+By the filtration generated by $B'$ and $\xi'$, we mean the smallest (complete) filtration $\img\{\mathcal G_t\}_{t\ge0}$ with respect to which $B'$ is $\img\mathcal G_\cdot$-adapted and $\xi'$ is $\img\mathcal G_0$-measurable.
+
+\begin{lemma}\label{lem1a}
+For a stochastic process $X'$ defined on $\mathbb F$, the following are equivalent.
+\begin{itemize}
+\item $X'$ is a lift of some solution to the SDE (\ref{eq1}) in $W_\mu^{m,n}$, with respect to Brownian motion $B$ and initial condition $\xi$.
+\item $X'$ is adapted to the filtration generated by $B'$ and $\xi'$, and solves the SDE (\ref{eq1}) with respect to Brownian motion $B'$ and initial condition $\xi'$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\img\mathcal G_\cdot$ be the filtration generated by $B'$ and $\xi'$.
+As the filtration on $W_\mu^{m,n}$ is generated by $B$ and $\xi$ it follows that $\img\mathcal F_t$ lifts to $\img\mathcal G_t$ and, hence, a random variable is $\img\mathcal G_t$-measurable if and only if it is (almost surely) a lift of an $\img\mathcal F_t$-measurable random variable. It follows that a process $X'$ on $\mathbb F$ is $\img\mathcal G_\cdot$-adapted if and only if it is the lift of an adapted process $X'$ on $W_\mu^{m,n}$ and that $X_0=\xi$ if and only if $X'_0=\xi'$.
+
+It just remains to show that $X'$ solves the SDE in $\mathbb F$ with respect to $B'$ if and only if $X$ solves it in $W_\mu^{m,n}$ with respect to $B$. However, this is an immediate consequence of the result that \href{\broot/2023/06/17/extending-filtered-probability-spaces/#extend_lem5}{standard extensions of filtered probability spaces preserve stochastic integration}, and the fact that Brownian motions $B,B'$ are Markov \href{\broot/2023/06/17/extending-filtered-probability-spaces/#extend_lem4}{ensures that the extension is standard}.
+\end{proof}
+
+A consequence of lemma \ref{lem1a} is that strong solutions are equivalent to solutions in any filtered probability space adapted to the driving Brownian motion and initial condition. This alternative criterion can be taken as a definition of strong solutions in place of definition \ref{def1a}, if desired.
+
+\begin{theorem}\label{thm1a}
+Let $\mathbb F$ be a filtered probability space with $m$-dimensional Brownian motion $B'$ and $\R^n$-valued $\img\mathcal F_0$-measurable random variable $\xi'$ with distribution $\mu$.
+
+Then, there exists a solution to SDE (\ref{eq1}) with respect to $B'$ and initial condition $\xi'$, and adapted to the filtration generated by $B'$ and $\xi'$, if and only if there exists a strong solution with initial measure $\mu$ (i.e., in $W_\mu^{m,n}$).
+\end{theorem}
+\begin{proof}
+This follows immediately from lemma \ref{lem1a} since solutions adapted to the filtration generated by $B'$ and $\xi'$ are precisely the lifts of solutions in $W_\mu^{m,n}$.
+\end{proof}
+
+
+This gives a further criterion that an SDE has a strong solution if it has a solution in every possible filtered probability space setup.
+
+\begin{theorem}
+For probability measure $\mu$ on $\R^n$, the following are equivalent
+\begin{itemize}
+\item SDE (\ref{eq1}) has a strong solution with initial measure $\mu$.
+\item For every filtered probability space $\mathbb F$ containing an $m$-dimensional Brownian motion $B'$ and $\img\mathcal F_0$-valued random variable $\xi'$ with law $\mu$, there exists a solution to SDE (\ref{eq1}) with respect to $B'$ and initial condition $\xi'$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+By theorem \ref{thm1a} if there exists a strong solution, then there exists a solution on $\mathbb F$ with respect to $B'$ and initial condition $\xi'$. Conversely, if the second statement holds then by considering the case $\mathbb F=W_\mu^{m,n}$, we obtain a strong solution.
+\end{proof}
+
+This can be looked at from a slightly different angle. By definition a process $X$ on the space $W^{n,m}$ is given by a function $F\colon W^m\times\R^n\times\R_+\to\R^n$,
+\begin{equation}\label{eqa1}
+X_t(\omega,\xi)=F(\omega,\xi,t)
+\end{equation}
+for each $(\omega,\xi)\in W^m\times\R^n$ and $t\ge0$.
+
+\begin{lemma}\label{lem3a}
+Equation (\ref{eqa1}) defines a strong solution to SDE (\ref{eq1}) if and only if,
+\begin{itemize}
+\item $F$ is adapted in the sense that, for each $t\ge0$,  the map $(\omega,\xi)\mapsto F(\omega,\xi,t)$ is $\img\mathcal F^W_t\otimes\R^n$-measurable.
+\item for each $(\omega,\xi)\in W^m\times\R^n$, the map $t\mapsto F(\omega,\xi,t)$ is continuous.
+\item $F(\omega,\xi,0)=\xi$.
+\item for $\mu$-almost every $\xi\in\R^n$, the process $X^\xi_t(\omega)=F(\omega,\xi,t)$ defined on Wiener space $W^m$ under the Wiener measure $\P_W$ is a solution to SDE (\ref{eq1}) with respect to the canonical Wiener process $B$.
+\end{itemize}
+\end{lemma}
+
+Interestingly, the function $F$ defining a strong solution does not depend critically on the measure $\mu$. All that matters, is the range of initial conditions for which $X^\xi$ gives a solution, and this should hold $\mu$-almost everywhere. Replacing $\mu$ by any other measure absolutely continuous with respect to this, and we still obtain a strong solution.
+It might be desired that $X^\xi$ is a solution for \emph{every} initial condition, but this is rather a strong condition for the current general situation. In many cases where the SDE has unique solutions, it is possible to construct $F$ simultaneously for all initial states $\xi$ in a measurable way. I will not pursue this idea here.
+
+Although the function $F$ in (\ref{eqa1}) was constructed to give solutions to the SDE on the space $W^{m,n}$, it can also be used to define solutions on any filtered probability space containing a driving Brownian motion.
+
+\begin{lemma}
+Suppose that the function $F$ defines a strong solution (\ref{eqa1}) with initial measure $\mu$.
+Consider any filtered probability space $\img(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$ on which we have defined a standard $\R^m$-valued Brownian motion $B'$ and $\img\mathcal F_0$-measureable $\R^n$-valued random variable $\xi'$ with law $\mu$.
+
+Then, the process
+$$
+X'_t(\omega)=F(\omega,\xi(\omega),t)
+$$
+defines a solution to SDE (\ref{eq1}) with respect to the Brownian motion $B'$ and initial condition $X'_0=\xi'$.
+\end{lemma}
+
+Alternatively, strong solutions can be constructed with respect to any 'driving' Brownian motion and initial value without having to enlarge the space. For the definition, we use \emph{Weiner space} combined with an additional random variable for the initial state.
+Use $W^m$ for the space of continuous paths $\omega\colon\R_+\to\R^m$ as above, and $\P_W$ for the Weiner measure under which the canonical process $B^W_t(\omega)=\omega(t)$ is standard Brownian motion.
+Then, use $W^m_n=W^m\times\R^n$ for the pairs $(\omega,x)$ for $\omega\in W^m$ and $x\in\R^n$. I also use $B^W$ to denote the canonical process $B^W_t(\omega,x)=\omega(t)$ on this, and $\xi^W(\omega,x)=x$ for the SDE initial condition. For any probability measure $\mu$ on $\R^n$, $P_\mu\equiv\P_W\otimes\mu$ is the probability measure on $W^m_n$ under which $B^W$ is standard Brownian motion and, independently, $\xi^W$ has law $\mu$.
+
+\begin{definition}
+A strong solution to the SDE (\ref{eq1}) with initial measure $\mu$ is a continuous adapted process defined on $(\bar W^m,\mathcal H,\{\mathcal H_t\}_{t\ge0},\P_W)$ such that
+\begin{itemize}
+\item $\sigma_t(X)$ and $b_t(X)$ are, respectively, $B_t$ and $t$-integrable.
+\item $X_0$ has law $\mu$.
+\item equation (\ref{eq1}) holds with respect to the canonical Brownian motion $B$ on $W^n$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}
+Strong solution exists iff exists on all given filtered probability space.
+\end{lemma}
+
+\begin{lemma}
+Given filtered probability space, strong solution exists iff exists $B$-adapted solution.
+\end{lemma}
+
+\subsection*{Weak Solutions}
+
+I start with weak solutions, defined on any suitable space. We also allow the initial state $\xi$ to have arbitrary probability measure $\mu$. The idea is that a weak solution will exist in \emph{some} filtered probability space.
+
+% This means that if we are working in a specified space, it may be necessary to extend this in order to construct such solutions. 
+A weak solution is then just a solution in \emph{some} probability space.
+
+\begin{definition}\label{def1}
+A weak solution to the SDE (\ref{eq1}) with initial measure $\mu$ is an $\R^n$-valued continuous adapted process $X$ defined on some filtered probability space $(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)$ along with an $m$-dimensional standard Brownian motion $B$ such that $(X,B)$ is a solution to (\ref{eq1}) and $X_0$ has law $\mu$.
+\end{definition}
+
+So, stating that a weak solution exists just says that the SDE can be solved with respect to \emph{some} Brownian motion defined on \emph{some} space, and says nothing about what this space is. Luckily, it is possible to more concretely consider solutions in a very specific space.
+As above, I am using $W^n$ to denote the space of continuous $\R^n$-valued processes. I will also write $W^{m,n}=W^m\times W^n$ for the space of pairs $(w,x)$ of continuous processes in $\R^m$ and $\R^n$ respectively and $B^W$ and $X^W$ for the canonical processes. This can be given the natural filtration generated by $B^W$ and $X^W$, so just requires a probability measure to make it into a filtered probability space.
+
+It is only necessary to look for weak solutions in $W^{m,n}$, since they can be always be transferred to this space.
+
+\begin{lemma}\label{lem2}
+There exists a weak solution to (\ref{eq1}) with initial law $\mu$ if and only if there exists a probability measure on $W^{m,n}$ with respect to which $(X^W,B^W)$ is a solution to (\ref{eq1}) and $X_0^W$ has measure $\mu$.
+\end{lemma}
+\begin{proof}
+If a probability measure exists making $(X^W,B^W)$ into a solution then this is a weak solution by definition. Only the converse remains, so suppose that $(X,B)$ is a solution on some filtered probability space $(\Omega,\mathcal F,\{\mathcal F\}_{t\ge0},\P)$ and that $X_0$ has law $\mu$.
+We can consider $(B,X)$ as a map from $\Omega$ to $W^{m,n}$ and let $\Q$ be the measure it induces on $W^{m,n}$.
+\end{proof}
+
+In many situations, we will have already specified a probability space containing a Brownian motion, and want to construct a solution to the SDE with respect to this. The definition above only requires weak.
+
+\begin{lemma}
+Let $B$ be an $m$-dimensional Brownian motion defined on a filtered probability space $\mathbb F$ and $\xi$ be an $\img\mathcal F_0$-measurable random variable taking values in $\R^n$ with distribution $\mu$.
+
+Then, a weak solution to SDE (\ref{eq1}) with initial law $\mu$ exists if and only if there exists a solution in some standard extension $\mathbb F'\to\mathbb F$. 
+
+That is, there exists a continuous adapted process $X$ defined on $\mathbb F'$ such that $X_0=\xi^*$ and satisfying (\ref{eq1}) with respect to the $\mathbb F'$-Brownian motion $B^*$.
+\end{lemma}
+
+
+
+
+\subsection*{Pathwise Uniqueness}
+
+\subsection*{Uniqueness in law}
+
+$$
+X\colon(\Omega,\mathcal F,\{\mathcal F_t\}_{t\ge0},\P)\to(W^m,\mathcal H,\{\mathcal H_t\}_{t\ge0},\P_W)
+$$
+
+\begin{definition}
+SDE (\ref{eq1}) satisfies pathwise uniqueness for initial measure $\mu$ if any pair of weak solutions $X,Y$ defined on the same filtered probability space and with respect to the same Brownian motion $B$ are almost surely equal. That is, $X=Y$ up to evanescence.
+\end{definition}
+
+\begin{definition}
+SDE (\ref{eq1}) satisfies uniqueness in law for initial measure $\mu$ if any pair of weak solutions $X,Y$, defined on possibly different filtered probability spaces, have the same law.
+\end{definition}
+
+\begin{theorem}
+For any initial distribution, If pathwise uniqueness holds for SDE (\ref{eq1}) then uniqueness in law also holds.
+\end{theorem}
+
+\begin{equation}\label{eq2a}
+dX_t=\sigma(X_t)\,dB_t+b(X_t)dt
+\end{equation}
+
+\begin{theorem}
+If the SDE (\ref{eq2a}) satisfies uniqueness in law, then it is strong Markov.
+\end{theorem}
+
+\subsection*{SDEs driven by Semimartingales}
+
+$$
+X^i_t=N^i_t+\sum_{j=1}^m\int_0^tb_t(X)_{ij}\,dZ^j_t.
+$$
+
+\end{document}
