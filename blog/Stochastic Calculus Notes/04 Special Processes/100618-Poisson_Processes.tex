@@ -1,0 +1,441 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Poisson Processes}\fi
+
+\ifblog
+[caption id="" align="alignright" width="302" caption="Figure 1: A Poisson process sample path"]<a href="\broot/2010/06/21/poisson-processes/poissonprocess/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/06/poissonprocess2.png" border="0" alt="A Poisson process sample path" width="302" height=150></a>[/caption]
+\fi\iftex
+\begin{figure}
+\image{width = 300}{http://almostsure.files.wordpress.com/2010/06/poissonprocess.png}{../../images/1006_PoissonProcess.png}
+\caption{A Poisson process sample path}
+\end{figure}
+\fi
+
+A \href{http://en.wikipedia.org/wiki/Poisson_process}{Poisson process} is a continuous-time stochastic process which counts the arrival of randomly occurring events. Commonly cited examples which can be modeled by a Poisson process include radioactive decay of atoms and telephone calls arriving at an exchange, in which the number of events occurring in each consecutive time interval are assumed to be independent. Being piecewise constant, Poisson processes have very simple pathwise properties. However, they are very important to the study of stochastic calculus and, together with \href{http://en.wikipedia.org/wiki/Wiener_process}{Brownian motion}, forms one of the building blocks for the much more general class of \href{http://en.wikipedia.org/wiki/L\%C3\%A9vy_process}{L\'evy processes}. I will describe some of their properties in this post.
+
+A random variable {\it N} has the \href{http://en.wikipedia.org/wiki/Poisson_distribution}{Poisson distribution} with parameter $\lambda$, denoted by $N\sim{\rm Po}(\lambda)$, if it takes values in the set of nonnegative integers and
+\begin{equation}\label{scn_pp_eq1}
+\P(N=n)=\frac{\lambda^n}{n!}e^{-\lambda}
+\end{equation}
+for each $n\in\Z_+$. The mean and variance of {\it N} are both equal to $\lambda$, and the moment generating function can be calculated,
+$$
+\E\left[e^{aN}\right] = \exp\left(\lambda(e^a-1)\right),
+$$
+which is valid for all $a\in\C$. From this, it can be seen that the sum of independent Poisson random variables with parameters $\lambda$ and $\mu$ is again Poisson with parameter $\lambda+\mu$. The Poisson distribution occurs as a limit of \href{http://en.wikipedia.org/wiki/Binomial_distribution}{binomial distributions}. The binomial distribution with success probability {\it p} and {\it m} trials, denoted by ${\rm Bin}(m,p)$, is the sum of {\it m} independent $\{0,1\}$-valued random variables each with probability {\it p} of being 1. Explicitly, if $N\sim{\rm Bin}(m,p)$ then
+$$
+\P(N=n)=\frac{m!}{n!(m-n)!}p^n(1-p)^{m-n}.
+$$
+In the limit as $m\to\infty$ and $p\to 0$ such that $mp\to\lambda$, it can be verified that this tends to the Poisson distribution (\ref{scn_pp_eq1}) with parameter $\lambda$.
+
+Poisson \emph{processes} are then defined as processes with independent increments and Poisson distributed marginals, as follows.
+
+\begin{definition}\label{scn_pp_def1}
+A Poisson process {\it X} of rate $\lambda\ge0$ is a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} process with $X_0=0$ and $X_t-X_s\sim{\rm Po}(\lambda(t-s))$ independently of $\{X_u\colon u\le s\}$ for all $s\le t$.
+\end{definition}
+
+An immediate consequence of this definition is that, if {\it X} and {\it Y} are independent Poisson processes of rates $\lambda$ and $\mu$ respectively, then their sum $X+Y$ is also Poisson with rate $\lambda+\mu$.\more
+
+Note that this definition does give consistent distributions for the increments $X_t-X_s$ across different time intervals. That is, if $t_1\le t_2\le\cdots\le t_n$ is an increasing sequence of times and the increments $X_{t_{k+1}}-X_{t_k}\sim{\rm Po}(\lambda(t_{k+1}-t_k))$ are independent, then the sum $X_{t_n}-X_{t_1}=\sum_{k=1}^{n-1}(X_{t_{k+1}}-X_{t_k})$ will have the ${\rm Po}(\lambda(t_n-t_1))$ distribution.
+The processes given by Definition \ref{scn_pp_def1} are also called \emph{homogeneous} Poisson processes, to distinguish them from the inhomogeneous case where the rate $\lambda$ is time-dependent. I will also consider the inhomogeneous case below.
+
+As the Poisson distribution is supported by the nonnegative integers, it follows from the definition that Poisson processes are almost surely increasing and integer valued. In fact, an alternative definition can be given as processes which count a sequence of random times occurring at exponentially distributed intervals. A random variable {\it T} has the \href{http://en.wikipedia.org/wiki/Exponential_distribution}{exponential distribution} with parameter (or rate) $\lambda\ge0$, denoted by ${\rm Exp}(\lambda)$, if it takes values in the nonnegative real numbers and
+$$
+\P(T\ge t)=e^{-\lambda t}
+$$
+for all $t\ge 0$. The exponential distribution satisfies the \href{http://en.wikipedia.org/wiki/Memorylessness}{memoryless} property,
+$$
+\P(T\ge t+s\mid T\ge t)=\P(T\ge s),
+$$
+for all $s,t\ge 0$.
+
+I will say that stochastic process {\it X} is a \emph{counting process} if there exists an increasing sequence of random variables $0<T_1\le T_2\le\cdots$ taking values in $\R_+\cup\{\infty\}$ such that $T_n<T_{n+1}$ whenever $T_n$ is finite and
+\begin{equation}\label{scn_pp_eq2}
+X_t\equiv\sum_{n=1}^\infty 1_{\{T_n\le t\}}
+\end{equation}
+for all $t\ge 0$. That is, $X_t$ counts the number of times in $\{T_1,T_2,\ldots\}$ which are no greater than {\it t}. This is equivalent to {\it X} being right-continuous, piecewise constant, starting at zero, and having jump size $\Delta X=1$ at each discontinuity. Then, Poisson processes count the arrival of times at exponentially distributed intervals.
+
+\begin{lemma}\label{scn_pp_lem2}
+If $S_1,S_2,\ldots$ are independent random variables with the ${\rm Exp}(\lambda)$ distribution, and $T_n=\sum_{k=1}^nS_k$, then {\it X} defined by (\ref{scn_pp_eq2}) is a Poisson process of rate $\lambda$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal{F}_t=\sigma(X_s\colon s\le t)$ be the natural filtration of {\it X}. We start by showing that, for each time {\it s}, the random variable
+$$
+\tau_s\equiv\inf\left\{t\ge 0\colon X_{s+t}>X_s\right\}
+$$
+is exponential of rate $\lambda$ independently of $\mathcal{F}_s$. In fact, restricting to the event
+$$
+\left\{X_s=n\right\}=\left\{T_n\le s, T_n+S_{n+1}> s\right\}\in\mathcal{F}_s
+$$
+the memoryless property of the exponential distribution gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\P(\tau_s\ge t\mid\mathcal{F}_s)&\displaystyle=\P(S_{n+1}>(s-T_n)+t\mid\mathcal{F}_s)\smallskip\\
+&\displaystyle=\P(S_{n+1}> t)=e^{-\lambda t}.
+\end{array}
+$$
+As this holds on $\bigcup_n\{X_s=n\}$, which has probability 1, $\tau_s$ is indeed exponential of rate $\lambda$.
+
+This shows that, for $s<t$, the $\{0,1\}$-valued random variable $\min(X_t-X_s,1)$ is independent of $\mathcal{F}_s$ and equals 0 with probability $e^{-\lambda(t-s)}$. For any $n>0$ setting $t_k=s+k(t-s)/n$ it follows that
+\begin{equation}\label{scn_pp_eq3}
+\sum_{k=1}^n\min(X_{t_k}-X_{t_{k-1}},1)
+\end{equation}
+has the binomial distribution, ${\rm Bin}(n,p)$, with success probability $p=1-e^{-\lambda(t-s)/n}$. Letting {\it n} increase to infinity, $np$ tends to $\lambda(t-s)$. So, taking the limit, (\ref{scn_pp_eq3}) tends to the ${\rm Po}(\lambda(t-s))$ distribution independently of $\mathcal{F}_s$. Furthermore, (\ref{scn_pp_eq3}) equals $X_t-X_s$ for large {\it n}, giving $X_t-X_s\sim{\rm Po}(\lambda(t-s))$.
+\end{proof}
+
+As it is such a fundamental process, it is not surprising that there are in fact many ways in which Poisson processes can be characterized. In fact, they are the \emph{only} counting processes with stationary independent increments.
+
+\begin{theorem}\label{scn_pp_thm3}
+Any counting process with stationary independent increments is a homogeneous Poisson process.
+\end{theorem}
+
+Compare this with the \href{\broot/2010/06/16/continuous-processes-with-independent-increments/}{characterization of Brownian motion} as the only continuous process with stationary independent increments (up to a scaling factor and drift term). I give a proof of Theorem \ref{scn_pp_thm3} below in the more general context of non-stationary increments and inhomogeneous Poisson processes (Theorem \ref{scn_pp_thm9} and Corollary \ref{scn_pp_cor10}).
+
+
+Now, suppose that we have a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$. Then, a Poisson process, {\it X}, with respect to this space is defined to be an adapted process satisfying Definition \ref{scn_pp_def1} and such that $X_t-X_s$ is independent of $\mathcal{F}_s$ for all $s\le t$. This is also referred to as an $\{\mathcal{F}_t\}$-Poisson process. Note, in particular, if {\it X} satisfies Definition \ref{scn_pp_def1} then it is automatically a Poisson process with respect to its natural filtration $\mathcal{F}_t=\sigma(X_s\colon s\le t)$. There are several useful characterizations of $\{\mathcal{F}_t\}$-Poisson processes, which I list below.
+
+\begin{theorem}\label{scn_pp_thm4}
+Let {\it X} be a cadlag adapted process with $X_0=0$. Then, for any $\lambda\ge 0$, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is an $\{\mathcal{F}_t\}$-Poisson process of rate $\lambda$.
+\item At each time {\it t},
+\begin{equation}\label{scn_pp_eq4}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\P(X_{t+\delta t}=X_t+1\mid\mathcal{F}_t)=\lambda\delta t+o(\delta t),\smallskip\\
+&\displaystyle\P(X_{t+\delta t}=X_t\mid\mathcal{F}_t)=1-\lambda\delta t+o(\delta t),
+\end{array}
+\end{equation}
+for $\delta t>0$.
+\item {\it X} is a counting process and, for each time {\it t}, the random variable
+$$
+\tau_t\equiv\inf\{s\ge 0\colon X_{t+s}>X_t\}
+$$
+has the ${\rm Exp}(\lambda)$ distribution independently of $\mathcal{F}_t$.
+\item {\it X} is a counting process such that $X_t-\lambda t$ is a martingale.
+\item {\it X} is a counting process such that $X_t-\lambda t$ is a local martingale.
+\item For all bounded measurable functions $f\colon\R\to\R$, the process
+$$
+f(X_t)-\lambda\int_0^t \left( f(X_s+1)-f(X_s)\right)\,ds
+$$
+is a martingale.
+\item For each $a\in\R$,
+$$
+\exp\left(iaX_t-\lambda t(e^{ia}-1)\right)
+$$
+is a martingale.
+\end{enumerate}
+\end{theorem}
+
+
+The proof of these statements is given below in the more general, but no more difficult, context of inhomogeneous Poisson processes. For now, I briefly go through each of these statements. The second condition gives the intuitive property of a Poisson process being such that the probability of an event occurring in each interval of size $\delta t$ being equal to $\lambda\delta t$ to leading order. The $o(\delta t)$ terms in (\ref{scn_pp_eq4}) just denote something which is equal to $\delta t$ multiplied by a term which tends to zero (in probability) as $\delta t\to 0$.
+
+The third statement of Theorem \ref{scn_pp_thm4} says that, at any time, the time to wait until the next event is always distributed as ${\rm Exp}(\lambda)$. This was the idea used above in the proof of Lemma \ref{scn_pp_lem2}.
+
+\ifblog
+[caption id="" align="alignright" width="301" caption="Figure 2: Compensated Poisson process"]<a href="\broot/2010/06/21/poisson-processes/compensatedpoisson/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/06/compensatedpoisson1.png" border="0" alt="A compensated Poisson process sample path" width="301" height=150></a>[/caption]
+\fi\iftex
+\begin{figure}
+\image{width = 350}{http://almostsure.files.wordpress.com/2010/06/compensatedpoisson.png}{../../images/1006_CompensatedPoisson.png}
+\caption{Compensated Poisson process}
+\end{figure}
+\fi
+
+The martingale $M_t=X_t-\lambda t$ given by statement 4 above is known as a \emph{compensated Poisson process}. Note also that, being an \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_lem1}{FV process}, {\it M} has \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{quadratic variation} $[M]_t=\sum_{s\le t}\Delta M_s^2=X_t$. Therefore, $M^2-X$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem3}{is also a martingale}. In fact,
+$$
+M^2_t-\lambda t = M_t^2-X_t +M_t
+$$
+is a martingale. Taking $W=\lambda^{-1/2}M$ provides a counterexample showing that, in \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/#scn_bmchar_thm1}{L\'evy's characterization} of Brownian motion as a continuous local martingale {\it W} such that $W^2_t-t$ is a local martingale, the continuity of {\it W} is indeed a necessary condition. In fact, in the limit $\lambda\to\infty$, it can be shown that {\it W} does converge in distribution to a Brownian motion.
+
+A consequence of the compensated process $M_t=X_t-\lambda t$ being a martingale is that the jump times of {\it X} are \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def9}{totally inaccessible}. That is, $\P(\Delta X_\tau\not=0)=0$ for each predictable stopping time $\tau$.
+
+\begin{lemma}\label{scn_pp_lem5}
+The jump times of a Poisson process are totally inaccessible.
+\end{lemma}
+\begin{proof}
+Let $\tau$ be a \href{\broot/2009/11/30/predictable-stopping-times/#scn_pst_def1}{predictable stopping time} and $\tau_n\le\tau$ be stopping times announcing $\tau$. Replacing $\tau$ by $\tau\wedge t$ if necessary, we can suppose that $\tau$ is bounded. Then, by \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling},
+$$
+\E[\Delta X_\tau]=\E[\Delta M_\tau]=\lim_{n\to\infty}\E[M_\tau-M_{\tau_n}]=0.
+$$
+So, as $\Delta X$ is a nonnegative random variable with zero expectation, $\P(\Delta X\not= 0)=0$.
+\end{proof}
+
+In fact, as I will show later in these notes, the jump times of an adapted counting process {\it X} are totally inaccessible if and only if it has a continuous compensator {\it V}. That is, {\it V} is a continuous process making {\it X}-{\it V} a local martingale.
+
+Condition 6 of Theorem \ref{scn_pp_thm4} says that the \href{http://en.wikipedia.org/wiki/Infinitesimal_generator_\%28stochastic_processes\%29}{infinitesimal generator} of the Poisson process of rate $\lambda$ is $Gf(x)=\lambda(f(x+1)-f(x))$. In fact, the following is an immediate consequence of this statement,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[f(X_{t+s})\mid\mathcal{F}_t\right]
+&\displaystyle=f(X_t)+sGf(X_t)+\int_0^s\E\left[Gf(X_{t+u})-Gf(X_t)\mid\mathcal{F}_t\right]\,du\smallskip\\
+&\displaystyle=f(X_t)+sGf(X_t)+o(s)
+\end{array}
+$$
+where $o(s)/s\to 0$ (in probability) as $s\to 0$.
+
+The final condition of Theorem \ref{scn_pp_thm4} is equivalent to the statement that $X_t-X_s$ is independent of $\{X_u\colon u\le s\}$ with characteristic function $\exp(\lambda(t-s)(e^{ia}-1))$. It is, however, often more useful to express it in this martingale form. For example, below I use it to show that a finite collection of Poisson processes is independent if and only if none of their jump times coincide (almost surely).
+
+
+\subsection*{Inhomogeneous Poisson Processes}
+\label{scn_pp_sec2}
+
+The definition of Poisson processes given above is easily extended to rates which are time-dependent,
+$$
+\lambda\colon\R_+\to\R_+,\ t\to\lambda_t.
+$$
+As long as $\lambda_t$ is locally integrable, we instead require that $X_t-X_s$ has the Poisson distribution with parameter $\int_s^t\lambda_u\,du$. Equivalently, letting $\Lambda_t=\int_0^t\lambda_s\,ds$ be the \emph{cumulative rate} (or \emph{cumulative intensity}), we can write this as $X_s-X_s\sim{\rm Po}(\Lambda_t-\Lambda_s)$. One advantage of writing things in terms of $\Lambda$ instead of the `instantaneous rate' $\lambda$ is that we can generalize to the situation where $\Lambda$ is not differentiable. In that case, $\lambda_t=d\Lambda_t/dt$ need not be well defined (except in the sense of \href{http://en.wikipedia.org/wiki/Distribution_\%28mathematics\%29}{distributions}).
+
+
+Then, an inhomogeneous (or, non-homogeneous) Poisson process is defined as follows.
+
+\begin{definition}\label{scn_pp_def6}
+Let $\Lambda\colon\R_+\to\R$ be a continuous increasing function. Then, {\it X} is a Poisson process of cumulative rate $\Lambda$ if $X_0=0$ and $X_t-X_s\sim{\rm Po}(\Lambda_t-\Lambda_s)$ independently of $\{X_u\colon u\le s\}$ for all $s\le t$.
+\end{definition}
+
+It follows from this definition that if {\it X} is a Poisson process of cumulative rate $\Lambda$ and $\theta\colon\R_+\to\R$ is a continuous increasing process with $\theta(0)=0$, then the time-changed process $Y_t=X_{\theta(t)}$ will be Poisson with cumulative rate $\Lambda\circ\theta$. This gives an easy way of constructing inhomogeneous Poisson processes. First, use Lemma \ref{scn_pp_lem2} to construct a homogeneous Poisson process {\it X} of rate 1 and set $Y_t=X_{\Lambda_t}$ to transform it into a Poisson process with cumulative rate $\Lambda$.
+
+I now state and prove the equivalence of each of the statements of Theorem \ref{scn_pp_thm4} in the more general context of inhomogeneous Poisson processes.
+In equation (\ref{scn_pp_eq5}) below, $o(\delta\Lambda_t)$ denotes terms which are a product of $\delta\Lambda_t$ with a term which goes to zero in probability as $\delta t\to 0$.
+
+\begin{theorem}\label{scn_pp_thm7}
+Let {\it X} be a cadlag adapted process with $X_0=0$. Then, for any continuous increasing function $\Lambda\colon\R_+\to\R$, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is an $\{\mathcal{F}_t\}$-Poisson process of cumulative rate $\Lambda$.
+\item At each time {\it t},
+\begin{equation}\label{scn_pp_eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\P(X_{t+\delta t}=X_t+1\mid\mathcal{F}_t)=\delta\Lambda_t+o(\delta\Lambda_t),\smallskip\\
+&\displaystyle\P(X_{t+\delta t}=X_t\mid\mathcal{F}_t)=1-\delta\Lambda_t+o(\delta\Lambda_t),
+\end{array}
+\end{equation}
+for $\delta t>0$, setting $\delta\Lambda_t=\Lambda_{t+\delta t}-\Lambda_t$.
+\item {\it X} is a counting process and, for each time {\it t}, the random variable
+$$
+\tau_t\equiv\inf\{s\ge 0\colon X_{t+s}>X_t\}
+$$
+is independent of $\mathcal{F}_t$ and satisfies $\P(\tau_t\ge s)=\exp(\Lambda_t-\Lambda_{t+s})$.
+\item {\it X} is a counting process such that $X_t-\Lambda_t$ is a martingale.
+\item {\it X} is a counting process such that $X_t-\Lambda_t$ is a local martingale.
+\item For all bounded measurable functions $f\colon\R\to\R$, the process
+$$
+f(X_t)-\int_0^t \left( f(X_s+1)-f(X_s)\right)\,d\Lambda_s
+$$
+is a martingale.
+\item For each $a\in\R$,
+$$
+\exp\left(iaX_t-(e^{ia}-1)\Lambda_t\right)
+$$
+is a martingale.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+I start by proving equivalence of 1,4,5,6,7, and will then prove equivalence of the second and third statements.
+
+\emph{(1) implies (4):}
+The definition of a Poisson process with cumulative rate $\Lambda$ immediately implies that $X_t-X_s$ has mean $\Lambda_t-\Lambda_s$ independently of $\mathcal{F}_s$, for $s\le t$. So, setting $M_t=X_t-\Lambda_t$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[M_t\mid\mathcal{F}_s\right]
+&\displaystyle=\E\left[X_t-X_s\mid\mathcal{F}_s\right]+X_s-\Lambda_t\smallskip\\
+&\displaystyle=\Lambda_t-\Lambda_s+X_s-\Lambda_t=M_s,
+\end{array}
+$$
+and {\it M} is a martingale as required.
+
+\emph{(4) implies (5):}
+This is trivial, as all cadlag martingales are also local martingales.
+
+\emph{(5) implies (6):}
+By assumption, $M_t=X_t-\Lambda_t$ is a local martingale. As {\it X} is a counting process, $f(X)$ will be piecewise constant and,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle f(X_t)&\displaystyle=f(X_0)+\sum_{s\le t}1_{\{\Delta X_s=1\}}(f(X_{s-}+1)-f(X_{s-}))\smallskip\\
+&\displaystyle=f(X_0)+\int_0^t (f(X_{s-}+1)-f(X_{s-}))\,dX_s.
+\end{array}
+$$
+So, the process $M^f=f(X)-\int(f(X+1)-f(X))\,d\Lambda$ can be written as a stochastic integral with respect to the local martingale {\it M}
+$$
+M^f_t=f(X_0)+\int_0^t(f(X_{s-}+1)-f(X_{s-}))\,dM_s.
+$$
+By \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_thm1}{preservation of the local martingale property}, $M^f$ is a local martingale. As {\it f} is assumed bounded, $M^f$ is also uniformly bounded over each finite time interval and is therefore a proper martingale.
+
+\emph{(6) implies (7):}
+Property (6) generalizes to complex-valued functions {\it f}, simply by applying it to the real and imaginary parts separately. Then, using $f(x)=e^{iax}$ shows that
+$$
+M_t\equiv e^{iaX_t}-\int_0^t(e^{ia}-1)e^{iaX_s}\,d\Lambda_s
+$$
+is a martingale. Setting $U=e^{iaX_t}$ and $V_t=\exp(-(e^{ia}-1)\Lambda_t)$ gives $dV=-V(e^{ia}-1)\,d\Lambda$. Using integration by parts,
+$$
+d(UV)=V\,dU+U\,dV=V(dU-U(e^{ia}-1)\,d\Lambda)=V\,dM.
+$$
+By preservation of the local martingale property, this shows that $UV=\exp(iaX-(e^{ia}-1)\Lambda)$ is a local martingale. Furthermore, as it is uniformly bounded over each finite time interval, {\it UV} is a proper martingale.
+
+\emph{(7) implies (1):}
+Letting {\it M} be the martingale $\exp(iaX_t-(e^{ia}-1)\Lambda_t)$ gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia(X_t-X_s)}\;\middle\vert\;\mathcal{F}_s\right]&\displaystyle=\E\left[M_t\mid\mathcal{F}_s\right]\exp(-iaX_s+(e^{ia}-1)\Lambda_t)\smallskip\\
+&\displaystyle=M_s\exp(-iaX_s+(e^{ia}-1)\Lambda_t)\smallskip\\
+&\displaystyle=\exp((e^{ia}-1)(\Lambda_t-\Lambda_s))
+\end{array}
+$$
+for all $s\le t$. Comparing this with the characteristic function of the Poisson distribution shows that $X_t-X_s$ has the ${\rm Po}(\Lambda_t-\Lambda_s)$ distribution independently of $\mathcal{F}_s$.
+
+This completes the proof of equivalence of 1,4,5,6 and 7. We now move on to the equivalence of these properties with 2 and 3.
+
+\emph{(1) implies (2):}
+If {\it X} is Poisson with cumulative rate $\Lambda$ then
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\P(X_{t+\delta t}=X_t+1\mid\mathcal{F}_t)= \delta\Lambda_t e^{-\delta\Lambda_t}=\delta\Lambda_t+o(\delta\Lambda_t),\smallskip\\
+&\displaystyle\P(X_{t+\delta t}=X_t\mid\mathcal{F}_t)=e^{-\delta\Lambda_t}=1-\delta\Lambda_t+o(\delta\Lambda_t)
+\end{array}
+$$
+as required.
+
+\emph{(2) implies (7):}
+Fixing any $a\in\R$, we need to show that
+$$
+M_t\equiv\exp(iaX_t-(e^{ia}-1)\Lambda_t)
+$$
+is a martingale.
+Applying (\ref{scn_pp_eq5}) to the expectation of $e^{ia\delta X_t}$,
+$$
+\E[e^{ia X_{t+\delta t}}\mid\mathcal{F}_t]=e^{ia(X_t+1)}\delta\Lambda_t+e^{iaX_t}(1-\delta\Lambda_t)+o(\delta\Lambda_t).
+$$
+Rearranging this a bit gives the following,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E[M_{t+\delta t}\mid\mathcal{F}_t]&\displaystyle=M_t\exp(-(e^{ia}-1)\delta\Lambda_t)\left(e^{ia}\delta\Lambda_t+1-\delta\Lambda_t\right)+o(\delta\Lambda_t)\smallskip\\
+&\displaystyle=M_t+o(\delta\Lambda_t).
+\end{array}
+$$
+Fixing a time $s<t$, an $\mathcal{F}_s$-measurable and bounded random variable {\it Z}, taking expectations gives
+$$
+\E[ZM_{t+\delta t}]=\E[ZM_t]+o(\delta\Lambda_t).
+$$
+Here, bounded convergence ensures that expectations of the $o(\delta\Lambda_t)$ terms are themselves $o(\delta\Lambda_t)$.
+So, the derivative $d\E[ZM_t]/d\Lambda_t$ is zero over $t\ge s$, and $\E[ZM_t]$ is constant over this range, giving $\E[ZM_t]=\E[ZM_s]$. Therefore, {\it M} is a martingale.
+
+
+\emph{(1) implies (3):}
+If {\it X} is a Poisson process with cumulative rate $\Lambda$ then,
+$$
+\P(\tau_t>s\mid\mathcal{F}_t)=\P(X_{t+s}-X_t=0\mid\mathcal{F}_t)=e^{\Lambda_{t+s}-\Lambda_t}
+$$
+as required.
+
+\emph{(3) implies (2):}
+This follows along the same lines as the proof of Lemma \ref{scn_pp_lem2} given above. Condition (3) says that $\P(X_t-X_s=0\mid\mathcal{F}_s)=e^{\Lambda_s-\Lambda_t}$ for $s\le t$. In particular, $X_t=X_s$ almost surely, whenever $\Lambda_s=\Lambda_t$. Consequently, {\it X} is constant over all intervals for which $\Lambda$ is constant.
+
+Fix times $s<t$ and, for each {\it n}, choose times $s=t_0\le t_1\le\cdots\le t_n=t$ such that $\Lambda_{t_k}=\Lambda_s+k(\Lambda_t-\Lambda_s)/n$. Then,
+\begin{equation}\label{scn_pp_eq6}
+\sum_{k=1}^n\min(X_{t_k}-X_{t_{k-1}},1)
+\end{equation}
+has the ${\rm Bin}(n,p)$ distribution independently of $\mathcal{F}_s$, with success probability $p=1-(e^{\Lambda_s-\Lambda_t})/n$. Letting {\it n} increase to infinity, {\it np} tends to $\Lambda_t-\Lambda_s$. So, (\ref{scn_pp_eq6}) tends to the Poisson distribution with parameter $\Lambda_t-\Lambda_s$.
+
+Finally, as {\it X} is constant on periods of constancy of $\Lambda$, for large enough {\it n} it will contain at most one discontinuity in each of the intervals $[t_{k-1},t_k]$, in which case (\ref{scn_pp_eq6}) is equal to $X_t-X_s$. So, $X_t-X_s$ has the Poisson distribution with parameter $\Lambda_t-\Lambda_s$ independently of $\mathcal{F}_s$.
+\end{proof}
+
+An immediate consequence of Definition \ref{scn_pp_def6} is that the sum of a finite set of independent Poisson processes is itself Poisson, and their cumulative rates add. There is also a very simple condition for such processes to be independent -- their jump times must be almost surely distinct. The necessity of this condition follows from the fact that any pair of independent and continuously distributed random variables are almost surely distinct. We now prove that, for Poisson processes, having disjoint sets of jump times is also a \emph{sufficient} condition.
+
+\begin{lemma}\label{scn_pp_lem8}
+Let $X^1,\ldots,X^n$ be Poisson processes with cumulative rates $\Lambda^1,\ldots,\Lambda^n$ respectively, and defined on the same filtered probability space.
+
+Then, they are independent if and only if their jump times are almost surely disjoint. In that case, $X^1+\cdots+X^n$ is a Poisson process with cumulative rate $\Lambda^1+\cdots+\Lambda^n$.
+\end{lemma}
+\begin{proof}
+As mentioned above, if they are independent, then the jump times will be disjoint. We just need to show the converse. I make use of property 7 of Theorem \ref{scn_pp_thm7} stating that, for real numbers $a_1,a_2,\ldots,a_n$, the processes
+$$
+U^k_t\equiv\exp\left(ia_kX^k_t-(e^{ia_k}-1)\Lambda^k_t\right)
+$$
+are martingales, for {\it k}=1,2,...,{\it n}. Next, I make use of the result that, if {\it M}, {\it N} are local martingales then $MN-[M,N]$ \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_lem1}{is a local martingale}. In particular, if they are FV processes whose jump times are almost surely disjoint, the \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{quadratic covariation} $[M,N]_t=\sum_{s\le t}\Delta M_s\Delta N_s$ is zero, so {\it MN} is a local martingale. Inductively, this shows that the product of any finite number of FV local martingales with pairwise disjoint sets of jump times is itself a local martingale. In our case,
+$$
+U_t\equiv\prod_kU^k_t=\prod_k\exp\left(ia_kX^k_t-(e^{ia_k}-1)\Lambda^k_t\right)
+$$
+is a local martingale and, as it is uniformly bounded over each finite time interval, this is a proper martingale. Taking conditional expectations $\E[U_t\mid\mathcal{F}_s]=U_s$, for $s\le t$, gives the following
+\begin{equation}\label{scn_pp_eq7}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\exp\left(\sum_kia_k(X^k_t-X^k_s)\right)\;\middle\vert\;\mathcal{F}_s\right]
+&\displaystyle=\prod_k\exp\left((e^{ia_k}-1)(\Lambda^k_t-\Lambda^k_s)\right)\smallskip\\
+&\displaystyle=\prod_k\E\left[\exp\left(ia_k(X^k_t-X^k_s)\right)\right].
+\end{array}
+\end{equation}
+This computes the joint characteristic function of $(X^1_t,\ldots,X^n_t)$ in terms of the product of the individual characteristic functions, showing that they are independent. A simple induction extends this to a sequence of times $t_0<t_1<\cdots<t_m$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[\exp\left(\sum_{j,k}ia_{j,k}(X^k_{t_j}-X^k_{t_{j-1}})\right)\;\middle\vert\;\mathcal{F}_{t_0}\right]
+&\displaystyle=\prod_{j,k}\exp\left((e^{ia_{j,k}}-1)(\Lambda^k_{t_j}-\Lambda^k_{t_{j-1}})\right)\smallskip\\
+&\displaystyle=\prod_{j,k}\E\left[\exp\left(ia_{j,k}(X^k_{t_j}-X^k_{t_{j-1}})\right)\right].\smallskip\\
+&\displaystyle=\prod_k\E\left[\exp\left(\sum_jia_{j,k}(X^k_{t_j}-X^k_{t_{j-1}}\right)\right].
+\end{array}
+$$
+This is just the result of taking the expectation conditional on $\mathcal{F}_{t_{j-1}}$ and applying (\ref{scn_pp_eq7}) across the interval $[t_{j-1},t_j]$, successively for $j=m,m-1,...$. This shows that the characteristic function of the joint process $(X^1,\ldots,X^n)$ at finite sets of times is the product of the characteristic functions of the individual processes. So, they are independent.
+\end{proof}
+
+Finally, for this post, we characterize Poisson processes as the counting processes with independent increments property. Compare with the previous post characterizing \href{\broot/2010/06/16/continuous-processes-with-independent-increments/}{continuous processes with independent increments}.
+
+\begin{theorem}\label{scn_pp_thm9}
+Any counting process with the independent increments property, and which is continuous in probability, is an (inhomogenous) Poisson process.
+\end{theorem}
+\begin{proof}
+Suppose that {\it X} is a counting process with the independent increments property, and set
+$$
+\phi(t)=\P(X_t=0)
+$$
+for $t\ge 0$. This is a nonnegative decreasing function, and the aim is to show that $\Lambda=-\log\phi$ is the cumulative rate for {\it X}. By continuity in probability, $X_{t_n}\to X_t$ in probability for any sequence $t_n\to t$, so $\phi(t_n)\to\phi(t)$, and $\phi$ is continuous. Next, suppose that  $\phi(t)=0$ for some {\it t}. We may choose {\it t} minimal such that this is the case. So, by the independent increments property,
+$$
+\phi(t)=\P(X_t=X_s=0)=\phi(s)\P(X_t=X_s)
+$$
+for any $s<t$. By the choice of {\it t}, $\phi(s)\not=0$. Also, by continuity in probability, $\P(X_t=X_s)$ is nonzero for {\it s} close to {\it t}. Therefore, $\phi(t)\not=0$, contradicting the assumption.
+
+We have shown that $\phi$ is continuous, decreasing and nonzero. Let $\Lambda_t=-\log\phi(t)$, which is continuous and increasing. Finally, by the independent increments property,
+$$
+\P(X_t=X_s\mid\mathcal{F}_s)=\P(X_t=X_s)=\phi(t)/\phi(s)=\exp(\Lambda_s-\Lambda_t).
+$$
+That {\it X} is a Poisson process with cumulative rate $\Lambda$ is now given by condition 3 of Theorem \ref{scn_pp_thm7}.
+\end{proof}
+
+In particular, if {\it X} has \emph{stationary} independent increments, then it is a homogeneous Poisson process. This was stated above in Theorem \ref{scn_pp_thm3}.
+
+\begin{corollary}\label{scn_pp_cor10}
+Any counting process with stationary independent increments is a homogeneous Poisson process.
+\end{corollary}
+\begin{proof}
+In order to apply Theorem \ref{scn_pp_thm9} we must show that the counting process {\it X} with stationary independent increments is continuous in probability. For a sequence of times $t_n\to t$, stationarity of the increments implies that $X_{t_n}-X_t$ is distributed as $X_{t_n-t}$ whenever $t_n\ge t$ and as $-X_{t-t_n}$ when $t_n<t$. In either case, $X_{t_n}-X_t\sim\pm X_{\vert t_n-t\vert}$ which, by right-continuity of {\it X}, tends to zero in probability as $n\to\infty$. So, {\it X} is continuous in probability.
+
+By Theorem \ref{scn_pp_thm9}, {\it X} is a Poisson process with some cumulative rate $\Lambda$. By stationarity of the increments,
+$$
+e^{\Lambda_t-\Lambda_{t+s}}=\phi(t+s)/\phi(t)=\P(X_{t+s}-X_t=0)=\P(X_s=0)=e^{-\Lambda_s}.
+$$
+So, $\Lambda_{t+s}=\Lambda_t+\Lambda_s$, giving $\Lambda_t=\lambda t$ for some constant $\lambda$. Then, {\it X} is a Poisson process of rate $\lambda$.
+\end{proof}
+
+\end{document}

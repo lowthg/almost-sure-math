@@ -1,0 +1,244 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Continuous Processes with Independent Increments}\fi
+
+A stochastic process {\it X} is said to have \emph{independent increments} if $X_t-X_s$ is independent of $\{X_u\}_{u\le s}$ for all $s\le t$. For example, \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motion} is a continuous process with independent increments.
+Brownian motion also has \emph{stationary} increments, meaning that the distribution of $X_{t+s}-X_t$ does not depend on {\it t}.
+In fact, as I will show in this post, up to a scaling factor and linear drift term, Brownian motion is the only such process. That is, \emph{any} continuous real-valued process {\it X} with stationary independent increments can be written as
+\begin{equation}\label{scn_ctsind_eq1}
+X_t = X_0 + b t + \sigma B_t
+\end{equation}
+for a Brownian motion {\it B} and constants $b,\sigma$. This is not so surprising in light of the \href{http://en.wikipedia.org/wiki/Central_limit_theorem}{central limit theorem}. The increment of a process across an interval [{\it s},{\it t}] can be viewed as the sum of its increments over a large number of small time intervals partitioning [{\it s},{\it t}]. If these terms are independent with relatively small variance, then the central limit theorem does suggest that their sum should be normally distributed.
+Together with the previous posts on \href{\broot/2010/04/13/levys-characterization-of-brownian-motion/}{L\'evy's characterization} and \href{\broot/2010/04/20/time-changed-brownian-motion/}{stochastic time changes}, this provides yet more justification for the ubiquitous position of Brownian motion in the theory of continuous-time processes. Consider, for example, \href{\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/}{stochastic differential equations} such as the Langevin equation. The natural requirements for the stochastic driving term in such equations is that they be continuous with stationary independent increments and, therefore, can be written in terms of Brownian motion.
+
+The definition of standard Brownian motion extends naturally to multidimensional processes and general covariance matrices. A standard d-dimensional Brownian motion $B=(B^1,\ldots,B^d)$ is a continuous process with stationary independent increments such that $B_t$ has the $N(0,tI)$ distribution for all $t\ge 0$. That is, $B_t$ is joint normal with zero mean and covariance matrix {\it tI}. From this definition, $B_t-B_s$ has the $N(0,(t-s)I)$ distribution independently of $\{B_u\colon u\le s\}$ for all $s\le t$.
+This definition can be further generalized. Given any $b\in\R^d$ and positive semidefinite $\Sigma\in\R^{d^2}$, we can consider a d-dimensional process {\it X} with continuous paths and stationary independent increments such that $X_t$ has the $N(tb,t\Sigma)$ distribution for all $t\ge 0$. Here, $b$ is the drift of the process and $\Sigma$ is the `instantaneous covariance matrix'. Such processes are sometimes referred to as $(b,\Sigma)$-Brownian motions, and all continuous d-dimensional processes starting from zero and with stationary independent increments are of this form.
+
+\begin{theorem}\label{scn_ctsind_thm1}
+Let {\it X} be a continuous $\R^d$-valued process with stationary independent increments.
+
+Then, there exist unique $b\in\R^d$ and $\Sigma\in\R^{d^2}$ such that $X_t-X_0$ is a $(b,\Sigma)$-Brownian motion.
+\end{theorem}
+\more
+
+This result is a special case of Theorem \ref{scn_ctsind_thm2} below.
+In particular consider the case of continuous real valued processes with stationary independent increments. Then, by this result, there are constants $b,\sigma\in\R$ such that $X_t-X_s$ is normal with mean $(t-s)b$ and variance $(t-s)\sigma^2$ for $t\ge s$. As long as {\it X} is not a deterministic process, so that $\sigma$ is nonzero, $B_t=(X_t-X_0-tb)/\sigma$ will be a standard Brownian motion and (\ref{scn_ctsind_eq1}) is satisfied.
+
+
+It is also possible to define Gaussian processes with independent but non-stationary increments. Consider continuous functions $b\colon\R_+\to\R^d$ and $\Sigma\colon\R_+\to\R^{d^2}$ with $b_0=0$, $\Sigma_0=0$, and such that $\Sigma_t$ is increasing in the sense that $\Sigma_t-\Sigma_s$ is positive semidefinite for all $s\le t$.
+Then, there will exist processes {\it X} with the independent increments property and such that $X_t-X_s$ has the $N(b_t-b_s,\Sigma_t-\Sigma_s)$ distribution for all $s\le t$. This exhausts the space of continuous d-dimensional processes with independent incements.
+
+
+\begin{theorem}\label{scn_ctsind_thm2}
+Let {\it X} be a continuous $\R^d$-valued process with the independent increments property.
+
+Then, there exist (unique, continuous) functions $b\colon\R_+\to\R^d$ and $\Sigma\colon\R_+\to\R^{d^2}$ with $b_0=0$, $\Sigma_0=0$ such that $X_t-X_s$ has the $N(b_t-b_s,\Sigma_t-\Sigma_s)$ distribution for all $t>s$.
+\end{theorem}
+
+Note, in particular, that if the increments of {\it X} are also stationary, then $b_{t+s}-b_t$ and $\Sigma_{t+s}-\Sigma_t$ will be independent of {\it t} for each fixed $s\ge 0$. It follows that $b_t=t\tilde b$ and $\Sigma_t=t\tilde \Sigma$ for some $\tilde b\in\R^d$ and $\tilde \Sigma\in\R^{d^2}$. Theorem \ref{scn_ctsind_thm1} is then a direct consequence of this result.
+
+Before moving on to the proof of Theorem \ref{scn_ctsind_thm2}, I should point out that there do indeed exist well-defined processes with the required distributions. First, for the stationary increments case, consider $b\in\R^d$ and positive semidefinite $\Sigma\in\R^{d^2}$. Letting $\Sigma=QQ^{\rm T}$ be the \href{http://en.wikipedia.org/wiki/Cholesky_decomposition}{Cholesky decomposition} and {\it B} be a d-dimensional Brownian motion,
+$$
+X = tb + QB
+$$
+is easily seen to have independent increments $X_t-X_s$ with the $N((t-s)b,(t-s)\Sigma)$ distribution. More generally, consider continuous functions $b\colon\R_+\to\R^d$ and $\Sigma\colon\R_+\to\R^{d^2}$ with $b_0=0$, $\Sigma_0=0$ and such that $\Sigma_t-\Sigma_s$ is positive semidefinite for $t\ge s$. If $\Sigma$ is absolutely continuous, so that $\Sigma_t=\int_0^t\Sigma^\prime_s\,ds$ for some measurable $\Sigma^\prime\colon\R_+\to\R^{d^2}$, then {\it X} can similarly be expressed in terms of a d-dimensional Brownian motion {\it B}. As $\Sigma$ is increasing, $\Sigma^\prime_t$ will be positive semidefinite for almost all {\it t}. Letting $\Sigma^\prime_t=Q_tQ^{\rm T}_t$ be its Cholesky decomposition,
+\begin{equation}\label{scn_ctsind_eq2}
+X_t = b_t+\int_0^t Q\,dB
+\end{equation}
+satisfies the required properties. The $Q\,dB$ term here is to be interpreted as matrix multiplication, $(Q\,dB)^i=\sum_jQ^{ij}\,dB^j$. First,
+$$
+\sum_j\int_0^t(Q^{ij}_s)^2\,ds=\int_0^t(\Sigma^\prime_s)^{ii}\,ds=\Sigma^{ii}_t
+$$
+is finite, so $Q^{ij}$ is indeed \href{\broot/2010/04/01/continuous-local-martingales/#scn_contint_thm2}{\iftex $B^j$\fi\ifblog B<sup>j</sup>\fi-integrable}. The integral $\int Q\,dB$ is also normally distributed with independent increments. If {\it Q} is piecewise constant then this follows from the fact that linear combinations of joint normal random variables are normal and the case for general deterministic integrands follows by taking limits. The covariance matrix of $X_t-X_s$ can be computed using the \href{\broot/2010/03/29/quadratic-variations-and-the-ito-isometry/#scn_itoisom_thm6}{Ito isometry},
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[(X^i_t-X^i_s)(X^j_t-X^j_s)\right]
+&\displaystyle=\E\left[[X^i,X^j]_t-[X^i,X^j]_s\right]\smallskip\\
+&\displaystyle=\sum_{kl}\int_s^tQ^{ik}Q^{jl}\,d[B^k,B^l]\smallskip\\
+&\displaystyle=\sum_k\int_s^t Q^{ik}_uQ^{jk}_u\,du=\Sigma^{ij}_t-\Sigma^{ij}_s.
+\end{array}
+$$
+This identity made use of the \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_sec2}{covarations} $[B^i,B^j]_s=\delta_{ij}s$. So, the process given by (\ref{scn_ctsind_eq2}) does indeed have stationary independent increments $X_t-X_s$ with the $N(b_t-b_s,\Sigma_t-\Sigma_s)$ distribution.
+
+Finally, in the general case, a deterministic time change can be applied to force $\Sigma_t$ to be absolutely continuous. Define $\gamma\colon\R_+\to\R_+$ by $\gamma(t)={\rm Tr}\Sigma_t+t$. This is continuous and strictly increasing, so has an inverse $\gamma^{-1}$. By positive semidefiniteness
+$$
+\left\vert\Sigma^{ij}_{\gamma^{-1}(t)}-\Sigma^{ij}_{\gamma^{-1}(s)}\right\vert
+\le\sum_k\left(\Sigma^{kk}_{\gamma^{-1}(t)}-\Sigma^{kk}_{\gamma^{-1}(s)}\right)\le t-s
+$$
+for $t\ge s$. So, $\Sigma_{\gamma^{-1}(t)}$ is absolutely continuous and, as described above, it is possible to construct a continuous process $\tilde X$ with independent increments from a standard d-dimensional Brownian motion such that $\tilde X_t-\tilde X_s$ has the $N(b_{\gamma^{-1}(t)}-b_{\gamma^{-1}(s)},\Sigma_{\gamma^{-1}(t)}-\Sigma_{\gamma^{-1}(s)})$ distribution for all $t\ge s$. Then, $X_t=\tilde X_{\gamma(t)}$ has the required properties.
+
+\subsection*{Proof of the Theorem}
+\label{scn_ctsind_sec2}
+
+Assume that {\it X} is a continuous process with independent increments.
+If it can be shown that $X_t-X_s$ is normal for all $t>s$, then Theorem \ref{scn_ctsind_thm2} will follow by setting
+$$
+b_t=\E[X_t-X_0],\ \Sigma_t={\rm Var}(X_t-X_0).
+$$
+By continuity of {\it X}, these are continuous functions. Furthermore, $\Sigma_t-\Sigma_s$ is the covariance matrix of $X_t-X_s$ and must be positive semidefinite.
+In fact it is enough to compute the characteristic function of $X_t-X_0$ for all $t\ge 0$,
+\begin{equation}\label{scn_ctsind_eq3}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\phi\colon\R_+\times\R^d\to\C,\smallskip\\
+&\displaystyle\phi(t,a)=\E\left[e^{ia\cdot(X_t-X_0)}\right].
+\end{array}
+\end{equation}
+The characteristic function of $X_t-X_s$ can recovered from $\phi$ by applying the independent increments property,
+$$
+\E\left[e^{ia\cdot(X_t-X_0)}\right]=
+\E\left[e^{ia\cdot(X_t-X_s)}\right]
+\E\left[e^{ia\cdot(X_s-X_0)}\right].
+$$
+So, the distribution of $X_t-X_s$ is determined by
+\begin{equation}\label{scn_ctsind_eq4}
+\E\left[e^{ia\cdot(X_t-X_s)}\right]=\phi(t,a)/\phi(s,a).
+\end{equation}
+Then, the proof of Theorem \ref{scn_ctsind_thm2} requires showing that $\phi(t,a)$ has the form of the characteristic function of a normal distribution (for each fixed {\it t}). That is, it is the exponential of a quadratic in {\it a}.
+
+It is possible to prove the theorem directly, by splitting $X_t-X_0$ up into small time increments,
+$$
+\phi(t,a)=\prod_{k=1}^n\E\left[e^{ia\cdot(X_{t_k}-X_{t_{k-1}})}\right]
+$$
+for $0=t_0\le\cdots\le t_n=t$. Letting the mesh of this partition go to zero, it is possible to show that only terms up to second order in {\it a} contribute to the terms $\E[e^{ia\cdot(X_{t_k}-X_{t_{k-1}})}]$ in the limit. This does involve a tricky argument, taking care to correctly bound the higher order terms.
+
+An alternative approach, which I take here, is to use stochastic calculus. Up to a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} term, \href{\broot/2010/01/20/itos-lemma/}{Ito's lemma} enables us to write the logarithm of $\phi(t,a)$ in terms of {\it X} and a quadratic variation term. Then, taking expectations will give the desired quadratic form for $\log\phi(t,a)$.
+
+As always, we will work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$.
+In particular, if $\{\mathcal{F}_t\}$ is the natural filtration of a process {\it X} with the independent increments property then, for $t\ge s$, $X_t-X_s$ will be independent of $\mathcal{F}_s$. This will be assumed throughout the remainder of this post.
+
+
+Let us start by showing that the characteristic functions of {\it X} have well-defined and continuous logarithms everywhere which, in particular, requires that $\phi$ be everywhere nonzero. On top of the independent increments property, only \emph{continuity in probability} of {\it X} is required. That is, $X_{t_n}\to X_t$ in probability for all sequences $t_n$ of times tending to {\it t}. This is a much weaker condition than pathwise continuity.
+
+\begin{lemma}\label{scn_ctsind_lem3}
+Let {\it X} be a d-dimensional process which is continuous in probability and has independent increments .
+Then, there exists a unique continuous function $\psi\colon\R_+\times\R^d\to\C$ with $\psi(0,a)=0$ and
+\begin{equation}\label{scn_ctsind_eq5}
+\E[e^{ia\cdot(X_t-X_0)}]=e^{\psi(t,a)}.
+\end{equation}
+Furthermore,
+\begin{equation}\label{scn_ctsind_eq6}
+e^{ia\cdot X_t - \psi(t,a)}
+\end{equation}
+is a martingale for each fixed $a\in\R^d$.
+\end{lemma}
+\begin{proof}
+First, the function $\phi$ defined by (\ref{scn_ctsind_eq3}) will be continuous.
+Indeed, if $a_n\to a$ and $t_n\to t$ then $e^{ia_n\cdot(X_{t_n}-X_0)}$ tends to $e^{ia\cdot(X_t-X_0)}$ in probability and, by bounded convergence, $\phi(t_n,a_n)\to\phi(t,a)$.
+We need to take its logarithm, for which it is necessary to show that it is never zero.
+
+Suppose that $\phi(t,a)=0$ for some {\it t,a}. By continuity, for the given value of {\it a}, {\it t} can be chosen to be minimal. From the definition, $\phi(0,a)=1$ and {\it t} is strictly positive. By the independent increments property, for all $s<t$
+$$
+\phi(t,a)=\phi(s,a)\E\left[e^{ia\cdot(X_t-X_s)}\right].
+$$
+By minimality of {\it t}, $\phi(s,a)$ is nonzero. Also, by continuity in probability, the second term on the right hand side tends to 1 as {\it s} increases to {\it t}, so is also nonzero for large enough {\it s}. So, $\phi(t,a)\not=0$.
+
+We have shown that $\phi$ is a continuous function from $\R_+\times\R^d$ to $\C^\times=\C\setminus\{0\}$.
+It is a standard result from algebraic topology that $\C$ is the \href{http://en.wikipedia.org/wiki/Covering_space}{covering space} of $\C^\times$ with respect to the map $z\mapsto\exp(z)$ and, therefore, $\phi$ has a unique \href{http://en.wikipedia.org/wiki/Lift_(mathematics)}{lift} $\psi\colon\R_+\times\R^d\to\C$ with $\psi(0,0)=0$. That is, $\phi=\exp(\psi)$.
+
+More explicitly, $\psi$ can be constructed as follows. For any positive constants $K,T$, the continuity of $\phi$ implies that there are times $0=t_0<t_1<\cdots<t_n=t$ such that $\vert\phi(t,a)/\phi(t_k,a)-1\vert<1$ for all {\it t} in the interval $[t_k,t_{k+1}]$ and $\Vert a\Vert\le K$. So, $\phi(t,a)/\phi(t_k,a)$ lies in the right half-plane of $\C$. As the complex logarithm is uniquely defined as a continuous function on this region, satisfying $\log1=0$, $\psi(t,a)$ uniquely extends from $t=t_k$ to $t_k<t\le t_{k+1}$ by
+$$
+\psi(t,a)=\psi(t_k,a)+\log\left(\phi(t,a)/\phi(t_k,a)\right).
+$$
+So $\psi(t,a)$ is uniquely defined over $t\le T$ and $\Vert a\Vert\le K$ and, by letting {\it T}, {\it K} increase to infinity, it is uniquely defined on all of $\R_+\times\R^d$.
+
+It only remains to show that (\ref{scn_ctsind_eq6}) is a martingale, which follows from (\ref{scn_ctsind_eq4}) and the independent increments property,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\E\left[e^{ia\cdot X_t-\psi(t,a)}\mid\mathcal{F}_s\right]
+&\displaystyle=e^{ia\cdot X_s-\psi(t,a)}\E\left[e^{ia\cdot (X_t-X_s)}\mid\mathcal{F}_s\right]\smallskip\\
+&\displaystyle=e^{ia\cdot X_s-\psi(t,a)}\phi(t,a)/\phi(s,a)\smallskip\\
+&\displaystyle=e^{ia\cdot X_s-\psi(s,a)}.
+\end{array}
+$$
+\end{proof}
+
+Next, we would like to write the characteristic function in terms of the increments
+
+With the aid of Ito's lemma, it is possible to take logarithms of (\ref{scn_ctsind_eq6}). This shows that, up to a deterministic process, {\it X} is a semimartingale, and also gives an expression for $\psi(t,a)$ up to a martingale term.
+ 
+\begin{lemma}\label{scn_ctsind_lem4}
+Let {\it X} be a continuous d-dimensional process with independent increments and $\psi_t(a)\equiv\psi(t,a)$ be as in (\ref{scn_ctsind_eq5}).
+
+Then, there exists a continuous $\tilde b\colon\R_+\to\R^d$ such that $\tilde X_t\equiv X_t-\tilde b_t$ is a semimartingale. Furthermore,
+\begin{equation}\label{scn_ctsind_eq7}
+ia\cdot(X_t-X_0)-\psi_t(a)-\frac12[a\cdot\tilde X]_t
+\end{equation}
+is a square integrable martingale, for all $a\in\R^d$.
+\end{lemma}
+The proof of this makes use of complex-valued semimartingales, which are complex valued processes whose real and imaginary parts are both semimartingales. It is easily checked that Ito's lemma holds for complex semimartingales, simply by applying the result to the real and imaginary parts separately.
+
+\begin{proof}
+Fixing an $a\in\R^d$, set $Y_t=ia\cdot (X_t-X_0)-\psi_t(a)$. Then, by Lemma \ref{scn_ctsind_lem3}, $U\equiv\exp(Y)$ is a martingale and, hence, a semimartingale.
+Then, by Ito's lemma, $Y=\log(U)$ is a semimartingale. Note that, although the logarithm is not a well-defined twice differentiable function everywhere on $\C^\times$, this true locally (actually, on any half plane), so there is no problem in applying Ito's lemma here.
+
+We have shown that $ia\cdot X_t-\psi_t(a)$ is a semimartingale. Taking imaginary parts, $a\cdot X_t-\Im\psi_t(a)$ is a semimartingale.
+In particular, writing $\tilde b^k_t=\Im\psi_t(e_k)$ where $e_k$ is the unit vector along the k'th dimension, then $\tilde b_t=(\tilde b^1_t,\ldots,\tilde b^d_t)$ is a continuous function from $\R_+$ to $\R^d$ and $\tilde X_t\equiv X_t-\tilde b_t$ is a semimartingale.
+
+Applying Ito's lemma again,
+$$
+U_t=1+\int_0^tU_s\,dY_s + \frac12\int_0^tU_s\,d[Y]_s.
+$$
+As $\vert U_t\vert=\vert\exp(-\psi_t(a))\vert$, {\it U} is uniformly bounded over any finite time interval and, in particular, is a square integrable martingale. Similarly, $U^{-1}$ is uniformly bounded on any finite time interval, so
+\begin{equation}\label{scn_ctsind_eq8}
+M\equiv\int U^{-1}\,dU = Y+\frac12[Y]
+\end{equation}
+is also a \href{\broot/2010/03/25/preservation-of-the-local-martingale-property/#scn_martstab_lem3}{square integrable martingale}.
+
+Now, {\it Y} can be written as $ia\cdot (\tilde X-\tilde X_0)-V$ for the process
+$$
+V_t\equiv\psi_t(a)-ia\cdot \tilde b_t=ia\cdot(\tilde X_t-\tilde X_0)-Y_t,
+$$
+which is both a semimartingale and a deterministic process.
+So, the integrals $\int_0^t\xi\,dV$ must be \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_eq4}{bounded} over the set of all piecewise-contant and deterministic processes $\vert\xi\vert\le1$. Therefore, {\it V} has bounded variation over each bounded time interval.
+We have shown that $Y=ia\cdot\tilde X$ plus an FV process, and recalling that continuous FV processes \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_lem3}{do not contribute to quadratic variations},
+$$
+[Y]=[ia\cdot\tilde X]=-[a\cdot\tilde X].
+$$
+Substituting this and the definition of {\it Y} back into (\ref{scn_ctsind_eq8}) shows that expression (\ref{scn_ctsind_eq7}) is the square integrable martingale {\it M}.
+\end{proof}
+
+Finally, taking expectations of (\ref{scn_ctsind_eq7}) gives the required form for $\psi(t,a)$, showing that $X_t-X_s$ is a joint normal random variable for any $s\le t$, and completing the proof of Theorem \ref{scn_ctsind_thm2}.
+
+\begin{lemma}
+Let {\it X} be a continuous d-dimensional process with independent increments, and $\psi(t,a)$ be as in (\ref{scn_ctsind_eq5}).
+Then, there are functions $b\colon\R_+\to\R^d$ and $\Sigma\colon\R_+\to\R^{d^2}$ such that
+$$
+\psi(t,a)=ia\cdot b_t-\frac12 a^{\rm T}\Sigma_ta.
+$$
+\end{lemma}
+\begin{proof}
+Taking the imaginary part of (\ref{scn_ctsind_eq7}) shows that $a\cdot(X_t-X_0)-\Im\psi_t(a)$ is a martingale. In particular, $X-X_0$ is integrable and, taking expectations,
+$$
+\Im\psi_t(a)=a\cdot\E[X_t-X_0].
+$$
+Taking the real part of (\ref{scn_ctsind_eq7}) shows that $\Re\psi_t(a)+\frac12[a\cdot\tilde X]_t$ is a martingale. So, $[\tilde X^j,\tilde X^k]$ are integrable processes and
+$$
+\Re\psi_t(a)=-\frac12\E\left[[a\cdot\tilde X]_t\right]=-\frac12\sum_{jk}a_ja_k\E\left[[\tilde X^j,\tilde X^k]_t\right].
+$$
+The result follows by taking $b_t=\E[X_t-X_0]$ and $\Sigma^{jk}_t=\E\left[[\tilde X^j,\tilde X^k]_t\right]$.
+\end{proof}
+
+
+\end{document}
