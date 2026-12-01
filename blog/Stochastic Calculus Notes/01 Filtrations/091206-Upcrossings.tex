@@ -1,0 +1,226 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Upcrossings, Downcrossings and Martingale Convergence}\fi
+
+The number of times that a process passes upwards or downwards through an interval is refered to as the number of \emph{upcrossings} and respectively the number of \emph{downcrossings} of the process.
+
+\ifblog[caption id="" align="aligncenter" width="400" caption="A process with 3 upcrossings of the interval &amp;#91;a,b&amp;#93;"]<a class="snap_noshots" href="https://almostsure.files.wordpress.com/2009/12/upcrossings.png"><img style="border: 0pt none;" src="https://almostsure.files.wordpress.com/2009/12/upcrossings.png" border="0" alt="Upcrossings" width="400"></a>[/caption]\fi
+\iftex\image{width = 350}{\broot/files/2009/12/upcrossings.png}{../../images/0912_upcrossings.png}\fi
+
+Consider a process $X_t$ whose time index $t$ runs through an index set $\mathbb{T}\subseteq\R$.
+For real numbers $a<b$, the number of upcrossings of $X$ across the interval $[a,b]$ is the supremum of the nonnegative integers $n$ such that there exists times $s_k,t_k\in\mathbb{T}$ satisfying
+\begin{equation}\label{scn_upcrossings_eq1}
+s_1<t_1<s_2<t_2<\cdots<s_n<t_n
+\end{equation}
+and for which $X_{s_k}\le a<b\le X_{t_k}$. The number of upcrossings is denoted by $U[a,b]$, which is either a nonnegative integer or is infinite. Similarly, the number of downcrossings, denoted by $D[a,b]$, is the supremum of the nonnegative integers $n$ such that there are times $s_k,t_k\in\mathbb{T}$ satisfying (\ref{scn_upcrossings_eq1}) and such that $X_{s_k}\ge b>a\ge X_{t_k}$.
+
+Note that between any two upcrossings there is a downcrossing and, similarly, between any two downcrossings there is an upcrossing. It follows that $U[a,b]$ and $D[a,b]$ can differ by at most 1, and they are either both finite or both infinite.
+
+The significance of the upcrossings of a process to convergence results is due to the following criterion for convergence of a sequence.
+
+\begin{theorem}\label{scn_upcrossings_thm1}
+A sequence $x_1,x_2,\ldots$ converges to a limit in the extended real numbers if and only if the number of upcrossings $U[a,b]$ is finite for all $a<b$. 
+\end{theorem}
+\more
+\begin{proof}
+Denoting the infimum limit and supremum limit by
+$$
+l = \liminf_{n\rightarrow\infty}x_n,\ u=\limsup_{n\rightarrow\infty}x_n,
+$$
+then $l\le u$ and the sequence converges to a limit if and only if $l=u$.
+
+First, suppose that the sequence converges. If $l>a$ then there is an $N$ such that $x_n>a$ for all $n\ge N$. So, all upcrossings of $[a,b]$ must start before time $N$, and we may conclude that $U[a,b]\le N$ is finite. On the other hand, if $l\le a$ then $u=l<b$ and we can infer that $x_n<b$ for all $n\ge N$ and some $N$. Again, this gives $U[a,b]\le N$.
+
+Conversely, suppose that the sequence does not converge, so that $u>l$. Then choose $a<b$ in the interval $(l,u)$. For any integer $n$, there is then an $r>n$ such that $x_r>b$ and an $s>n$ with $x_s<a$. This allows us to define infinite sequences $s_k,t_k$ by $t_0=0$ and
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle s_k=\inf\left\{m\ge t_{k-1}\colon x_{m}\le a\right\},\smallskip\\
+&\displaystyle t_k=\inf\left\{m\ge s_{k}\colon x_{m}\ge b\right\},
+\end{array}
+$$
+for $k\ge 1$. Clearly, $s_1<t_1<s_2<\cdots$ and $x_{s_k}\le a<b\le x_{t_k}$ for all $k\ge 1$, so $U[a,b]=\infty$.
+\end{proof}
+
+This convergence criterion is particularly suited to applications in stochastic calculus and martingale theory because bounds for the number of upcrossings and downcrossings of a process can be obtained in terms of stochastic integrals.
+
+In these stochastic calculus notes, I am mainly concerned with stochastic processes $X_t$ with time index $t$ running through the positive real numbers. However, for the purposes of this post, it is useful to consider arbitrary index sets $\mathbb{T}\subseteq\R$. We work under a probability space $(\Omega,\mathcal{F},\P)$ and a filtration of sigma-algebras $\{\mathcal{F}_t\}_{t\in\mathbb{T}}$.
+Consider an elementary predictable process of the form $\xi_t=\sum_{k=1}^nZ_k1_{\{s_k<t\le t_k\}}$ for times $s_k<t_k$ in $\mathbb{T}$ and $\mathcal{F}_{s_k}$-measurable random variables $Z_k$. Its integral with respect to $X$ is given by
+$$
+\int\xi\,dX=\sum_{k=1}^nZ_k(X_{t_k}-X_{t_{k-1}}).
+$$
+In particular, this includes processes $\xi_s(\omega)\equiv 1_{\{(t,\omega)\in A\}}$ for \emph{elementary predictable sets} $A$ of the form
+\begin{equation}\label{scn_upcrossings_eq2}
+A=\bigcup_{k=1}^n (s_k,t_k]\times F_k
+\end{equation}
+for times $s_k<t_k$ in $\mathbb{T}$ and sets $F_k\in\mathcal{F}_{s_k}$.
+
+The number of upcrossings of an interval $[a,b]$ can be computed as follows.. Set $t_0=0$ and define $s_1,s_2,\ldots$ and $t_1,t_2,\ldots$ by
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle s_k=\inf\left\{t\in\mathbb{T}\colon t\ge t_{k-1}, X_t\le a\right\}\in\mathbb{T}\cup\{\infty\},\smallskip\\
+&\displaystyle t_k=\inf\left\{t\in\mathbb{T}\colon t\ge s_k, X_t\ge b\right\}\in\mathbb{T}\cup\{\infty\}.
+\end{array}
+$$
+It is easily seen that $X_{s_k}\le a<b\le X_{t_k}$ whenever $t_k<\infty$ and, if $X_{s}\le a<b\le X_{t}$ for times $s<t$ in $\mathbb{T}$, then $s\le s_k<t_k\le t$ for some $k$. The number of upcrossings of $[a,b]$ is therefore equal to the maximum $n$ such that $t_n<\infty$. So, $U[a,b]=n$ and, letting $\xi_t$ be the elementary process $\sum_k 1_{\{s_k<t\le t_k\}}$ gives the following inequality (see also, the figure above)
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\int\xi\,dX &\displaystyle=
+&\displaystyle \sum_{k=1}^\infty (X_{t_k\wedge T}-X_{s_k\wedge T})\smallskip\\
+&\displaystyle =&\displaystyle \sum_{k=1}^n(X_{t_k}-X_{s_k})+(X_T-X_{s_{n+1}\wedge T})\smallskip\\
+&\displaystyle \ge &\displaystyle (b-a)U[a,b]-\max(a-X_T,0).
+\end{array}
+$$
+The process $\xi$ takes only the values 0 and 1, so is equal to $\xi=1_A$ for an elementary predictable set of the form (\ref{scn_upcrossings_eq2}). This gives the following bound for the upcrossings of a process which, \href{\broot/2009/12/06/martingales-and-elementary-integrals}{by the results of the previous post}, is particularly suited to martingale convergence results.
+
+\begin{lemma}\label{scn_upcrossings_lem2}
+Let $X_t$ be a stochastic process with time $t$ running over the finite index set $\mathbb{T}\subseteq\R$, and set $T=\max\mathbb{T}$. Then there exists an elementary set {\it A} of the form (\ref{scn_upcrossings_eq2}) such that
+\begin{equation}\label{scn_upcrossings_eq3}
+(b-a)U[a,b]\le \int 1_A\,dX+\max(a-X_T,0)
+\end{equation}
+\end{lemma}
+
+
+\subsection*{Martingale Convergence}
+\label{scn_upcrossings_sec2}
+
+The considerations above lead to the following bound on the expected number of upcrossings of a martingale.
+\begin{lemma}[Doob's upcrossing lemma]\label{scn_upcrossings_lem1}
+Let $X_t$ be a supermartingale with time $t$ running through a countable index set $\mathbb{T}$. The number of upcrossings of any $a<b$ satisfies
+$$
+(b-a)\E\left[U[a,b]\right]\le\sup_{t\in\mathbb{T}}\E\left[(a-X_t)\vee 0\right].
+$$
+\end{lemma}
+\begin{proof}
+It is enough to prove this for finite index sets $\mathbb{T}$. The result for countably infinite sets then follows by taking a sequence $\mathbb{T}_n\subseteq\mathbb{T}$ of finite sets increasing to $\mathbb{T}$ and applying monotone convergence.
+
+So, suppose that $\mathbb{T}$ is finite and set $T=\max\mathbb{T}$. Equation (\ref{scn_upcrossings_eq3}) can be applied.
+$$
+(b-a)\E\left[U[a,b]\right]\le\E\left[\int 1_A\,dX\right]+\E\left[(a-X_T)\vee 0\right]\le\E\left[(a-X_T)\vee 0\right].
+$$
+The second inequality follows from the fact that $X$ is a supermartingale (equivalently, $-X$ is a submartingale) and $1_A$ is a bounded \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_thm5}{nonnegative elementary predictable process}.
+\end{proof}
+
+Martingale convergence is a consequence of the upcrossing lemma.
+The following says that any $L^1$-bounded martingale $X_n$ in discrete time converges almost surely.
+
+\begin{theorem}[Doob's Forward Convergence Theorem]\label{scn_upcrossings_thm4}
+Let $(X_n)_{n=1,2,\ldots}$ be a martingale (or submartingale, or supermartingale) such that $\mathbb{E}[|X_n|]$ is bounded over all $n\in\mathbb{N}$. Then, with probability one, the limit $X_\infty=\lim_{n\rightarrow\infty}X_n$ exists and is finite.
+\end{theorem}
+\begin{proof}
+It is enough to consider the case where $X$ is a supermartingale, as the submartingale case then follows by applying the result to $-X$. In this case, Lemma \ref{scn_upcrossings_lem1} shows that the expected number of upcrossings of any $a<b$ is finite, so $U[a,b]<\infty$ almost surely. By countable additivity, $U[a,b]<\infty$ simultaneously for all rational $a<b$ (and therefore, for all real $a<b$) with probability one. Consequently, the limit $X_\infty=\lim_nX_n$ exists in the extended real numbers, and \href{http://en.wikipedia.org/wiki/Fatou's_lemma#Standard_statement_of_Fatou.27s_lemma}{Fatou's lemma} gives 
+$$
+\E[|X_\infty|]\le\limsup_{n\to\infty}\E[|X_n|]<\infty,
+$$
+so $X_\infty$ is almost surely finite.
+\end{proof}
+
+A process {\it X} is said to be \emph{uniformly integrable} if the set of random variables $\{X_t\colon t\in\mathbb{T}\}$ is uniformly integrable. This case is particularly nice.
+
+\begin{corollary}\label{scn_upcrossings_cor5}
+Let $(X_n)_{n=1,2,\ldots}$ be a uniformly integrable martingale and let $\mathcal{F}_\infty=\sigma(\bigcup_n\mathcal{F}_n)$ be the sigma-algebra at infinity. Then, there is an almost-surely unique and integrable $\mathcal{F}_\infty$-measurable random variable $X_\infty$ such that $X_n=\E[X_\infty\mid\mathcal{F}_n]$ for each $n$. Furthermore, $X_n\to X_\infty$ as $n\to\infty$, with probability one.
+\end{corollary}
+\begin{proof}
+First, by Doob's forward convergence theorem, we can set $X_\infty=\lim_nX_n$, which exists with probability one. By uniform integrability, this converges in $L^1$ and it follows that $X_n=\E[X_m\mid\mathcal{F}_n]$ converges to $\E[X_\infty\mid\mathcal{F}_n]$ as $m\to\infty$. So, $X_\infty$ satisfies the required properties.
+
+Suppose $X^\prime_\infty$ is any other random variable satisfying the required properties. Then, $\E[1_AX_\infty]=\E[1_AX^\prime_\infty]=\E[1_AX_n]$ for any $n$ and $A\in\mathcal{F}_n$. By the \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm7}{monotone class theorem}, this extends to all $A\in\mathcal{F}_\infty$. As $X_\infty,X^\prime_\infty$ are $\mathcal{F}_\infty$-measurable, it follows that they are almost surely equal.
+\end{proof}
+
+The condition that $X_n$ is $L^1$-bounded in Doob's forward convergence theorem is automatically satisfied in many cases. In particular, if $X$ is a non-negative supermartingale then $\mathbb{E}[|X_n|]=\mathbb{E}[X_n]\le\mathbb{E}[X_1]$ for all $n\ge 1$, so $\mathbb{E}[|X_n|]$ is bounded, giving the following corollary.
+
+\begin{corollary}\label{scn_upcrossings_cor6}
+Let $(X_n)_{n\in\mathbb{N}}$ be a non-negative martingale (or supermartingale). Then, with probability one, the limit $X_\infty=\lim_{n\rightarrow\infty}X_n$ exists and is finite.
+\end{corollary}
+
+As an example application of the martingale convergence theorem, it is easy to show that a standard random walk started started at $0$ will visit every level with probability one.
+
+\begin{corollary}\label{scn_upcrossings_cor7}
+Let $(X_n)_{n\in\mathbb{N}}$ be a standard random walk. That is, $X_1=0$ and
+$$
+\mathbb{P}(X_{n+1}=X_n+1\mid \mathcal{F}_n)=\mathbb{P}(X_{n+1}=X_n-1\mid\mathcal{F}_n) = 1/2.
+$$
+Then, for every integer $a$, with probability one $X_n=a$ for some $n$.
+\end{corollary}
+\begin{proof}
+Without loss of generality, suppose that $a\le 0$. Let $T:\Omega\rightarrow\mathbb{N}\cup\{\infty\}$ be the first time $n$ for which $X_n=a$. It is easy to see that the stopped process $X^T_n$ defined by $X^T_n=X_{\min(n,T)}$ is a martingale and $X^T-a$ is non-negative. Therefore, by the martingale convergence theorem, the limit $X^T_\infty=\lim_{n\rightarrow\infty}X^T_n$ exists and is finite (almost surely). In particular, $|X^T_{n+1}-X^T_n|$ converges to $0$ and must be less than $1$ for large $n$. However, $|X^T_{n+1}-X^T_n|=1$ whenever $n < T$, so we have $T<\infty$ and therefore $X_n=a$ for some $n$.
+\end{proof}
+
+
+\subsection*{Levy's Upwards and Downwards Theorems}
+\label{scn_upcrossings_sec3}
+
+A very useful application of martingale convergence is to the following results concerning limits of conditional expectations for a limit of increasing or decreasing sigma-algebras.
+
+\begin{theorem}[Levy's upward theorem]\label{scn_upcrossings_thm8}
+Let $(\Omega,\mathcal{F},\P)$ be a probability space and $\{\mathcal{F}_n\}_{n\in\N}$ be an increasing sequence of sub-sigma-algebras of $\mathcal{F}$. Set $\mathcal{F}_\infty\equiv\sigma\left(\bigcup_n\mathcal{F}_n\right)$. For any integrable random variable $X$, the following limit holds with probability one,
+$$
+\E[X\mid\mathcal{F}_n]\to\E[X\mid\mathcal{F}_\infty]
+$$
+as $n\to\infty$. This limit also holds under $L^1$-convergence.
+\end{theorem}
+
+\begin{theorem}[Levy's downward theorem]\label{scn_upcrossings_thm9}
+Let $(\Omega,\mathcal{F},\P)$ be a probability space and $\{\mathcal{F}_n\}_{n\in\N}$ be a decreasing sequence of sub-sigma-algebras of $\mathcal{F}$. Set $\mathcal{F}_\infty\equiv\bigcap_n\mathcal{F}_n$. For any integrable random variable $X$, the following limit holds with probability one,
+$$
+\E[X\mid\mathcal{F}_n]\to\E[X\mid\mathcal{F}_\infty]
+$$
+as $n\to\infty$. This limit also holds under $L^1$-convergence.
+\end{theorem}
+
+The upwards theorem is nothing more than a direct application of the convergence theorem for uniformly integrable martingales. The downwards theorem follows in a similar way.
+
+For each negative integer $n$, set $\mathcal{G}_n=\mathcal{F}_{-n}$ and $X_n=\E[X\mid\mathcal{G}_n]$.
+This is a martingale with respect to the filtration $\mathcal{G}_n$ and, by Doob's upcrossing lemma, almost surely has finitely many upcrossings of any interval $a<b$. So the limit $X_{-\infty}=\lim_{n\to-\infty}X_n$ exists almost-surely. By uniform integrability of conditional expectations, this must also converge in the $L^1$-norm. In particular, $X_{-\infty}$ is integrable, and taking limits of the equality $\E[X\mid\mathcal{F}_\infty]=\E[X_{-n}\mid\mathcal{F}_\infty]$ gives
+$$
+\E[X\mid\mathcal{F}_\infty]=\lim_{n\to\infty}\E[X_{-n}\mid\mathcal{F}_{\infty}]=\E[X_{-\infty}\mid\mathcal{F}_\infty]=X_{-\infty},
+$$
+proving Levy's downwards theorem.
+
+Note that, due to the uniformly integrability of conditional expectations, $L^1$-convergence immediately follows from almost-sure convergence in Levy's upwards and downwards theorems.
+
+
+\subsection*{The Strong Law of Large Numbers}
+\label{scn_upcrossings_sec4}
+
+Roughly speaking, the \emph{strong law of large numbers} says that the sample mean of a set of independent and identically distributed random variables tends to the mean, with probability one, as the sample size tends to infinity.
+
+More precisely, this can be stated as follows. Suppose that $X_1,X_2,\ldots$ is a sequence of IID random variables. Set $S_n\equiv X_1+X_2+\cdots+X_n$. If the random variables $X_k$ are integrable with mean $\mu$ then
+$$
+S_n/n\to\mu
+$$
+with probability one as $n\to\infty$.
+There is also a weak law of large numbers which states that the limit above holds in probability. However, as convergence in probability always follows from almost sure convergence, the weak law is a direct consequence of the strong law.
+
+I mention the strong law as an example of a well-known result which is quite hard to prove from elementary ideas, but follows easily from martingale convergence. The strong law actually follows from Levy's downwards theorem.
+
+For each $n$ set $\mathcal{F}_n=\sigma(S_{n},S_{n+1},\ldots)$. Symmetry under permuting $X_1,X_2,\ldots,X_n$ gives
+$$
+\E[X_1\mid\mathcal{F}_n]=\E[X_2\mid\mathcal{F}_n]=\cdots=\E[X_n\mid\mathcal{F}_n].
+$$
+Taking the average of these terms,
+$$
+\E[X_1\mid\mathcal{F}_n]=S_n/n.
+$$
+So, setting $\mathcal{F}_\infty=\bigcap_n\mathcal{F}_n$, Levy's downwards theorem shows that $S_n/n\to\E[X_1\mid\mathcal{F}_\infty]$ with probability one, and this limit is a random variable with mean $\mu$. The final step is to apply \href{http://en.wikipedia.org/wiki/Kolmogorov's_zero-one_law}{Kolmogorov's zero-one law}. This implies that the limit of $S_n/n$ is almost-surely constant, so must equal $\mu$.
+\end{document}
