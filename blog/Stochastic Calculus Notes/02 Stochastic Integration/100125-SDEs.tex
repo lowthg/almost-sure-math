@@ -1,0 +1,285 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Solutions to Stochastic Differential Equations}\fi
+
+A \emph{stochastic differential equation}, or SDE for short, is a differential equation driven by one or more stochastic processes. For example, in physics, a \href{http://en.wikipedia.org/wiki/Langevin_equation}{Langevin equation} describing the motion of a point $X=(X^1,\ldots,X^n)$ in n-dimensional phase space is of the form
+\begin{equation}\label{scn_sde_eq1}
+\frac{dX^i}{dt} = \sum_{j=1}^m a_{ij}(X)\eta^j(t) + b_i(X).
+\end{equation}
+The dynamics are described by the functions $a_{ij},b_i\colon\R^n\to\R$, and the problem is to find a solution for X, given its value at an initial time. What distinguishes this from an ordinary differential equation are random noise terms $\eta^j$ and, consequently, solutions to the Langevin equation are stochastic processes. It is difficult to say exactly how $\eta^j$ should be defined directly, but we can suppose that their integrals $B^j_t=\int_0^t\eta^j(s)\,ds$ are continuous with independent and identically distributed increments. A candidate for such a process is \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motion} and, up to constant scaling factor and drift term, it can be shown that this is the only possibility.
+However, \href{\broot/2009/10/08/the-pathological-properties-of-brownian-motion/}{Brownian motion is nowhere differentiable}, so the original noise terms $\eta^j=dB^j_t/dt$ do not have well defined values. Instead, we can rewrite equation (\ref{scn_sde_eq1}) is terms of the Brownian motions.
+This gives the following SDE for an n-dimensional process $X=(X^1,\ldots,X^n)$
+\begin{equation}\label{scn_sde_eq2}
+dX^i_t = \sum_{j=1}^m a_{ij}(X_t)\,dB^j_t + b_i(X_t)\,dt
+\end{equation}
+where $B^1,\ldots,B^m$ are independent Brownian motions. This is to be understood in terms of the \href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_sec3}{differential notation} for stochastic integration. It is known that if the functions $a_{ij}, b_i$ are \href{http://en.wikipedia.org/wiki/Lipschitz_continuity}{Lipschitz continuous} then, given any starting value for X, equation (\ref{scn_sde_eq2}) has a unique solution. In this post, I give a proof of this using the basic properties of stochastic integration as introduced over the past few posts.
+
+First, in keeping with these notes, equation (\ref{scn_sde_eq2}) can be generalized by replacing the Brownian motions $B^j$ and time t by arbitrary \href{\broot/2010/01/03/the-stochastic-integral/#scn_int_def4}{semimartingales}. As always, we work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{complete filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$. In integral form, the general SDE for a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} adapted process $X=(X^1,\ldots,X^n)$ is as follows,
+\begin{equation}\label{scn_sde_eq3}
+X^i = N^i + \sum_{j=1}^m\int a_{ij}(X)\,dZ^j.
+\end{equation}\more
+Here, $Z^1,\ldots,Z^m$ are semimartingales. For example, as well as Brownian motion, \href{http://en.wikipedia.org/wiki/L\%C3\%A9vy_process}{L\'evy processes} are often also used.
+ If $N^i$ are $\mathcal{F}_0$-measurable random variables, they simply specify the starting value $X_0=N$. More generally, in (\ref{scn_sde_eq3}), we can allow N to be any cadlag and adapted process, which acts as a `source term' in the SDE. Furthermore, rather than just being functions of X at time t, we allow $a_{ij}(X)_t$ to be a function of the process X at all times up to t. For example, it could depend on it maximum so far, or a running average. In that case, we instead impose a functional Lipschitz condition as follows. The notation $X^*_t\equiv\sup_{s\le t}\Vert X_s\Vert$ is used for the maximum of a process X, and ${\rm D}^n$ denotes the set of all cadlag and adapted n-dimensional processes.
+\begin{enumerate}
+\item {\bf (P1)} $X\mapsto a_{ij}(X)$ is a map from ${\rm D}^n$ to the set $L^1(Z^j)$ of predictable and $Z^j$-\href{\broot/2010/01/04/extending-the-stochastic-integral/#scn_int2_def1}{integrable} processes.
+\item {\bf (P2)} There is a constant K such that
+$$
+\vert a_{ij}(X)_t-a_{ij}(Y)_t\vert \le K(X-Y)^*_{t-}
+$$
+for all times $t>0$ and $X,Y\in{\rm D}^n$.
+\end{enumerate}
+The special case where $a_{ij}(X)_t$ is a Lipschitz continuous function of $X_{t-}$ clearly satisfies both (P1) and (P2).
+The uniqueness theorem for SDEs with Lipschitz continuous coefficients is as follows.
+
+\begin{theorem}\label{scn_sde_thm1}
+Suppose that $a_{ij}$ satisfy properties (P1), (P2). Then, there is a unique $X\in{\rm D}^n$ satisfying SDE (\ref{scn_sde_eq3}).
+\end{theorem}
+
+Recall that, throughout these notes, we are identifying any processes which agree on a set of probability one so that, here, uniqueness refers to \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications/}{uniqueness up to evanescence}.
+
+Simple examples of SDEs with Lipschitz coefficients include linear equations such as mean reverting \href{http://en.wikipedia.org/wiki/Ornstein\%E2\%80\%93Uhlenbeck_process}{Ornstein-Uhlenbeck processes}, \href{http://en.wikipedia.org/wiki/Geometric_Brownian_motion}{geometric Brownian motion} and \href{\broot/2010/01/25/the-generalized-ito-formula/#scn_genito_sec2}{Dol\'eans exponentials}.
+
+After existence and uniqueness, an important property of solutions to SDEs is stability. That is, small changes to the coefficients only have a small effect on the solution.
+The notion of a `small change' first needs to be made precise by specifying a topology on these terms.
+For the coefficients $a_{ij}$, uniform convergence on bounded sets will be used.
+Given maps $a^r,a\colon{\rm D}^n\to L^1(Z^j)$ for r=1,2,..., I will say that $a^r\to a$ uniformly on bounded sets if, for each $t,L>0$ 
+$$
+\sup\left\{\vert a^r(X)_s-a(X)_s\vert\colon s\le t, X\in{\rm D}^n, X^*_{t-}\le L\right\}
+$$
+tends to zero as r goes to infinity.
+For the solutions X and source term N, which are cadlag processes, the appropriate topology is that of convergence \href{\broot/2009/12/22/u-c-p-convergence/}{uniformly on compacts in probability} (ucp convergence). Recall that $X^r\xrightarrow{\rm ucp}X$ if $(X^r-X)^*_t\to 0$ in probability for each t. The stability of solutions to SDEs under small changes to the coefficients can then be stated precisely.
+
+\begin{theorem}\label{scn_sde_thm2}
+Suppose that $a_{ij}$ satisfy properties (P1), (P2) and let X be the unique solution to the SDE (\ref{scn_sde_eq3}) given by Theorem \ref{scn_sde_thm1}. Suppose furthermore that $M^r\in{\rm D}^n$ and $a^r_{ij}\colon{\rm D}^n\to L^1(Z^j)$ are sequences such that $M^r\xrightarrow{\rm ucp}N$ and $a^r_{ij}\to a_{ij}$ uniformly on bounded sets. Then, any sequence of processes $X^r\in{\rm D}^n$ satisfying
+$$
+(X^r)^i = (M^r)^i+\sum_{j=1}^m\int a^r_{ij}(X^r)\,dZ^j
+$$
+converges ucp to X as r goes to infinity.
+\end{theorem}
+
+Equivalently, the map from $(N,a_{ij})$ to the solution X satisfying SDE (\ref{scn_sde_eq3}) is continuous under the respective topologies.
+
+\subsection*{Proof of Existence and Uniqueness}
+\label{scn_sde_sec2}
+
+Throughout this subsection, assume that N is a cadlag adapted n-dimensional process, $Z^j$ are semimartingales and that $a_{ij}$ satisfy properties (P1), (P2) above.
+To simplify the notation a bit, for any $X\in{\rm D}^n$, write $F(X)=(F(X)^1,\ldots,F(X)^n)$ to denote the following n-dimensional process,
+$$
+F(X)^i=N^i+\sum_{j=1}^n\int a_{ij}(X)\,dZ^j.
+$$
+So, $F\colon{\rm D}^n\to{\rm D}^n$ and equation (\ref{scn_sde_eq3}) just says that X=F(X). Existence and uniqueness of solutions to this SDE is equivalent to F having a unique fixed point.
+
+The `standard' proof for Lipschitz continuous coefficients, at least when the driving semimartingales are Brownian motions, makes use of the Ito isometry to construct a norm on the cadlag processes under which F is a contraction. The result then follows from the \href{http://en.wikipedia.org/wiki/Banach_fixed_point_theorem}{contraction mapping theorem}. Although this method can also be applied for arbitrary semimartingales, it is more difficult and some rather advanced results on semimartingale decompositions are required. However, the aim here is to show how existence and uniqueness follows for all semimartingales as a consequence of the basic properties of the stochastic integration, so a different approach is taken. Furthermore, the method used of constructing discrete approximations making the error term X-F(X) small is closer to methods which might be employed in practice when explicitly simulating solutions to (\ref{scn_sde_eq3}).
+
+First, the following inequality bounds the values of a positive semimartingale X in terms of the maximum value of the stochastic integral $\int(1/X^*_-)\,dX$.
+
+\begin{lemma}\label{scn_sde_lem3}
+Let X be a positive semimartingale. Then,
+$$
+\left(\int\frac{1}{X^*_-}\,dX\right)^*\ge\log(X^*/X_0).
+$$
+\end{lemma}
+\begin{proof}
+For any continuous decreasing function $f$, $f(X^*)$ is a cadlag decreasing process and \href{\broot/2010/01/19/properties-of-quadratic-variations/#scn_qvprop_cor4}{integration by parts} gives the following,
+$$
+\int f(X^*_-)\,dX = f(X^*)X - f(X_0)X_0 - \int X\,df(X^*).
+$$
+It is easily seen that $X^*_-$ is constant over any interval $[s,t)$ on which $X\not=X^*$ and, therefore, the integral above with respect to $f(X^*)$ is zero over such intervals. So, we can replace the integrand $X$ by $X^*$ and, again applying integration by parts,
+\begin{equation}\label{scn_sde_eq5}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\int_0^t f(X^*_-)\,dX =&\displaystyle f(X^*_t)X_t - f(X_0)X_0 - \int_0^t X^*\,df(X^*)\smallskip\\
+\displaystyle=&\displaystyle f(X^*_t)(X_t-X^*_t) + \int_0^t f(X^*_-)\,dX^*.
+\end{array}
+\end{equation}
+As the process is cadlag, there must exist an $s\le t$ such that either $X_s=X^*_t$ or $X_{s-}=X^*_t$. In the first case, evaluating (\ref{scn_sde_eq5}) at time s gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\left(\int f(X^*_-)\,dX\right)^*_t&\displaystyle\ge\int_0^s f(X^*_-)\,dX = \int_0^s f(X^*_-)\,dX^*\smallskip\\
+&\displaystyle=\int_0^t f(X^*_-)\,dX^*.
+\end{array}
+$$
+The final equality follows from the fact that $X^*$ must be constant on the interval [s,t]. Similarly, in the case where $X_{s-}=X^*_t$, the same inequality results from evaluating (\ref{scn_sde_eq5}) at time s-.
+
+We are only interested in the special case $f(x)=1/x$.
+The next step is to apply the \href{\broot/2010/01/25/the-generalized-ito-formula/#scn_genito_thm1}{generalized Ito formula} to $\log(X^*)$.
+$$
+\log(X^*_t/X_0) = \int_0^t\frac{1}{X^*}\,dX^* + \sum_{s\le t}\left(\Delta\log(X^*_s)-\frac{1}{X^*_{s-}}\Delta X^*_s\right).
+$$
+The inequality $\log(1+x)-x\le 0$ follows from concavity of the logarithm and, putting $x=\Delta X^*_s/X^*_{s-}$ shows that the summation above is non-positive,
+$$
+\log(X^*_t/X_0)\le\int_0^t\frac{1}{X^*_-}\,dX^*\le\left(\int_0^t\frac{1}{X^*_-}\,dX\right)^*_t.
+$$
+\end{proof}
+
+The general idea behind the proofs given here is that if X,Y are processes such that the error terms X-F(X) and Y-F(Y) to the SDE (\ref{scn_sde_eq3}) are small then
+$$
+X-Y\approx F(X)-F(Y)=\sum_{j=1}^m\int (a_{ij}(X)-a_{ij}(Y))\,dZ^j.
+$$
+The Lipschitz property implies that the integrand $a_{ij}(X)-a_{ij}(Y)$ is bounded by $K(X-Y)^*_-$, and the following result will be used to show that $X\approx Y$.
+
+\begin{lemma}\label{scn_sde_lem4}
+Let $X^r=(X^{r,1},\ldots,X^{r,n})$ be a sequence of n-dimensional processes satisfying
+$$
+X^{r,i}=\sum_{j=1}^m\int\alpha^r_{ij}\,dZ^j+N^{r,i}
+$$
+for predictable processes $\vert\alpha^r_{ij}\vert\le K{X^r}^*_-$ and cadlag adapted processes $N^r$ converging ucp to zero as r goes to infinity. Then, $X^r\xrightarrow{\rm ucp}0$.
+\end{lemma}
+\begin{proof}
+By definition of ucp convergence, for any $\epsilon>0$ the limit $\P( {N^r}^*_t\ge \epsilon)\to 0$ holds as r goes to infinity. Therefore, there exists a sequence $\epsilon_r\downarrow 0$ such that $\P({N^r}_t^*\ge\epsilon_r)\to 0$. So, by \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{stopping} the processes as soon as $\Vert N^r\Vert\ge\epsilon_r$, we may assume that $\Vert N^r\Vert\le\epsilon_r$ for all r.
+
+Now, writing $Y^r\equiv X^r - N^r$,
+$$
+Y^{r,i} = \sum_{j=1}^m\int ( {Y^r}^*_- + \epsilon_r)\beta^r_{ij}\,dZ^j
+$$
+for predictable processes $\beta^r_{ij}=\alpha^r_{ij}/{({Y^r}^*_-+\epsilon_r)}$, which are uniformly bounded by K.
+Applying Lemma \ref{scn_sde_lem3} to the nonnegative semimartingale $\Vert Y^r\Vert^2+\epsilon_r^2$,
+$$
+\log\left(\epsilon_r^{-2}({Y^r}^*)^2+1\right)\le\left(\int \frac{d\Vert Y^r\Vert^2}{({Y^r}^*_-)^2+\epsilon_r^2}\right)^*.
+$$
+However, applying \href{\broot/2010/01/18/quadratic-variations-and-integration-by-parts/#scn_ibp_eq7}{integration by parts} to $\Vert Y^r\Vert^2=\sum_i(Y^{r,i})^2$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{l}
+\displaystyle\int \frac{d\Vert Y^r\Vert^2}{({Y^r}^*_-)^2+\epsilon_r^2}= \sum_i\left(2\int \frac{Y^{r,i}_-\,dY^{r,i}}{({Y^r}^*_-)^2+\epsilon_r^2}+\int\frac{d[Y^{r,i}]}{({Y^r}^*_-)^2+\epsilon_r^2}\right)\smallskip\\
+\displaystyle= \sum_{i,j}\left(2\int \frac{Y^{r,i}_-({Y^r}^*_-+\epsilon_r)}{({Y^r}^*_-)^2+\epsilon_r^2}\beta^r_{ij}\,dZ^j+\int\frac{({Y^r}^*_-+\epsilon_r)^2}{({Y^r}^*_-)^2+\epsilon_r^2}(\beta^r_{ij})^2\,d[Z^j]\right)
+\end{array}
+$$
+The inequality $(y+\epsilon)^2\le 2(y^2+\epsilon^2)$ shows that the integrands on the right hand side of the above expression are all bounded by $\sqrt{2}K$ in the first integral and by $2K^2$ in the second integral. Hence, by \href{\broot/2010/01/11/properties-of-the-stochastic-integral/#scn_intprops_thm7}{dominated convergence}, if $\lambda_r\to 0$ is a sequence of real numbers then
+$$
+\lambda_r\log(\epsilon_r^{-2}({Y^r}^*)^2+1)\le\left(\lambda_r\int\frac{d\Vert Y^r\Vert^2}{({Y^r}^*_-)^2+\epsilon_r^2}\right)^*\to 0
+$$
+in probability as $r\to\infty$. This shows that the sequence $\log(\epsilon_r^{-2}({Y^r}^*)^2+1)$ is bounded in probability as $r\to\infty$ and, by exponentiating, $\epsilon_r^{-1}{Y^r}^*_t$ is bounded in probability. However, $\epsilon_r^{-1}\to\infty$ and therefore, $Y^r\xrightarrow{\rm ucp} 0$.
+Finally, $X^r=Y^r+N^r\xrightarrow{\rm ucp} 0$ as required.
+\end{proof}
+
+Now, with the aid of the previous result, it is possible to construct approximate solutions to the SDE (\ref{scn_sde_eq3}) making the error X-F(X) as small as we like.
+
+\begin{lemma}\label{scn_sde_lem5}
+For any $\epsilon>0$ there exists an $X\in{\rm D}^n$ satisfying $\Vert X-F(X)\Vert<\epsilon$.
+\end{lemma}
+\ifblog[caption id="" align="aligncenter" width="400" caption="Figure 1: Approximate solution to the SDE X=F(X)"]<a class="snap_noshots" href="\broot/2010/02/10/existence-of-solutions-to-stochastic-differential-equations/100125-sdes_fig1_crop/"><img style="border: 0pt none;" src="http://almostsure.files.wordpress.com/2010/02/100125-sdes_fig1_crop.png" border="0" alt="Approximate solution to the SDE X=F(X)" width="400"></a>[/caption]\fi
+\iftex\image{width = 350}{http://almostsure.files.wordpress.com/2010/02/100125-sdes_fig1_crop.png}{../../images/1002_SDEs_fig1_crop.png}\fi
+\begin{proof}
+The idea is to define X inductively as a piecewise constant function across finite time intervals, while adjusting the time step sizes to force the error to remain within the tolerance $\epsilon$.
+To do this, define stopping times $\tau_r$ and processes $X^{(r)}$ by $\tau_0=0, X^0=N_0$ and, for $r\ge 0$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{l}
+\displaystyle X^{(r+1)}_t=\begin{cases}
+X^{(r)}_t,&\textrm{if }t<\tau_r,\\
+F(X^{(r)})_{\tau_r},&\textrm{if }t\ge\tau_r,
+\end{cases}\smallskip\\
+\displaystyle\tau_{r+1}=\inf\left\{t\ge\tau_r\colon\Vert X^{(r+1)}_t-F(X^{(r+1)})_t\Vert\ge\epsilon\right\}.
+\end{array}
+$$
+Then, $\tau_r$ increases to some limit $\tau$ as r goes to infinity, and we can define the process X on the time interval $[0,\tau)$ by $X_t=X^{(r)}_t$ whenever $\tau_r>t$. By definition, $\Vert X-F(X)\Vert<\epsilon$ on $[0,\tau)$ (see Figure 1). To complete the proof, it just needs to be shown that $\tau=\infty$ almost surely.
+
+First, we show that X cannot explode at any finite time. The process $M\equiv 1_{[0,\tau)}(X-F(X))$ is bounded by $\epsilon$, and choosing a sequence of real numbers $\lambda_r\to 0$, the stopped processes $\lambda_rX^{\tau_r}$ can be written as,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\lambda_r(X^i)^{\tau_r}=&\displaystyle\sum_{j=1}^m\int \lambda_r 1_{(0,\tau_r]}\left(a_{ij}(X)-a_{ij}(0)\right)\,dZ^j\smallskip\\
+&\displaystyle + \lambda_r\left(\sum_{j=1}^m\int 1_{[0,\tau_r)}a_{ij}(0)\,dZ^j+(N^i)^{\tau_r}+(M^i)^{\tau_r}\right).
+\end{array}
+$$
+The final term on the right hand side tends ucp to zero as r goes to infinity, and the Lipschitz property implies that $\lambda_r 1_{(0,\tau_r]}(a_{ij}(X)-a_{ij}(0))$ is bounded by $K\lambda_r X^*_-$. Lemma \ref{scn_sde_lem4} then gives $\lambda_rX^{\tau_r}\xrightarrow{\rm ucp}0$. So, for any time $t\ge 0$, the sequence $X^*_{\tau_r\wedge t}$ is bounded in probability and, therefore, $X$ is almost surely bounded on the interval $[0,\tau)$ whenever $\tau<\infty$. In particular, $1_{(0,\tau)}(a_{ij}(X)-a_{ij}(0))$ is a locally bounded and hence is an X-integrable process. So, whenever $\tau<\infty$, the limit
+$$
+\lim_{r\to\infty}X_{\tau_r}=N_{\tau-}+\sum_{j=1}^m\int_0^{\tau-}1_{(0,\tau)}a_{ij}(X)\,dZ^j
+$$
+exists with probability one.
+
+However, from the definition of X,
+$$
+\Vert X_{\tau_r}-X_{\tau_{r-1}}\Vert = \Vert F(X^r)_{\tau_r}-X^r_{\tau_r}\Vert\ge\epsilon,
+$$
+contradicting the convergence of $X_{\tau_r}$. So $\tau=\infty$ almost surely, as required.
+\end{proof}
+
+Next, if we construct a sequence of processes $X^r\in{\rm D}^n$ such that the error terms $X^r-F(X^r)$ go to zero, then they necessarily converge to the solution to the SDE.
+
+\begin{lemma}\label{scn_sde_lem6}
+Suppose that $X^r\in{\rm D}^n$ satisfy $X^r-F(X^r)\xrightarrow{\rm ucp}0$ as r tends to infinity. Then, $X^r\xrightarrow{\rm ucp}X$ for some cadlag adapted process X satisfying X=F(X).
+\end{lemma}
+\begin{proof}
+Setting $N^{r,s}\equiv X^r-X^s-F(X^r)+F(X^s)$ and $\alpha^{r,s}_{ij}=a_{ij}(X^r)-a_{ij}(X^s)$ then
+$$
+X^{r,i}-X^{s,i}=\sum_{j=1}^m\int \alpha^{r,s}_{ij}\,dZ^j +(N^{r,s})^i
+$$
+and $N^{r,s}\xrightarrow{\rm ucp}0$ as r and s go to infinity. Furthermore, by Lipschitz continuity, $\vert\alpha_{ij}^{r,s}\vert\le K(X^r-X^s)^*_-$. So, Lemma \ref{scn_sde_lem4} says that $X^r-X^s\xrightarrow{\rm ucp}0$ as r,s go to infinity.
+
+By \href{\broot/2009/12/22/u-c-p-convergence/#scn_ucp_thm1}{completeness under ucp convergence}, $X^r\xrightarrow{\rm ucp}X$ for some $X\in{\rm D}^n$. Passing to a subsequence if necessary, we may suppose that $X^r$ tends to X uniformly on bounded intervals. So, dominated convergence gives
+$$
+F(X) = \lim_{r\to\infty}F(X^r) = \lim_{r\to\infty}X^r=X
+$$
+as required.
+\end{proof}
+
+Existence and uniqueness of solutions, as stated by Theorem \ref{scn_sde_thm1}, now follows from the previous lemmas.
+
+\begin{theorem}\label{scn_sde_thm7}
+There is a unique $X\in{\rm D}^n$ satisfying F(X)=X.
+\end{theorem}
+\begin{proof}
+First, for uniqueness, suppose that $X=F(X)$ and $Y=F(Y)$ are two such solutions. Forming the infinite sequence by alternating these, $X^r=X$ for r even and $X^r=Y$ for r odd, Lemma \ref{scn_sde_lem6} says that this is convergent, so X=Y.
+
+To prove existence, note that Lemma \ref{scn_sde_lem5} implies the existence of a sequence of cadlag processes $X^r$ satisfying $\Vert X^r-F(X^r)\Vert\le 1/r$ and, then, Lemma \ref{scn_sde_lem6} says that $X^r\xrightarrow{\rm ucp}X$ for some solution to X=F(X).
+\end{proof}
+
+Finally, the proof of Theorem \ref{scn_sde_thm2} also follows from the results above.
+
+\begin{theorem}\label{scn_sde_thm8}
+Suppose that $a_{ij}$ satisfy properties (P1), (P2) and let X be the unique solution to the SDE (\ref{scn_sde_eq3}) given by Theorem \ref{scn_sde_thm1}. Suppose furthermore that $M^r\in{\rm D}^n$ and $a^r_{ij}\colon{\rm D}^n\to L^1(Z^j)$ are sequences such that $M^r\xrightarrow{\rm ucp}N$ and $a^r_{ij}\to a_{ij}$ uniformly on bounded sets. Then, any sequence of processes $X^r\in{\rm D}^n$ satisfying
+$$
+(X^r)^i = (M^r)^i+\sum_{j=1}^m\int a^r_{ij}(X^r)\,dZ^j
+$$
+converges ucp to X as r goes to infinity.
+\end{theorem}
+\begin{proof}
+For any $L>0$, let $\tau_r$ be the first time at which $\Vert X^r\Vert\ge L$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle (X^r-X)^i_{t\wedge\tau_r} &\displaystyle=\sum_{j=1}^m\int_0^t 1_{(0,\tau_r]}(a^r_{ij}(X^r)-a_{ij}(X))\,dZ^j + M^r_{t\wedge\tau_r}-N_{t\wedge\tau_r} \smallskip\\
+&\displaystyle =\sum_{j=1}^m\int_0^t 1_{(0,\tau_r]}(a_{ij}(X^r)-a_{ij}(X))\,dZ^j\smallskip\\
+&\displaystyle+ \left(\sum_{j=1}^m\int_0^t 1_{(0,\tau_r]}(a^r_{ij}(X^r)-a_{ij}(X^r))\,dZ^j+M^r_{t\wedge\tau_r}-N_{t\wedge\tau_r}\right)
+\end{array}
+$$
+As $X^r_-$ is uniformly bounded by L over the interval $(0,\tau_r]$, dominated convergence implies that the first term inside the final parenthesis converges ucp to zero as r goes to infinity. Also, by Lipschitz continuity, $a_{ij}(X^r)-a_{ij}(X)$ is bounded by $K(X^{r}-X)^*_-$. So, applying Lemma \ref{scn_sde_lem4} to the above expression gives $(X^r-X)^{\tau_r}\xrightarrow{\rm ucp}0$. It remains to show that the non-stopped processes $X^r-X$ also converge ucp to zero.
+
+Fix any $\epsilon,t>0$. Note that if $\tau_r\le t$ and $\Vert X^r_{\tau_r}-X_{\tau_r}\Vert\le\epsilon$ then $X^*_t\ge\Vert X^r_{\tau_r}\Vert-\epsilon\ge L-\epsilon$.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\limsup_{r\to\infty}\P(\tau_r\le t) &\displaystyle\le\limsup_{r\to\infty}\P(\Vert X^r_{t\wedge\tau_r}-X_{t\wedge\tau_r}\Vert>\epsilon)+\P(X^*_t\ge L-\epsilon)\smallskip\\
+&\displaystyle\le\P(X^*_t\ge L-\epsilon).
+\end{array}
+$$
+By choosing L large, this can be made as small as we like. Finally,
+$$
+\P\left( (X^r-X)^*_t>\epsilon\right)\le\P\left( (X^r-X)^*_{t\wedge\tau_r}>\epsilon\right)+\P\left(\tau_r\le t\right).
+$$
+By ucp convergence of the stopped processes $(X^r-X)^{\tau_r}$ the first term on the right hand side vanishes as r goes to infinity, and the second term can be made as small as we like by choosing L large. Therefore, $(X^r-X)^*_t\to 0$ in probability, as required.
+\end{proof}
+
+\end{document}
