@@ -1,0 +1,124 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Martingale Convergence}\fi
+
+The martingale property is strong enough to ensure that, under relatively weak conditions, we are guaranteed convergence of the processes as time goes to infinity. In a previous post, I used Doob's upcrossing inequality to show that, with probability one, \href{\broot/2009/12/06/upcrossings-downcrossings-and-martingale-convergence}{discrete-time martingales will converge at infinity} under the extra condition of $L^1$-boundedness. Here, I consider continuous-time martingales. This is a more general situation, because it considers limits as time runs through the uncountably infinite set of positive reals instead of the countable set of positive integer times. Although these results can also be proven in a similar way by counting the upcrossings of a process, I instead show how they follow directly from the existence of cadlag modifications. We work with respect to a complete filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$.
+
+Recall that a stochastic process $X$ is $L^1$-bounded if the set $\{X_t\colon t\in\R_+\}$ is $L^1$-bounded. That is, $\E|X_t|$ is bounded above by some finite value as $t$ runs through the positive reals.
+
+\begin{theorem}\label{scn_conv_thm1}
+Let $X$ be a cadlag and $L^1$-bounded martingale (or submartingale, or supermartingale). Then, the limit $X_\infty=\lim_{t\to\infty}X_t$ exists and is finite, with probability one.
+\end{theorem}
+\more
+\begin{proof}
+It suffices to consider submartingales, as the martingale and supermartingale cases follow from applying the result to $-X$. So, suppose that $X$ is a submartingale such that $\E|X_t|$ is bounded above by some real number $K>0$.
+Define the process $Y$ by
+$$
+Y_t = \begin{cases}
+X_{t/(1-t)},&\textrm{if }t<1,\\
+0,&\textrm{if }t\ge 1,
+\end{cases}
+$$
+and the filtration $\mathcal{G}_t=\mathcal{F}_{t/(1-t)}$ for $t<1$ and $\mathcal{G}_t=\mathcal{F}_\infty$ otherwise. Clearly $Y$ is right-continuous and is a submartingale with respect to this filtration over the range $t< 1$. The idea is to use the results of the post on \href{\broot/2009/12/18/cadlag-modifications}{cadlag modifications} to show that it has a cadlag version, in which case the limit $\lim_{t\to\infty}X_t=\lim_{t\uparrow\uparrow 1}Y_t$ exists almost surely.
+
+Consider an elementary process of the form
+$$
+\xi_t=Z_01_{\{t=0\}}+\sum_{k=1}^nZ_k1_{\{t_{k-1}<t\le t_k\}}
+$$
+for a finite sequence of times $0=t_0<t_1<\cdots<t_n$, $\mathcal{G}_{t_{k-1}}$-measurable random variables $Z_k$ and $\mathcal{G}_0$-measurable random variable $Z_0$. If $0\le\xi\le 1$ then $0\le Z_k\le 1$. Also, let $t_m$ be the first of the times satisfying $t_m\ge 1$. Then, using the submartingale property for $Y$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\E\left[\int_0^\infty\xi\,dY\right]&\displaystyle=&\displaystyle\E\left[\int_0^{t_{m-1}}\xi\,dY\right]-\E[Z_mY_{t_{m-1}}]\smallskip\\
+&\displaystyle\le&\displaystyle\E[Y_{t_{m-1}}-Y_0]+\E|Y_{t_{m-1}}| \le 3K.
+\end{array}
+$$
+So the set of expectations of elementary integrals $\E[\int\xi\,dY]$ for $0\le\xi\le 1$ is bounded by $3K$, and it follows that $Y$ has a cadlag modification.
+\end{proof}
+
+A particularly simple consequence of this is that nonnegative martingales and supermartingales always have well defined limits at infinity.
+
+\begin{corollary}\label{scn_conv_cor2}
+If $X$ is a nonnegative cadlag martingale (or supermartingale) then the limit $X_\infty=\lim_{t\to\infty}X_t$ exists and is finite, with probability one.
+\end{corollary}
+\begin{proof}
+The supermartingale property gives $\E[|X_t|]=\E[X_t]\le\E[X_0]$ showing that $X$ is $L^1$ bounded. So the previous result applies.
+\end{proof}
+
+For uniformly integrable random variables, the following stronger result is obtained. Recall that a process $X$ is uniformly integrable if the set of random variables $\{X_t\colon t\in\R_+\}$ is uniformly integrable.
+
+\begin{theorem}\label{scn_conv_thm3}
+Let $X$ be a uniformly integrable cadlag martingale. Then, the limit $X_\infty=\lim_{t\to\infty}X_t$ exists with probability one. Furthermore, this is the unique (up to a zero probability set) integrable and $\mathcal{F}_\infty$-measurable random variable such that $X_t=\E[X_\infty\mid\mathcal{F}_t]$ for each $t\in\R_+$.
+\end{theorem}
+\begin{proof}
+As uniformly integrable sets are $L^1$-bounded, Theorem \ref{scn_conv_thm1} shows that the limit $X_\infty=\lim_{t\to\infty}$ exists and is almost surely finite. Uniform integrability allows us to take the limit $s\to\infty$ in the equality $X_t=\E[X_s\mid\mathcal{F}_t]$ to obtain $X_t=\E[X_\infty\mid\mathcal{F}_t]$. It only remains to show that this is the only integrable $\mathcal{F}_\infty$-measurable random variable with this property.
+So, suppose that $X_t=\E[Z\mid\mathcal{F}_t]$ for all $t$ and some integrable and $\mathcal{F}_\infty$-measurable $Z$. Then
+$$
+\E[1_A(X_\infty - Z)]=\E[1_A(\E[X_\infty\mid\mathcal{F}_t]-\E[Z\mid\mathcal{F}_t])]=0
+$$
+for all $t\in\R_+$ and $A\in\mathcal{F}_t$. The \href{\broot/2019/10/06/the-monotone-class-theorem/#mct_thm7}{monotone class theorem} extends this to all $A\in\mathcal{F}_\infty$ from which it follows that $Z=X_\infty$ almost surely.
+\end{proof}
+
+\subsection*{Continuous martingales}
+\label{scn_conv_sec2}
+
+Even stronger convergence results exist for continuous martingales.
+
+\begin{theorem}\label{scn_conv_thm4}
+Let $X$ be a continuous martingale. Then, almost surely, one of the following is satisfied
+\begin{itemize}
+\item $X_\infty=\lim_{t\to\infty}X_t$ exists and is finite.
+\item $\limsup_{t\to\infty}X_t=\infty$ and $\liminf_{t\to\infty}X_t=-\infty$. In this case, the process hits every value in $\R$ at arbitrarily large times.
+\end{itemize}
+\end{theorem}
+
+In the second statement above, the property that the process hits every value at arbitrarily large times is nothing more than the intermediate value theorem applied to $\limsup_{t\to\infty}X_t=\infty$ and $\liminf_{t\to\infty}X_t=-\infty$.
+
+Consider, for example, a standard Brownian motion $B$. The sequence $B_{n+1}-B_n$ of random variables are independent with the standard normal distribution, so $B_t$ cannot converge in the limit as $t$ goes to infinity. Consequently, the second statement of Theorem \ref{scn_conv_thm4} holds, showing that, with probability one, Brownian motion hits every real value at arbitrarily large times.
+
+Theorem \ref{scn_conv_thm4} follows from applying the following to both $X$ and $-X$.
+
+\begin{lemma}\label{scn_conv_lem5}
+Let $X$ be a continuous submartingale. Then, almost surely, one of the following is satisfied.
+\begin{itemize}
+\item $X_\infty=\lim_{t\to\infty}X_t$ exists and is finite.
+\item $\limsup_{t\to\infty}X_t=\infty$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\tau_n$ be the sequence of stopping times
+$$
+\tau_n=\inf\left\{t\in\R_+\colon X_t\ge n\right\}.
+$$
+Then, $n-1_{\{\tau_n > 0\}}X^{\tau_n}$ is a nonnegative supermartingale and Corollary \ref{scn_conv_cor2} says that it must converge at infinity. This can only happen if either $X$ converges or if $\sup_tX_t\ge n$. Letting $n$ increase to infinity gives the result.
+\end{proof}
+
+Although it is possible to generalize Theorem \ref{scn_conv_thm4} to discontinuous process, it would still be necessary to put restrictions on the size of the jumps $\Delta X$. The result does not hold for arbitrary cadlag processes. To see this, consider the following example.
+
+Choose a sequence $p_n\in(0,1]$ such that $\sum_np_n<\infty$. For example, we could take $p_n=2^{-n}$. Then let $\epsilon_n$ be a sequence of independent random variables satisfying $\P(\epsilon_n=1)=p_n$ and $\P(\epsilon_n=0)=1-p_n$. By the \href{http://en.wikipedia.org/wiki/Borel\%E2\%80\%93Cantelli_lemma}{Borel Cantelli lemma}, $\epsilon_n=0$ for all large $n$ (with probability one).
+The process
+$$
+X_t=\sum_{n\le t}(-1)^n(1-\epsilon_n/p_n)
+$$
+is a martingale with respect to its natural filtration. However, with probability one, it ends up by forever oscillating up and down by unit jumps, so never converges and never diverges to infinity.
+\end{document}
+

@@ -1,0 +1,210 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Cadlag Modifications}\fi
+
+As was mentioned in the initial post of these stochastic calculus notes, \href{\broot/2009/11/03/stochastic-processes-indistinguishability-and-modifications}{it is important to choose good versions of stochastic processes}. In some cases, such as with Brownian motion, it is possible to explicitly construct the process to be continuous. However, in many more cases, it is necessary to appeal to more general results to assure the existence of such modifications.
+
+The theorem below guarantees that many of the processes studied in stochastic calculus have a right-continuous version and, furthermore, these versions necessarily have left limits everywhere.
+Such processes are known as \href{http://en.wikipedia.org/wiki/C\%C3\%A0dl\%C3\%A0g}{\iftex c\`adl\`ag\fi\ifblog<em>c\`adl\`ag</em>\fi} from the French for ``continu \`a droite, limites \`a gauche'' (I often drop the accents, as seems common). Alternative terms used to refer to a cadlag process are rcll (right-continuous with left limits), R-process and right process. For a cadlag process $X$, the left limit at any time $t>0$ is denoted by $X_{t-}$ (and $X_{0-}\equiv X_0$). The jump at time $t$ is denoted by $\Delta X_t=X_t-X_{t-}$.
+
+ We work with respect to a complete filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$.
+
+Theorem \ref{scn_cadlag_thm1} below provides us with cadlag versions under the condition that elementary integrals of the processes cannot, in a sense, get too large. Recall that \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{elementary predictable processes} are of the form
+$$
+\xi=Z_01_{\{t=0\}}+\sum_{k=1}^nZ_k1_{\{s_k<t\le t_k\}}
+$$
+for times $s_k<t_k$, $\mathcal{F}_0$-measurable random variable $Z_0$ and $\mathcal{F}_{s_k}$-measurable random variables $Z_k$. Its integral with respect to a stochastic process $X$ is
+$$
+\int_0^t \xi\,dX=\sum_{k=1}^nZ_k(X_{t_k\wedge t}-X_{s_{k}\wedge t}).
+$$
+An elementary predictable set is a subset of $\R_+\times\Omega$ which is a finite union of sets of the form $\{0\}\times F$ for $F\in\mathcal{F}_0$ and $(s,t]\times F$ for nonnegative reals $s<t$ and $F\in\mathcal{F}_s$. Then, a process is an indicator function $1_A$ of some elementary predictable set $A$ if and only if it is elementary predictable and takes values in $\{0,1\}$.
+
+The following theorem guarantees the existence of cadlag versions for many types of processes. The first statement applies in particular to martingales, submartingales and supermartingales, whereas the second statement is important for the study of general semimartingales.
+
+\begin{theorem}\label{scn_cadlag_thm1}
+Let {\it X} be an adapted stochastic process which is right-continuous in probability and such that either of the following conditions holds. Then, it has a cadlag version.
+\begin{itemize}
+\item {\it X} is integrable and, for every $t\in\R_+$,
+$$
+\left\{\E\left[\int_0^t1_A\,dX\right]\colon A\textrm{ is elementary}\right\}
+$$
+is bounded.
+\item For every $t\in\R_+$ the set
+$$
+\left\{\int_0^t1_A\,dX\colon A\textrm{ is elementary}\right\}
+$$
+is bounded in probability.
+\end{itemize}
+\end{theorem}
+\more
+This existence of cadlag versions stated by this theorem is a special case of the following slightly more general result, which drops the requirement for the process to be right-continuous in probability. In the following, the modification $Y$ has a right limit $Y_{t+}$ at every point. If the process is right-continuous in probability, then at each time, $Y_t=Y_{t+}$ with probability one. By countable additivity, this remains true simultaneously at all times in any given countable set $S$ and therefore $Y$ is a cadlag version.
+
+\begin{theorem}\label{scn_cadlag_thm2}
+Let {\it X} be an adapted stochastic process, and suppose that either of the two conditions of Theorem \ref{scn_cadlag_thm1} holds.
+Then, it has a version {\it Y} which has left and right limits everywhere and such that there is a countable subset $S\subset\R_+$ for which $Y_t$ is right-continuous at every $t\not\in S$.
+\end{theorem}
+
+A proof of this theorem is given below, using the ideas on upcrossings of a process as discussed in the previous post.
+
+\section*{Cadlag Martingales}
+\label{scn_cadlag_sec2}
+
+The main result for existence of cadlag martingales is as follows.
+
+\begin{theorem}\label{scn_cadlag_thm3}
+Let {\it X} be a martingale, submartingale or supermartingale which is right-continuous in probability. Then, it has a cadlag version.
+\end{theorem}
+\begin{proof}
+By applying the statement to $-X$, it suffices to prove the result for submartingales. However, in this case, for any elementary predictable set $A$,
+\begin{equation}\label{scn_cadlag_eq1}
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle0\le\E\left[\int_0^t1_A\,dX\right]&\displaystyle=\E\left[X_t-X_0\right]-\E\left[\int_0^t1_{A^c}\,dX\right]\smallskip\\
+&\displaystyle\le\E\left[X_t-X_0\right].
+\end{array}
+\end{equation}
+The first condition of Theorem \ref{scn_cadlag_thm1} is satisfied, showing that cadlag versions exist.
+\end{proof}
+
+Even if the condition of right-continuity in probability is dropped, then it is still possible to pass to well-behaved modifications. Although a martingale can fail to have a cadlag version, it is always the case that there exists a version which is cadlag everywhere outside of a fixed countable set of times.
+
+\begin{theorem}\label{scn_cadlag_thm4}
+Let {\it X} be a martingale, submartingale or supermartingale. Then, it has a version {\it Y} which has left and right limits everywhere and such that there is a countable subset $S\subset\R_+$ for which $Y_t$ is right-continuous at every $t\not\in S$.
+\end{theorem}
+\begin{proof}
+By applying the statement to $-X$, we may suppose that the process is a submartingale. Then, inequality (\ref{scn_cadlag_eq1}) applies, so the first statement of Theorem \ref{scn_cadlag_thm1} holds. Theorem \ref{scn_cadlag_thm2} gives the modification {\it Y}.
+\end{proof}
+
+Often, the underlying filtrations used are assumed to satisfy the \emph{usual conditions}. That is, they are required to be right-continuous as well as being complete. In this case the existence of cadlag versions is particularly general. Every martingale has a cadlag version.
+
+\begin{theorem}\label{scn_cadlag_thm5}
+Suppose that the filtration is right-continuous. Then, every martingale has a cadlag version.
+
+More generally, a submartingale or supermartingale {\it X} has a cadlag version if and only if $t\mapsto\E[X_t]$ is right-continuous.
+\end{theorem}
+\begin{proof}
+By applying the result to $-X$, we may suppose that the process is a submartingale. Furthermore, for martingales the function $t\mapsto\E[X_t]$, being constant, is trivially right-continuous. So, it suffices to prove the second more general statement.
+Theorem \ref{scn_cadlag_thm4} gives a version {\it Y} which has left and right limits everywhere and is cadlag outside of some countable set $S\subset\R_+$. It only remains to be shown that $Y_{t+}=Y_{t}$, almost surely, for each $t\in S$.
+
+Choose a sequence $t_n$ strictly decreasing to $t$. Then $Y_t\le\E[Y_{t_n}\vert\mathcal{F}_t]$, by the submartingale property. The idea is to commute the limit as $n\to\infty$ with the conditional expectation to obtain
+\begin{equation}\label{scn_cadlag_eq2}
+Y_t\le\E[Y_{t+}\vert\mathcal{F}_t].
+\end{equation}
+This can be done under the condition that the sequence $X_{t_n}$ is uniformly integrable. For a martingale, these are all conditional expectations $X_{t_n}=\E[X_{t_1}\vert\mathcal{F}_{t_n}]$, so uniform integrability is guaranteed. In fact, Lemma \ref{scn_cadlag_lem6} states that this sequence is uniformly integrable whenever $X$ is a submartingale, so inequality (\ref{scn_cadlag_eq2}) holds.
+
+Similarly, using uniform integrability together with the right-continuity of $t\mapsto\E[X_t]$ gives
+$$
+\E[Y_t]=\lim_n\E[Y_{t_n}]=\E\left[\lim_n Y_{t_n}\right]=\E[Y_{t+}]
+$$
+so that $\E[Y_{t+}\vert\mathcal{F}_t]-Y_t$ is a nonnegative random variable with zero expectation.
+This shows that $Y_t=\E[Y_{t+}\vert\mathcal{F}_t]$ almost surely.
+Finally, the right-continuity of the filtration, $\mathcal{F}_{t+}=\mathcal{F}_t$, is applied. As $Y_{t+}$ is necessarily $\mathcal{F}_t$-measurable, $Y_{t+}=\E[Y_{t+}\vert\mathcal{F}_t]=Y_t$.
+\end{proof}
+
+The proof above made use of the following simple, but useful, statement regarding uniform integrability of submartingales.
+
+\begin{lemma}\label{scn_cadlag_lem6}
+Let $\{X_t\}_{t\in\mathbb{T}}$ be a submartingale with respect to a filtered probability space $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\in\mathbb{T}},\P)$.
+
+Then, $X_{t_n}$ is uniformly integrable for any decreasing sequence $t_n$ bounded below in $\mathbb{T}$.
+\end{lemma}
+\begin{proof}
+The idea is to apply a `Doob-style decomposition' of the submartingale into a martingale and an increasing process at the sequence of times.
+Let $t_\infty\in\mathbb{T}$ be a lower bound for $t_n$ and set
+$$
+A_n=\sum_{k=n}^\infty \E[X_{t_k}-X_{t_{k+1}}\vert\mathcal{F}_{t_{k+1}}]
+$$
+which, by the submartingale property, is a sum of nonnegative terms. Furthermore, by monotone convergence
+$$
+\E[A_n]=\lim_{m\to\infty}\E[X_{t_n}-X_{t_m}]\le\E[X_{t_1}-X_{t_\infty}]<\infty,
+$$
+so $A_n$ are integrable random variables, and is decreasing in $n$. Furthermore, from the definition, the martingale property
+$$
+X_{t_n}-A_n = \E\left[X_{t_1}-A_1\vert\mathcal{F}_{t_n}\right].
+$$
+is satisfied, so $X_{t_n}-A_n$ is a uniform integrable sequence. Finally, $|A_n|\le |A_1|$ are uniformly integrable, and the result follows for $X_n=(X_{t_n}-A_n)+A_n$.
+\end{proof}
+
+\section*{Proof of Cadlag Versions}
+\label{scn_cadlag_sec3}
+
+I now give a proof of Theorem \ref{scn_cadlag_thm2}.
+This will make use of the ideas from previous post on upcrossings and downcrossings to show that, when restricted to a countable set of times, $X$ has left and right limits everywhere. The result will follow from this.
+
+For any $t>0$, let $S$ be a finite subset of $[0,t]$. The number of upcrossings of an interval $[a,b]$ for times in $S$ satisfies the bound
+\begin{equation}\label{scn_cadlag_eq3}
+(b-a)U[a,b]\le\int_0^t1_A\,dX + \max(a-X_t,0)
+\end{equation}
+for some elementary set $A$.
+Furthermore, letting $\sigma$ be the first time in $S$ at which $X_\sigma> K$, the stochastic interval $(\sigma,t]$ is elementary and,
+$$
+\int_0^t1_{(\sigma,t]}\,dX=1_{\{\sup_{s\in S}X_s>K\}}(X_t-X_\sigma)\le |X_t|-K1_{\{\sup_{s\in S}X_s>K\}}.
+$$
+Applying the same idea to $-X$ shows that there are elementary predictable sets $A,B$ such that
+\begin{equation}\label{scn_cadlag_eq4}
+K1_{\{\sup_{s\in S}X_s>K\}}\le\vert X_t\vert - \int_0^t1_A\,dX,\ K1_{\{\inf_{s\in S}X_s<-K\}}\le \vert X_t\vert + \int_0^t1_B\,dX.
+\end{equation}
+
+Now suppose that the first condition of the theorem holds, so that $\E[\int_0^t1_A\,dX]$ is bounded by some positive constant $L$ for all elementary sets $A$. Taking expectations of inequalities (\ref{scn_cadlag_eq3}) and (\ref{scn_cadlag_eq4}) gives
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle (b-a)\E\left[U[a,b]\right]\le L+ \E[\max(a-X_t,0)],\smallskip\\
+&\displaystyle K\P\left(\sup_{s\in S}|X_s|>K\right)\le 2L + 2 \E[\vert X_t\vert].
+\end{array}
+$$
+Letting $S$ increase to a countably infinite subset of $[0,t]$ and applying monotone convergence, these inequalities generalize to all countable subsets $S\subseteq[0,t]$. In particular, the number of upcrossings of $[a,b]$ and the supremum of $X$ are almost surely bounded on $S$.
+
+Alternatively, suppose that the second statement of the theorem holds. Then, there exists a function $f\colon\R_+\to\R_+$ with $f(K)\to 0$ as $K\to\infty$ and $\P(\vert\int_0^t 1_A\,dX\vert>K)<f(K)$ for all $K>0$ and elementary predictable sets $A$. Inequalities (\ref{scn_cadlag_eq3}) and (\ref{scn_cadlag_eq4}) give
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \P\left((b-a)U[a,b]>K\right)\le f(K/2) + \P\left(\max(a-X_t,0)>K/2\right),\smallskip\\
+&\displaystyle \P\left(\sup_{s\in S}|X_s|>K\right)\le 2f(K/2)+2\P\left(|X_t|>K/2\right).
+\end{array}
+$$
+Again, letting $S$ increase to a countably infinite subset of $[0,t]$ and applying monotone convergence extends these inequalities to all countable subsets $S\subseteq[0,t]$. Letting $K$ go to infinity then shows that the number of upcrossings of $[a,b]$ and the supremum of $X$ are bounded on $S$.
+
+In either case, applying countable additivity, the above shows that
+for time restricted to a countable subset $S\subseteq\R_+$ the process $X$,
+with probability one, is bounded and has finitely many upcrossings of $[a,b]$ for all rational $a<b$ on bounded time intervals. Replacing $X$ by the identically zero process outside this set of probability one, it can be assumed that this holds everywhere.
+
+By the results of the previous post, this implies that for time restricted to such a countable set $S$, $X$ almost surely has left and right limits everywhere. Assuming that $S$ is also dense in $\R_+$ (e.g., $S=\Q_+$), this defines a cadlag process
+\begin{equation}\label{scn_cadlag_eq5}
+\tilde X_t\equiv \lim_{s\downarrow\downarrow t}X_s
+\end{equation}
+for all $t\in\R_+$, and where $s$ is restricted to $S$ in this limit.
+
+Note that enlarging $S$ by any countable set will not change the process $\tilde X$ (up to a set of probability zero), by the arbitrariness of sequences $s\downarrow\downarrow t$ in (\ref{scn_cadlag_eq5}).
+
+It remains to be shown that $\P(\tilde X_t=X_t)=1$ outside of some countable set of times. In fact, for any positive integer $n$, the set of times $t\le n$ at which $\P(\vert\tilde X_t-X_t\vert >1/n)>1/n$ is finite. If not, there would be an increasing or decreasing sequence of such times $t_k$ and, enlarging $S$ to include this sequence, $X_{t_k}-\tilde X_{t_k}$ would converge to zero, giving the contradiction $\P(\vert\tilde X_{t_k}-X_{t_k}\vert>1/n)\to 0$ as $k\to\infty$. Consequently, letting $n\to\infty$, there are only countably many times at which $\P(\tilde X_t\not= X_t)>0$. Without loss of generality, we may suppose that $S$ includes all such times.
+
+Finally, the process $Y$ is defined by
+$$
+Y_t = \begin{cases}
+X_t,&\textrm{if }t\in S,\\
+\tilde X_t,&\textrm{otherwise}.
+\end{cases}
+$$
+As $X$ with time restricted to the set $S$ has left and right limits everywhere, it follows that $Y$ also has left and right limits everywhere. Furthermore, $Y=\tilde X$ is cadlag outside of the countable set $S$.
+
+\end{document}

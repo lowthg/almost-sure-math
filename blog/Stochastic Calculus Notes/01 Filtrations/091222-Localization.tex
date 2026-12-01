@@ -1,0 +1,243 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\section*{Localization}\fi
+
+Special classes of processes, such as martingales, are very important to the study of stochastic calculus. In many cases, however, processes under consideration `almost' satisfy the martingale property, but are not actually martingales. This occurs, for example, when taking limits or stochastic integrals with respect to martingales. It is necessary to generalize the martingale concept to that of \emph{local martingales}. More generally, localization is a method of extending a given property to a larger class of processes. In this post I mention a few definitions and simple results concerning localization, and look more closely at local martingales in the next post.
+
+\begin{definition}\label{scn_local_def1}
+Let {\it P} be a class of stochastic processes. Then, a process {\it X} is locally in {\it P} if there exists a sequence of stopping times $\tau_n\uparrow\infty$ such that the stopped processes
+$$
+1_{\{\tau_n>0\}}X^{\tau_n}
+$$
+are in {\it P}. The sequence $\tau_n$ is called a localizing sequence for {\it X} (w.r.t. {\it P}).
+\end{definition}
+
+I write $P_{\rm loc}$ for the processes locally in {\it P}. Choosing the sequence $\tau_n\equiv\infty$ of stopping times shows that $P\subseteq P_{\rm loc}$. A class of processes is said to be \emph{stable} if $1_{\{\tau>0\}}X^\tau$ is in {\it P} whenever {\it X} is, for all stopping times $\tau$.
+For example, the \href{\broot/2009/12/20/optional-sampling}{optional stopping theorem} shows that the classes of cadlag martingales, cadlag submartingales and cadlag supermartingales are all stable.
+
+\begin{definition}\label{scn_local_def2}
+A process is a
+\begin{enumerate}
+\item a local martingale if it is locally in the class of cadlag martingales.
+\item a local submartingale if it is locally in the class of cadlag submartingales.
+\item a local supermartingale if it is locally in the class of cadlag supermartingales.
+\end{enumerate}
+\end{definition}
+\more
+The class of cadlag martingales is denoted by $\mathcal{M}$, and the class of local martingales is written as $\mathcal{M}_{\rm loc}$. Furthermore, for $1\le p\le\infty$, a martingale {\it X} is said to be $L^p$-integrable if $X_t$ is $L^p$-integrable for each time. That is $\Vert X_t\Vert_p<\infty$. Then, $\mathcal{M}^p$ denotes the cadlag $L^p$-integrable martingales, and $\mathcal{M}^p_{\rm loc}$ the local $L^p$-integrable and cadlag martingales.
+
+Another property which is frequently useful in a local form is that of uniformly bounded processes. A process {\it X} is uniformly bounded if, almost surely, $\vert X_t\vert\le K$ for all times {\it t} and some constant {\it K}.
+
+\begin{definition}\label{scn_local_def3}
+A process is locally bounded if it is locally in the class of uniformly bounded processes.
+\end{definition}
+
+As an example, all continuous adapted processes are locally bounded, with the localizing sequence $\tau_n=\inf\{t\in\R_+\colon \vert X_t\vert\ge n\}$. More generally, for right-continuous filtrations, this holds for left-continuous adapted processes which are almost surely bounded on every finite time interval, including all left-continuous adapted process with right limits.
+
+A process {\it X} is integrable if $X_t$ is integrable at each time {\it t}. Furthermore, for any $0< p\le \infty$, it is $L^p$ integrable if $X_t$ is $L^p$-integrable at all times. For $p<\infty$ this means that $\E[\vert X_t\vert^p]$ is finite, and for $p=\infty$ it means that $X_t$ is uniformly bounded. Unfortunately, these definitions do not give stable classes. Instead, I define local integrability as follows.
+Recall that, for a process {\it X}, its maximum process is $X^*_t\equiv\sup_{s\le t}\vert X_s\vert$.
+
+\begin{definition}\label{scn_local_def4}
+A process {\it X} is locally integrable if $X^*$ is locally in the class of integrable processes.\\
+More generally, for any $0< p\le\infty$, {\it X} is locally $L^p$-integrable if $X^*$ is locally in the class of $L^p$-integrable processes.
+\end{definition}
+
+Equivalently, for $p<\infty$, the process {\it X} is locally $L^p$-integrable iff $\vert X\vert^p$ is locally integrable. Similarly, it is locally $L^\infty$-integrable iff it is locally bounded. As the class of processes whose maximum process is $L^p$-integrable is stable, they behave well under localization and the definition of local integrability given above works well. Also, for nonnegative increasing processes, $X=X^*$, in which case it is not necessary to refer to the maximum process in the definition above. The textbook definition of local integrability is often only applied to increasing processes, and the definition I state above is a useful generalization to arbitrary processes.
+
+
+Localizing a pair of properties separately is equivalent to localizing the combination of the properties. For example, $\mathcal{M}^p_{\rm loc}$ is equal to the space of processes which are both a local martingale and also locally $L^p$-integrable.
+
+\begin{lemma}\label{scn_local_lem5}
+If {\it P},{\it Q} are stable classes of processes then $(P\cap Q)_{\rm loc}=P_{\rm loc}\cap Q_{\rm loc}.$
+\end{lemma}
+\begin{proof}
+The inclusion $(P\cap Q)_{\rm loc}\subseteq P_{\rm loc}\cap Q_{\rm loc}$ is trivial. Conversely, suppose that the process {\it X} is in $P_{\rm loc}\cap Q_{\rm loc}$. Let $\sigma_n,\tau_n$ be localizing sequences with respect to {\it P} and {\it Q} respectively. By stability of {\it P},
+$$
+1_{\{\sigma_n\wedge\tau_n>0\}}X^{\sigma_n\wedge\tau_n}=1_{\{\tau_n>0\}}\left(1_{\{\sigma_n>0\}}X^{\sigma_n}\right)^{\tau_n}\in P.
+$$
+So, $X\in P_{\rm loc}$. Similarly, $X\in Q_{\rm loc}$.
+\end{proof}
+
+Localizing a property is something which only needs to be done at most once, as repeated localization has no effect, as stated in the following result. For example, the space of processes which are locally in $\mathcal{M}_{\rm loc}$ is just the same thing as the space of local martingales.
+
+\begin{lemma}\label{scn_local_lem6}
+If {\it P} is a stable vector space of processes then $(P_{\rm loc})_{\rm loc}=P_{\rm loc}$.
+\end{lemma}
+\begin{proof}
+If $X\in(P_{\rm loc})_{\rm loc}$ then there is a sequence $\tau_n\uparrow\infty$ of stopping times such that $1_{\{\tau_n>0\}}X^{\tau_n}\in P_{\rm loc}.$ Then, there are sequences $\tau_{n,m}$ of stopping times increasing to infinity as $m\to\infty$ for each fixed $n$, and $1_{\{\tau_n\wedge\tau_{n,m}>0\}}X^{\tau_n\wedge\tau_{n,m}}\in P$. Setting $\sigma_{n,m}=\tau_n\wedge\tau_{n,m}$ gives a countable set of stopping times with $\sup_{m,n}\sigma_{n,m}=\infty$, and $X\in P$ by the following lemma.
+\end{proof}
+
+
+\begin{lemma}\label{scn_local_lem7}
+Let {\it P} be a stable vector space of processes. Then, a process {\it X} is locally in {\it P} if and only if there is a sequence $\tau_n$ of stopping times with $\sup_n\tau_n=\infty$ and such that $1_{\{\tau_n>0\}}X^{\tau_n}\in P$.
+\end{lemma}
+\begin{proof}
+If {\it X} is locally in {\it P}, then any localizing sequence $\tau_n$ satisfies the required properties. Conversely, suppose that $\tau_n$ satisfy the required properties. Then, $\sigma_n=\tau_1\vee\cdots\vee\tau_n$ are stopping times increasing to infinity. It just needs to be shown that $1_{\{\sigma_n>0\}}X^{\sigma_n}$ are in {\it P}. Using induction, suppose that this is true for a given {\it n}.
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\sigma_{n+1}>0\}}X^{\sigma_{n+1}}=&\displaystyle 1_{\{\sigma_n>0\}}X^{\sigma_n}+1_{\{\tau_{n+1}>0\}}X^{\tau_{n+1}}\smallskip\\
+&\displaystyle -1_{\{\sigma_n>0\}}\left(1_{\{\tau_{n+1}>0\}}X^{\tau_{n+1}}\right)^{\sigma_n}.
+\end{array}
+$$
+By the induction hypothesis and stability of {\it P}, each of the terms on the right hand side is in {\it P} and, as this is a vector space, so is the left hand side. Therefore, $\sigma_n$ is a localizing sequence.
+\end{proof}
+
+\subsection*{Local integrability}
+\label{scn_local_sec2}
+
+As was noted above, continuous and adapted processes are always locally bounded and, hence, locally integrable. More generally, for cadlag adapted processes, local integrability can be described in terms of the jumps $\Delta X_t=X_t-X_{t-}$ of the process.
+
+\begin{lemma}\label{scn_local_lem8}
+For any $0< p\le \infty$ then a cadlag adapted process {\it X} is locally $L^p$-integrable if and only if
+$\Delta X$ is locally $L^p$-integrable.
+\end{lemma}
+\begin{proof}
+Note that $(\Delta X)^*_t\le 2X^*_t$ is $L^p$-integrable whenever $X^*$ is. Therefore, $\Delta X$ is locally $L^p$-integrable whenever {\it X} is.
+
+Conversely, suppose that $(\Delta X)^*$ is $L^p$-integrable. Defining the stopping times $\tau_n=\inf\{t\colon \vert X_t\vert\ge n\}$ gives
+$$
+(X^{\tau_n})^*_t\le n+1_{\{\tau_n\le t\}}\vert \Delta X_{\tau_n}\vert\le n+(\Delta X)^*_t
+$$
+whenever $\tau_n > 0$, which is $L^p$ integrable. Then, $\tau_n$ is a localizing sequence showing that {\it X} is locally $L^p$-integrable. So, applying Lemma \ref{scn_local_lem6}, {\it X} is locally $L^p$-integrable whenever $\Delta X$ is.
+\end{proof}
+
+The \href{\broot/2009/12/22/class-d-processes}{class (D) property} is easily seen to be stable, and should localize nicely. However, this just leads to local integrability.
+
+\begin{lemma}\label{scn_local_lem9}
+For a cadlag adapted process {\it X}, the following are equivalent.
+\begin{enumerate}
+\item {\it X} is locally integrable.
+\item{\it X} is locally of class (DL).
+\item {\it X} is locally of class (D).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First, if $X^*$ is integrable then, for each time $t>0$, the set of random variables $X_\tau$ for stopping times $\tau\le t$ is dominated by the integrable variable $X^*_t$, and hence is uniformly integrable. So, {\it X} is of class (DL). Localizing, all locally integrable processes are locally of class (DL).
+
+Any process {\it X} of class (DL) is locally of class (D), using the localizing sequence $\tau_n\equiv n$.
+
+Now, suppose that {\it X} is cadlag, adapted, and of class (D). Setting $\tau_n=\inf\{t\colon\vert X_t\vert \ge n\}$ gives
+\begin{equation}\label{scn_local_eq1}
+(X^{\tau_n})^*_t\le n + 1_{\{\tau_n\le t\}}\vert X_{\tau_n}\vert
+\end{equation}
+which, by integrability of $X_{\tau_n}$, is integrable. So, {\it X} is locally integrable and, applying Lemma \ref{scn_local_lem6}, this still holds whenever {\it X} is locally of class (D).
+\end{proof}
+
+It is useful to know that local martingales, submartingales and supermartingales are locally integrable.
+
+\begin{lemma}\label{scn_local_lem10}
+Every local martingale, local submartingale and local supermartingale is locally integrable.
+\end{lemma}
+\begin{proof}
+Let {\it X} be a local martingale, submartingale or supermartingale. By stability of the local integrability property, it is enough to show that {\it X} is locally a locally integrable process. So, we can suppose that {\it X} is a proper submartingale or supermartingale. Define the stopping times
+$$
+\sigma_n=\inf\left\{t\in\R_+\colon\vert X_t\vert\ge n\right\}
+$$
+for each positive integer {\it n}, and set $\tau_n=n\wedge\sigma_n$. These times increase to infinity as {\it n} goes to infinity and inequality (\ref{scn_local_eq1}) holds. So, it just needs to be shown that $X_{\tau_n}$ is integrable. However, as $\tau_n$ are bounded stopping times, this is stated by \href{\broot/2009/12/20/optional-sampling/#scn_sampling_thm1}{optional sampling}.
+\end{proof}
+
+It is frequently useful to be able to take conditional expectations of a process at a stopping time. In general, for this to be well-defined requires the process to satisfy some integrability properties. The following lemma shows that local integrability of the process is sufficient.
+
+\begin{lemma}\label{scn_local_lem11}
+If {\it X} is locally $L^p$-integrable then, for any stopping time $\tau$, the conditional expectations
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle \E\left[1_{\{\tau < \infty\}}(X^*_\tau)^p\;\vert\mathcal{F}_\tau\right],\smallskip\\
+&\displaystyle \E\left[1_{\{\tau < \infty\}}(X^*_\tau)^p\;\vert\mathcal{F}_{\tau-}\right]
+\end{array}
+$$
+are almost surely-finite.
+\end{lemma}
+\begin{proof}
+By local integrability, there exist stopping times $\tau_n$ increasing to infinity such that $1_{\{\tau_n > 0\}}X^*_{\tau_n}$ is $L^p$-integrable for all {\it n}. As $\{\tau\le\tau_n\}$ and $\{\tau_n > 0\}$ are $\mathcal{F}_{\tau-}$-measurable,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\tau\le\tau_n,\tau_n > 0\}}\E\left[(X^*_\tau)^p\;\vert\mathcal{F}_{\tau-}\right]
+&\displaystyle=
+\E\left[1_{\{\tau\le\tau_n,\tau_n > 0\}}(X^*_\tau)^p\;\vert\mathcal{F}_{\tau-}\right]\smallskip\\
+&\displaystyle\le
+\E\left[1_{\{\tau_n > 0\}}(X^*_{\tau_n})^p\;\vert\mathcal{F}_{\tau-}\right] < \infty.
+\end{array}
+$$
+As {\it n} goes to infinity, we have $\tau_n\ge\tau$ for large enough {\it n} whenever $\tau < \infty$. So, the conditional expectation on the left hand side is almost-surely finite when $\tau < \infty$. Exactly the same argument holds with $\mathcal{F}_\tau$ in place of $\mathcal{F}_{\tau-}$.
+\end{proof}
+
+
+\subsection*{Prelocal integrability}
+\label{scn_local_sec3}
+
+Finally, I will mention that sometimes it is useful to localize a process by stopping just \emph{before} stopping times $\tau_n$, rather than at those times. This is called \emph{prelocalization}, and can be useful to avoid sudden jumps in the process at inaccessible times. I do not make much use of prelocalization in these notes, but will now briefly look at prelocally integrability. Compare the following with Definition \ref{scn_local_def4} above. Here, $X^*_-$ is used to denote the left limits of the process $X^*$,
+$$
+X^*_{t-}=\lim_{s\uparrow\uparrow t}X^*_s=\sup_{s < t}X^*_s,
+$$
+and we take $X^*_{0-}$ to be 0.
+
+\begin{definition}\label{scn_local_def12}
+A process {\it X} is prelocally integrable if $X^*_-$ is locally in the class of integrable processes.\\
+More generally, for any $0< p\le\infty$, {\it X} is prelocally $L^p$-integrable if $X^*_-$ is locally in the class of $L^p$-integrable processes.
+\end{definition}
+
+As $X^*_-\le X^*$, it should be clear that prelocal integrability is a weaker property than local integrability. In fact, all cadlag adapted processes are prelocally integrable.
+
+\begin{lemma}\label{scn_local_lem13}
+If {\it X} is a right-continuous adapted process such that, for each time {\it t}, $X^*_t$ is almost surely finite, then {\it X} is prelocally $L^p$-integrable.\\
+In particular, every cadlag adapted process is prelocally $L^p$-integrable.
+\end{lemma}
+\begin{proof}
+Define the stopping times
+$$
+\tau_n=\inf\{t\ge0\colon X^*_t\ge n\}.
+$$
+As $\tau_n > t$ for {\it n} greater than $X^*_t$, the sequence $\tau_n$ increases to infinity under the hypothesis of the lemma. Also, $(X^*_-)^{\tau_n}$ is bounded by {\it n}, so is $L^p$-integrable, and {\it X} is prelocally $L^p$-integrable.
+
+As $X^*_t$ is finite for any cadlag process {\it X}, cadlag adapted processes are prelocally $L^p$-integrable.
+\end{proof}
+
+Finally, Lemma \ref{scn_local_lem11} extends to prelocally integrable processes, although the conclusion is only of any use if {\it X} is not a progressively measurable process (e.g., if it is not adapted).
+
+\begin{lemma}\label{scn_local_lem14}
+If {\it X} is prelocally $L^p$-integrable then, for any stopping time $\tau$, the conditional expectation
+$$
+\E\left[1_{\{\tau < \infty\}}(X^*_\tau)^p\;\vert\mathcal{F}_\tau\right]
+$$
+is almost surely-finite.
+\end{lemma}
+\begin{proof}
+The proof is almost identical to that above for Lemma \ref{scn_local_lem11}. By prelocal integrability, there exist stopping times $\tau_n$ increasing to infinity such that $X^*_{\tau_n-}$ is $L^p$-integrable for all {\it n}. As $\{\tau < \tau_n\}$ is $\mathcal{F}_\tau$-measurable,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle 1_{\{\tau < \tau_n\}}\E\left[(X^*_\tau)^p\;\vert\mathcal{F}_\tau\right]
+&\displaystyle=
+\E\left[1_{\{\tau < \tau_n\}}(X^*_\tau)^p\;\vert\mathcal{F}_\tau\right]\smallskip\\
+&\displaystyle\le
+\E\left[(X^*_{\tau_n-})^p\;\vert\mathcal{F}_\tau\right] < \infty.
+\end{array}
+$$
+As {\it n} goes to infinity, we have $\tau_n > \tau$ for large enough {\it n} whenever $\tau < \infty$. So, the conditional expectation on the left hand side is almost-surely finite when $\tau < \infty$.
+\end{proof}
+
+\end{document}
+

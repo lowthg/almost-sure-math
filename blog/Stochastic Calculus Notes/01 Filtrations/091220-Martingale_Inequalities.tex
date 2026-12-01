@@ -1,0 +1,159 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Martingale Inequalities}\fi
+
+Martingale inequalities are an important subject in the study of stochastic processes. The subject of this post is Doob's inequalities which bound the distribution of the maximum value of a \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{martingale} in terms of its terminal distribution, and is a consequence of the \href{\broot/2009/12/20/optional-sampling}{optional sampling theorem}.
+We work with respect to a \href{\broot/2009/11/08/filtrations-and-adapted-processes/}{filtered probability space} $(\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t\ge 0},\P)$.
+The absolute maximum process of a martingale is denoted by $X^*_t\equiv\sup_{s\le t}\vert X_s\vert$. For any real number $p\ge 1$, the $L^p$-norm of a random variable $Z$ is
+$$
+\Vert Z\Vert_p\equiv\E[|Z|^p]^{1/p}.
+$$
+Then, Doob's inequalities bound the distribution of the maximum of a martingale by the $L^1$-norm of its terminal value, and bound the $L^p$-norm of its maximum by the $L^p$-norm of its terminal value for all $p>1$.
+
+\begin{theorem}\label{scn_mi_thm1}
+Let $X$ be a \href{\broot/2009/12/18/cadlag-modifications/}{cadlag} martingale and $t>0$. Then
+\begin{enumerate}
+\item for every $K>0$,
+$$
+\P(X^*_t\ge K)\le\frac{\lVert X_t\rVert_1}{K}.
+$$
+\item for every $p>1$,
+$$
+\lVert X^*_t\rVert_p\le \frac{p}{p-1}\Vert X_t\Vert_p.
+$$
+\item
+$$
+\lVert X^*_t\rVert_1\le\frac e{e-1}\E\left[\lvert X_t\rvert \log\lvert X_t\rvert+1\right].
+$$
+\end{enumerate}
+\end{theorem}
+\more
+We can define a topology on the space of cadlag martingales so that a sequence $X^n$ of martingales converges to a limit $X$ if $\Vert X^n_t-X_t\Vert_p\to 0$ as $n\to\infty$.
+It is clear that $\Vert X_t\Vert_p\le\Vert X^*_t\Vert_p$ for any process and, consequently Doob's second inequality above shows that this topology is equivalent to the seemingly much stronger condition that $\Vert(X^n-X)^*_t\Vert_p\to 0$, for any $p>1$.
+
+The second statement above does not extend to $p=1$ to give a bound for $\lVert X^*_t\rVert_1$ in terms of $\lVert X_t\rVert_1$. Instead, we have the rather weaker third statement above, which requires $X_t\log\lvert X_t\rvert$ to be integrable in order to give a nontrivial upper bound.
+In fact, there exist martingales {\it X} such that the maximum $X^*_t$ has infinite expectation at all positive times even though, by definition, $\lVert X_t\rVert_1$ is finite.
+
+Doob's martingale inequalities are a consequence of the following inequalities applied to the \href{\broot/2009/12/06/martingales-and-elementary-integrals/#scn_mart_lem3}{submartingale} $|X_t|$.
+
+\begin{theorem}\label{scn_mi_thm2}
+Let $X$ be a nonnegative cadlag submartingale. Then,
+\begin{enumerate}
+\item $\P(X^*_t\ge K)\le \lVert X_t\rVert_1/K$ for each $K>0$.
+\item $\Vert X^*_t\Vert_p\le(p/(p-1))\Vert X_t\Vert_p$ for each $p>1$.
+\item $\lVert X^*_t\rVert_1\le(e/(e-1))\E[X_t\log X_t+1]$.
+\end{enumerate}
+\end{theorem}
+
+I briefly note that the third inequality looks a bit odd, as it is not dimensionally consistent. This means that, unlike the other two, applying it to $aX$ for positive {\it a} gives a slightly different inequality. Specifically, applying it to $aX$ and dividing through by {\it a} gives
+$$
+\lVert X^*_t\rVert_1\le(e/(e-1))\E[X_t\log X_t+c]
+$$
+where {\it c} is equal to $\E[X_t]\log a+1/a$. The optimal value occurs at $a=1/\E[X_t]$ giving
+$$
+\lVert X^*_t\rVert_1\le(e/(e-1))\left(\E[X_t\log X_t]+\E[X_t](1-\log\E[X_t])\right).
+$$
+This is dimensionally consistent -- replacing {\it X} by $aX$ scales both sides by {\it a}. Furthermore, as $x(1-\log x)$ is bounded above by 1, it is stronger in this form than as stated in Theorem \ref{scn_mi_thm2}. However, the versions stated above are simpler, and the important thing is that they have the same coefficient for the dominant term $\E[X_t\log X_t]$.
+
+
+To prove Theorem \ref{scn_mi_thm2}, we start with the following submartingale inequality from which each of Doob's inequalities will follow.
+
+\begin{lemma}\label{scn_mi_lem3}
+Let $X$ be a nonnegative cadlag submartingale. Then, for each $K,t > 0$,
+\begin{equation}\label{scn_mi_eq1}
+K\P(X^*_t\ge K)\le\E\left[1_{\{X^*_t\ge K\}}X_t\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By completing the filtration if necessary, without loss of generality we assume that it is complete.
+Consider the first time at which the process reaches a positive value $L < K$,
+$$
+\tau=\inf\left\{t\in\R_+\colon X_t\ge L\right\}
+$$
+which, by the \href{\broot/2009/11/15/stopping-times-and-the-debut-theorem/}{debut theorem}, is a stopping time.
+Then $X_\tau\ge L$ whenever $\tau\le t$ and, $\{X^*_t\ge K\}\subseteq\{\tau\le t\}$. \href{\broot/2009/12/20/optional-sampling/}{Optional sampling} gives
+$$
+L1_{\{X^*_t \ge K\}}\le 1_{\{\tau\le t\}}X_\tau \le \E[1_{\{X^*_t\ge L\}}X_t\vert\mathcal{F}_\tau].
+$$
+Taking expectations
+$$
+L\P(X^*_t\ge K)\le \E[1_{\{X^*_t\ge L\}}X_t],
+$$
+and (\ref{scn_mi_eq1}) follows by letting {\it L} increase to {\it K}.
+\end{proof}
+
+We use (\ref{scn_mi_eq1}) to prove Doob's inequalities.
+
+\iftex{\it Proof of Theorem \ref{scn_mi_thm2}:}\fi\ifblog <i>Proof of Theorem \ref{scn_mi_thm2}:</i>\fi\
+Bounding the right hand side of (\ref{scn_mi_eq1}) by $\E[X_t]$ gives the first inequality. Next, for $p > 1$, multiply by $K^{p-2}$ and integrate up to a limit $L>0$ to get,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\E\left[(L\wedge X^*_t)^p\right] &\displaystyle=&\displaystyle p\E\left[\int_0^L K^{p-1} 1_{\{X^*_t\ge K\}}\,dK\right]\smallskip\\
+&\displaystyle=&\displaystyle p\int_0^L K^{p-1}\P(X^*_t\ge K)\,dK\smallskip\\
+&\displaystyle\le &\displaystyle p\int_0^L K^{p-2}\E\left[1_{\{X^*_t\ge K\}}X_t\right]\,dK\smallskip\\
+&\displaystyle=&\displaystyle p\E\left[X_t\int_0^{L\wedge X^*_t}K^{p-2}\,dK\right]\smallskip\\
+&\displaystyle=&\displaystyle\frac{p}{p-1}\E\left[X_t(L\wedge X^*_t)^{p-1}\right].
+\end{array}
+$$
+Setting $q=p/(p-1)$ so that $1/p+1/q=1$, \href{http://en.wikipedia.org/wiki/H\%C3\%B6lder_inequality}{H\"older's inequality} states that
+$$
+E[X_t(L\wedge X^*_t)^{p-1}]\le\Vert X_t\Vert_p\Vert(L\wedge X^*_t)^{p-1}\Vert_q = \Vert X_t\Vert_p\Vert L\wedge X^*_t\Vert_p^{p-1}.
+$$
+Substituting into the previous inequality,
+$$
+\Vert L\wedge X^*_t\Vert_p^{p}\le\frac{p}{p-1}\Vert X_t\Vert_p\Vert L\wedge X^*_t\Vert_p^{p-1}.
+$$
+Finally, cancel $\Vert L\wedge X^*_t\Vert_p^{p-1}$ from both sides and take the limit $L\uparrow\infty$ to get the second inequality in the statement of the theorem.
+
+Now, multiply both sides of (\ref{scn_mi_eq1}) by $K^{-1}$ and integrating over a range $[1,L]$ for any $L > 1$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\E\left[(L\wedge X^*_t-1)_+\right] &\displaystyle=&\displaystyle \E\left[\int_1^L1_{\{X^*_t\ge K\}}\,dK\right]\smallskip\\
+&\displaystyle=&\displaystyle \int_1^L\P(X^*_t\ge K)\,dK\smallskip\\
+&\displaystyle\le &\displaystyle \int_1^LK^{-1}\E\left[1_{\{X^*_t\ge K\}}X_t\right]\,dK\smallskip\\
+&\displaystyle=&\displaystyle \E\left[X_t\int_1^{1\vee(L\wedge X^*_t)}K^{-1}\,dK\right]\smallskip\\
+&\displaystyle=&\displaystyle\E\left[X_t\log_+(L\wedge X^*_t)\right],
+\end{array}
+$$
+using the notation $\log_+x\equiv\log(1\vee x)$.
+As we will show in a moment, the inequality 
+\begin{equation}\label{scn_mi_eq2}
+x\log_+y+1\wedge y\le x\log x+e^{-1}y+1
+\end{equation}
+holds for nonnegative {\it x} and {\it y}.
+Adding $\E[1\wedge X^*_t]$ to both sides of the previous inequality and applying (\ref{scn_mi_eq2}) with $x=X_t$ and $y=L\wedge X^*_t$,
+$$
+\E[L\wedge X^*_t]\le\E[X_t\log X_t+e^{-1}(L\wedge X^*_t)+1].
+$$
+Subtract $e^{-1}\E[L\wedge X^*_t]$ from both sides and take the limit $L\uparrow\infty$ to get the third inequality of the theorem.
+
+It only remains to show that (\ref{scn_mi_eq2}) holds for all nonnegative reals {\it x} and {\it y}. Moving all the terms to the same side, the inequality is equivalent to
+$$
+x\log x-x\log_+y+e^{-1}y+(1-y)_+\ge0.
+$$
+By differentiating with respect to {\it x}, the minimum of the left hand side occurs at $x=e^{-1}(1\vee y)$, at which it takes the value $(1-e^{-1})(1-y)_+\ge0$, proving (\ref{scn_mi_eq2})
+\iftex$\Box$\fi\ifblog&#x2b1c;\fi
+
+\end{document}
+

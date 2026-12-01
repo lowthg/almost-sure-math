@@ -1,0 +1,172 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{Optional sampling}\fi
+
+Doob's optional sampling theorem states that the properties of martingales, submartingales and supermartingales generalize to stopping times.
+For simple stopping times, which take only finitely many values in $\R_+$, the argument is a relatively basic application of elementary integrals.
+For simple stopping times $\sigma\le\tau$, the stochastic interval $(\sigma,\tau]$ and its indicator function $1_{(\sigma,\tau]}$ are elementary predictable. For any submartingale $X$, the \href{\broot/2009/12/06/martingales-and-elementary-integrals/}{properties of elementary integrals} give the inequality
+\begin{equation}\label{scn_sampling_eq1}
+\E\left[X_\tau-X_\sigma\right]=\E\left[\int_0^\infty 1_{(\sigma,\tau]}\,dX\right]\ge 0.
+\end{equation}
+For a set $A\in \mathcal{F}_\sigma$ the following
+$$
+\sigma^\prime(\omega)=\begin{cases}
+\sigma(\omega),&\textrm{if }\omega\in A,\\
+\tau(\omega),&\textrm{otherwise},
+\end{cases}
+$$
+is easily seen to be a stopping time. 
+Replacing $\sigma$ by $\sigma^\prime$ extends inequality (\ref{scn_sampling_eq1}) to the following,
+\begin{equation}\label{scn_sampling_eq2}
+\E\left[1_A(X_\tau-X_\sigma)\right]=\E\left[X_\tau-X_{\sigma^\prime}\right]\ge 0.
+\end{equation}
+As this inequality holds for all sets $A\in\mathcal{F}_\sigma$ it implies the extension of the submartingale property $X_\sigma\le\E[X_\tau\vert\mathcal{F}_\sigma]$ to the random times. This argument applies to all simple stopping times, and is sufficient to prove the optional sampling result for discrete time submartingales. In continuous time, the additional hypothesis that the process is right-continuous is required. Then, the result follows by taking limits of simple stopping times.
+
+\begin{theorem}\label{scn_sampling_thm1}
+Let $\sigma\le\tau$ be bounded stopping times. For any cadlag martingale, submartingale or supermartingale $X$, the random variables $X_\sigma, X_\tau$ are integrable and the following are satisfied.
+\begin{enumerate}
+\item If $X$ is a martingale then, $X_\sigma=\E\left[X_{\tau}\vert\mathcal{F}_\sigma\right].$
+\item If $X$ is a submartingale then, $X_\sigma\le\E\left[X_{\tau}\vert\mathcal{F}_\sigma\right].$
+\item If $X$ is a supermartingale then, $X_\sigma\ge\E\left[X_{\tau}\vert\mathcal{F}_\sigma\right].$
+\end{enumerate}
+\end{theorem}
+\more
+\begin{proof}
+It is enough to prove the result for submartingales, and the martingale and supermartingale results follow from applying this to $-X$. So, suppose that $X$ is a submartingale.
+
+The idea is to approximate $\sigma,\tau$ from the right by sequences of simple stopping times $\sigma_n,\tau_n$. It is easily seen that this is achieved by the following
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\sigma_n=\min\left\{m/n\colon m\in\N, m/n\ge\sigma\right\},\smallskip\\
+&\displaystyle\tau_n=\min\left\{m/n\colon m\in\N, m/n\ge\tau\right\}.
+\end{array}
+$$
+Then, $\E[X_{\tau_n}-X_{\sigma_n}]\ge 0$.
+If it can be shown that $X_{\sigma_n},X_{\tau_n}$ are uniformly integrable sequences then their limits $X_\sigma,X_\tau$ must be integrable, and commuting the limit $n\to\infty$ with the expectation would give $\E[X_\tau-X_\sigma]\ge 0$.
+
+In the martingale case, the property $X_{\tau_n}=\E[X_{\tau_1}\vert\mathcal{F}_{\tau_n}]$ for simple stopping times expresses $X_{\tau_n}$ as conditional expectations. This imples uniform integrability. 
+To prove uniform integrability for submartingales, the following result can be applied: a submartingale sampled at a decreasing sequence of times which are bounded below is a uniformly integrable sequence. This was proven in the \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_lem6}{previous post} using a simple `Doob-style' decomposition.
+More generally, the submartingale property at simple stopping times implies that the process $Y_{-n}=X_{\tau_n}$ is a submartingale with time running over the negative integers, and with respect to the filtration $\mathcal{G}_{-n}=\mathcal{F}_{\tau_n}$. Taking $\tau_\infty\equiv 0$ this extends $Y_t$ to $t=-\infty$, bounding the negative integers from below.
+So, $X_{\tau_n}\equiv Y_{-n}$ is a uniformly integrable sequence. Similarly for $X_{\sigma_n}$. As shown above, this gives the inequality $\E[X_{\tau}-X_{\sigma}]\ge 0$.
+
+As with the argument above for simple stopping times, inequality (\ref{scn_sampling_eq2}) follows, giving the result $X_\sigma\le\E[X_\tau\vert\mathcal{F}_\sigma]$.
+\end{proof}
+
+
+Similarly, the following optional stopping result shows that the class of cadlag martingales is closed under stopping at arbitrary stopping times.
+
+\begin{theorem}\label{scn_sampling_thm2}
+Let $X$ be a cadlag martingale (resp. submartingale, supermartingale) and $\tau$ be a stopping time. Then, $X^\tau$ is also a martingale (resp. submartingale, supermartingale).
+\end{theorem}
+\begin{proof}
+As above, it is sufficient to prove the result for submartingales, with the supermartingale and martingale cases following by applying it to $-X$.
+As $X$ is right-continuous and adapted (and hence, progressive), the stopped process $X^\tau$ will also be adapted.
+Choosing times $s<t$ and set $A\in\mathcal{F}_s$,
+$$
+\E\left[1_A(X^\tau_t-X^\tau_s)\right]=\E\left[1_A(X_{(\tau\wedge t)\vee s}-X_s)\right].
+$$
+Theorem \ref{scn_sampling_thm1} applied to the stopping times $s\le (\tau\wedge t)\vee s$ says that this is nonnegative, so $X^\tau$ is indeed a submartingale.
+\end{proof}
+
+\subsection*{First Exit Time of Standard Brownian motion}
+\label{scn_sampling_sec2}
+
+As an example of optional stopping, consider the first time $\tau$ at which \href{http://en.wikipedia.org/wiki/Wiener_process}{standard Brownian motion} $B$ exits an interval $[-a,b]$. Here, $a,b$ are arbitrary positive real numbers.
+It must almost surely exit this interval some time, so $\tau<\infty$. Indeed, the probability that it is still in the interval at any time $t$ is given by the probability that the standard normal $B_t/\sqrt{t}$ is in the interval $[-a/\sqrt{t},b/\sqrt{t}]$, which goes to zero as $t\to\infty$.
+
+One question we can ask is, what is the probability that it exits the interval at $b$ rather than at $-a$? That is, what is the probability that standard Brownian motion hits $b$ before $-a$? Using the fact that $B^\tau$ is a uniformly bounded martingale,
+$$
+b\P(B_\tau=b)-a\P(B_\tau=-a)=\E[B_\tau]=\lim_{t\to\infty}\E[B^\tau_t]=0.
+$$
+Rearranging this gives the following probabilities
+\begin{equation}\label{scn_sampling_eq3}
+\P(B_\tau=b)=a/(a+b),\ \P(B_\tau=-a)=b/(a+b).
+\end{equation}
+Similarly, the fact that the increment $B_t-B_s$ has mean zero and variance $t-s$ independently of $\mathcal{F}_s$ shows that $B_t^2-t$ is a martingale. So, $B^2_{t\wedge\tau}-t\wedge\tau$ is a martingale giving,
+$$
+b^2\P(B_\tau=b)+a^2\P(B_\tau=-a)-\E[\tau]=\lim_{t\to\infty}\E[B^2_{t\wedge\tau}-t\wedge\tau]=0.
+$$
+Substituting in (\ref{scn_sampling_eq3}) gives the expected time that the Brownian motion exits the range
+\begin{equation}\label{scn_sampling_eq4}
+\E[\tau] = ab.
+\end{equation}
+Finally, note that letting $a$ go to infinity in equations (\ref{scn_sampling_eq3},\ref{scn_sampling_eq4}) shows that Brownian motion will eventually hit any value $b>0$ with probability one, but the expected time when this first happens is infinite.
+
+\subsection*{Non-Right-Continuous Martingales}
+\label{scn_sampling_sec3}
+
+The optional sampling theorems stated above have the important precondition that the martingale must have sample paths which are cadlag. It is clearly necessary to choose a good modification of a process in order for these results to hold, since the distribution of an arbitrary process at a continuously distributed time need not be related in any way to its distribution at fixed times. The restriction to cadlag processes is not usually a problem, as the relatively weak condition of right-continuity in probability is sufficient to guarantee the \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm3}{existence of a cadlag modification} and, furthermore, if the underlying filtration is right-continuous then \emph{every} martingale \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm5}{has a cadlag version}.
+
+There are, however, some situations where we might want to relax the right-continuity constraint. For instance, if we are looking at martingales with respect to a non-right-continuous filtration or have submartingales or supermartingales which are not guaranteed to be right-continuous in probability, then cadlag versions might not exist. Even so, it is still possible to modify any martingale, submartingale or supermartingale to have left and right limits everywhere, and to be \href{\broot/2009/12/18/cadlag-modifications/#scn_cadlag_thm4}{right-continuous everywhere outside of a fixed countable set of times}. Fortunately, the results above still hold in this generality.
+
+\begin{theorem}\label{scn_sampling_thm3}
+Let {\it X} be a martingale, submartingale or supermartingale whose sample paths are right-continuous everywhere outside of a fixed countable set of times $S\subset\R_+$.
+Then, for any bounded stopping times $\sigma\le\tau$, the following are satisfied.
+\begin{enumerate}
+\item If $X$ is a martingale then, $X_\sigma=\E\left[X_{\tau}\vert\mathcal{F}_\sigma\right].$
+\item If $X$ is a submartingale then, $X_\sigma\le\E\left[X_{\tau}\vert\mathcal{F}_\sigma\right].$
+\item If $X$ is a supermartingale then, $X_\sigma\ge\E\left[X_{\tau}\vert\mathcal{F}_\sigma\right].$
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We proceed in a similar way to the proof of Theorem \ref{scn_sampling_thm1} above. Choose sequences of simple stopping times $\sigma_n,\tau_n$ decreasing respectively to $\sigma$ and $\tau$. Also, as {\it S} is countable, we can choose a sequence of finite subsets $S_n\subseteq S$ increasing to {\it S}. Then define the times
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+\displaystyle\tilde\sigma_n(\omega)&\displaystyle=\begin{cases}
+\sigma_n(\omega),&\textrm{if }\sigma(\omega)\not\in S_n,\smallskip\\
+\sigma(\omega),&\textrm{if }\sigma(\omega)\in S_n.
+\end{cases}\smallskip\\
+\displaystyle\tilde\tau_n(\omega)&\displaystyle=\begin{cases}
+\tau_n(\omega),&\textrm{if }\tau(\omega)\not\in S_n,\smallskip\\
+\tau(\omega),&\textrm{if }\tau(\omega)\in S_n.
+\end{cases}
+\end{array}
+$$
+These are again simple stopping times decreasing to $\sigma$ and $\tau$ respectively. Writing
+$$
+\left\{\omega\colon\tilde\sigma_n(\omega)\le t\right\}=\left\{\omega\colon\sigma_n(\omega)\le t\right\}\cup\left\{\omega\colon\sigma(\omega)\in S_n\cap(0,t]\right\},
+$$
+which is in $\mathcal{F}_t$, we see that $\tilde\sigma_n$ are indeed stopping times, and similarly for $\tilde\tau_n$.
+Furthermore, whenever $\sigma\in S$ we have that $\tilde\sigma_n=\sigma$ eventually. Together with right-continuity of the sample paths outside of {\it S}, this gives $X_{\tilde\sigma_n}\to X_\sigma$ and, similarly, $X_{\tilde\tau_n}\to X_\tau$. The result now follows as in Theorem \ref{scn_sampling_thm1}. Just considering the case where {\it X} is a submartingale,
+$$
+\E\left[X_\tau-X_\sigma\right]=\lim_{n\to\infty}\E\left[X_{\tilde\tau_n}-X_{\tilde\sigma_n}\right]\ge0,
+$$
+from which the result follows.
+\end{proof}
+
+Similarly, the optional stopping result stated in Theorem \ref{scn_sampling_thm2} above follows across to the more general situation.
+
+\begin{theorem}\label{scn_sampling_thm4}
+Let {\it X} be a martingale (resp. submartingale or supermartingale) whose sample paths are right-continuous everywhere outside of a fixed countable set of times $S\subset\R_+$. For any stopping time $\tau$, then $X^\tau$ is also a martingale (resp. submartingale, supermartingale).
+\end{theorem}
+\begin{proof}
+We first need to show that $X^\tau$ is adapted. The proof of Theorem \ref{scn_sampling_thm3} constructed simple stopping times $\tau_n\downarrow\tau$ such that $X_{\tau_n}\to X_\tau$. Then,
+$$
+X^\tau_t=\lim_{n\to\infty}1_{\{\tau_n < t\}}X_{\tau_n}+1_{\{\tau \ge t\}}X_t.
+$$
+As $\tau_n$ is a simple stopping time, $X_{\tau_n}$ is measurable and, $1_{\{\tau_n < t\}}X_{\tau_n}$ is $\mathcal{F}_t$-measurable. So, $X^\tau$ is adapted.
+
+The remainder of the proof is identical to that given above for Theorem \ref{scn_sampling_thm2}, except that we apply Theorem \ref{scn_sampling_thm3} instead of \ref{scn_sampling_thm1}.
+\end{proof}
+\end{document}

@@ -1,0 +1,193 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\subsection*{U.C.P. and Semimartingale Convergence}\fi
+
+A mode of convergence on the space of processes which occurs often in the study of stochastic calculus, is that of \emph{uniform convergence on compacts in probability} or \emph{ucp convergence} for short.
+
+First, a sequence of (non-random) functions $f_n\colon\R_+\to\R$ converges uniformly on compacts to a limit $f$ if it converges uniformly on each bounded interval $[0,t]$. That is,
+\begin{equation}\label{scn_ucp_eq1}
+\sup_{s\le t}\vert f_n(s)-f(s)\vert\to 0
+\end{equation}
+as $n\to\infty$.
+
+If stochastic processes are used rather than deterministic functions, then convergence in probability can be used to arrive at the following definition.
+\begin{definition}\label{scn_ucp_def1}
+A sequence of jointly measurable stochastic processes $X^n$ converges to the limit $X$ uniformly on compacts in probability if
+$$
+\P\left(\sup_{s\le t}\vert X^n_s-X_s\vert>K\right)\to 0
+$$
+as $n\to\infty$ for each $t,K>0$.
+\end{definition}
+\more
+The notation $X^n\xrightarrow{\rm ucp}X$ is sometimes used, and $X^n$ is said to converge ucp to $X$.
+Note that this definition does not make sense for arbitrary stochastic processes, as the supremum is over the uncountable index set $[0,t]$ and need not be measurable. However, for right or left continuous processes, the supremum can be restricted to the countable set of rational times, which will be measurable. In fact, for jointly measurable processes, it can be shown that the supremum is measurable with respect to the completion of the probability space, so ucp convergence makes sense. However, that is not needed for these notes.
+
+For each time $t\ge 0$, the following \href{http://en.wikipedia.org/wiki/Semimetric_space#Pseudometrics}{pseudometric} can be defined on the space of locally bounded deterministic processes
+$$
+D_t(X-Y)=\sup_{s\le t}|X_s-Y_s\vert.
+$$
+Then, $X^n\to X$ uniformly on compacts if $D_t(X^n-X)\to 0$ for each $t\ge 0$. This shows that uniform convergence on compacts is in fact given by the following metric
+$$
+D(X-Y)=\sum_{k=1}^\infty 2^{-k}\wedge D_k(X-Y).
+$$
+Similarly, a sequence of stochastic processes $X^n$ converges ucp to $X$ if $D(X^n-X)\to 0$ in probability. By bounded convergence, this is equivalent to $\E[D(X^n-Y)]$ tending to zero. So, ucp convergence is given by the following metric.
+\begin{equation}\label{scn_ucp_eq2}
+D^{\rm ucp}(X-Y)=\E[D(X-Y)]=\sum_{k=1}^\infty\E\left[2^{-k}\wedge\sup_{s\le k}\vert X_s-Y_s\vert\right].
+\end{equation}
+If a sequence of processes converges ucp, then it is always possible to pass to a subsequence for which uniform convergence on compacts holds with probability one on the sample paths.
+This is a simple application of the \href{http://en.wikipedia.org/wiki/Borel\%E2\%80\%93Cantelli_lemma}{Borel-Cantelli lemma}, but allows properties of ucp convergence to be inferred from corresponding properties of uniform convergence on compacts.
+
+\begin{theorem}\label{scn_ucp_thm1}
+The space of cadlag (resp. continuous) adapted processes is complete under ucp convergence.\\
+Furthermore, if $X^n\xrightarrow{\rm ucp}X$ then there is a subsequence whose sample paths almost surely converge to those of $X$ uniformly on compacts.
+\end{theorem}
+\begin{proof}
+Let $X^n$ be a Cauchy sequence under ucp convergence, so that $D^{\rm ucp}(X^m-X^n)\to 0$ as $m,n\to\infty$. Then, there is a subsequence $Y^n=X^{r_n}$ satisfying $D^{\rm ucp}(Y^m-Y^n)\le 2^{-n}$ for all $m\ge n$. In this case,
+$$
+\E\left[\sum_{n=1}^\infty D(Y^{n+1}-Y^n)\right]=\sum_{k=1}^\infty D^{\rm ucp}(Y^{n+1}-Y^n)\le 1
+$$
+so that $\sum_n D(Y^{n+1}-Y^n)$ is almost surely finite. Restricting to a set of probability one if necessary, we suppose that this is always finite. Then, the sample paths of $Y^n$ are Cauchy convergent under uniform convergence on compacts, and there is a limit $X$. As $X_t=\lim_nY^n_t$, this will be measurable, so $X$ is a stochastic process and is adapted whenever $Y^n$ are adapted.
+If the processes $Y^n$ have left limits, then it is clear that $\sup_{s\le t}\vert Y^n_{s-}-Y^m_{s-}\vert\le\sup_{s\le t}\vert Y^n_s-Y^m_s\vert$ and, therefore, the left limits $Y^n_-$ are also Cauchy under uniform convergence on compacts.
+
+As limits can be commuted with uniform convergence of sequences, if the processes $Y^n$ are cadlag then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\lim_{s\downarrow\downarrow t}X_s=\lim_{n\to\infty}\lim_{s\downarrow\downarrow t}Y^n_s=\lim_{n\to\infty}Y^n_t=X_t,\smallskip\\
+&\displaystyle\lim_{s\uparrow\uparrow t}X_s = \lim_{n\to\infty}\lim_{s\uparrow\uparrow t}Y^n_s=\lim_{n\to\infty} Y^n_{t-}.
+\end{array}
+$$
+So, $X$ is cadlag and $Y^n_-\to X_-$ under uniform convergence on compacts. In particular, $X$ is continuous whenever $Y^n$ are.
+
+To complete the proof, it just remains to show that the original sequence $X^n$ does indeed converge ucp to $X$. As $D(Y^n-X)\to 0$ it follows that this converges in probability, so $Y^n\xrightarrow{\rm ucp}X$. Then,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\limsup_{n\to\infty}D^{\rm ucp}(X^n-X)
+&\displaystyle\le &\displaystyle \limsup_{m,n\to\infty}\left(D^{\rm ucp}(X^n-X^{r_m})+D^{\rm ucp}(Y^m-X)\right)\smallskip\\
+&\displaystyle =&\displaystyle 0
+\end{array}
+$$
+as required.
+\end{proof}
+
+A consequence of \href{\broot/2009/12/21/martingale-inequalities}{Doob's martingale inequalities} is that $L^1$ convergence of martingales implies ucp convergence.
+
+\begin{lemma}\label{scn_ucp_lem3}
+Let $X^n$ be a sequence of cadlag martingales, and $X$ be a process such that $\E\vert X^n_t-X_t\vert\to 0$ as $n\to\infty$.\\
+Then, $X$ is a martingale and has a cadlag version which is the ucp limit of $X^n$.
+\end{lemma}
+\begin{proof}
+Clearly, by $L^1$-convergence, $X$ is a martingale. Furthermore, Doob's martingale inequality shows that
+$$
+\P\left(\sup_{s\le t}\vert X^n_s-X^m_s\vert>K\right)\le K^{-1}\E\vert X^n_t-X^m_t\vert\to 0
+$$
+as $m,n\to\infty$ for all $t,K>0$. Consequently, the sequence is Cauchy under ucp convergence and has a cadlag limit $X^n\xrightarrow{\rm ucp}Y$. As $Y_t=\lim_n X^n_t=X_t$ (convergence in probability), this limit is a cadlag version of $X$.
+\end{proof}
+
+In particular, the space of continuous martingales is complete under $L^1$ convergence.
+
+\begin{corollary}\label{scn_ucp_cor4}
+Let $X^n$ be a sequence of continuous martingales such that $\E\vert X^n_t-X_t\vert\to 0$ as $n\to\infty$ for all $t$ and some process $X$. Then, $X$ is a martingale and has a continuous version.
+\end{corollary}
+\begin{proof}
+By the previous lemma, $X$ is a martingale and has a cadlag version $Y$ such that $X^n\xrightarrow{\rm ucp}Y$. Then, by Theorem \ref{scn_ucp_thm1}, this limit is continuous.
+\end{proof}
+
+\subsection*{The semimartingale topology}
+\label{scn_ucp_sec2}
+
+An even stronger topology than ucp convergence is the \emph{semimartingale topology}. A sequence of cadlag and adapted processes $X^n$ converges to $0$ under this topology if, for every sequence $\xi^n$ of \href{\broot/2009/12/06/martingales-and-elementary-integrals}{elementary predictable processes} with $\vert\xi^n\vert\le 1$ and every $t\ge 0$, the limit
+$$
+\xi^n_0X^n_0+\int_0^t\xi^n\,dX^n\to 0
+$$
+holds, in probability. Then, a sequence of cadlag adapted processes $X^n$ converges to a limit $X$ under the semimartingale topology if $X^n-X$ converges to zero.
+As with ucp convergence, this can be described by a metric. For each $t\ge 0$ set
+$$
+D^{\rm sm}_{t}(X)\equiv \sup\left\{\E\left[\left\vert \xi_0X_0+\int_0^t\xi\,dX\right\vert\wedge 1\right]\colon \vert\xi\vert\le 1\text{ is elementary}\right\}.
+$$
+Then, $X^n\to X$ if $D_t^{\rm sm}(X^n-X)\to 0$. It follows that the semimartingale topology is defined by the metric
+\begin{equation}\label{scn_ucp_eq3}
+D^{\rm sm}(X-Y)\equiv\sum_{n=1}^\infty 2^{-n} D^{\rm sm}_n(X-Y).
+\end{equation}
+The semimartingale topology is indeed stronger than ucp convergence.
+
+\begin{theorem}\label{scn_ucp_thm2}
+If $X^n,X$ are cadlag adapted processes with $X^n$ converging to $X$ in the semimartingale topology then $X^n\xrightarrow{\rm ucp}X$.
+\end{theorem}
+\begin{proof}
+If $Y$ is a cadlag adapted process and $K>0$, consider the stopping times
+$$
+\tau_n=\inf\left\{m/n\colon Y_{m/n} > K, m=1,2,\ldots\right\}
+$$
+for each positive integer $n$. On the event that $\sup_{s\le t}\lvert Y_s\rvert > K$, by right-continuity we have $\lvert Y_{\tau_n\wedge t}\rvert > K$ for sufficiently large $n$. Hence,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rcl}
+\displaystyle\P\left(\sup_{s\le t}\lvert Y_s\rvert > K\right)&\displaystyle\le&\displaystyle\liminf_{n\to\infty}\P\left(\lvert Y_{\tau_n\wedge t}\rvert> K\right)\smallskip\\
+&\displaystyle\le&\displaystyle K^{-1}\liminf_{n\to\infty}\E\left[\lvert Y_{\tau_n\wedge t}\rvert\wedge 1\right]
+\end{array}
+$$
+for any real $K\in(0,1]$. However, the processes $\xi^n_s=1_{\{s\le\tau_n\wedge t\}}$ are elementary and $\xi^n_0Y_0+\int_0^t\xi^n\,dY=Y_{\tau_n\wedge t}$. So,
+$$
+\P\left(\sup_{s\le t}\lvert Y_s\rvert > K\right)\le K^{-1} D^{\rm sm}_t(Y).
+$$
+It follows that if $X^n\to X$ in the semimartingale topology then
+$$
+\P\left(\sup_{s\le t}\vert X^n_s-X_s\vert>K\right)\le K^{-1}D^{\rm sm}_t(X^n-X)\to 0
+$$
+as $n\to\infty$, and ucp convergence holds.
+\end{proof}
+
+Lemma \ref{scn_ucp_lem3} above states that $L^1$ convergence of martingales implies ucp convergence. In fact, the stronger property of semimartingale convergence holds, although I do not give a proof here (the reader should be able to prove this fact using the \href{\broot/2010/03/22/martingales-are-integrators/#scn_mint_lem4}{martingale inequality} established in the later post on martingales as integrators).
+
+Completeness of ucp convergence can be used to also prove completeness of the semimartingale topology.
+
+\begin{lemma}\label{scn_ucp_lem6}
+The space of cadlag and adapted processes is complete under the semimartingale topology.
+\end{lemma}
+\begin{proof}
+Let $X^n$ be Cauchy under the semimartingale topology. By Theorem \ref{scn_ucp_thm2} this is also Cauchy under ucp convergence, so has a limit $X^n\xrightarrow{\rm ucp}X$ which is cadlag and adapted.
+
+As $X^n_t\to X_t$ in probability for each time $t$, it follows that $\int_0^t\xi\,dX^n\to\int_0^t\xi\,dX$ in probability, for all elementary processes $\vert\xi\vert\le 1$. So, setting $Y^n=X^n-X$,
+$$
+\setlength\arraycolsep{2pt}
+\begin{array}{rl}
+&\displaystyle\E\left[\left\vert \xi_0Y^n_0+\int_0^t\xi\,dY^n\right\vert\wedge 1\right]\smallskip\\
+&\ \ \ \displaystyle=\lim_{m\to\infty}\E\left[\left\vert \xi_0(X^n_0-X^m_0)+\int_0^t\xi\,d(X^n-X^m)\right\vert\wedge 1\right]\smallskip\\
+&\ \ \ \displaystyle\le\limsup_{m\to\infty}D^{\rm sm}_t(X^n-X^m).
+\end{array}
+$$
+Taking the supremum over all such elementary processes $\xi$ gives
+$$
+D^{\rm sm}_t(X^n-X)\le\limsup_{m\to\infty}D^{\rm sm}_t(X^n-X^m)
+$$
+which, by Cauchy convergence, goes to zero as $n\to\infty$.
+\end{proof}
+
+Finally, the semimartingale topology is {\it not} a vector topology on the space of cadlag adapted processes. For that to be the case, we would need $\lambda_nX\to 0$ for all such processes $X$ and sequences of real numbers $\lambda_n\to 0$. However, this says that $\lambda_n\int_0^t\xi^n\,dX\to 0$ in probability for all elementary processes $\vert\xi^n\vert\le 1$. Equivalently, for each $t\ge 0$, the set
+$$
+\left\{\int_0^t\xi\,dX\colon \vert\xi\vert\le 1\text{ is elementary}\right\}
+$$
+is bounded in probability. The processes for which this holds are precisely the \emph{semimartingales}, although I do not prove that here. On these processes, semimartingale convergence is indeed a vector topology.
+\end{document}
+

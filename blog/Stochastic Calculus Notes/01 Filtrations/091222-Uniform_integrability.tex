@@ -1,0 +1,113 @@
+\documentclass[12pt]{article}
+\usepackage[pdftex,pagebackref,letterpaper=true,colorlinks=true,pdfpagemode=none,urlcolor=blue,linkcolor=blue,citecolor=blue,pdfstartview=FitH]{hyperref}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{mathrsfs}
+
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textwidth}{6.0in}
+\setlength{\topmargin}{0in}
+\setlength{\textheight}{8.5in}
+
+\setlength{\parindent}{0in}
+\setlength{\parskip}{5px}
+
+\input{../../../latex2wp/macrosblog}
+
+\begin{document}
+
+\iftex\section*{Class (D) Processes}\fi
+
+A stochastic process {\it X} is said to be uniformly integrable if the set of random variables $\{X_t\colon t\in\R_+\}$ is uniformly integrable. However, even if this is the case, it does not follow that the set of values of the process sampled at arbitrary stopping times is uniformly integrable.
+
+For the case of a cadlag martingale {\it X}, \href{\broot/2009/12/20/optional-sampling}{optional sampling} can be used. If $t\ge 0$ is any fixed time then this says that $X_\tau=\E[X_t\mid\mathcal{F}_\tau]$ for stopping times $\tau\le t$. As sets of conditional expectations of a random variable are uniformly integrable, the following result holds.
+
+\begin{lemma}\label{scn_ui_lem1}
+Let {\it X} be a cadlag martingale. Then, for each $t\ge 0$, the set
+$$
+\{X_\tau\colon\tau\le t\text{\ is\ a\ stopping\ time}\}
+$$
+is uniformly integrable.
+\end{lemma}
+
+This suggests the following generalized concepts of uniform integrability for stochastic processes.
+
+\begin{definition}\label{scn_ui_def2}
+Let {\it X} be a jointly measurable stochastic process. Then, it is
+\begin{itemize}
+\item of class (D) if $\{X_\tau\colon\tau<\infty\text{ is a stopping time}\}$ is uniformly integrable.
+\item of class (DL) if, for each $t\ge 0$, $\{X_\tau\colon\tau\le t\text{ is a stopping time}\}$ is uniformly integrable.
+\end{itemize}
+\end{definition}
+\more
+The term `class (D)' is used extensively in the literature on stochastic process theory and, in particular, class (D) submartingales are commonly used for the Doob-Meyer decomposition.
+The origin of the term is not clear, although it has been suggested that Meyer originally used the term in reference to Doob, concerning processes for which Doob's decomposition results can be generalized.
+The term `class (DL)' is then a kind of localization of class (D). A process {\it X} is of class (DL) if and only if the stopped processes $X^t$ are of class (D) for all times $t$.
+
+For martingales, the following is true.
+
+\begin{lemma}\label{scn_ui_lem3}
+Any cadlag martingale {\it X} is of class (DL).\\
+Furthermore, {\it X} is of class (D) if and only if it is uniformly integrable.
+\end{lemma}
+
+This result follows from Lemma \ref{scn_ui_lem4} below applied to the nonnegative submartingale $\vert X\vert$.
+
+Before proceeding, I mention the following basic properties of uniform integrability, which are used in this post. This is just standard measure theory, and I added proofs of these to the \href{http://planetmath.org/encyclopedia/PreservationOfUniformIntegrability.html}{PlanetMath website}.
+
+\begin{enumerate}
+\item The set $\{Z\}$ is uniformly integrable for any given integrable variable {\it Z}.
+\item Any collection of random variables {\it Y} which are all dominated by random variables $Z\in S$ from some uniformly integrable set $S$ (so that $\vert Y\vert\le\vert Z\vert$) is itself uniformly integrable.
+\item Any collection of conditional expectations of random variables in a uniformly integrable set $S$ is itself uniformly integrable.
+\item The set of limits (in probability) of random variables in a uniformly integrable set $S$ is itself uniformly integrable.
+\end{enumerate}
+
+As for martingales, Nonnegative submartingales satisfy particularly good uniform integrability properties.
+
+\begin{lemma}\label{scn_ui_lem4}
+Any positive cadlag submartingale {\it X} is of class (DL).\\
+Furthermore, {\it X} is of class (D) if and only if it is uniformly integrable.
+\end{lemma}
+\begin{proof}
+By optional sampling, for any stopping $\tau\le t$, the inequality
+$$
+0\le X_\tau\le\E[X_t\mid\mathcal{F}_\tau]
+$$
+holds. So, the set of random variables $X_\tau$ for such stopping times are dominated by conditional expectations of $X_t$, hence is uniformly integrable. Therefore the process is of class (DL).
+
+Now suppose that $\{X_t\colon t\in\R_+\}$ is uniformly integrable. By the argument above, the set of random variables $X_\tau$ for bounded stopping times are dominated by conditional expectations of this set. Furthermore, for finite stopping times, $X_\tau=\lim_{n\to\infty}X_{\tau\wedge n}$ is a limit of random variables from this set and {\it X} is of class (D).
+Conversely, if {\it X} is of class (D) then sampling {\it X} at the constant stopping times shows that $\{X_t\colon t\in\R_+\}$ is uniformly integrable.
+\end{proof}
+
+The conclusion of Lemma \ref{scn_ui_lem4} does not hold for arbitrary cadlag submartingales, so the nonnegativity condition is required. For counterexamples, see the examples of local martingales which are not proper martingales from the \href{\broot/2009/12/24/local-martingales/}{following post} (they are submartingales, and not of class (DL)).
+However, the following is true.
+
+\begin{lemma}\label{scn_ui_lem5}
+A cadlag submartingale is of class (DL) if and only if its negative part is of class (DL).
+\end{lemma}
+\begin{proof}
+If {\it X} is a cadlag submartingale then its positive part $X^+$ is a nonnegative submartingale which, by Lemma \ref{scn_ui_lem4}, is of class (DL). Writing $X=X^+-X^-$ shows that {\it X} is class (DL) if and only if $X^-$ is.
+\end{proof}
+
+Given an $L^p$-integrable martingale {\it X}, for $p>1$, it follows that $\vert X \vert^p$ is a nonnegative submartingale and, hence, of class (DL). In fact, by Doob's martingale inequalities, we have the much stronger condition that $\vert X\vert^p$ is dominated in $L^1$ by $\sup_{s\le t}\vert X_s\vert$. In any case, the following simple corollary is useful.
+
+\begin{corollary}\label{scn_ui_cor6}
+If {\it X} is an $L^p$-integrable cadlag martingale then $|X|^p$ is of class (DL).
+\end{corollary}
+
+For arbitrary cadlag submartingales, where the class (DL) property can fail, the following result concerning uniform integrability at a decreasing sequence of stopping times can sometimes be applied instead.
+
+\begin{lemma}\label{scn_ui_lem7}
+Let {\it X} be a cadlag submartingale and $\tau_n$ be a decreasing sequence of bounded stopping times. Then, $\{X_{\tau_n}\colon n=1,2,\ldots\}$ is uniformly integrable.
+\end{lemma}
+\begin{proof}
+The following result can be applied; a submartingale sampled at a decreasing sequence of times which are bounded below is a uniformly integrable sequence. This was proven in \href{\broot/2009/12/18/cadlag-modifications}{a previous post} using a simple `Doob-style' decomposition.
+
+In this case, for each positive integer {\it n} set $Y_{-n}=X_{\tau_n}$. By optional sampling, is a submartingale with time index running over the negative integers, and with respect to the filtration $\mathcal{G}_{-n}=\mathcal{F}_{\tau_n}$. Setting $\tau_\infty\equiv 0$ extends $Y_t$ to $t=-\infty$, bounding the negative integers from below. So, $X_{\tau_n}=Y_{-n}$ is a uniformly integrable sequence.
+\end{proof}
+
+\end{document}
+
